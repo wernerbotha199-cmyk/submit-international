@@ -4,6 +4,7 @@ import { useComplianceStore } from '../stores/complianceStore';
 import { useAuthStore } from '../stores/authStore';
 import { useAIInsightsStore } from '../stores/aiInsightsStore';
 import api from '../services/api';
+import complianceHero from '../assets/compliance-hero.svg';
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
 } from 'recharts';
@@ -215,22 +216,32 @@ export default function Dashboard() {
       )}
 
       {/* Welcome Banner */}
-      <div className="welcome-banner">
+      <section className="welcome-banner dashboard-hero">
         <div className="banner-content">
-          <div className="banner-badge">{'🇿🇦'} Proudly South African</div>
-          <h2 className="banner-title">Welcome to SubMIT™ International SA</h2>
+          <div className="banner-badge"><span aria-hidden="true">●</span> Proudly South African</div>
+          <h2 className="banner-title">Compliance, clearly in view.</h2>
           <p className="banner-subtitle">
-            A product of <strong>SA-iLabs™</strong> · Developed by SA-iLabs®™ · Emma-i™ AI Engine · Re-imagining Compliance Intelligence
+            A calmer way to stay on top of your business obligations.
           </p>
-          <p className="banner-description">Your all-in-one South African SMME compliance command center. Powered by Emma-i™ AI.</p>
+          <p className="banner-description">
+            Your South African compliance workspace, with deadlines, filings and records together in one place.
+          </p>
+          <div className="banner-actions">
+            <Link to="/compliance" className="hero-primary-action">
+              <span>Open compliance overview</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <button className="notification-btn" onClick={() => setShowNotifications(true)}>
+              <span aria-hidden="true">{'\u{1F514}'}</span>
+              <span>Notifications</span>
+              {data?.overdue > 0 && <span className="badge">{data.overdue}</span>}
+            </button>
+          </div>
         </div>
-        <div className="banner-actions">
-          <button className="notification-btn" onClick={() => setShowNotifications(true)}>
-            <span>{'\u{1F514}'}</span> Notifications
-            {data?.overdue > 0 && <span className="badge">{data.overdue}</span>}
-          </button>
+        <div className="hero-image-frame" aria-hidden="true">
+          <img src={complianceHero} alt="" className="hero-image" />
         </div>
-      </div>
+      </section>
 
       {/* Top Metric Cards */}
       <div className="metrics-grid">
@@ -285,7 +296,7 @@ export default function Dashboard() {
 
       {/* AI Smart Insights */}
       {insights.length > 0 && (
-        <div className="section-card" style={{ borderLeft: '4px solid #6366f1' }}>
+        <div className="section-card">
           <div className="section-header">
             <h3 className="section-title">{'\u{1F9E0}'} Emma-i Smart Insights</h3>
             <button className="link-btn" onClick={fetchInsights} disabled={insightsLoading}>
@@ -297,7 +308,6 @@ export default function Dashboard() {
               <div key={i} style={{
                 padding: '12px 16px', borderRadius: '8px', fontSize: '0.88rem',
                 background: insight.type === 'warning' ? '#fef3c7' : insight.type === 'action' ? '#dbeafe' : insight.type === 'success' ? '#dcfce7' : '#f1f5f9',
-                borderLeft: `3px solid ${insight.type === 'warning' ? '#f59e0b' : insight.type === 'action' ? '#2563eb' : insight.type === 'success' ? '#22c55e' : '#94a3b8'}`,
               }}>
                 <div style={{ fontWeight: 600, marginBottom: '4px' }}>
                   {insight.type === 'warning' ? '⚠' : insight.type === 'action' ? '→' : insight.type === 'success' ? '✓' : 'ℹ'} {insight.title}
@@ -404,8 +414,16 @@ export default function Dashboard() {
           <strong>Level {maturityLevel} — {MATURITY_LABELS[maturityLevel]}</strong>
           {maturityLevel < 6 && <span>Next milestone: Level {maturityLevel + 1} — {MATURITY_LABELS[maturityLevel + 1]}</span>}
         </div>
-        <div className="maturity-progress">
-          <div className="maturity-bar" style={{ width: `${((maturityLevel - 1) / 5) * 100}%` }} />
+        <div
+          className="maturity-progress"
+          role="progressbar"
+          aria-label="Maturity progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(((maturityLevel - 1) / 5) * 100)}
+          aria-valuetext={`Level ${maturityLevel} — ${MATURITY_LABELS[maturityLevel]}`}
+        >
+          <div className="maturity-bar" style={{ '--maturity-progress': (maturityLevel - 1) / 5 }} />
         </div>
         {upcomingDl.length > 0 && (
           <div className="maturity-items">
@@ -439,7 +457,7 @@ export default function Dashboard() {
         </div>
       )}
       {fineRisks.length === 0 && data && (
-        <div className="section-card" style={{ borderLeft: '4px solid #22c55e' }}>
+        <div className="section-card no-fine-risk-card">
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '4px 0' }}>
             <span style={{ fontSize: '1.5rem' }}>✅</span>
             <div>
