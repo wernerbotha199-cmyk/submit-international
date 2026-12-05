@@ -92,6 +92,8 @@ export async function buildJurisdictionContext(countryCode, locale = 'en-ZA', qu
     topics: Object.fromEntries(topicKeys
       .filter((key) => entry.profile[key])
       .map((key) => [key, entry.profile[key]])),
+    obligations: (entry.profile.obligations || [])
+      .filter(({ category }) => topicKeys.includes(category)),
   };
 
   return [
@@ -99,6 +101,7 @@ export async function buildJurisdictionContext(countryCode, locale = 'en-ZA', qu
     'Never import South African or another country’s law.',
     `The supplied country profile is a research-only draft from batch AFRICA-${entry.batchId}, researched as of ${entry.researchAsOf || 'unknown'}. Its publication status is ${entry.profile.coverageStatus || entry.profile.researchStatus || entry.batchReleaseStatus}; it is not legally verified.`,
     'Do not treat rates, thresholds, deadlines, penalties, or legal status as authoritative. If information is null, lacks a current official source, or lacks effective-date confirmation, identify it as unverified. Cite only source URLs included in the profile; do not fabricate citations. Recommend checking the responsible authority or local counsel.',
+    'Research-only obligation records are not production rules: never use them to create due-date tasks, compliance scores, or submission triggers.',
     `DRAFT PROFILE TOPICS (${topicKeys.join(', ')}): ${JSON.stringify(draftProfile)}`,
   ].join(' ');
 }

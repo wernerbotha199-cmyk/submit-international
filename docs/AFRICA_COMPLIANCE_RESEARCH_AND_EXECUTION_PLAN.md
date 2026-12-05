@@ -10,12 +10,14 @@ South Africa remains the existing detailed product baseline. The 53 other profil
 
 Each sweep covers all 54 jurisdictions, including a regression pass over South Africa. They are sequential gates, not claims that all legal research is complete.
 
+The machine-readable [country-by-country research handoff](AFRICA_RESEARCH_HANDOFF.csv) contains ten minimum research targets per country, expected evidence fields, and source standards. Its rows are research requests, not verified legal obligations.
+
 ## Supplemental research inputs reviewed
 
 The supplied `deep-research-report.md`, `deep-research-report-0-15-african-additions.md`, `deep-research-report-10-15-african-additions.md`, and `Executive Summary-African Expansion.pdf` were reviewed as discovery leads, not treated as legal authority. Their country-level figures generally lack directly linked, provision-specific sources, and the materials conflict on Comoros corporate tax (15% versus 35%), Republic of the Congo corporate-tax filing dates (end-June versus March/May), and Botswana corporate tax (25% in the executive summary versus 22% in the country note).
 
 - The checked-in profiles retain disputed values as unknown/null and explicitly identify the related verification work; do not overwrite those safeguards with an attachment value.
-- Botswana’s profile identifies replacement Income Tax, Tax Administration, and VAT Acts enacted in 2026 and leaves rates and commencement details unresolved. The supplied 2025/26 budget summary is not a substitute for extracting the operative 2026 Acts and commencement orders. See the [official Botswana 2025/26 budget summary](https://www.gov.bw/sites/default/files/2025-03/key%20features%20of%20the%202025-2026%20Budget%20Speech%20FINAL.pdf) and the [2026 Act index](https://elaws.gov.bw/historical-legislation/2026act/).
+- Botswana’s profile identifies the Income Tax, Tax Administration, and VAT Acts as Acts Nos. 13, 14, and 15 of 2026. The first two state a 1 July 2026 commencement date; S.I. No. 95 of 2026 brings the VAT Act into operation that day with specified exceptions. Rates, thresholds, detailed filing rules, and the remaining commencement-specific applications still require extraction. See the [official Botswana 2025/26 budget summary](https://www.gov.bw/sites/default/files/2025-03/key%20features%20of%20the%202025-2026%20Budget%20Speech%20FINAL.pdf) and the [2026 Acts index](https://elaws.gov.bw/historical-legislation/2026act/).
 - Egypt’s profile records a reported 14% VAT rate but keeps current amendments, thresholds, and filing rules under verification. The [Egyptian Tax Authority’s VAT Law No. 67/2016](https://www.eta.gov.eg/sites/default/files/2024-02/Law-english-no.67-2016.pdf.pdf) and [executive regulations](https://www.eta.gov.eg/sites/default/files/2024-02/VAT-Executive-Regulations-English.pdf) are primary texts to reconcile; they do not validate the attachments’ other deadlines or 2025 regulatory claims by themselves.
 - Narrative claims that country JSON, routes, tests, or a separate feature branch/PR were already created are not accepted as repository state. This report and its implementation notes are based on the checked-in files and checks performed for this work.
 
@@ -471,33 +473,218 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - regulatedActivity
   - **subnationalRuleStatus:** Council-specific by-laws and fee schedules must be verified against the relevant council; no province-level tax variation is asserted.
 
+### Normalized obligation research records
+
+#### File the annual company return
+
+- **id:** BW-CIPA-ANNUAL-RETURN
+- **category:** businessFormation
+- **authority:** Companies and Intellectual Property Authority (CIPA)
+- **applicability:** Registered companies; confirm entity-specific exemptions and account requirements with CIPA.
+- **trigger:** Annual, based on the company's original month of incorporation.
+- **requiredAction:** Submit the annual company return and required payment through CIPA.
+- **deadline:** During the original month of incorporation each year; confirm the account-specific due date.
+- **deadlineStatus:** Confirmed in current CIPA guidance; exact day and exceptions not independently mapped.
+- **sourceCitations:**   -   - **url:** https://www.cipa.co.bw/annualreturns
+  - **citation:** CIPA annual returns guidance, citing Companies (Amendment) Act 2018, section 217.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-guidance-checked
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Report a workplace injury
+
+- **id:** BW-WC-INJURY-REPORT
+- **category:** employmentAndOhs
+- **authority:** Department of Labour and Social Security
+- **applicability:** Employers where an employee suffers a workplace injury.
+- **trigger:** Workplace injury; the exact statutory trigger and covered injury classes require current Act/regulation reconciliation.
+- **requiredAction:** Report the injury to the Department of Labour using BL Form 43/10.
+- **deadline:** Within 17 days.
+- **deadlineStatus:** Confirmed in Government of Botswana service guidance; exact statutory trigger remains to be checked.
+- **sourceCitations:**   -   - **url:** https://www.gov.bw/occupational-health-safety/workers-compensation
+  - **citation:** Government of Botswana, Workers Compensation service guidance.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-guidance-checked
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Apply for workers' compensation
+
+- **id:** BW-WC-COMPENSATION-CLAIM
+- **category:** employmentAndOhs
+- **authority:** Department of Labour and Social Security
+- **applicability:** Workers seeking compensation for a workplace injury.
+- **trigger:** Workplace injury.
+- **requiredAction:** Submit the workers' compensation application to the nearest Labour office.
+- **deadline:** Within 12 months from the date of injury.
+- **deadlineStatus:** Confirmed in Government of Botswana service guidance.
+- **sourceCitations:**   -   - **url:** https://www.gov.bw/occupational-health-safety/workers-compensation
+  - **citation:** Government of Botswana, Workers Compensation service guidance.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-guidance-checked
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess personal-data processing under the Data Protection Act
+
+- **id:** BW-DATA-PROTECTION-ACT
+- **category:** dataProtectionAndCyber
+- **authority:** Information and Data Protection Commission (IDPC)
+- **applicability:** Controllers and processors handling personal data in scope of Botswana's Data Protection Act.
+- **trigger:** Processing personal data within the Act's scope.
+- **requiredAction:** Assess processing against the Act's duties, including lawful processing, data-subject rights, security, accountability and cross-border transfer requirements; article-level controls remain to be mapped.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No general filing deadline asserted; operational duties and any specific time limits remain to be mapped.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2024Actpdf/018.pdf
+  - **citation:** Data Protection Act, 2024 (Act No. 18 of 2024).
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2025subsidiarypdf/004.pdf
+  - **citation:** S.I. No. 4 of 2025, Data Protection Act (Date of Commencement) Order, paragraph 2.
+- **effectiveFrom:** 2025-01-14
+- **reviewStatus:** commencement-verified-duty-mapping-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Obtain the premises environmental-health report for a trade licence
+
+- **id:** BW-TRADE-LICENSE-HEALTH-REPORT
+- **category:** sectorCustomsEnvironment
+- **authority:** District Council Environmental Health Department
+- **applicability:** Applicants for trade licences where the licence process requires premises inspection.
+- **trigger:** Application for a trade licence.
+- **requiredAction:** Arrange a premises inspection by a District Council health inspector and include the environmental-health report with the application.
+- **deadline:** Required for the trade-licence application; exact inspection lead time is not stated.
+- **deadlineStatus:** Confirmed in Government of Botswana trade-licence guidance.
+- **sourceCitations:**   -   - **url:** https://www.gov.bw/trade/trade-license-application
+  - **citation:** Government of Botswana, Trade License Application service guidance.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-guidance-checked
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Register with BURS and update taxpayer particulars
+
+- **id:** BW-TAX-REGISTRATION
+- **category:** tax
+- **authority:** Botswana Unified Revenue Service (BURS)
+- **applicability:** Persons required to register as taxpayers under the applicable tax laws.
+- **trigger:** A statutory registration trigger or change to taxpayer particulars.
+- **requiredAction:** Apply for taxpayer registration and notify changes as required by the Tax Administration Act.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Registration triggers and notification deadlines not yet extracted from the Act and regulations.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/014.pdf
+  - **citation:** Tax Administration Act, 2026 (Act No. 14 of 2026), sections 6–8; commencement date stated as 1 July 2026.
+- **effectiveFrom:** 2026-07-01
+- **reviewStatus:** section-identified-deadlines-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Maintain tax records
+
+- **id:** BW-TAX-RECORDKEEPING
+- **category:** tax
+- **authority:** Botswana Unified Revenue Service (BURS)
+- **applicability:** Taxpayers and persons with recordkeeping duties under the applicable tax laws.
+- **trigger:** Taxable activity or another statutory recordkeeping trigger.
+- **requiredAction:** Maintain records required by the Tax Administration Act and Income Tax Act; record types and retention periods require further extraction.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Retention period and detailed record requirements not yet extracted.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/014.pdf
+  - **citation:** Tax Administration Act, 2026 (Act No. 14 of 2026), section 14; commencement date stated as 1 July 2026.
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/013.pdf
+  - **citation:** Income Tax Act, 2026 (Act No. 13 of 2026), section 122; commencement date stated as 1 July 2026.
+- **effectiveFrom:** 2026-07-01
+- **reviewStatus:** section-identified-retention-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Lodge income-tax returns and pay tax
+
+- **id:** BW-INCOME-TAX-RETURN
+- **category:** tax
+- **authority:** Botswana Unified Revenue Service (BURS)
+- **applicability:** Taxpayers required to lodge returns or pay income tax under the applicable rules.
+- **trigger:** Tax year and taxpayer-specific filing/payment obligations.
+- **requiredAction:** Lodge required income-tax returns and pay tax assessed or due under the Income Tax Act and Tax Administration Act.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Taxpayer-specific filing and payment dates, exemptions and transitional rules not yet extracted.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/013.pdf
+  - **citation:** Income Tax Act, 2026 (Act No. 13 of 2026), sections 123 and 125; commencement date stated as 1 July 2026.
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/014.pdf
+  - **citation:** Tax Administration Act, 2026 (Act No. 14 of 2026), sections 16 and 75; commencement date stated as 1 July 2026.
+- **effectiveFrom:** 2026-07-01
+- **reviewStatus:** section-identified-due-dates-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Register for VAT when required
+
+- **id:** BW-VAT-REGISTRATION
+- **category:** tax
+- **authority:** Botswana Unified Revenue Service (BURS)
+- **applicability:** Persons making taxable supplies who meet the compulsory-registration criteria; threshold and detailed exceptions require verification.
+- **trigger:** Making taxable supplies and meeting the statutory registration criteria.
+- **requiredAction:** Apply for VAT registration and comply with registration-certificate requirements.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Threshold, registration trigger, and exact filing deadline not yet extracted.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/015.pdf
+  - **citation:** Value Added Tax Act, 2026 (Act No. 15 of 2026), sections 12 and 15.
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026subsidiarypdf/095.pdf
+  - **citation:** S.I. No. 95 of 2026, paragraphs 2–3; Act generally commenced 1 July 2026, subject to listed exceptions.
+- **effectiveFrom:** 2026-07-01
+- **reviewStatus:** section-identified-thresholds-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Lodge VAT returns and pay VAT
+
+- **id:** BW-VAT-RETURNS
+- **category:** tax
+- **authority:** Botswana Unified Revenue Service (BURS)
+- **applicability:** VAT-registered persons, subject to the applicable rules and deferred provisions.
+- **trigger:** VAT return periods under the applicable law and regulations.
+- **requiredAction:** Lodge VAT returns and pay VAT due under the Value Added Tax Act and Tax Administration Act.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Return frequency, due dates, payment dates and exceptions not yet extracted.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/015.pdf
+  - **citation:** Value Added Tax Act, 2026 (Act No. 15 of 2026), sections 65–66.
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/014.pdf
+  - **citation:** Tax Administration Act, 2026 (Act No. 14 of 2026), section 75.
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026subsidiarypdf/095.pdf
+  - **citation:** S.I. No. 95 of 2026, paragraphs 2–3; specified provisions have deferred or conditional commencement.
+- **effectiveFrom:** 2026-07-01
+- **reviewStatus:** section-identified-cadence-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+
 ### Business registration and formation
 
 - **authority:** Companies and Intellectual Property Authority (CIPA)
 - **framework:**   - Companies Act (Cap. 42:01), as amended
   - Business Names Act and CIPA regulations
 - **requirements:**   - Register company/business name with CIPA and maintain registered particulars.
-  - Companies must deliver annual returns at least once each year; the first return is generally in the following year in the month of registration, with statutory January/December exceptions.
+  - CIPA guidance says registered companies file annual returns every year in the original month of incorporation; confirm the account-specific due date and applicable exceptions with CIPA.
   - CIPA guidance states failure to file can result in removal from the register; restoration requires fees and outstanding returns.
   - Check beneficial ownership and company-register disclosure rules against the latest Companies Act amendments and commencement orders.
-- **Research status:** `annual-return-and-removal-rules-verified-company-law-amendment-review-pending`
+- **Research status:** `annual-return-timing-confirmed-in-current-CIPA-guidance-company-law-amendment-review-pending`
 
 ### Tax obligations
 
 - **authority:** Botswana Unified Revenue Service (BURS)
-- **primaryLaw:**   - Income Tax Act, 2026 (Act No. 8 of 2026)
-  - Tax Administration Act, 2026 (Act No. 9 of 2026)
-  - Value Added Tax Act, 2026 (Act No. 10 of 2026)
-  - commencement and subsidiary regulations
-- **effectiveDateNote:** Botswana enacted a major tax-law replacement package in 2026. The new Income Tax and Tax Administration Acts commenced 1 July 2026; VAT Act commencement was phased by order. Do not apply legacy Cap. 52:01 or the old VAT Act without checking the relevant provision's commencement and transitional rule.
+- **primaryLaw:**   - Income Tax Act, 2026 (Act No. 13 of 2026)
+  - Tax Administration Act, 2026 (Act No. 14 of 2026)
+  - Value Added Tax Act, 2026 (Act No. 15 of 2026)
+  - Value Added Tax Act (Part Commencement Date) Order, 2026 (S.I. No. 95 of 2026)
+- **effectiveDateNote:** The Income Tax Act, 2026 and Tax Administration Act, 2026 state a commencement date of 1 July 2026. S.I. No. 95 of 2026 brings the Value Added Tax Act, 2026 into operation on 1 July 2026, with specified exceptions: certain inbound-tourism provisions and the gig/share-economy platform rule are deferred. Do not apply legacy Cap. 52:01 or the old VAT Act without checking the relevant provision's commencement and transitional rule.
 - **vat:**   - **registrationThreshold:** Not stated in this draft; verify before relying on it.
   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** The 2026 VAT Act and part-commencement order must be checked before encoding rates, thresholds, returns or effective dates. Legacy rates/thresholds are not carried forward as current legal facts.
+  - **note:** The 2026 VAT Act and S.I. No. 95 of 2026 have been identified; rates, registration thresholds, detailed filing rules and the deferred provisions still require extraction. Legacy rates/thresholds are not carried forward as current legal facts.
 - **corporateIncomeTax:**   - **rates:** Not stated in this draft; verify before relying on it.
   - **note:** Use Income Tax Act 2026 and Income Tax Regulations 2026. A 2025/26 budget proposal is not sufficient evidence of enacted rate; extract exact section/schedule and commencement.
-- **filingAndAdministration:**   - Tax Administration Regulations 2026 and commencement order are in force according to the official 2026 subsidiary legislation index.
-  - The new Act includes return, payment, recordkeeping, withholding and enforcement provisions; the production calendar must be derived from the enacted Act and regulations.
-- **Research status:** `2026-replacement-laws-identified-rate-threshold-calendar-extraction-required`
+- **filingAndAdministration:**   - The new Acts contain taxpayer-registration, recordkeeping, tax-return, payment, withholding and enforcement provisions; exact taxpayer-specific triggers and filing dates must be derived from the enacted Acts and regulations.
+  - S.I. No. 95 of 2026 defers the application of specified VAT provisions; platform and inbound-tourism cases require separate effective-date checks.
+- **Research status:** `2026-act-identifiers-and-general-commencement-verified-rates-thresholds-and-calendar-extraction-required`
 
 ### Payroll and social security
 
@@ -509,7 +696,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Employment, health and safety
 
-- **framework:**   - Employment Act (Cap. 47:01)
+- **framework:**   - Employment and Labour Relations Act, 2025 (Act No. 27 of 2025; commenced 1 September 2026 under S.I. No. 130 of 2026)
   - Factories Act (Cap. 44:01) where applicable
   - Workers' Compensation Act (Cap. 47:03)
 - **requirements:**   - Employment contracts, wage/payment records, leave, working time, termination and inspection compliance apply.
@@ -519,7 +706,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **enforcement:**   - Department of Labour and Social Security
   - Department of Occupational Health and Safety
   - Commissioner for Workers' Compensation
-- **Research status:** `core-inspection-and-workers-compensation-rules-verified-other-labour-chapters-pending`
+- **Research status:** `employment-framework-replacement-and-commencement-verified-article-level-duties-pending`
 
 ### Data protection and cyber
 
@@ -567,12 +754,12 @@ Source URLs are reproduced from the existing draft profile. This report generato
 ### Open verification items
 
 - Extract enacted 2026 Income Tax rates, thresholds, due dates and transitional provisions.
-- Resolve phased commencement and exact VAT Act rates/registration threshold from Act 10 and S.I. 95/2026.
-- Extract Tax Administration Act 2026 penalties, interest and objection/appeal periods.
-- Current CIPA Companies Act consolidation, beneficial ownership and filing deadlines/penalties.
-- Full Employment Act, Factories Act and OHS regulations obligations.
-- Workers' compensation current insurance, claim and reporting forms/rates.
-- Data Protection Act full provisions and IDPC regulations.
+- Resolve the deferred VAT provisions, exact registration threshold, rates and return rules under Act No. 15 of 2026 and S.I. No. 95/2026.
+- Extract Tax Administration Act 2026 registration triggers, penalties, interest and objection/appeal periods.
+- Current CIPA Companies Act consolidation, beneficial ownership and filing exceptions/penalties.
+- Map Employment and Labour Relations Act 2025, Factories Act and OHS regulations to specific employer duties.
+- Reconcile workers' compensation guidance with the current Act and regulations, including insurance, injury classes and forms.
+- Map Data Protection Act duties, IDPC regulations, cross-border transfer rules and any filing time limits.
 - Financial Intelligence Act amendments and current FIA rules.
 - Council by-laws and local permit matrix for each operating town/city.
 
@@ -580,16 +767,26 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 - <https://dailynews.gov.bw/news-detail/87795>
 - <https://elaws.gov.bw/>
+- <https://elaws.gov.bw/PDF/Bulletin/2024Actpdf/018.pdf>
+- <https://elaws.gov.bw/PDF/Bulletin/2025Actpdf/027.pdf>
+- <https://elaws.gov.bw/PDF/Bulletin/2025subsidiarypdf/004.pdf>
 - <https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/013.pdf>
+- <https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/014.pdf>
+- <https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/015.pdf>
+- <https://elaws.gov.bw/PDF/Bulletin/2026subsidiarypdf/095.pdf>
+- <https://elaws.gov.bw/PDF/Bulletin/2026subsidiarypdf/130.pdf>
 - <https://elaws.gov.bw/historical-legislation/2024act/>
 - <https://elaws.gov.bw/historical-legislation/2025subsidiary/>
 - <https://elaws.gov.bw/historical-legislation/2026act/>
 - <https://elaws.gov.bw/historical-legislation/2026subsidiary/>
 - <https://elaws.gov.bw/principal-legislation/workers-compensation/>
-- <https://www.cipa.co.bw/wp-content/uploads/2020/02/How-to-file-an-annual-return-.pdf>
+- <https://www.burs.org.bw/index.php/tax/tax-laws-2026>
+- <https://www.cipa.co.bw/annualreturns>
 - <https://www.cipa.co.bw/wp-content/uploads/2025/03/Companies-Amendment-Act_2018.pdf>
 - <https://www.gov.bw/labour-administration/labour-inspection>
 - <https://www.gov.bw/ministries/ministry-labour-and-home-affairs>
+- <https://www.gov.bw/occupational-health-safety/workers-compensation>
+- <https://www.gov.bw/trade/trade-license-application>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 

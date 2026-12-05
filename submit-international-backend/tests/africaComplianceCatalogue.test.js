@@ -33,6 +33,24 @@ describe('Africa compliance research catalogue', () => {
     expect(context).not.toContain('South African context');
   });
 
+  it('keeps Botswana obligation research scoped and non-production in Emma-i context', async () => {
+    const entry = await getCountryProfile('BW');
+    const taxContext = await buildJurisdictionContext('BW', 'en', 'VAT return submission');
+    const companyContext = await buildJurisdictionContext('BW', 'en', 'annual company return');
+    const obligations = entry?.profile.obligations || [];
+
+    expect(obligations).toHaveLength(10);
+    expect(obligations.every((obligation) => (
+      obligation.publicationStatus === 'research-only' && obligation.automationEligible === false
+    ))).toBe(true);
+    expect(obligations.find(({ id }) => id === 'BW-VAT-RETURNS')?.deadline).toBeNull();
+    expect(taxContext).toContain('"id":"BW-VAT-RETURNS"');
+    expect(taxContext).toContain('never use them to create due-date tasks, compliance scores, or submission triggers');
+    expect(taxContext).not.toContain('"id":"BW-CIPA-ANNUAL-RETURN"');
+    expect(companyContext).toContain('"id":"BW-CIPA-ANNUAL-RETURN"');
+    expect(companyContext).not.toContain('"id":"BW-VAT-RETURNS"');
+  });
+
   it('keeps South Africa on its existing module baseline', async () => {
     const context = await buildJurisdictionContext('ZA');
     expect(await getCountryProfile('ZA')).toBeNull();

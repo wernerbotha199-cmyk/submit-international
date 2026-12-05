@@ -8,6 +8,7 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDirectory, '../..');
 const outputDirectory = path.join(repositoryRoot, 'docs');
 const outputPath = path.join(outputDirectory, 'AFRICA_COMPLIANCE_RESEARCH_AND_EXECUTION_PLAN.md');
+const handoffOutputPath = path.join(outputDirectory, 'AFRICA_RESEARCH_HANDOFF.csv');
 const sectionTitles = {
   businessFormation: 'Business registration and formation',
   tax: 'Tax obligations',
@@ -20,6 +21,60 @@ const sectionTitles = {
   enforcementAndPenalties: 'Enforcement and penalties',
 };
 const omittedFields = new Set(['sourceUrls', 'sourceRegister', 'verificationIssues', 'status']);
+const researchSlots = [
+  {
+    id: 'S1-entity-registration',
+    area: 'Entity formation, tax identification, registration and changes',
+    questions: 'Identify entity forms, official registrar, tax-ID process, incorporation and change/closure filings, required forms, fees, portal and deadlines.',
+  },
+  {
+    id: 'S2-annual-returns',
+    area: 'Annual returns, registers, financial statements and beneficial ownership',
+    questions: 'Identify annual return and registry-update duties, statutory registers, beneficial-owner filings, financial statements/audit filings, exemptions, deadlines and late/strike-off consequences.',
+  },
+  {
+    id: 'S3-direct-tax',
+    area: 'Corporate income and other direct business taxes',
+    questions: 'Identify direct business taxes, tax bases, rates/schedules, tax year, return and payment dates, instalments, withholding/cross-border rules, exemptions and penalties.',
+  },
+  {
+    id: 'S4-indirect-tax',
+    area: 'VAT, GST or sales tax',
+    questions: 'Identify registration triggers and thresholds, rates, taxable/exempt supplies, invoicing/e-invoicing, return cadence/payment dates, imports, exemptions and penalties.',
+  },
+  {
+    id: 'S5-payroll-withholding',
+    area: 'PAYE, payroll withholding and employee reporting',
+    questions: 'Identify employer registration, PAYE/withholding, employee start/end reporting, deductions, returns/remittance dates, payslips and payroll-record retention.',
+  },
+  {
+    id: 'S6-social-insurance',
+    area: 'Social security, pensions, health and work injury',
+    questions: 'Identify social-insurance/pension/health/work-injury authorities, registration triggers, employer/employee rates and ceilings, contribution dates, compulsory insurance and claims.',
+  },
+  {
+    id: 'S7-employment',
+    area: 'Employment conditions and records',
+    questions: 'Identify current employment laws, wage floors, contracts, working hours/overtime, leave, termination, employee records, notices, deadlines and penalties.',
+  },
+  {
+    id: 'S8-ohs-hygiene',
+    area: 'Occupational safety, workplace health and hygiene',
+    questions: 'Identify OHS duties, inspection powers, incident/disease reporting, safety committees/training, workers compensation, and activity-triggered food hygiene/public-health controls.',
+  },
+  {
+    id: 'S9-local-permits',
+    area: 'Municipal, premises and location-specific permits',
+    questions: 'Identify local-government tiers and authorities for trade, zoning, premises, building, signage, waste, fire, environmental permits and local levies; record where rules vary by locality.',
+  },
+  {
+    id: 'S10-risk-overlays',
+    area: 'Risk-based data, AML, sector, customs, environment and audit overlays',
+    questions: 'List additional obligations triggered by personal data, customer/transaction risk, sector, imports/exports or environmental impact; add a row for each distinct duty and do not imply universal applicability.',
+  },
+];
+const requiredReturnFields = 'Stable obligation ID; authority; applicability; trigger; required action; official form/portal; recurrence and deadline or explicit unknown; instrument and provision; official source URL; effective period and commencement; sanctions and appeals; evidence checklist; confidence; review state; reviewer; research date; unresolved questions.';
+const requiredSources = 'Current official primary legislation/consolidated text, amendments and commencement instruments, plus current regulator guidance. Secondary sources may identify leads but cannot alone verify a rule.';
 
 function markdownValue(value) {
   if (value === null || value === undefined || value === '') return 'Not stated in this draft; verify before relying on it.';
@@ -48,6 +103,81 @@ function collectUrls(value, urls = new Set()) {
   return urls;
 }
 
+function csvCell(value) {
+  const text = value === null || value === undefined ? '' : String(value);
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function buildResearchHandoff(entriesByCode) {
+  const headers = [
+    'country_code',
+    'country_name',
+    'region',
+    'legal_source_languages',
+    'slot_id',
+    'obligation_area',
+    'research_questions',
+    'required_return_fields',
+    'required_sources',
+    'research_status',
+    'official_source_urls',
+    'legal_instrument_and_provision',
+    'authority',
+    'applicability',
+    'trigger',
+    'required_action',
+    'form_or_portal',
+    'recurrence_or_deadline',
+    'effective_from',
+    'effective_to',
+    'sanctions_and_appeals',
+    'evidence_checklist',
+    'subnational_variation',
+    'confidence',
+    'reviewer',
+    'researched_as_of',
+    'unresolved_questions',
+  ];
+  const rows = [headers];
+
+  for (const country of africanJurisdictions) {
+    const profile = entriesByCode.get(country.code)?.profile;
+    for (const slot of researchSlots) {
+      rows.push([
+        country.code,
+        country.name,
+        country.region,
+        profile?.officialWorkingLanguageForLegalSources?.join('; ') || 'Confirm from official sources',
+        slot.id,
+        slot.area,
+        slot.questions,
+        requiredReturnFields,
+        requiredSources,
+        'not-started',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+      ]);
+    }
+  }
+
+  return `${rows.map((row) => row.map(csvCell).join(',')).join('\r\n')}\r\n`;
+}
+
 function renderProfile(entry) {
   const { batchId, researchAsOf, profile } = entry;
   const state = profile.coverageStatus || profile.researchStatus || entry.batchReleaseStatus;
@@ -64,6 +194,18 @@ function renderProfile(entry) {
   }
   if (profile.subnationalModel) {
     lines.push('', '**Local-jurisdiction scope:**', '', markdownValue(profile.subnationalModel));
+  }
+
+  if (profile.obligations?.length) {
+    lines.push('', '### Normalized obligation research records', '');
+    for (const obligation of profile.obligations) {
+      lines.push(`#### ${obligation.title || obligation.id}`, '');
+      for (const [field, value] of Object.entries(obligation)) {
+        if (field === 'title') continue;
+        lines.push(`- **${field}:** ${markdownValue(value)}`);
+      }
+      lines.push('');
+    }
   }
 
   for (const [key, title] of Object.entries(sectionTitles)) {
@@ -114,12 +256,14 @@ async function buildReport() {
     '',
     'Each sweep covers all 54 jurisdictions, including a regression pass over South Africa. They are sequential gates, not claims that all legal research is complete.',
     '',
+    'The machine-readable [country-by-country research handoff](AFRICA_RESEARCH_HANDOFF.csv) contains ten minimum research targets per country, expected evidence fields, and source standards. Its rows are research requests, not verified legal obligations.',
+    '',
     '## Supplemental research inputs reviewed',
     '',
     'The supplied `deep-research-report.md`, `deep-research-report-0-15-african-additions.md`, `deep-research-report-10-15-african-additions.md`, and `Executive Summary-African Expansion.pdf` were reviewed as discovery leads, not treated as legal authority. Their country-level figures generally lack directly linked, provision-specific sources, and the materials conflict on Comoros corporate tax (15% versus 35%), Republic of the Congo corporate-tax filing dates (end-June versus March/May), and Botswana corporate tax (25% in the executive summary versus 22% in the country note).',
     '',
     '- The checked-in profiles retain disputed values as unknown/null and explicitly identify the related verification work; do not overwrite those safeguards with an attachment value.',
-    '- Botswana’s profile identifies replacement Income Tax, Tax Administration, and VAT Acts enacted in 2026 and leaves rates and commencement details unresolved. The supplied 2025/26 budget summary is not a substitute for extracting the operative 2026 Acts and commencement orders. See the [official Botswana 2025/26 budget summary](https://www.gov.bw/sites/default/files/2025-03/key%20features%20of%20the%202025-2026%20Budget%20Speech%20FINAL.pdf) and the [2026 Act index](https://elaws.gov.bw/historical-legislation/2026act/).',
+    '- Botswana’s profile identifies the Income Tax, Tax Administration, and VAT Acts as Acts Nos. 13, 14, and 15 of 2026. The first two state a 1 July 2026 commencement date; S.I. No. 95 of 2026 brings the VAT Act into operation that day with specified exceptions. Rates, thresholds, detailed filing rules, and the remaining commencement-specific applications still require extraction. See the [official Botswana 2025/26 budget summary](https://www.gov.bw/sites/default/files/2025-03/key%20features%20of%20the%202025-2026%20Budget%20Speech%20FINAL.pdf) and the [2026 Acts index](https://elaws.gov.bw/historical-legislation/2026act/).',
     '- Egypt’s profile records a reported 14% VAT rate but keeps current amendments, thresholds, and filing rules under verification. The [Egyptian Tax Authority’s VAT Law No. 67/2016](https://www.eta.gov.eg/sites/default/files/2024-02/Law-english-no.67-2016.pdf.pdf) and [executive regulations](https://www.eta.gov.eg/sites/default/files/2024-02/VAT-Executive-Regulations-English.pdf) are primary texts to reconcile; they do not validate the attachments’ other deadlines or 2025 regulatory claims by themselves.',
     '- Narrative claims that country JSON, routes, tests, or a separate feature branch/PR were already created are not accepted as repository state. This report and its implementation notes are based on the checked-in files and checks performed for this work.',
     '',
@@ -210,8 +354,9 @@ async function buildReport() {
   lines.push('');
 
   await mkdir(outputDirectory, { recursive: true });
-  await writeFile(outputPath, `${lines.join('\n')}\n`, 'utf8');
-  console.log(`Generated ${path.relative(repositoryRoot, outputPath)} from ${entries.length} non-South-African profiles.`);
+  await writeFile(outputPath, `${lines.join('\n').replace(/\n+$/, '')}\n`, 'utf8');
+  await writeFile(handoffOutputPath, buildResearchHandoff(byCode), 'utf8');
+  console.log(`Generated ${path.relative(repositoryRoot, outputPath)} and ${path.relative(repositoryRoot, handoffOutputPath)}.`);
   if (missingProfiles.length) {
     throw new Error(`Missing profiles for: ${missingProfiles.join(', ')}`);
   }
