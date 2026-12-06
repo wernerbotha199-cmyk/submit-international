@@ -6,6 +6,7 @@ vi.mock('../services/api', () => ({
   default: {
     post: vi.fn(),
     get: vi.fn(),
+    put: vi.fn(),
   },
 }));
 
@@ -25,6 +26,7 @@ describe('useAuthStore', () => {
     useAuthStore.setState({
       user: null,
       isAuthenticated: false,
+      authInitialized: false,
       loading: false,
       error: null,
     });
@@ -87,6 +89,7 @@ describe('useAuthStore', () => {
 
       expect(useAuthStore.getState().user).toBeNull();
       expect(useAuthStore.getState().isAuthenticated).toBe(false);
+      expect(useAuthStore.getState().authInitialized).toBe(true);
       expect(localStorageMock.removeItem).toHaveBeenCalledWith('token');
     });
   });
@@ -94,6 +97,7 @@ describe('useAuthStore', () => {
   describe('fetchUser', () => {
     it('should fetch and set user on success', async () => {
       const { default: api } = await import('../services/api');
+      localStorageMock.getItem.mockReturnValue('existing-token');
       api.get.mockResolvedValue({
         data: { id: '1', email: 'test@test.com', name: 'Test User' },
       });
@@ -104,10 +108,12 @@ describe('useAuthStore', () => {
         id: '1', email: 'test@test.com', name: 'Test User',
       });
       expect(useAuthStore.getState().isAuthenticated).toBe(true);
+      expect(useAuthStore.getState().authInitialized).toBe(true);
     });
 
     it('should clear auth state on fetch failure', async () => {
       const { default: api } = await import('../services/api');
+      localStorageMock.getItem.mockReturnValue('existing-token');
       api.get.mockRejectedValue(new Error('Unauthorized'));
 
       useAuthStore.setState({ isAuthenticated: true });
@@ -116,6 +122,15 @@ describe('useAuthStore', () => {
       expect(useAuthStore.getState().isAuthenticated).toBe(false);
       expect(useAuthStore.getState().user).toBeNull();
       expect(localStorageMock.removeItem).toHaveBeenCalledWith('token');
+    });
+
+    it('marks an absent token as initialized without calling the API', async () => {
+      const { default: api } = await import('../services/api');
+      localStorageMock.getItem.mockReturnValue(null);
+      await useAuthStore.getState().fetchUser();
+      expect(api.get).not.toHaveBeenCalled();
+      expect(useAuthStore.getState().authInitialized).toBe(true);
+      expect(useAuthStore.getState().isAuthenticated).toBe(false);
     });
   });
 

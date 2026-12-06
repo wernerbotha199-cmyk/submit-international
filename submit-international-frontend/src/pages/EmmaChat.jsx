@@ -74,8 +74,8 @@ export default function EmmaChat() {
 
           {providerStatus && (
             <div className="provider-status-badge">
-              <span className={`status-dot ${providerStatus.status === 'active' ? 'active' : 'mock'}`} />
-              <span>{providerStatus.name} {providerStatus.status === 'active' ? '(Live)' : '(Demo Mode)'}</span>
+              <span className={`status-dot ${providerStatus.status === 'active' ? 'active' : 'unavailable'}`} />
+              <span>{providerStatus.name} {providerStatus.status === 'active' ? '(Connected)' : '(Unavailable)'}</span>
             </div>
           )}
 
@@ -110,10 +110,10 @@ export default function EmmaChat() {
               providerStatus.status === 'active' ? (
                 <span className="online-indicator"><span className="online-dot" /> Live</span>
               ) : (
-                <span className="online-indicator demo"><span className="online-dot demo" /> Demo Mode</span>
+                <span className="online-indicator unavailable"><span className="online-dot unavailable" /> Unavailable</span>
               )
             ) : (
-              <span className="online-indicator demo"><span className="online-dot demo" /> Connecting…</span>
+              <span className="online-indicator unavailable"><span className="online-dot unavailable" /> Connecting…</span>
             )}
           </div>
 
@@ -130,9 +130,6 @@ export default function EmmaChat() {
                   <span className="msg-time">
                     {new Date(msg.timestamp).toLocaleTimeString('en-ZA', { hour: '2-digit', minute: '2-digit' })}
                   </span>
-                  {msg.status === 'mock' && (
-                    <span className="msg-mock-badge">Demo</span>
-                  )}
                 </div>
               </div>
             ))}

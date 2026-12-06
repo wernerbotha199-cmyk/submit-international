@@ -4,11 +4,50 @@ import { getAllCountryProfileEntries, getComplianceBatch, getCountryProfile } fr
 
 const router = Router();
 const batchIds = Array.from({ length: 11 }, (_, index) => String(index + 1).padStart(3, '0'));
+const firstFiveAfricaCountries = ['DZ', 'AO', 'BJ', 'BW', 'BF'];
+const previewTopics = [
+  ['businessFormation', 'Business formation'],
+  ['tax', 'Tax'],
+  ['payrollAndSocialSecurity', 'Payroll and social security'],
+  ['employmentAndOhs', 'Employment and safety'],
+  ['dataProtectionAndCyber', 'Data protection and cyber'],
+  ['accountingAuditAndRecords', 'Accounting and audit'],
+];
 
 router.get('/countries', (_req, res) => res.json({
   success: true, total: africanJurisdictions.length, data: africanJurisdictions,
   note: 'Country catalogue only. Country-specific legal obligations are not published until verified against official sources.',
 }));
+router.get('/country-preview', async (_req, res, next) => {
+  try {
+    const countries = await Promise.all(firstFiveAfricaCountries.map(async (code) => {
+      const catalogue = africanJurisdictions.find((item) => item.code === code);
+      const entry = await getCountryProfile(code);
+      const profile = entry?.profile;
+      const authority = profile?.businessFormation?.authority;
+      return {
+        code,
+        name: catalogue.name,
+        region: catalogue.region,
+        currency: profile?.currency || null,
+        registrationAuthorities: Array.isArray(authority) ? authority : authority ? [authority] : [],
+        researchAsOf: entry?.researchAsOf || null,
+        batchId: entry?.batchId || null,
+        verificationStatus: 'research-draft',
+        operationallyEnabled: false,
+        topics: previewTopics.map(([key, label]) => ({
+          label,
+          status: profile?.[key]?.status || profile?.researchStatus || 'research in progress',
+        })),
+      };
+    }));
+    return res.json({
+      success: true,
+      data: countries,
+      disclaimer: 'Research previews only. Draft content is not verified legal advice and is not enabled for compliance operations or submissions. Confirm requirements with current official sources and qualified local counsel.',
+    });
+  } catch (error) { return next(error); }
+});
 router.get('/countries/:code', (req, res) => {
   const code = String(req.params.code || '').toUpperCase();
   const country = africanJurisdictions.find((item) => item.code === code);

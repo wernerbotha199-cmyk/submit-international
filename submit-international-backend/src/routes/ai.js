@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import { generateLocal, ollamaStatus, safeText } from '../services/ollama.js';
 import { buildJurisdictionContext } from '../services/africaComplianceCatalogue.js';
+import { requireAuth, requireOnboardingComplete } from '../middleware/auth.js';
 
 const router = Router();
+router.use(requireAuth, requireOnboardingComplete);
 async function jurisdictionContext(req, message = '') {
   const code = String(req.body?.countryCode || 'ZA').toUpperCase();
   const locale = safeText(req.body?.locale, 'en-ZA');

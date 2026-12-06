@@ -1,21 +1,16 @@
 import { Router } from 'express';
 import db from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { requireAuth, requireOnboardingComplete } from '../middleware/auth.js';
 
 const router = Router();
-function authenticate(req, _res, next) {
-  if (process.env.DEMO_MODE === 'true' && req.headers.authorization === 'Bearer local-demo-session') {
-    req.user = { id: 'local-demo-admin', role: 'admin' }; return next();
-  }
-  return import('../middleware/auth.js').then(({ requireAuth }) => requireAuth(req, _res, next)).catch(next);
-}
 const actor = (req) => String(req.user?.id || req.user?.userId || 'unknown');
 async function assertCompanyAccess(companyId, userId) {
   const company = await db.oneOrNone('SELECT id, country_code FROM companies WHERE id=$1 AND owner_user_id=$2', [companyId, userId]);
   if (!company) throw new AppError('Company not found or access denied', 404);
   return company;
 }
-router.use(authenticate);
+router.use(requireAuth, requireOnboardingComplete);
 
 router.get('/companies/:companyId/obligations', async (req, res, next) => {
   try {

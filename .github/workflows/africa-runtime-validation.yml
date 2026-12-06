@@ -24,7 +24,6 @@ jobs:
           --health-retries 5
     env:
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/submit_international_test
-      DEMO_MODE: 'true'
       NODE_ENV: test
     steps:
       - uses: actions/checkout@v4
@@ -53,7 +52,6 @@ jobs:
       - name: Database-backed runtime smoke test
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/submit_international_test
-          DEMO_MODE: 'true'
           NODE_ENV: test
         run: |
           npm run migrate --prefix submit-international-backend

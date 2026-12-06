@@ -3,7 +3,6 @@ const { spawnSync } = require('node:child_process');
 const env = {
   ...process.env,
   VITE_API_URL: 'http://127.0.0.1:5100/api',
-  VITE_DEMO_MODE: 'true',
 };
 
 const command = process.platform === 'win32'

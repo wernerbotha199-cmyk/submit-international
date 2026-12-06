@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 import toast from 'react-hot-toast';
 import './Login.css';
@@ -7,8 +7,8 @@ import './Login.css';
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [email, setEmail] = useState('admin@submit.local');
-  const [password, setPassword] = useState('demo');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const login = useAuthStore((state) => state.login);
 
@@ -17,10 +17,10 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(email, password);
-      toast.success('Demo workspace opened');
+      toast.success('Signed in successfully');
       navigate(location.state?.from?.pathname || '/', { replace: true });
     } catch (error) {
-      toast.error(error.response?.data?.message || error.message || 'Login failed');
+      toast.error(error.response?.data?.error?.message || error.response?.data?.message || error.message || 'Login failed');
     } finally {
       setLoading(false);
     }
@@ -42,25 +42,27 @@ export default function LoginPage() {
           <h1 id="login-title">SubMIT™ International</h1>
           <p>SA-iLabs™ Compliance &amp; Regulatory Intelligence</p>
         </div>
-        <div style={{ margin: '0 0 22px', padding: '14px 16px', borderRadius: 10, background: '#eff6ff', border: '1px solid #bfdbfe', color: '#1e3a8a' }}>
-          <strong>Build 001.2 — Demo access</strong>
-          <p style={{ margin: '6px 0 0', fontSize: 13 }}>Authentication is intentionally in demo mode while we complete the application modules. The local demo credentials are prefilled below.</p>
+        <div className="login-account-notice" role="note">
+          <strong>Sign in to your account</strong>
+          <p>Your account and company profile are stored in the configured PostgreSQL service.</p>
         </div>
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
-            <label htmlFor="email">Demo email</label>
-            <input id="email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} required disabled={loading} />
+            <label htmlFor="email">Email address</label>
+            <input id="email" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required disabled={loading} />
           </div>
           <div className="form-group">
-            <label htmlFor="password">Demo password</label>
-            <input id="password" type="password" value={password} onChange={(event) => setPassword(event.target.value)} required disabled={loading} />
+            <label htmlFor="password">Password</label>
+            <input id="password" type="password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required disabled={loading} />
           </div>
           <button type="submit" className="login-button" disabled={loading}>
-            {loading ? 'Opening workspace…' : 'Enter Demo Workspace'}
+            {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
         <div className="login-footer">
-          <p className="compliance-note">Emma-i™ AI Engine · International compliance workspace</p>
+          <p>New to SubMIT? <Link to="/register">Create an account</Link></p>
+          <p><Link to="/countries">Explore Africa country research previews</Link></p>
+          <p className="compliance-note">Country profiles are research drafts, not legal advice.</p>
         </div>
       </section>
     </main>

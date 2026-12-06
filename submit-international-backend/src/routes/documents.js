@@ -1,6 +1,7 @@
 import { Router } from 'express';
+import { requireAuth, requireOnboardingComplete } from '../middleware/auth.js';
+import { unavailable } from '../middleware/unavailable.js';
+
 const router = Router();
-// Build 001.2 route scaffold: keeps the API bootable while this module is implemented.
-router.get('/', (req, res) => res.json({ success: true, data: [], module: 'documents' }));
-router.get('/health', (req, res) => res.json({ status: 'ready', module: 'documents' }));
+router.use(requireAuth, requireOnboardingComplete, unavailable('Document storage'));
 export default router;

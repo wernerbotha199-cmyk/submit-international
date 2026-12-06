@@ -2,16 +2,9 @@ import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
 import db from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { requireAuth, requireOnboardingComplete } from '../middleware/auth.js';
 
 const router = Router();
-router.get('/health', (_req, res) => res.json({ status: 'ready', module: 'companies' }));
-function authenticate(req, _res, next) {
-  if (process.env.DEMO_MODE === 'true' && req.headers.authorization === 'Bearer local-demo-session') {
-    req.user = { id: 'local-demo-admin', companyId: null, role: 'admin' };
-    return next();
-  }
-  return import('../middleware/auth.js').then(({ requireAuth }) => requireAuth(req, _res, next)).catch(next);
-}
 function actor(req) { return String(req.user?.id || req.user?.userId || 'unknown'); }
 function validateCompany(body) {
   const name = String(body.name || body.companyName || '').trim();
@@ -21,7 +14,7 @@ function validateCompany(body) {
   return { name, countryCode, registrationNumber: body.registrationNumber ? String(body.registrationNumber).trim() : null,
     entityType: body.entityType ? String(body.entityType).trim() : null, taxReference: body.taxReference ? String(body.taxReference).trim() : null };
 }
-router.use(authenticate);
+router.use(requireAuth, requireOnboardingComplete);
 
 router.get('/', async (req, res, next) => {
   try {

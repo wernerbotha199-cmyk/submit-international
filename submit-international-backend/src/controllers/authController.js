@@ -1,73 +1,87 @@
 import jwt from 'jsonwebtoken';
 import bcryptjs from 'bcryptjs';
 import db from '../config/database.js';
+import { getJwtSecret } from '../config/jwt.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { africanJurisdictions, languageCatalogue } from '../data/africa-catalogue.js';
 
-const supportedLocales = new Set([...languageCatalogue.map((item) => item.tag), 'af-ZA','en-ZA','zu-ZA','xh-ZA','nso-ZA','tn-ZA','st-ZA','ts-ZA','ss-ZA','ve-ZA','nr-ZA']);
-const validatePreferences = (countryCode, locale) => {
-  if (!africanJurisdictions.some((item) => item.code === countryCode)) throw new AppError('Select a country from the supported African jurisdiction catalogue', 400);
-  if (!supportedLocales.has(locale)) throw new AppError('Select a language from the supported language catalogue', 400);
-};
-
-const JWT_SECRET = process.env.JWT_SECRET || 'secret';
+const supportedLocales = new Set([
+  ...languageCatalogue.map((item) => item.tag),
+  'af-ZA', 'en-ZA', 'zu-ZA', 'xh-ZA', 'nso-ZA', 'tn-ZA', 'st-ZA', 'ts-ZA', 'ss-ZA', 've-ZA', 'nr-ZA',
+]);
+const supportedLanguageCodes = new Set(languageCatalogue.map((item) => item.tag.split('-')[0].toLowerCase()));
 const JWT_EXPIRY = '24h';
 
-// Additive user preference columns; safe for existing installations and existing users.
-let preferenceSchemaReady;
-const ensurePreferenceSchema = () => {
-  if (!preferenceSchemaReady) preferenceSchemaReady = (async () => {
-    await db.none("ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_country_code VARCHAR(2) NOT NULL DEFAULT 'ZA'");
-    await db.none("ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_locale VARCHAR(16) NOT NULL DEFAULT 'en-ZA'");
-  })().catch((error) => { preferenceSchemaReady = null; throw error; });
-  return preferenceSchemaReady;
-};
+function validatePreferences(countryCode, locale) {
+  if (!africanJurisdictions.some((item) => item.code === countryCode)) {
+    throw new AppError('Select a country from the supported African jurisdiction catalogue', 400);
+  }
+  const localeMatch = /^([a-z]{2})(?:-([A-Z]{2}))?$/.exec(locale);
+  if (!localeMatch || (!supportedLocales.has(locale) && !supportedLanguageCodes.has(localeMatch[1]))) {
+    throw new AppError('Select a language from the supported language catalogue', 400);
+  }
+}
+
+function accountPayload(user) {
+  const firstName = user.first_name || '';
+  const lastName = user.last_name || '';
+  return {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+    firstName,
+    lastName,
+    fullName: `${firstName} ${lastName}`.trim(),
+    companyName: user.company_name,
+    companyId: user.company_id,
+    preferredCountryCode: user.preferred_country_code || 'ZA',
+    preferredLocale: user.preferred_locale || 'en-ZA',
+    onboardingComplete: Boolean(user.onboarding_complete),
+  };
+}
+
+function issueToken(user, secret) {
+  return jwt.sign({
+    userId: user.id,
+    email: user.email,
+    role: user.role,
+    companyId: user.company_id,
+    preferredCountryCode: user.preferred_country_code || 'ZA',
+    preferredLocale: user.preferred_locale || 'en-ZA',
+    onboardingComplete: Boolean(user.onboarding_complete),
+  }, secret, { expiresIn: JWT_EXPIRY });
+}
+
+function normalizeOptional(value, label, maxLength) {
+  if (value == null || value === '') return null;
+  if (typeof value !== 'string' || value.trim().length > maxLength) {
+    throw new AppError(`${label} must be ${maxLength} characters or fewer`, 400);
+  }
+  return value.trim() || null;
+}
 
 export const login = async (req, res, next) => {
   try {
-    await ensurePreferenceSchema();
-    const { email, password } = req.body;
-
-    if (!email || !password) {
+    const jwtSecret = getJwtSecret();
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = req.body?.password;
+    if (!email || typeof password !== 'string' || !password) {
       throw new AppError('Email and password required', 400);
     }
 
-    const user = await db.oneOrNone('SELECT * FROM users WHERE email = $1', [email]);
-    if (!user) throw new AppError('Invalid credentials', 401);
-
-    const isPasswordValid = await bcryptjs.compare(password, user.password_hash);
-    if (!isPasswordValid) throw new AppError('Invalid credentials', 401);
-
-    // Update last login
+    const user = await db.oneOrNone(
+      `SELECT u.id, u.email, u.password_hash, u.first_name, u.last_name, u.company_name,
+        u.role, u.company_id, u.preferred_country_code, u.preferred_locale, u.onboarding_complete
+       FROM users u WHERE LOWER(u.email) = $1`,
+      [email]
+    );
+    if (!user || !await bcryptjs.compare(password, user.password_hash)) {
+      throw new AppError('Invalid credentials', 401);
+    }
     await db.none('UPDATE users SET last_login_at = NOW() WHERE id = $1', [user.id]);
 
-    const token = jwt.sign(
-      {
-        userId: user.id,
-        email: user.email,
-        role: user.role,
-        companyId: user.company_id,
-        preferredCountryCode: user.preferred_country_code || 'ZA',
-        preferredLocale: user.preferred_locale || 'en-ZA',
-      },
-      JWT_SECRET,
-      { expiresIn: JWT_EXPIRY }
-    );
-
-    res.json({
-      token,
-      user: {
-        id: user.id,
-        email: user.email,
-        role: user.role,
-        firstName: user.first_name,
-        lastName: user.last_name,
-        companyName: user.company_name,
-        companyId: user.company_id,
-        preferredCountryCode: user.preferred_country_code || 'ZA',
-        preferredLocale: user.preferred_locale || 'en-ZA',
-      },
-    });
+    const currentUser = accountPayload(user);
+    res.json({ token: issueToken(user, jwtSecret), user: currentUser });
   } catch (error) {
     next(error);
   }
@@ -75,145 +89,154 @@ export const login = async (req, res, next) => {
 
 export const register = async (req, res, next) => {
   try {
-    await ensurePreferenceSchema();
-    const { email, password, fullName, companyName, countryCode = 'ZA', locale = 'en-ZA' } = req.body;
+    const jwtSecret = getJwtSecret();
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const password = req.body?.password;
+    const fullName = typeof req.body?.fullName === 'string' ? req.body.fullName.trim() : '';
+    const companyName = typeof req.body?.companyName === 'string' ? req.body.companyName.trim() : '';
+    const countryCode = String(req.body?.countryCode || 'ZA').toUpperCase();
+    const locale = String(req.body?.locale || 'en-ZA');
 
-    // Validation
-    if (!email || !password || !fullName || !companyName) {
+    if (!email || typeof password !== 'string' || !fullName || !companyName) {
       throw new AppError('Email, password, name, and company name required', 400);
     }
-
-    if (password.length < 8) {
-      throw new AppError('Password must be at least 8 characters', 400);
-    }
-
-    if (!/(?=.*[A-Z])/.test(password)) {
-      throw new AppError('Password must contain an uppercase letter', 400);
-    }
-
-    if (!/(?=.*[0-9])/.test(password)) {
-      throw new AppError('Password must contain a number', 400);
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       throw new AppError('Invalid email format', 400);
     }
+    if (fullName.length > 160) throw new AppError('Name must be 160 characters or fewer', 400);
+    if (companyName.length > 200) throw new AppError('Company name must be 200 characters or fewer', 400);
+    if (password.length < 8 || password.length > 128 || !/(?=.*[A-Z])/.test(password) || !/(?=.*[0-9])/.test(password)) {
+      throw new AppError('Password must be 8–128 characters and contain an uppercase letter and a number', 400);
+    }
+    validatePreferences(countryCode, locale);
 
-    validatePreferences(String(countryCode).toUpperCase(), locale);
-
-    // Check if user already exists
-    const existingUser = await db.oneOrNone('SELECT id FROM users WHERE email = $1', [email]);
-    if (existingUser) throw new AppError('Email already registered', 409);
-
-    // Hash password
-    const hashedPassword = await bcryptjs.hash(password, 10);
-
-    // Split fullName into first/last
-    const nameParts = fullName.trim().split(/\s+/);
+    const passwordHash = await bcryptjs.hash(password, 12);
+    const nameParts = fullName.split(/\s+/);
     const firstName = nameParts[0];
     const lastName = nameParts.slice(1).join(' ') || nameParts[0];
 
-    // Create user in database
-    const user = await db.one(
-      `INSERT INTO users (email, password_hash, first_name, last_name, company_name, role, preferred_country_code, preferred_locale)
-       VALUES ($1, $2, $3, $4, $5, 'admin', $6, $7)
-       RETURNING id, email, first_name, last_name, company_name, role, preferred_country_code, preferred_locale`,
-      [email, hashedPassword, firstName, lastName, companyName, String(countryCode).toUpperCase(), locale]
-    );
-
-    const token = jwt.sign(
-      {
-        userId: user.id,
-        email: user.email,
-        role: user.role,
-      },
-      JWT_SECRET,
-      { expiresIn: JWT_EXPIRY }
-    );
-
-    res.status(201).json({
-      token,
-      user: {
-        id: user.id,
-        email: user.email,
-        fullName: `${user.first_name} ${user.last_name}`,
-        companyName: user.company_name,
-        role: user.role,
-        preferredCountryCode: user.preferred_country_code || 'ZA',
-        preferredLocale: user.preferred_locale || 'en-ZA',
-      },
+    const user = await db.tx(async (transaction) => {
+      const createdUser = await transaction.one(
+        `INSERT INTO users
+          (email, password_hash, first_name, last_name, company_name, role, preferred_country_code, preferred_locale)
+         VALUES ($1, $2, $3, $4, $5, 'admin', $6, $7)
+         RETURNING id, email, first_name, last_name, company_name, role, company_id,
+           preferred_country_code, preferred_locale, onboarding_complete`,
+        [email, passwordHash, firstName, lastName, companyName, countryCode, locale]
+      );
+      const company = await transaction.one(
+        `INSERT INTO companies (id, owner_user_id, name, country_code)
+         VALUES (gen_random_uuid(), $1, $2, $3)
+         RETURNING id`,
+        [String(createdUser.id), companyName, countryCode]
+      );
+      return transaction.one(
+        `UPDATE users SET company_id = $1 WHERE id = $2
+         RETURNING id, email, first_name, last_name, company_name, role, company_id,
+           preferred_country_code, preferred_locale, onboarding_complete`,
+        [company.id, createdUser.id]
+      );
     });
+
+    const currentUser = accountPayload(user);
+    res.status(201).json({ token: issueToken(user, jwtSecret), user: currentUser });
   } catch (error) {
-    next(error);
+    if (error.code === '23505') return next(new AppError('Email already registered', 409));
+    return next(error);
   }
 };
 
 export const refreshToken = async (req, res, next) => {
   try {
-    const { token } = req.body;
-
-    if (!token) {
-      throw new AppError('Token required', 400);
-    }
-
-    const decoded = jwt.verify(token, JWT_SECRET);
-    const newToken = jwt.sign(
-      { userId: decoded.userId, email: decoded.email, role: decoded.role },
-      JWT_SECRET,
-      { expiresIn: JWT_EXPIRY }
-    );
-
+    const { token } = req.body || {};
+    if (!token) throw new AppError('Token required', 400);
+    const secret = getJwtSecret();
+    const decoded = jwt.verify(token, secret);
+    const newToken = jwt.sign({
+      userId: decoded.userId,
+      email: decoded.email,
+      role: decoded.role,
+      companyId: decoded.companyId,
+      preferredCountryCode: decoded.preferredCountryCode,
+      preferredLocale: decoded.preferredLocale,
+      onboardingComplete: decoded.onboardingComplete,
+    }, secret, { expiresIn: JWT_EXPIRY });
     res.json({ token: newToken });
   } catch (error) {
+    if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError') {
+      return next(new AppError('Invalid or expired token', 401));
+    }
     next(error);
   }
 };
 
-export const logout = async (req, res, next) => {
+export const logout = async (_req, res) => {
   res.json({ message: 'Logged out successfully' });
 };
 
 export const getCurrentUser = async (req, res, next) => {
   try {
-    if (!req.user) {
-      throw new AppError('Unauthorized', 401);
-    }
-
-    await ensurePreferenceSchema();
     const user = await db.oneOrNone(
-      'SELECT id, email, first_name, last_name, role, company_id, company_name, preferred_country_code, preferred_locale FROM users WHERE id = $1',
+      `SELECT id, email, first_name, last_name, role, company_id, company_name,
+        preferred_country_code, preferred_locale, onboarding_complete
+       FROM users WHERE id = $1`,
       [req.user.userId]
     );
-
     if (!user) throw new AppError('User not found', 404);
-
-    res.json({
-      id: user.id,
-      email: user.email,
-      firstName: user.first_name,
-      lastName: user.last_name,
-      role: user.role,
-      companyId: user.company_id,
-      companyName: user.company_name,
-      preferredCountryCode: user.preferred_country_code || 'ZA',
-      preferredLocale: user.preferred_locale || 'en-ZA',
-    });
+    res.json(accountPayload(user));
   } catch (error) {
     next(error);
   }
 };
 
-
 export const updatePreferences = async (req, res, next) => {
   try {
-    await ensurePreferenceSchema();
-    const countryCode = String(req.body.countryCode || '').toUpperCase();
-    const locale = String(req.body.locale || '');
+    const countryCode = String(req.body?.countryCode || '').toUpperCase();
+    const locale = String(req.body?.locale || '');
     validatePreferences(countryCode, locale);
     const user = await db.one(
-      'UPDATE users SET preferred_country_code = $1, preferred_locale = $2 WHERE id = $3 RETURNING id, preferred_country_code, preferred_locale',
+      `UPDATE users SET preferred_country_code = $1, preferred_locale = $2
+       WHERE id = $3
+       RETURNING id, email, first_name, last_name, role, company_id, company_name,
+         preferred_country_code, preferred_locale, onboarding_complete`,
       [countryCode, locale, req.user.userId]
     );
-    res.json({ success: true, data: { preferredCountryCode: user.preferred_country_code, preferredLocale: user.preferred_locale } });
-  } catch (error) { next(error); }
+    res.json({ success: true, data: accountPayload(user) });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const completeOnboarding = async (req, res, next) => {
+  try {
+    const entityType = normalizeOptional(req.body?.entityType, 'Entity type', 120);
+    const registrationNumber = normalizeOptional(req.body?.registrationNumber, 'Registration number', 120);
+    const taxReference = normalizeOptional(req.body?.taxReference, 'Tax reference', 120);
+
+    const user = await db.tx(async (transaction) => {
+      const account = await transaction.oneOrNone(
+        'SELECT company_id FROM users WHERE id = $1',
+        [req.user.userId]
+      );
+      if (!account?.company_id) throw new AppError('Company not found for this account', 404);
+
+      const company = await transaction.oneOrNone(
+        `UPDATE companies SET entity_type = $1, registration_number = $2, tax_reference = $3, updated_at = NOW()
+         WHERE id = $4 AND owner_user_id = $5 RETURNING id`,
+        [entityType, registrationNumber, taxReference, account.company_id, String(req.user.userId)]
+      );
+      if (!company) throw new AppError('Company not found or access denied', 404);
+
+      return transaction.one(
+        `UPDATE users SET onboarding_complete = TRUE WHERE id = $1
+         RETURNING id, email, first_name, last_name, role, company_id, company_name,
+           preferred_country_code, preferred_locale, onboarding_complete`,
+        [req.user.userId]
+      );
+    });
+
+    res.json({ success: true, token: issueToken(user, getJwtSecret()), data: accountPayload(user) });
+  } catch (error) {
+    next(error);
+  }
 };

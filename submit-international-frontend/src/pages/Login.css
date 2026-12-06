@@ -61,6 +61,20 @@
   margin-bottom: 32px;
 }
 
+.login-account-notice {
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.login-account-notice p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+
 .form-group {
   display: flex;
   flex-direction: column;

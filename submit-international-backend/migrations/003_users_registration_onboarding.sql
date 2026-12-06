@@ -1,0 +1,40 @@
+-- Durable user/company identity and account onboarding.
+-- Apply through `npm run migrate` after configuring PostgreSQL.
+CREATE TABLE IF NOT EXISTS users (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  email VARCHAR(254) NOT NULL,
+  password_hash TEXT NOT NULL,
+  first_name VARCHAR(120) NOT NULL,
+  last_name VARCHAR(120) NOT NULL,
+  company_name VARCHAR(200) NOT NULL,
+  role VARCHAR(40) NOT NULL DEFAULT 'admin',
+  company_id UUID,
+  preferred_country_code VARCHAR(2) NOT NULL DEFAULT 'ZA',
+  preferred_locale VARCHAR(16) NOT NULL DEFAULT 'en-ZA',
+  onboarding_complete BOOLEAN NOT NULL DEFAULT FALSE,
+  last_login_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email VARCHAR(254);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS password_hash TEXT;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS first_name VARCHAR(120);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_name VARCHAR(120);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS company_name VARCHAR(200);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(40) NOT NULL DEFAULT 'admin';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS company_id UUID;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_country_code VARCHAR(2) NOT NULL DEFAULT 'ZA';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS preferred_locale VARCHAR(16) NOT NULL DEFAULT 'en-ZA';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS onboarding_complete BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS last_login_at TIMESTAMPTZ;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+ALTER TABLE users ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_idx ON users (LOWER(email));
+CREATE INDEX IF NOT EXISTS users_company_idx ON users(company_id);
+
+ALTER TABLE companies ADD COLUMN IF NOT EXISTS registration_number VARCHAR(120);
+ALTER TABLE companies ADD COLUMN IF NOT EXISTS entity_type VARCHAR(120);
+ALTER TABLE companies ADD COLUMN IF NOT EXISTS tax_reference VARCHAR(120);
+ALTER TABLE companies ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();

@@ -71,7 +71,7 @@
   <div class="intro">
     <p class="eyebrow">Getting started</p>
     <h1>Welcome to a clearer compliance workflow.</h1>
-    <p>Take a moment to learn what this build can do, review how local services work, and choose whether to enable optional AI before opening the application.</p>
+    <p>Review how the local application works, configure its required database service, and choose whether to enable optional AI before opening the application.</p>
   </div>
 
   <ol class="stepper" aria-label="Setup progress">
@@ -88,7 +88,7 @@
       <p>SubMIT brings key workflows into a single desktop experience. You can continue without an AI service; the core application does not require Ollama.</p>
       <div class="feature-grid">
         <article class="feature"><div class="feature-icon" aria-hidden="true">▦</div><h3>Compliance overview</h3><p>Review dashboard areas, jurisdiction information, and workflow navigation.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">▤</div><h3>Document workspace</h3><p>Explore the vault interface. Durable document storage is not enabled in this demo build.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">▤</div><h3>Document workspace</h3><p>Use the document workspace where configured storage and access controls are available.</p></article>
         <article class="feature"><div class="feature-icon" aria-hidden="true">✦</div><h3>Optional local AI</h3><p>Connect an Ollama model for local assistant features. No cloud AI fallback is enabled.</p></article>
       </div>
     </div>
@@ -97,12 +97,12 @@
       <p class="eyebrow">Before you continue</p>
       <h2>Know where your data goes</h2>
       <div class="notice" role="note">
-        <strong>Demo build: do not enter real customer or confidential information.</strong>
-        <p>This desktop package currently uses a demo profile. Registration and uploaded vault documents are not yet persisted to a production database or protected document store.</p>
+        <strong>PostgreSQL and a signing secret are required for accounts.</strong>
+        <p>This installer does not bundle or provision PostgreSQL. Before launching, configure DATABASE_URL (or the DATABASE_* settings) and a unique JWT_SECRET of at least 64 characters in the Windows environment, apply the packaged SQL migrations to that database, then restart SubMIT. The application will refuse production startup when required settings or the database connection are missing. Do not enter sensitive information until your organization has approved the configured services and storage.</p>
       </div>
       <div class="privacy-grid">
         <article class="privacy-item"><h3>Application service</h3><p>The local backend runs on this computer and serves the desktop interface over a loopback address.</p></article>
-        <article class="privacy-item"><h3>Accounts and files</h3><p>Durable multi-user accounts, access controls, and secure file retention need a configured production data service; this demo does not provide them.</p></article>
+        <article class="privacy-item"><h3>Accounts and files</h3><p>Account registration, login, and onboarding use PostgreSQL. This application package does not install or configure that database service.</p></article>
         <article class="privacy-item"><h3>AI processing</h3><p>Local Ollama requests stay on this computer. Do not send sensitive records to an AI model unless your organization has approved that processing.</p></article>
         <article class="privacy-item"><h3>Legal accuracy</h3><p>AI output is assistive, can be incorrect or out of date, and is not legal advice or proof of compliance.</p></article>
       </div>

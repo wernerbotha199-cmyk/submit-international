@@ -17,6 +17,16 @@ afterAll(() => {
 });
 
 describe('Africa compliance profile API', () => {
+  it('serves the first five Africa profiles publicly as draft-only previews', async () => {
+    const response = await request(app).get('/api/regions/country-preview');
+
+    expect(response.status).toBe(200);
+    expect(response.body.data.map((country) => country.code)).toEqual(['DZ', 'AO', 'BJ', 'BW', 'BF']);
+    expect(response.body.data.every((country) => country.verificationStatus === 'research-draft')).toBe(true);
+    expect(response.body.data.every((country) => country.operationallyEnabled === false)).toBe(true);
+    expect(response.body.disclaimer).toMatch(/not verified legal advice/i);
+  });
+
   it('serves a country profile from the final data batch', async () => {
     const response = await request(app).get('/api/regions/countries/ZW/compliance');
 

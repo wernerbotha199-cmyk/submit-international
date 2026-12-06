@@ -282,9 +282,9 @@
 }
 .chat-header-bar h3 { margin: 0; font-size: 1rem; }
 .online-indicator { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #16a34a; }
-.online-indicator.demo { color: #b45309; }
+.online-indicator.unavailable { color: #64748b; }
 .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: inline-block; }
-.online-dot.demo { background: #b45309; }
+.online-dot.unavailable { background: #64748b; }
 
 .chat-messages {
   flex: 1;
@@ -760,7 +760,7 @@
   width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
 }
 .provider-status-badge .status-dot.active { background: #22c55e; }
-.provider-status-badge .status-dot.mock { background: #f59e0b; }
+.provider-status-badge .status-dot.unavailable { background: #94a3b8; }
 
 .clear-chat-btn {
   margin: 12px 16px; padding: 8px;
@@ -768,12 +768,6 @@
   color: #64748b; font-size: 0.82rem; cursor: pointer; transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s;
 }
 .clear-chat-btn:hover { background: #fee2e2; border-color: #fca5a5; color: #dc2626; }
-
-.msg-mock-badge {
-  display: inline-block; font-size: 0.65rem; padding: 1px 6px;
-  background: #fef3c7; color: #92400e; border-radius: 4px;
-  margin-left: 8px; vertical-align: middle;
-}
 
 .chat-error {
   padding: 8px 16px; margin: 4px 16px; border-radius: 8px;

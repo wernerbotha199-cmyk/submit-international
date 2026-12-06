@@ -151,21 +151,23 @@
   margin-top: 8px;
 }
 
-.demo-registration-notice > p {
-  color: #4b5563;
-  line-height: 1.6;
-}
-
-.demo-return-link {
-  display: inline-block;
-  text-align: center;
-  text-decoration: none;
-}
-
 .register-button:hover:not(:disabled) {
   box-shadow: 0 8px 16px rgba(0, 102, 204, 0.3);
   transform: translateY(-2px);
 }
+
+.onboarding-skip {
+  padding: 10px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  color: #374151;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onboarding-skip:disabled { opacity: .7; cursor: not-allowed; }
 
 .register-button:active:not(:disabled) {
   transform: translateY(0);

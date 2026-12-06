@@ -22,6 +22,8 @@ import IndustryIntel from './pages/IndustryIntel';
 import Settings from './pages/Settings';
 import AfricaExpansion from './pages/AfricaExpansion';
 import InternationalWorkspace from './pages/InternationalWorkspace';
+import CountryCataloguePreview from './pages/CountryCataloguePreview';
+import Onboarding from './pages/Onboarding';
 import SouthAfricaModuleGuard from './components/SouthAfricaModuleGuard';
 import { useAuthStore } from './stores/authStore';
 import { startUpdateCheck } from './services/updateService';
@@ -30,15 +32,14 @@ import './theme.css';
 
 function App() {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
+  const authInitialized = useAuthStore((state) => state.authInitialized);
   const fetchUser = useAuthStore((state) => state.fetchUser);
   const [updateAvailable, setUpdateAvailable] = useState(false);
 
-  // Recover session on app load
+  // Validate a stored session before any protected route can redirect.
   useEffect(() => {
-    if (localStorage.getItem('token') && !isAuthenticated) {
-      fetchUser();
-    }
-  }, []);
+    fetchUser();
+  }, [fetchUser]);
 
   // Poll for new builds every 60s
   useEffect(() => {
@@ -54,6 +55,8 @@ function App() {
         {/* Public Routes */}
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
+        <Route path="/countries" element={<CountryCataloguePreview />} />
+        <Route path="/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
 
         {/* Protected Routes */}
         <Route
@@ -82,7 +85,11 @@ function App() {
         </Route>
 
         {/* Catch all - redirect to dashboard if authenticated, login otherwise */}
-        <Route path="*" element={<Navigate to={isAuthenticated ? '/' : '/login'} replace />} />
+        <Route path="*" element={
+          !authInitialized
+            ? <main role="status">Checking your account…</main>
+            : <Navigate to={isAuthenticated ? '/' : '/login'} replace />
+        } />
       </Routes>
     </BrowserRouter>
   );

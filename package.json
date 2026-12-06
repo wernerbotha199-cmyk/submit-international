@@ -61,6 +61,7 @@
         "to": "submit-international-backend",
         "filter": [
           "src/**/*",
+          "migrations/**/*",
           "package.json",
           "node_modules/**/*"
         ]

@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../stores/authStore';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import { localeOptions } from '../i18n/africaLocales';
 import './RegisterPage.css';
 
-const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
-
 export default function RegisterPage() {
   const navigate = useNavigate();
-  const location = useLocation();
   const register = useAuthStore((state) => state.register);
   const isLoading = useAuthStore((state) => state.loading);
 
@@ -107,31 +104,13 @@ export default function RegisterPage() {
         locale: formData.locale,
       });
 
-      toast.success('Registration successful! Welcome!');
-
-      // Redirect to original page or dashboard
-      const from = location.state?.from?.pathname || '/';
-      navigate(from);
+      toast.success('Account created. Finish setting up your workspace.');
+      navigate('/onboarding', { replace: true });
     } catch (error) {
-      const message = error.response?.data?.message || error.message || 'Registration failed';
+      const message = error.response?.data?.error?.message || error.response?.data?.message || error.message || 'Registration failed';
       toast.error(message);
     }
   };
-
-  if (DEMO_MODE) {
-    return (
-      <div className="register-container">
-        <section className="register-card demo-registration-notice" role="status">
-          <div className="register-header">
-            <h1>Account registration is unavailable</h1>
-            <p>This desktop build is running in demo mode.</p>
-          </div>
-          <p>Creating an account here would not create a durable user or company record. Do not enter personal or company information until persistent account storage is enabled.</p>
-          <a className="register-button demo-return-link" href="/login">Return to demo sign in</a>
-        </section>
-      </div>
-    );
-  }
 
   return (
     <div className="register-container">

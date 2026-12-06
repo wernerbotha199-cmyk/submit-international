@@ -13,7 +13,7 @@ npm install
 npm run dist:win
 ```
 
-The installer is written to `release\\SubMIT International Setup 2.1.0.exe`. Its guided setup explains the app and data limitations, creates a Start menu shortcut that launches the installed application directly, and offers an optional desktop shortcut. After launch, the first-run guide covers the workspace, optional local Ollama setup, and manually pinning the app to the taskbar.
+The installer is written to `release\\SubMIT International Setup 2.1.0.exe`. Its guided setup explains the app requirements, creates a Start menu shortcut that launches the installed application directly, and offers an optional desktop shortcut. After launch, the first-run guide covers PostgreSQL/JWT configuration, optional local Ollama setup, and manually pinning the app to the taskbar.
 
 ## Manual development setup
 
@@ -26,7 +26,7 @@ npm run install:frontend
 npm run dev
 ```
 
-The root `npm run dev` starts the local API, waits for its dashboard endpoint to respond, then starts Vite on port 5173 with API requests proxied to `127.0.0.1:5000`.
+Configure PostgreSQL and a unique JWT secret before using account endpoints. Apply database migrations with `npm run migrate --prefix submit-international-backend`. The root `npm run dev` starts the local API, waits for its dashboard endpoint to respond, then starts Vite on port 5173 with API requests proxied to `127.0.0.1:5000`.
 
 ## Project layout
 
@@ -39,7 +39,7 @@ The root `npm run dev` starts the local API, waits for its dashboard endpoint to
 
 ## Release status and limitations
 
-The Windows installer is unsigned and uses Electron's default executable icon; it is not a certified production release. The desktop backend runs in local demo mode: registration and persistent document-vault storage are not enabled, and compliance screens use sample or empty data. Do not enter real customer, personal, or confidential information.
+The Windows installer is unsigned and uses Electron's default executable icon; it is not a certified production release. The installer does not bundle, provision, or configure PostgreSQL. Real account registration, login, and onboarding are available only after a PostgreSQL service, database migrations, and a strong JWT secret are configured; production startup fails closed when the database or required settings are unavailable. Other modules may still contain sample, empty, or incomplete data, and durable document-vault storage is not established by this change. Do not enter sensitive information until your organization has reviewed the deployment and storage controls.
 
 ## Brand and legal note
 
@@ -56,7 +56,7 @@ The `feature/electron-ollama-wizard` branch now includes the first end-to-end de
 - Electron main/preload process with context isolation, sandboxing and a restricted setup IPC bridge.
 - The assisted Windows installer explains the app before installation, always creates a Start menu shortcut to the installed application, and asks before creating a desktop shortcut. The first-run guide explains the workspace, data limitations, optional AI, and user-approved taskbar pinning.
 - First-run setup checks the local Ollama API, opens the official Ollama Windows download page, and can pull `qwen2.5:1.5b` with progress and cancellation. AI setup is optional; the user can continue without Ollama.
-- Selecting **Continue to SubMIT International** starts the Express backend as a child process using Electron's bundled Node runtime, waits for its health endpoint, and opens the React application and its local API on `127.0.0.1:5100` (separate from the existing CMD development server on port 5000).
+- Selecting **Start SubMIT International** starts the Express backend as a child process using Electron's bundled Node runtime, waits for its health endpoint, and opens the React application and its local API on `127.0.0.1:5100` (separate from the existing CMD development server on port 5000). A production desktop startup requires a configured PostgreSQL service and strong `JWT_SECRET`; the packaged app does not create or store a secret automatically.
 - The desktop build packages backend production dependencies and the built frontend outside the ASAR archive so Windows can launch the service with a real working directory. The NSIS installer preserves Ollama and its model directory on uninstall.
 - Backend AI endpoints call local Ollama at `127.0.0.1:11434` and return explicit unavailable/model-missing errors rather than fake success.
 - A Windows GitHub Actions workflow builds the x64 NSIS installer and publishes it as a workflow artifact. The installer is not yet signed.
@@ -75,7 +75,7 @@ The installer is written to `release\\`. The build installs backend/frontend dep
 ### Current functional limitations
 
 - First-run setup opens the official Ollama download page; it does not silently install Ollama. After installing Ollama, restart the setup screen/app if Windows has not refreshed PATH.
-- The current desktop backend deliberately runs in local demo mode. Demo login: `admin@submit.local` / `demo`. Compliance screens are sample/empty data and are not persisted company records. Account registration is disabled in this desktop build because accounts are not durably stored; the document API is a scaffold, not persistent vault storage. Do not enter real customer, personal, or confidential information. PostgreSQL provisioning, migrations, durable company data, and production authentication are not yet complete in the desktop package.
+- The desktop package does not provision PostgreSQL. Before starting it for account use, configure `DATABASE_URL` (or all `DATABASE_HOST`, `DATABASE_NAME`, `DATABASE_USER`, and `DATABASE_PASSWORD` values) and a unique random `JWT_SECRET` of at least 64 characters in the Windows environment. Apply `migrations/001_international_runtime_core.sql`, `002_jurisdiction_compliance_profiles.sql`, and `003_users_registration_onboarding.sql` from the packaged backend resources folder to that database (or use `npm run migrate --prefix submit-international-backend` in a source checkout). Registration creates a persistent user and owned company; optional company registration/tax details and onboarding completion are persisted. Missing production settings or a database connection prevent startup; there is no demo-account or local-token fallback. This application does not currently establish durable vault storage or certify the rest of the compliance modules as production-ready.
 - AI endpoints currently provide generic assistance based on the supplied request body; they are not yet grounded in a customer's stored compliance records. Local AI requires Ollama and the model to be installed.
 - Ollama Cloud authorization, secure cloud credential storage, and persistent AI provider preferences are not implemented. No cloud fallback is enabled.
 - Windows installer compilation and clean-machine acceptance tests must pass before calling this a customer-ready release. GitHub Actions build output is a test artifact, not a signed production release.
@@ -98,5 +98,7 @@ npm run sync:africa-compliance --prefix submit-international-backend
 ```
 
 The source JSON remains the research authoring format. Set `AFRICA_COMPLIANCE_PROFILE_STORAGE=postgres` only after migration and sync to make country-profile API and Emma-i lookups use the persisted PostgreSQL snapshot. The AI and APIs continue to label these profiles as unverified. Current AI grounding is limited to country selection and keyword-selected profile topics; embeddings/vector search, live official-source retrieval, and user-document-grounded compliance evaluation are not implemented. Government filing connectors and automated submissions are not available until each authority publishes a supported interface and the relevant authentication, consent, legal review, and audit controls are implemented.
+
+The public `/countries` page previews Algeria, Angola, Benin, Botswana, and Burkina Faso. These are read-only research drafts, not legal advice, and cannot trigger operational tasks or submissions. All other application workspace routes require a validated account session.
 
 Local AI output is assistive and must not be treated as legal advice, proof of compliance, or an authoritative statement of current filing requirements. Cloud inference is not enabled as an automatic fallback.
