@@ -2,12 +2,17 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const { Readable } = require('node:stream');
+const { pipeline } = require('node:stream/promises');
 
 const ROOT = path.resolve(__dirname, '..');
 const DEFAULT_VERSION = '19.0-3';
 const POSTGRES_VERSION = process.env.SUBMIT_POSTGRES_VERSION || DEFAULT_VERSION;
 const TARGET = path.join(ROOT, 'resources', 'postgresql', 'pgsql');
 const ZIP = path.join(ROOT, 'resources', 'postgresql', 'pgsql-binaries.zip');
+const EXPECTED_POSTGRES_SHA256 = {
+  '19.0-3': '7e955688840cafb0a9d23a9fdb16143365df5b7c7b50fdd3e5a26a5c5aa23760',
+};
 
 function parseArgs(argv) {
   const args = { version: POSTGRES_VERSION, out: TARGET, force: false };
@@ -33,13 +38,12 @@ function sha256(file) {
 function extract(zip, destination) {
   fs.rmSync(destination, { recursive: true, force: true });
   fs.mkdirSync(destination, { recursive: true });
-  try {
-    execFileSync('tar', ['-xf', zip, '-C', destination], { stdio: 'inherit' });
-  } catch {
-    // Windows 10+ includes tar.exe; Expand-Archive is the fallback for older environments.
+  if (process.platform === 'win32') {
     const command = `Expand-Archive -LiteralPath '${zip.replace(/'/g, "''")}' -DestinationPath '${destination.replace(/'/g, "''")}' -Force`;
     execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', command], { stdio: 'inherit' });
+    return;
   }
+  execFileSync('tar', ['-xf', zip, '-C', destination], { stdio: 'inherit' });
 }
 
 function findPgsql(root, version) {
@@ -61,12 +65,12 @@ async function main() {
     if (!response.ok) throw new Error(`Download failed with HTTP ${response.status}: ${url}`);
     const tmpZip = `${ZIP}.part`;
     const fileStream = fs.createWriteStream(tmpZip);
-    await new Promise((resolve, reject) => {
-      response.body.on('error', reject);
-      fileStream.on('error', reject);
-      fileStream.on('finish', resolve);
-      response.body.pipe(fileStream);
-    });
+    try {
+      await pipeline(Readable.fromWeb(response.body), fileStream);
+    } catch (error) {
+      fs.rmSync(tmpZip, { force: true });
+      throw error;
+    }
     fs.renameSync(tmpZip, ZIP);
     console.log(`Downloaded ${ZIP} (${(fs.statSync(ZIP).size / 1024 / 1024).toFixed(1)} MB).`);
 
@@ -85,6 +89,10 @@ async function main() {
   const postgres = path.join(args.out, 'bin', 'postgres.exe');
   const version = execFileSync(postgres, ['--version'], { encoding: 'utf8' }).trim();
   const digest = sha256(postgres);
+  const expected = EXPECTED_POSTGRES_SHA256[args.version];
+  if (expected && digest !== expected) {
+    throw new Error(`PostgreSQL binary hash mismatch for ${args.version}: expected ${expected}, got ${digest}`);
+  }
   console.log(`Verified: ${version}`);
   console.log(`postgres.exe sha256: ${digest}`);
 }

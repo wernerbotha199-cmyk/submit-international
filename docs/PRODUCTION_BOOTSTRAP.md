@@ -88,7 +88,7 @@ Status: Phase 0 and the Electron/Phase 1 wiring are implemented. Phase 2 packagi
 
 - Version: 19.0.3 (EDB Windows x64 binaries)
 - URL: `https://get.enterprisedb.com/postgresql/postgresql-19.0-3-windows-x64-binaries.zip`
-- SHA-256: `07acccb9605c7a2debb32b3e4067334a8b5d34247f1e0028da29c20cb3c0fa42`
+- SHA-256: `7e955688840cafb0a9d23a9fdb16143365df5b7c7b50fdd3e5a26a5c5aa23760` for `bin/postgres.exe` (verified by `scripts/fetch-postgres.cjs`)
 - Layout: `pgsql/bin/{initdb,pg_ctl,pg_isready,psql,postgres}.exe`
 
 ## Multi-tenant / cloud path
