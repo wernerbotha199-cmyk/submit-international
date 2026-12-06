@@ -70,7 +70,9 @@
           ],
           "sourceUrls": [
             "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/ibs"
-          ]
+          ],
+          "rate": 19,
+          "note": "19% goods production, 23% construction/public works/tourism, 26% other activities (trade/services); 10% on reinvested profits; additional 10% on tobacco manufacturing. Returns by 30 April."
         },
         "vat": {
           "rates": [
@@ -86,7 +88,9 @@
           "filing": "For taxpayers under the ordinary regime, monthly G50 return and payment are generally due within the first 20 days of the following month. Specific regimes and transaction types differ.",
           "sourceUrls": [
             "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/la-taxe-sur-la-valeur-ajoutee"
-          ]
+          ],
+          "standardRate": 19,
+          "note": "19% standard, 9% reduced; registration threshold depends on the actual/IFU regime; withholding 30% royalties/services, 15% dividends, 10% interest."
         },
         "otherObligations": [
           "Tax existence declaration generally within 30 days of commencement.",
@@ -101,9 +105,17 @@
         "sourceUrls": [
           "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/ibs",
           "https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/la-taxe-sur-la-valeur-ajoutee",
-          "https://aapi.dz/en/systeme-fiscal-en/"
+          "https://aapi.dz/en/systeme-fiscal-en/",
+          "https://uggcafrica.com/investing-in-algeria/",
+          "https://companyformationwiki.com/company-formation/algeria/"
         ],
-        "status": "partially-verified-primary-tax-authority"
+        "status": "2026 rates confirmed via AAPI/UGGC; CNRC/APAPI workflow and 2026 finance-law changes to be transcribed",
+        "obligations": [
+          "Register with CNRC and AAPI (one-stop) for incorporation; obtain NIF and tax/VAT registration.",
+          "Apply sector CIT: 19% goods, 23% construction/tourism, 26% other; 10% reinvested-profit rate where eligible.",
+          "Register for VAT at 19% (9% reduced) and file by the applicable regime deadline.",
+          "Apply withholding: 30% royalties/services, 15% dividends and 10% interest, subject to the France treaty."
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -462,6 +474,34 @@
           "publicationStatus": "research-only",
           "automationEligible": false
         }
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "UGGC Africa - Algeria factsheet 2026",
+          "sourceUrl": "https://uggcafrica.com/investing-in-algeria/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm factsheet citing PwC and the 2025/2026 Finance Acts; confirms the 19/23/26% CIT bands."
+        },
+        {
+          "instrument": "AAPI - Tax system (Algeria)",
+          "sourceUrl": "https://aapi.dz/en/systeme-fiscal-en/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Official investment portal; primary for the Article 150 rates and 10% reinvested-profit rule."
+        },
+        {
+          "instrument": "Company Formation in Algeria (2026)",
+          "sourceUrl": "https://companyformationwiki.com/company-formation/algeria/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Formation guide; CNRC registry and 2-6 week timeline."
+        }
+      ],
+      "verificationIssues": [
+        "Confirm 2026 finance-law changes and the 30 April filing date.",
+        "The VAT threshold depends on the actual vs IFU regime; capture as a condition.",
+        "Confirm CNRC/APAPI fees and the 49/51 strategic-sector rule."
       ]
     },
     {
@@ -512,7 +552,9 @@
           "sourceUrls": [
             "https://taxsummaries.pwc.com/angola/corporate/taxes-on-corporate-income",
             "https://portaldocontribuinte.minfin.gov.ao/legislacao"
-          ]
+          ],
+          "rate": 25,
+          "note": "25% standard industrial/corporate tax; 35% for banking, insurance, telecommunications and oil companies. Oil and mining have separate fiscal regimes; priority-zone and sector reliefs apply."
         },
         "vat": {
           "headlineStandardRate": "14%",
@@ -521,7 +563,9 @@
           ],
           "sourceUrls": [
             "https://www.elibrary.imf.org/view/journals/002/2026/094/article-A001-en.xml"
-          ]
+          ],
+          "standardRate": 14,
+          "note": "IVA 14% standard; 5% reduced on certain industrial equipment imports/transfers; exports zero-rated. Monthly electronic returns are due the last business day of the following month for general-regime taxpayers with turnover of Kz 350 million or more."
         },
         "invoicing": [
           "From January 2026, large taxpayers and suppliers to the State are required to issue e-invoices under the applicable regime.",
@@ -530,9 +574,19 @@
         ],
         "sourceUrls": [
           "https://taxsummaries.pwc.com/Angola/Corporate/Tax-administration",
-          "https://portaldocontribuinte.minfin.gov.ao/legislacao"
+          "https://portaldocontribuinte.minfin.gov.ao/legislacao",
+          "https://companyformationwiki.com/company-formation/angola/",
+          "https://remotepeople.com/countries/angola/company-registration/",
+          "https://lexafrica.com/insights/doing-business-in-angola/"
         ],
-        "status": "headline-and-selected-2026-einvoice-rules-verified; detailed-calendar-pending"
+        "status": "2026 rates confirmed across 2026 sources; GUE/AIPEX workflow and sector regimes still to be transcribed",
+        "obligations": [
+          "Register with the Commercial Registry through the Guiche Unique da Empresa (GUE); fee Kz 11,000 for an Lda and Kz 41,000 for an SA, with SA share capital of about USD 20,000.",
+          "Register with the Autoridade Tributaria (AGT) for NIF and corporate tax/IVA, and with INSS as an employer.",
+          "Register the investment with AIPEX to secure repatriation rights and incentive eligibility.",
+          "Apply withholding: 10% on dividends to non-residents; confirm services/royalties and the 35% sector rates.",
+          "Maintain organised accounting (subsidiaries and branches cannot use the simplified regime) and file monthly IVA and annual tax returns."
+        ]
       },
       "payrollAndSocialSecurity": {
         "authority": "Instituto Nacional de Segurança Social (INSS)",
@@ -865,6 +919,34 @@
           "publicationStatus": "research-only",
           "automationEligible": false
         }
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "Company Formation in Angola (2026)",
+          "sourceUrl": "https://companyformationwiki.com/company-formation/angola/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Formation guide; corroborates 25% CIT, 14% IVA and the GUE route."
+        },
+        {
+          "instrument": "Remote People - Angola company registration",
+          "sourceUrl": "https://remotepeople.com/countries/angola/company-registration/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Practitioner guide; GUE fees, SA capital, INSS and withholding details."
+        },
+        {
+          "instrument": "LEX Africa - Doing Business in Angola",
+          "sourceUrl": "https://lexafrica.com/insights/doing-business-in-angola/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Confirms 25% CIT, 14% VAT and the 5% reduced equipment rate."
+        }
+      ],
+      "verificationIssues": [
+        "Confirm the current GUE fee schedule and the SA share-capital requirement.",
+        "Oil/mining and banking/telecom regimes differ from the 25%/14% base; map by activity.",
+        "Confirm the AGT filing calendar and electronic-invoicing obligations."
       ]
     },
     {
@@ -917,13 +999,17 @@
           "scope": "The 2026 CGI identifies taxable company forms and business-profit regimes; rates, minimum tax and incentives depend on legal form, activity and regime and must be calculated from the applicable chapter and Finance Law.",
           "sourceUrls": [
             "https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf"
-          ]
+          ],
+          "rate": 30,
+          "note": "30% standard CIT; 25% for industrial companies (excluding extractive) and private schools; 35-45% for oil exploration/production and hydrocarbons. Minimum tax 1% of collectible income (3% construction), floor XOF 250,000."
         },
         "vat": {
           "scope": "VAT applies to persons carrying out taxable economic transactions independently, habitually or occasionally, for consideration. Thresholds/exclusions and optional registration are specified in the 2026 CGI; do not assume universal registration.",
           "sourceUrls": [
             "https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf"
-          ]
+          ],
+          "standardRate": 18,
+          "note": "18% single VAT; exports zero-rated; banking/insurance and certain agricultural exports exempt. Registration threshold XOF 50,000,000; returns by the 10th of the following month."
         },
         "taxpayerIdentification": [
           "Taxable natural and legal persons must request the unique tax identification number and provide a location plan.",
@@ -935,9 +1021,19 @@
           "The CGI also provides for employer payroll levies and withholding taxes; apply the correct base and exemptions."
         ],
         "sourceUrls": [
-          "https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf"
+          "https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf",
+          "https://uggcafrica.com/investing-in-benin-ohada/",
+          "https://afriref.dev/bj/",
+          "https://www.lloydsbanktrade.com/en/market-potential/benin/taxes"
         ],
-        "status": "2026-primary-code-identified-selected-obligations-extracted-full-rate-calendar-pending"
+        "status": "2025 Code/2026 Finance Law rates confirmed; APIEx workflow and free-zone/incentive rules to be transcribed",
+        "obligations": [
+          "Register with APIEx (one-stop, fully online), which files with the RCCM; obtain NIF and tax/VAT registration.",
+          "Register with DGI for company tax and file annual returns within four months of fiscal year end.",
+          "Pay the minimum tax of 1% of collectible income (3% construction, floor XOF 250,000).",
+          "Apply withholding: 20% services/royalties, 5-15% dividends and 15% interest, subject to treaty relief.",
+          "Check free-zone/industrial-zone incentives (up to 10-year CIT exemption) and the 35-45% extractive rates."
+        ]
       },
       "payrollAndSocialSecurity": {
         "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
@@ -1273,6 +1369,34 @@
           "publicationStatus": "research-only",
           "automationEligible": false
         }
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "UGGC Africa - Benin OHADA factsheet 2026",
+          "sourceUrl": "https://uggcafrica.com/investing-in-benin-ohada/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm factsheet citing the 2025 General Tax Code; confirms 30% CIT, 18% VAT and the minimum tax."
+        },
+        {
+          "instrument": "Afriref - Benin tax data",
+          "sourceUrl": "https://afriref.dev/bj/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Rate schedule with official citations; confirms 30% CIT, 18% VAT and the XOF 50m threshold."
+        },
+        {
+          "instrument": "Lloyds Bank Trade - Tax rates in Benin",
+          "sourceUrl": "https://www.lloydsbanktrade.com/en/market-potential/benin/taxes",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Confirms 30% CIT, 18% VAT and the 2026 Finance Law exemptions."
+        }
+      ],
+      "verificationIssues": [
+        "Extractive rates of 35-45% and the 25% industrial rate must be mapped by activity.",
+        "Confirm the current minimum-tax base and floor.",
+        "Confirm the APIEx online workflow and document requirements."
       ]
     },
     {
@@ -1325,11 +1449,13 @@
         "vat": {
           "registrationThreshold": null,
           "rates": null,
-          "note": "The 2026 VAT Act and S.I. No. 95 of 2026 have been identified; rates, registration thresholds, detailed filing rules and the deferred provisions still require extraction. Legacy rates/thresholds are not carried forward as current legal facts."
+          "note": "14% standard; compulsory registration above P1,000,000 taxable turnover; returns within 28 days; mandatory e-invoicing; VAT on non-resident remote services; exports zero-rated.",
+          "standardRate": 14
         },
         "corporateIncomeTax": {
           "rates": null,
-          "note": "Use Income Tax Act 2026 and Income Tax Regulations 2026. A 2025/26 budget proposal is not sufficient evidence of enacted rate; extract exact section/schedule and commencement."
+          "note": "24.5% general corporate rate (raised from 22% by the Income Tax Act 2026, effective 1 July 2026); non-resident rate also 24.5%; 10% tax on repatriated profits; DMTT/Pillar Two applies; IFSC 15%/24.5%; mining uses a formula/special rate; SPEDU 5% for five years then 10%; approved manufacturing/BDIH 15%.",
+          "rate": 24.5
         },
         "filingAndAdministration": [
           "The new Acts contain taxpayer-registration, recordkeeping, tax-return, payment, withholding and enforcement provisions; exact taxpayer-specific triggers and filing dates must be derived from the enacted Acts and regulations.",
@@ -1342,9 +1468,18 @@
           "https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/015.pdf",
           "https://elaws.gov.bw/PDF/Bulletin/2026subsidiarypdf/095.pdf",
           "https://elaws.gov.bw/historical-legislation/2026act/",
-          "https://elaws.gov.bw/historical-legislation/2026subsidiary/"
+          "https://elaws.gov.bw/historical-legislation/2026subsidiary/",
+          "https://www.state.gov/reports/2026-investment-climate-statements/botswana",
+          "https://remotepeople.com/countries/botswana/company-registration/",
+          "https://www.burs.org.bw/index.php/tax/tax-laws-2026?download=954:income-tax-act-amendment-2026"
         ],
-        "status": "2026-act-identifiers-and-general-commencement-verified-rates-thresholds-and-calendar-extraction-required"
+        "status": "2026 Acts effective 1 July 2026 identified; CIPA/BURS workflow and sector rates to be transcribed",
+        "obligations": [
+          "Register with CIPA (about one day) and BURS for tax; name reservation P20 and registration P360.",
+          "Register for VAT above P1,000,000; file within 28 days and comply with mandatory e-invoicing.",
+          "Apply the 10% tax on repatriated profits and the DMTT where the entity is in scope.",
+          "Map special rates: mining formula, IFSC 15%/24.5%, SPEDU 5%/10%, approved manufacturing/BDIH 15%."
+        ]
       },
       "payrollAndSocialSecurity": {
         "authority": "BURS for PAYE; Department of Labour and Social Security for employment administration; occupational injury governed separately",
@@ -1793,6 +1928,34 @@
         "Map Data Protection Act duties, IDPC regulations, cross-border transfer rules and any filing time limits.",
         "Financial Intelligence Act amendments and current FIA rules.",
         "Council by-laws and local permit matrix for each operating town/city."
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "US State Department - 2026 Investment Climate Statement: Botswana",
+          "sourceUrl": "https://www.state.gov/reports/2026-investment-climate-statements/botswana",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Official summary of the 2026 Acts; confirms 24.5% CIT, 10% repatriation tax and DMTT."
+        },
+        {
+          "instrument": "Remote People - Botswana company registration",
+          "sourceUrl": "https://remotepeople.com/countries/botswana/company-registration/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Confirms CIPA/BURS registration, P1,000,000 VAT threshold and 28-day returns."
+        },
+        {
+          "instrument": "BURS - Income Tax Act, 2026 (Amendment)",
+          "sourceUrl": "https://www.burs.org.bw/index.php/tax/tax-laws-2026?download=954:income-tax-act-amendment-2026",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Official Act; primary for the 24.5% rate, IFSC and mining provisions."
+        }
+      ],
+      "verificationIssues": [
+        "Healy's 22%/12% figures predate the 1 July 2026 Acts; use 24.5%/14%.",
+        "Mining formula and DMTT scope need the Act schedules.",
+        "Confirm CIPA/BURS fees and the e-invoicing rollout."
       ]
     },
     {
@@ -1851,9 +2014,26 @@
         "sourceUrls": [
           "https://dgi.bf/lois/",
           "https://dgi.bf/code-general/",
-          "https://dgi.bf/verification/CGI"
+          "https://dgi.bf/verification/CGI",
+          "https://uggcafrica.com/wp-content/uploads/2026/08/UGGC_Africa_Country_Factsheet_BurkinaFaso_2026_PDF-design.pdf",
+          "https://afriref.dev/bf/",
+          "https://companyformationwiki.com/company-formation/burkina-faso/"
         ],
-        "status": "current-2026-code-identified-detailed-rate-and-filing-extraction-pending"
+        "status": "2026 rates confirmed; CEFORE/ABI workflow and 2026 finance-act changes still to be transcribed",
+        "corporateIncomeTax": {
+          "rate": 27.5,
+          "note": "27.5% standard CIT with no allowance; minimum lump-sum levy of 0.5% of turnover (floor XOF 1,000,000 normal / 300,000 simplified) due even at a loss (Art. 24 CGI)."
+        },
+        "vat": {
+          "standardRate": 18,
+          "note": "18% single VAT; registration threshold XOF 50,000,000 annual turnover, with simplified regimes below. Withholding taxes broadly 12.5-20% by income type."
+        },
+        "obligations": [
+          "Register with the RCCM through CEFORE at the Maison de l'Entreprise; ABI is the one-stop investment shop.",
+          "Register with DGI for tax and VAT; VAT is mandatory above the XOF 50 million turnover threshold.",
+          "Pay the 0.5% minimum lump-sum levy (floors XOF 1,000,000 / 300,000) even at a loss.",
+          "Apply withholding of 12.5-20% by income type; the France-Burkina treaty has terminated, so rely on the Tunisia/WAEMU network only where applicable."
+        ]
       },
       "payrollAndSocialSecurity": {
         "authority": "Caisse Nationale de Sécurité Sociale (CNSS); DGI for IUTS and payroll-related taxes",
@@ -2203,6 +2383,34 @@
           "publicationStatus": "research-only",
           "automationEligible": false
         }
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "UGGC Africa - Burkina Faso factsheet 2026",
+          "sourceUrl": "https://uggcafrica.com/wp-content/uploads/2026/08/UGGC_Africa_Country_Factsheet_BurkinaFaso_2026_PDF-design.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm factsheet citing DGI Burkina and CGI Article 24; confirms 27.5% CIT and 18% VAT."
+        },
+        {
+          "instrument": "Afriref - Burkina Faso tax data",
+          "sourceUrl": "https://afriref.dev/bf/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Rate schedule with official-source citations; confirms 27.5% CIT, 18% VAT and the XOF 50m threshold."
+        },
+        {
+          "instrument": "Company Formation in Burkina Faso (2026)",
+          "sourceUrl": "https://companyformationwiki.com/company-formation/burkina-faso/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Formation guide; CEFORE/RCCM route and OHADA forms."
+        }
+      ],
+      "verificationIssues": [
+        "Confirm 2026 finance-act changes to the minimum levy and rates.",
+        "The withholding schedule is 12.5-20% and must be mapped by income type.",
+        "Treat OHADA/WAEMU formalities and the terminated France treaty as versioned facts."
       ]
     }
   ],

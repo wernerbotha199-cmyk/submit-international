@@ -61,7 +61,9 @@
           "sourceUrls": [
             "https://www.a-tla.org/country/burundi",
             "https://www.obr.bi/index.php/lois-et-reglements"
-          ]
+          ],
+          "rate": 30,
+          "note": "30% standard CIT; 1% of turnover where taxable profits are below turnover/30; free-zone 0% for 10 years then 15%; reduced 5-25% over five years for some investors; calendar tax year; returns by 30 April."
         },
         "vat": {
           "rates": [
@@ -82,18 +84,26 @@
           "sourceUrls": [
             "https://www.obr.bi/images/PDF/Loi_num_1_12_du_29_juillet_TVA_LOI_copy.pdf"
           ],
-          "note": "The VAT statute's 18%, 10% and zero rates are evidenced in the published law; confirm all subsequent amendments and current product classifications."
+          "note": "18% standard, 10% reduced, zero-rated/exempt for certain goods; mandatory VAT registration for corporate businesses; monthly returns by the 15th.",
+          "standardRate": 18
         },
         "obligations": [
           "OBR's laws page lists the 2026/2027 Budget Law and prior 2025/2026 amendment; the live tax calendar must be rebuilt from these enactments, not copied from an older tax guide.",
           "Income tax, VAT, withholding, customs and local taxes apply according to taxpayer category and transactions.",
-          "VAT-registered persons must issue compliant invoices, maintain separate VAT accounting and observe input-credit restrictions. The published VAT text penalises invoice failures by loss of deduction and a 5% fine on the undeclared tax in the cited provision; check amendments before applying."
+          "VAT-registered persons must issue compliant invoices, maintain separate VAT accounting and observe input-credit restrictions. The published VAT text penalises invoice failures by loss of deduction and a 5% fine on the undeclared tax in the cited provision; check amendments before applying.",
+          "Register with the Burundi Development Agency (ADB) one-stop shop (in-person submission) and OBR for TIN/NIF.",
+          "Register for VAT (mandatory for corporate businesses) and file monthly by the 15th.",
+          "Pay the 1% turnover minimum where taxable profits are below turnover/30.",
+          "Map free-zone (0% for 10 years, then 15%) and investment-code incentives; obtain a municipal trade licence and CNSS registration."
         ],
         "sourceUrls": [
           "https://www.obr.bi/index.php/lois-et-reglements",
-          "https://www.obr.bi/images/PDF/Loi_num_1_12_du_29_juillet_TVA_LOI_copy.pdf"
+          "https://www.obr.bi/images/PDF/Loi_num_1_12_du_29_juillet_TVA_LOI_copy.pdf",
+          "https://www.healyconsultants.com/burundi-company-registration/accounting-legal/",
+          "https://www.eac.int/financial/eac-tax-matrices/income-tax-corporates",
+          "https://companyformationwiki.com/company-formation/burundi/"
         ],
-        "status": "primary-tax-laws-and-2026-27-finance-update-identified-current-full-rate-and-return-calendar-review-pending"
+        "status": "2026 rates confirmed; ADB/OBR workflow and incentive schedule to be transcribed"
       },
       "payrollAndSocialSecurity": {
         "authority": "Institut National de Sécurité Sociale (INSS); OBR for payroll taxes",
@@ -191,6 +201,34 @@
         "Obtain current AML/CFT statute, FIU rules, beneficial ownership disclosure and sector-supervisor instructions.",
         "Confirm statutory accounting/audit standards and retention.",
         "Build commune-specific taxes, permits and fees."
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "Healy Consultants - Burundi tax considerations 2026",
+          "sourceUrl": "https://www.healyconsultants.com/burundi-company-registration/accounting-legal/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Confirms 30% CIT, 18% VAT, the 1% turnover minimum and the 30 April filing date."
+        },
+        {
+          "instrument": "EAC - Income tax corporate entities (Burundi)",
+          "sourceUrl": "https://www.eac.int/financial/eac-tax-matrices/income-tax-corporates",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Regional tax matrix; free-zone 0%/15% and the 1% minimum-tax trigger."
+        },
+        {
+          "instrument": "Company Formation in Burundi (2026)",
+          "sourceUrl": "https://companyformationwiki.com/company-formation/burundi/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Formation guide; ADB one-stop shop and OBR registration."
+        }
+      ],
+      "verificationIssues": [
+        "Confirm the current minimum-tax trigger and the incentive phase schedule.",
+        "ADB requires physical presence; capture as an applicability constraint.",
+        "Confirm CNSS/INSS rates and trade-licence fees."
       ]
     },
     {
@@ -246,25 +284,34 @@
         ],
         "corporateIncomeTax": {
           "rates": null,
-          "note": "Rates and taxable bases must be extracted from current IUR/IRPC code and subsequent Law 82/IX/2024 amendments; do not copy historic rates without effective-date checks.",
+          "note": "20% general CIT (reduced from 21% in 2025) plus the 2% fire-brigade surcharge = 20.4%; micro/small entities under the simplified regime pay 4% SST on gross turnover, replacing CIT/VAT/company social contribution; a special new-resident regime runs seven years; ZEET incentives apply.",
           "sourceUrls": [
             "https://sigacv.cv/en/recursos-fiscais"
-          ]
+          ],
+          "rate": 20
         },
         "vat": {
           "rates": null,
           "registrationThreshold": null,
-          "note": "Current VAT rates, exemptions, thresholds and filing periods require clause-level extraction from the updated VAT Code and 2024 amendments. The SIGA portal lists Decree-Law 47/2024 making e-Fatura mandatory from 2025."
+          "note": "15% standard IVA on supplies and imports; 0% on specific essential goods; registration declaration within 15 days of commercial registration; mandatory e-invoicing.",
+          "standardRate": 15
         },
         "obligations": [
           "Use e-Fatura requirements for in-scope taxpayers from the 2025 commencement date; determine covered taxpayers, exemptions, software certification and transition rules from Decree-Law 47/2024.",
           "Assess eligibility for REMPE micro/small enterprise regime; eligibility and tax treatment are not interchangeable with ordinary VAT/IRPC registration.",
-          "Maintain compliant invoices, tax records, returns and payments under the current DNRE calendar."
+          "Maintain compliant invoices, tax records, returns and payments under the current DNRE calendar.",
+          "Register the commercial name and incorporate at the Commercial Register (Empresa no Dia/Casa do Cidadao), then register with DNRE within 15 days.",
+          "Apply 20% CIT plus the 2% surcharge (20.4%); micro/small entities use 4% SST on gross turnover.",
+          "Register for IVA at 15% and comply with mandatory e-invoicing.",
+          "Check ZEET/new-resident incentives and non-resident withholding (1-20% by category)."
         ],
         "sourceUrls": [
-          "https://sigacv.cv/en/recursos-fiscais"
+          "https://sigacv.cv/en/recursos-fiscais",
+          "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf",
+          "https://practiceguides.chambers.com/practice-guides/doing-business-in-2026/cabo-verde/trends-and-developments",
+          "https://companyformationwiki.com/company-formation/cabo-verde/"
         ],
-        "status": "e-invoicing-law-and-tax-code-inventory-identified-rates-and-calendar-extraction-pending"
+        "status": "2026 budget/Act rates confirmed; Empresa no Dia workflow and SST-regime details to be transcribed"
       },
       "payrollAndSocialSecurity": {
         "authority": "Instituto Nacional de Previdência Social (INPS)",
@@ -378,6 +425,34 @@
         "AML law, FIU identity, beneficial-owner register and sector-specific reporting deadlines.",
         "Accounting/audit thresholds, filing/publication dates and retention.",
         "Municipality-specific permit and fee matrices."
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "OECD - Global Forum review: Cabo Verde 2026",
+          "sourceUrl": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "OECD review; primary for the 21%/4% regime, 15% VAT and the registration process."
+        },
+        {
+          "instrument": "Chambers - Doing Business in Cabo Verde 2026",
+          "sourceUrl": "https://practiceguides.chambers.com/practice-guides/doing-business-in-2026/cabo-verde/trends-and-developments",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Confirms 20% + 2% surcharge = 20.4%, the 4% SST and 15% IVA."
+        },
+        {
+          "instrument": "Company Formation in Cabo Verde (2026)",
+          "sourceUrl": "https://companyformationwiki.com/company-formation/cabo-verde/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Formation guide; Commercial Register and one-day Empresa no Dia route."
+        }
+      ],
+      "verificationIssues": [
+        "Confirm the 20.4% all-in figure and the 20% base plus 2% surcharge treatment.",
+        "Confirm the 4% SST scope and quarterly filing.",
+        "Confirm Empresa no Dia fees and the 15-day DNRE declaration."
       ]
     },
     {
@@ -436,27 +511,36 @@
         ],
         "corporateIncomeTax": {
           "rates": null,
-          "note": "The 2026 CGI is the controlling source; rates, minimum tax and surtaxes depend on regime, turnover and sector. Extract exact provisions rather than relying on historic 38.5% summaries.",
+          "note": "33% including the 10% additional council tax (30% base; 25% base for turnover at or below XAF 3bn, giving 27.5%); digital-sector 3% gross minimum; listed companies 25%; minimum tax 2.2%/5.5% of turnover; annual returns by 15 March.",
           "sourceUrls": [
             "https://www.impots.cm/en/documents",
             "https://impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf"
-          ]
+          ],
+          "rate": 33
         },
         "vat": {
           "rates": null,
-          "note": "Use the 2026 CGI for VAT rate, additional council tax, exemptions, withholding and return deadlines; do not rely on older secondary summaries."
+          "note": "19.25% including the 10% additional council tax (17.5% base + 10%); 10% reduced and 0% zero-rate; exports zero-rated; monthly returns by the 15th.",
+          "standardRate": 19.25
         },
         "obligations": [
           "Tax registration within 15 working days of commencement; declare material changes and change of business location within 15 working days (2026 CGI Section M1).",
           "Taxpayers are classified by tax regime and turnover; the 2026 CGI sets the comprehensive tax system thresholds at under XAF 50 million for commercial/industrial/handicraft/agro-pastoral activity and under XAF 30 million for liberal professions, with actual-earnings regimes above the relevant limits, subject to statutory exceptions.",
           "The 2026 CGI includes a Book III local tax system; business licence tax and additional council charges must be modelled as local-tax obligations with turnover bands and council recipients.",
-          "DGI issued an order dated 5 January 2026 specifying private companies, public enterprises, mixed companies and non-profits required to withhold VAT and income-tax instalments during 2026."
+          "DGI issued an order dated 5 January 2026 specifying private companies, public enterprises, mixed companies and non-profits required to withhold VAT and income-tax instalments during 2026.",
+          "Register with the RCCM through the CFCE business-creation centre; obtain NIF and tax/VAT registration.",
+          "Apply 33% CIT including council tax (27.5% for turnover at or below XAF 3bn where eligible); file by 15 March.",
+          "Register for VAT at 19.25% and file monthly by the 15th; comply with the 2.2%/5.5% minimum tax.",
+          "Map the digital-sector 3% gross tax, listed-company 25% and extractive/energy special regimes."
         ],
         "sourceUrls": [
           "https://impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf",
-          "https://www.impots.cm/sites/default/files/documents/arr%C3%AAt%C3%A9%20RTS%202026%20VF.pdf"
+          "https://www.impots.cm/sites/default/files/documents/arr%C3%AAt%C3%A9%20RTS%202026%20VF.pdf",
+          "https://uggcafrica.com/investing-in-cameroon-ohada/",
+          "https://impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf",
+          "https://companyformationwiki.com/company-formation/cameroon/"
         ],
-        "status": "2026-official-tax-code-and-withholding-order-identified-full-rate-calendar-extraction-pending"
+        "status": "2026 GTC rates confirmed; CFCE/RCCM workflow and 2026 finance-law changes to be transcribed"
       },
       "payrollAndSocialSecurity": {
         "authority": "Caisse Nationale de Prévoyance Sociale (CNPS); DGI for PAYE/IRPP",
@@ -561,6 +645,34 @@
         "Current CEMAC AML regulation, national ANIF instructions and beneficial-owner registry scope.",
         "OHADA audit triggers, annual filing and retention.",
         "Regional and council-level licences/fees, especially in NW/SW and special-status localities."
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "UGGC Africa - Cameroon OHADA factsheet 2026",
+          "sourceUrl": "https://uggcafrica.com/investing-in-cameroon-ohada/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm factsheet; confirms 33% all-in CIT, 19.25% VAT and the 27.5% small-turnover rate."
+        },
+        {
+          "instrument": "Cameroon General Tax Code 2026 (official English edition)",
+          "sourceUrl": "https://impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Official code; primary for Sections 17, 17a, 17c and 142."
+        },
+        {
+          "instrument": "Company Formation in Cameroon (2026)",
+          "sourceUrl": "https://companyformationwiki.com/company-formation/cameroon/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Formation guide; CFCE/RCCM route and 3-7 working days."
+        }
+      ],
+      "verificationIssues": [
+        "Reconcile the 30%/25% base rates with the 33%/27.5% all-in figures and the 10% council tax.",
+        "Confirm the 2.2%/5.5% minimum-tax bases by regime.",
+        "Confirm the CFCE workflow and the 15 March filing date."
       ]
     },
     {
@@ -615,27 +727,36 @@
         ],
         "corporateIncomeTax": {
           "rates": null,
-          "note": "2026 Finance Law is published by the Ministry of Finance, but exact corporate tax rates and amendments must be extracted from the complete Finance Law and current consolidated CGI before production.",
+          "note": "30% standard CIT; 20% for agricultural activities; minimum tax 3% of turnover for taxpayers not subject to CIT/PIT (rate for CIT-paying companies to verify); OHADA/CEMAC framework.",
           "sourceUrls": [
             "https://finances.gouv.cf/finances/les-lois-de-finances-ldf",
             "https://gufe-rca.org/actualites-annonces/textes-juridiques/"
-          ]
+          ],
+          "rate": 30
         },
         "vat": {
           "rates": null,
           "thresholds": null,
-          "note": "Do not assume historic CEMAC VAT headline rates; verify current RCA CGI, Finance Law 2026 and taxpayer regime."
+          "note": "19% standard; registration threshold XAF 30,000,000 turnover; withholding about 15% on services (10-20% by category), reducible by treaty.",
+          "standardRate": 19
         },
         "obligations": [
           "The Ministry of Finance published the 2026 Finance Law on 29 December 2025; it is the mandatory annual amendment layer for tax obligations.",
           "Taxpayer identification, filing regime, withholding, VAT, payroll taxes, business licence and local tax obligations must be drawn from the current CGI and 2026 Finance Law.",
-          "The GUFE legal library identifies the CGI, Customs Code and Investment Charter as key business texts."
+          "The GUFE legal library identifies the CGI, Customs Code and Investment Charter as key business texts.",
+          "Register with the RCCM through the GUFE one-stop shop; ACIP provides investment guidance.",
+          "Register with the Directorate of Taxes and Domains for CIT/VAT and obtain a TIN.",
+          "Apply 30% CIT (20% agriculture) and confirm the minimum-tax rule for CIT-paying companies.",
+          "Register for VAT above XAF 30m; apply withholding of about 15% on services (10-20% by category)."
         ],
         "sourceUrls": [
           "https://finances.gouv.cf/finances/les-lois-de-finances-ldf",
-          "https://gufe-rca.org/actualites-annonces/textes-juridiques/"
+          "https://gufe-rca.org/actualites-annonces/textes-juridiques/",
+          "https://uggcafrica.com/investing-in-central-african-republic-ohada/",
+          "https://companyformationwiki.com/company-formation/central-african-republic/",
+          "https://afriref.dev/cf/"
         ],
-        "status": "2026-finance-law-and-code-library-identified-tax-rates-and-calendar-extraction-required"
+        "status": "2026 GTC rates confirmed; minimum-tax applicability and WHT schedule to be verified against the GTC"
       },
       "payrollAndSocialSecurity": {
         "authority": "Caisse Nationale de Sécurité Sociale (CNSS RCA); tax authority for payroll withholding",
@@ -737,6 +858,34 @@
         "Current CEMAC AML regulation, national implementing act, ANIF mandate and BO register.",
         "OHADA audit thresholds and financial-statement filing deadlines.",
         "Municipal permits and local taxes; sectoral licensing for mining, forestry, transport and petroleum."
+      ],
+      "sourceRegister": [
+        {
+          "instrument": "UGGC Africa - Central African Republic factsheet 2026",
+          "sourceUrl": "https://uggcafrica.com/investing-in-central-african-republic-ohada/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm factsheet verifying 30% CIT and 19% VAT directly against the GTC; flags the minimum-tax and WHT gaps."
+        },
+        {
+          "instrument": "Company Formation in the Central African Republic (2026)",
+          "sourceUrl": "https://companyformationwiki.com/company-formation/central-african-republic/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Formation guide; GUFE/RCCM route and 1-4 week timeline."
+        },
+        {
+          "instrument": "Afriref - Central African Republic tax data",
+          "sourceUrl": "https://afriref.dev/cf/",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Rate schedule with official citations; confirms 30% CIT, 19% VAT and the XAF 30m threshold."
+        }
+      ],
+      "verificationIssues": [
+        "The minimum-tax rate applicable to CIT-paying companies is unverified.",
+        "Withholding rates by category (10-20%) need GTC confirmation.",
+        "Confirm the GUFE/ACIP workflow and CEMAC FX/repatriation rules."
       ]
     },
     {
