@@ -468,25 +468,34 @@
           "Stamp tax legislation"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Official sources list multiple income-tax enactments (Law 11/2004 and Law 7/2010); reconcile repeal, amendments and taxpayer scope before loading rates."
+          "rate": 20,
+          "note": "20% annual income tax for companies and foreign branches (Income Tax Law No. 7 of 2010, art. 70); oil companies may be under special petroleum regimes with rates up to 65%. Confirm the operative law and any 2026 amendments."
         },
         "vat": {
-          "standardRate": null,
-          "note": "No VAT rate is enabled; current consumption tax regime and any recent amendments require official confirmation."
+          "standardRate": 0,
+          "note": "Libya has no VAT or general sales tax; customs duties were abolished in 2005 except tobacco, with a 5% import service fee and other dues. Do not present a VAT rate."
         },
         "obligations": [
           "Tax authority lists implementing regulations for Income Tax Law 7/2010 and labour legislation; Central Bank lists Income Tax Law 11/2004, so legal succession and current operative law must be resolved.",
           "Register with the tax authority, maintain accounting records and comply with applicable income, withholding, stamp and customs duties.",
           "No VAT/GST should be assumed; confirm the current tax base and any replacement indirect tax before transaction treatment.",
-          "Territorial split and collection authority require transaction and location-specific review."
+          "Territorial split and collection authority require transaction and location-specific review.",
+          "File the annual CIT return and pay 20% tax; confirm the Tax Authority calendar and any petroleum-regime filing.",
+          "Pay stamp duty (1% on main supply contracts, 0.1% on subcontracts) and the 0.5% duty on payments to the Tax Department where applicable.",
+          "Comply with INAS social-security contributions (20.5% total) and remit monthly within ten days of month-end.",
+          "Confirm customs and the 5% import service fee; maintain the records required for assessments.",
+          "Register only where a specific indirect tax applies; there is no VAT registration.",
+          "Maintain accounting records and withhold/report any applicable payments; support assessments."
         ],
         "sourceUrls": [
           "https://tax.gov.ly/Law2.aspx",
           "https://mof.gov.ly/legislation/",
-          "https://cbl.gov.ly/en/laws/"
+          "https://cbl.gov.ly/en/laws/",
+          "https://taxsummaries.pwc.com/libya/corporate/other-taxes",
+          "https://askmetax.ai/guides/libya/tax-overview",
+          "https://taxatlas.io/country/libya"
         ],
-        "status": "conflicting-income-tax-instrument-history-and-current-regime-review-required"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -626,7 +635,10 @@
         "Review Labour Law 12/2010 and executive regulations plus current inspection circulars.",
         "Identify personal-data/cybercrime laws and territorial applicability.",
         "Consolidate AML Law 2/2005 and Law 1013/2017, FIU directives and UBO requirements.",
-        "Map commercial registry, accounting/audit, municipal licences and territorial enforcement."
+        "Map commercial registry, accounting/audit, municipal licences and territorial enforcement.",
+        "No VAT: confirm whether any replacement indirect tax is introduced.",
+        "Special petroleum regimes and rates up to 65% need the applicable convention/licence.",
+        "Stamp-duty and INAS schedules need current confirmation, as does any 2026 amendment."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -680,23 +692,31 @@
           "Annual Finance Laws and DGI circulars"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "2026 Finance Law amends the CGI including income tax regime thresholds; extract the full amended tax tables before loading rates."
+          "rate": 20,
+          "note": "20% CIT (Direction Générale des Impôts); 30% was the historical high. Confirm the 2026 Fiscal Code and any sector incentives."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Current VAT rates, thresholds and filing frequency must be transcribed from 2026 CGI and DGI notices."
+          "standardRate": 20,
+          "note": "20% standard VAT; confirm the registration threshold, exemptions and filing cadence."
         },
         "obligations": [
           "Finance Law No. 2025-021 for 2026 amends the Code des Impôts; one reported threshold change concerns income-tax regime eligibility at MGA 400m and optional regime at MGA 200m, subject to full statutory text review.",
           "Determine income tax, VAT, payroll, withholding, local taxes, customs and e-invoice requirements by taxpayer regime.",
-          "Use the current 2026 Finance Law and DGI tax calendar; do not carry forward old thresholds or filing deadlines."
+          "Use the current 2026 Finance Law and DGI tax calendar; do not carry forward old thresholds or filing deadlines.",
+          "File the annual CIT return and pay tax; confirm the DGI calendar and any minimum tax.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.",
+          "Apply withholding tax on non-resident payments and specified domestic payments; confirm rates and treaties.",
+          "Comply with payroll and social-security contributions; confirm the current CNaPS schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://www.mef.gov.mg/assets/vendor/ckeditor/plugins/kcfinder/upload/files/2026/janv/LOI_n%C2%B0_2025-021_VF_LFI__2026.pdf",
-          "https://www.cnlegis.gov.mg/"
+          "https://www.cnlegis.gov.mg/",
+          "https://tradingeconomics.com/madagascar/corporate-tax-rate",
+          "https://www.a-tla.org/country/madagascar"
         ],
-        "status": "2026-finance-law-and-official-gazette-library-identified-full-tax-table-and-calendar-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -815,7 +835,10 @@
         "Confirm current Labour Code amendments, minimum wage and OHS decrees.",
         "Verify Law 2014-038 implementing decrees, CMIL powers and cross-border transfer process.",
         "Confirm AML amendments, SAMIFIN rules and beneficial ownership filings.",
-        "Map commune-level taxes and site permits; confirm audit thresholds and retention."
+        "Map commune-level taxes and site permits; confirm audit thresholds and retention.",
+        "2026 Fiscal Code amendments and any sector rates need confirmation.",
+        "VAT threshold/filing and the WHT schedule need DGI guidance.",
+        "CNaPS social-security rates need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -870,23 +893,32 @@
           "Annual Finance Acts"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Rates and thresholds must be transcribed from current Taxation Act and 2026 Finance Act amendments."
+          "rate": 30,
+          "note": "30% CIT up to MWK 5 billion taxable income and 40% above (effective 30 December 2025); MAT of 0.5% of turnover for companies above K5 billion and operating at least 3 years. Confirm the amended Taxation Act."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Current VAT rate, thresholds, exemptions and return deadlines require MRA's current Act and notices."
+          "standardRate": 17.5,
+          "note": "17.5% from 1 January 2026 (previously 16.5%); the registration threshold is MWK 50 million. Confirm the amended VAT Act, exemptions and the 15 April 2026 digital-services reverse-charge rules."
         },
         "obligations": [
           "MRA administers income tax, PAYE, fringe benefits, presumptive tax, VAT, capital gains, dividend, non-resident, withholding, excise and customs taxes.",
           "Tax Administration Act 2021 establishes registration, assessment, payment, enforcement and taxpayer rights framework.",
-          "Confirm current 2026 Finance Act amendments, MRA filing periods, e-filing and electronic invoicing requirements."
+          "Confirm current 2026 Finance Act amendments, MRA filing periods, e-filing and electronic invoicing requirements.",
+          "File the annual CIT return and pay tax or MAT; confirm the MRA calendar and the K5 billion thresholds.",
+          "Register for VAT, file periodic returns and remit tax; confirm the MWK 50 million threshold and filing frequency.",
+          "Pay the 0.05% mobile-money/bank-transfer levy on applicable transactions; confirm the MRA guidance.",
+          "Comply with PAYE and the 30% fringe-benefits tax; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://www.mra.mw/assets/upload/downloads/ATI_MANUAL.pdf",
-          "https://elibrary.rat.gov.mw/items/6e9b6d2c-5810-4541-93ad-4c581bcf49eb"
+          "https://elibrary.rat.gov.mw/items/6e9b6d2c-5810-4541-93ad-4c581bcf49eb",
+          "https://www.mra.mw/admin/storage/download_files/1774423425_NEW%20TAX%20MEASURES%20UNDER%20AMENDED%20TAXATION%20AND%20VALUE%20ADDED%20TAX%20LAWS%20%20March%202026.pdf",
+          "https://www.ensafrica.com/doing-business/download?termId=37",
+          "https://tradingeconomics.com/malawi/indicators"
         ],
-        "status": "tax-statutes-and-tax-administration-act-identified-current-rate-threshold-and-filing-calendar-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -1032,7 +1064,10 @@
         "Verify current minimum wage orders, Employment Act amendments and OSH regulations.",
         "Confirm FIA current AML/CFT rules and company beneficial ownership filing.",
         "Map district/local council permits, environmental, mining and sector licences.",
-        "Confirm company audit thresholds and record-retention periods."
+        "Confirm company audit thresholds and record-retention periods.",
+        "The 40% top rate and MAT thresholds need the amended Act confirmation.",
+        "VAT 17.5%, the digital-services reverse charge and the MWK 50 million threshold need MRA confirmation.",
+        "The mobile-money levy and fringe-benefits rules need current guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }

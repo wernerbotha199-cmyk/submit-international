@@ -56,19 +56,30 @@
           "VAT and indirect tax legislation; current consolidated texts required"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed."
+          "rate": 25,
+          "note": "25% IRC; 10% for approved investment projects under the Investment Code general regime. Confirm the 2026 Finance Law and the approved-project conditions."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified."
+          "standardRate": 15,
+          "note": "15% IVA (Law 13/2019, in force 2023); 7.5% reduced on basic sundries; 2%/7% rates for companies below STN 100,000/1 million. Confirm the current consolidated text."
         },
         "obligations": [
           "Register taxable activity and obtain taxpayer identification.",
           "Determine corporate income tax, VAT, withholding, payroll and customs obligations from current tax code and annual Finance Law.",
-          "Confirm Príncipe autonomous region local administration, permits and fees."
+          "Confirm Príncipe autonomous region local administration, permits and fees.",
+          "File the annual CIT return and pay tax; confirm the AUTAREC calendar and any approved-project rate.",
+          "Register for VAT, file periodic returns and remit tax; confirm the thresholds and filing frequency.",
+          "Apply withholding tax of 15-20% on non-resident payments; confirm the rate by income type.",
+          "Comply with INSS employer/employee contributions; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
-        "status": "current-tax-code-rate-threshold-and-filing-calendar-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://www.state.gov/reports/2026-investment-climate-statements/sao-tome-and-principe",
+          "https://www.geofiscalstatus.com/jurisdictions/sao-tome-and-principe.html",
+          "https://marsfservicos.com/sao-tome-taxes"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -172,7 +183,10 @@
         "Confirm INSS contributions, Labour Code and OHS rules.",
         "Identify data protection statute/regulator and AML/FIU legal basis.",
         "Confirm whether and how OHADA/CEMAC rules apply; do not assume.",
-        "Map Príncipe autonomous region and municipal permit differences."
+        "Map Príncipe autonomous region and municipal permit differences.",
+        "The 10% investment-project rate and eligibility need the Investment Code confirmation.",
+        "VAT small-company rates and the reduced list need the consolidated law.",
+        "WHT rates and INSS schedules need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -222,19 +236,30 @@
           "Finance Law 2026 and subsequent fiscal amendments"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed."
+          "rate": 30,
+          "note": "30% CIT; 15% for free-export companies and SEZ-status companies. Minimum lump-sum tax of 0.5% of turnover capped at XOF 5,000,000. Confirm the 2026 Finance Law."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified."
+          "standardRate": 18,
+          "note": "18% standard VAT; 10% reduced for certain tourist accommodation. Confirm the threshold, exemptions and filing cadence."
         },
         "obligations": [
           "DGID publishes CGI 2025, annual tax calendars and annual Finance Laws.",
           "Map corporate tax, VAT, withholding, payroll, minimum tax and customs using current CGI and Finance Law 2026.",
-          "A new Labour Code Law No. 2026-18 and Social Security Code Law No. 2026-19 were enacted in September 2026; implementation and commencement must be verified."
+          "A new Labour Code Law No. 2026-18 and Social Security Code Law No. 2026-19 were enacted in September 2026; implementation and commencement must be verified.",
+          "File the annual CIT return and pay tax, including the 0.5% minimum lump-sum; confirm the DGID calendar.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.",
+          "Apply withholding tax on services/royalties (20%), dividends (10%) and interest (8%); confirm treaty relief.",
+          "Comply with payroll and social-security contributions; confirm the current CNSS schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
-        "status": "current-tax-code-rate-threshold-and-filing-calendar-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+          "https://uggcafrica.com/wp-content/uploads/2026/06/UGGC_Africa_Country_Factsheet_Senegal_2026_PDF-design.pdf",
+          "https://www.geofiscalstatus.com/jurisdictions/senegal.html"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -350,7 +375,10 @@
         "Verify CSS/IPRES contribution schedules and due dates.",
         "Map CDP declarations/authorisations, breach and international transfer requirements.",
         "Confirm national AML transposition and CENTIF/UBO obligations.",
-        "Map commune/local taxes, APIX investment incentives and sector/environmental permits."
+        "Map commune/local taxes, APIX investment incentives and sector/environmental permits.",
+        "The 15% free-export/SEZ rate and the 0.5% minimum tax need confirmation.",
+        "The VAT reduced rate and thresholds need the GTC.",
+        "WHT rates and social-security contributions need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -407,19 +435,30 @@
           "Finance Acts and statutory instruments"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed."
+          "rate": 25,
+          "note": "Business tax 15% on the first SCR 1 million of profit and 25% above; 25%/33% for banks, insurers, telecommunications and alcohol/tobacco manufacturers. Territorial system (foreign-source income exempt); no CGT. Confirm the current Income Tax Act."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified."
+          "standardRate": 15,
+          "note": "15% VAT; exports and listed items zero-rated; health, education and financial services exempt. Confirm the threshold and filing cadence."
         },
         "obligations": [
           "SRC official legislation index includes Business Tax, VAT, Social Security, Pension Fund, Customs and revenue administration laws.",
           "SRC 2025 regulations include electronic filing and registration changes; map all commencement dates and return periods.",
-          "Business tax rates depend on legal form, sector and turnover regime; do not use a single default rate."
+          "Business tax rates depend on legal form, sector and turnover regime; do not use a single default rate.",
+          "File the annual business-tax return and pay tax; confirm the SRC calendar and the applicable band.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.",
+          "Apply withholding tax of 15% on dividends/royalties to non-residents; confirm the rates and territorial rules.",
+          "Comply with Seychelles Pension Fund contributions; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
-        "status": "current-tax-code-rate-threshold-and-filing-calendar-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://tradingeconomics.com/seychelles/corporate-tax-rate",
+          "https://companyformationwiki.com/company-formation/seychelles/",
+          "https://arrive.now/taxes/seychelles/"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -535,7 +574,10 @@
         "Reconcile Beneficial Ownership Act 2025 amendment and IBC Act amendments 2025/2026.",
         "Confirm social security/pension contribution schedules and payroll due dates.",
         "Map employment and OHS amendments, minimum wage and permit rules.",
-        "Confirm audit thresholds, island/local authority permits and environmental licences."
+        "Confirm audit thresholds, island/local authority permits and environmental licences.",
+        "The 15%/25% and 25%/33% bands need the current Income Tax Act confirmation.",
+        "VAT exemptions/zero-rating and the threshold need SRC guidance.",
+        "Territorial-system and WHT positions need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -587,19 +629,30 @@
           "Finance Act 2026 and annual Finance Acts"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed."
+          "rate": 30,
+          "note": "30% CIT; confirm the 2026 Finance Act and any minimum-tax or sector incentives."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified."
+          "standardRate": 15,
+          "note": "15% standard VAT/GST; confirm the registration threshold, exemptions and filing cadence."
         },
         "obligations": [
           "NRA tax laws page lists Finance Acts through 2026, Income Tax Act, GST Act 2009, Revenue Administration Act and Customs Act.",
           "NRA describes GST at 15% for the majority of taxable supplies under GST Act; verify current amendments, thresholds and exceptions.",
-          "Map corporate income, GST, PAYE, withholding, payroll tax, customs and extractive industry taxes by taxpayer type."
+          "Map corporate income, GST, PAYE, withholding, payroll tax, customs and extractive industry taxes by taxpayer type.",
+          "File the annual CIT return and pay tax; confirm the NRA calendar and any minimum tax.",
+          "Register for VAT/GST, file periodic returns and remit tax; confirm the threshold and filing frequency.",
+          "Apply withholding tax on non-resident and specified domestic payments; confirm the current schedule.",
+          "Comply with PAYE and NSSI contributions; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
-        "status": "current-tax-code-rate-threshold-and-filing-calendar-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://tradingeconomics.com/sierra-leone/indicators",
+          "https://taxesmap.app/jurisdiction/sl/",
+          "https://www.a-tla.org/country/sierra-leone"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -715,7 +768,10 @@
         "Confirm Employment Act 2023, NASSIT contributions and minimum wage/OHS.",
         "Verify Data Protection Act commencement and Commission powers.",
         "Confirm current AML statute and FIA reporting rules.",
-        "Map local council business licences, extractive tax regimes and environmental permits."
+        "Map local council business licences, extractive tax regimes and environmental permits.",
+        "The 2026 Finance Act and any rate changes need NRA confirmation.",
+        "VAT/GST threshold and the WHT schedule need NRA guidance.",
+        "NSSI/payroll contributions need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -770,19 +826,30 @@
           "Federal and state sales/excise/customs instruments"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed."
+          "rate": 15,
+          "note": "15% CIT for resident companies with sales above USD 50,000 (1.5% between USD 10,000 and 50,000; USD 150/year below USD 10,000); non-resident companies 18%. Some directories report 30%. Confirm the Income Tax Act 2025 and the operative rate."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified."
+          "standardRate": 5,
+          "note": "5% sales tax under Law No. 2 of 1984 on imports, wholesale trade, hotel bills and factory output; charged on landed value including customs duty for imports. Confirm whether this is the only indirect tax."
         },
         "obligations": [
           "Income Tax Law 37/2025 and Income Tax Regulation 2025 state federal territorial applicability.",
           "Map federal tax administration and any federal member state taxes/fees; avoid assuming full harmonisation of collection or enforcement.",
-          "Separate federal statutory income tax from state/local levies and customs administration."
+          "Separate federal statutory income tax from state/local levies and customs administration.",
+          "File the annual CIT return and pay tax under the applicable sales-band rate; confirm the SDR calendar.",
+          "Register for sales tax, file periodic returns and remit tax; confirm the 5% scope and filing frequency.",
+          "Apply withholding tax of 10% on interest, 15% on royalties and 5% on dividends; confirm the rates.",
+          "Comply with monthly PAYE remittance by the 15th; confirm the bands and procedures.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
-        "status": "current-tax-code-rate-threshold-and-filing-calendar-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://arrive.now/taxes/somalia/",
+          "https://taxesmap.app/jurisdiction/so/",
+          "https://withouttaxes.com/world/somalia/"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -902,7 +969,10 @@
         "Confirm Data Protection Law 5/2023 regulator, commencement and cross-border transfer procedures.",
         "Verify AML amendment Law 40/2025 and FRC regulations.",
         "Map UBO Regulation LR.167 implementation and company registration across federal/member states.",
-        "Identify current audit/accounting rules, local permits and environmental/sector licences."
+        "Identify current audit/accounting rules, local permits and environmental/sector licences.",
+        "The 15% vs 30% CIT conflict needs the Income Tax Act 2025 confirmation.",
+        "The 5% sales-tax scope and whether VAT applies need confirmation.",
+        "WHT rates and PAYE bands need clarification."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }
