@@ -939,23 +939,34 @@
         ],
         "corporateIncomeTax": {
           "rates": null,
-          "note": "Use the official CGI digital edition and Finance Law 2026. Exact corporate income tax rates, minimum tax, withholding and incentives require article-level extraction."
+          "note": "Loi n°031/PT/2023 (in force 2024-01-01) reports 30% CIT; earlier research reported 35% (PwC/ATLA Aug 2024). Treat 30% as the enacted post-2023 rate and confirm against the 2026 Finance Act before calculation.",
+          "rate": 30
         },
         "vat": {
           "rates": null,
           "thresholds": null,
-          "note": "Current VAT rates, registration threshold, returns and exemptions must be confirmed from the official CGI and Finance Law 2026; not asserted here."
+          "note": "Loi n°031/PT/2023 reports 17.5% standard VAT from 2024-01-01; earlier research reported 18%. Registration threshold XAF 50,000,000; confirm reduced/zero rates and filing cadence.",
+          "standardRate": 17.5
         },
         "obligations": [
           "The Public Finance Observatory provides an official CGI application described as a complete, up-to-date tax code with amendment alerts; this should be the reference for tax rule versioning.",
           "Finance Law No. 008/AN/SENAT/2025 governs FY2026. It creates a special tax/customs regime for qualifying Special Economic Zone developers from 1 January 2026, with conditions including investment of at least XAF 250 million, eligible zones, a grouping/portfolio of at least five enterprises, national workforce ratio and training programme.",
-          "The 2026 SEZ regime applies only to qualifying developers and eligible activities; do not extend its benefits to every company located in an SEZ."
+          "The 2026 SEZ regime applies only to qualifying developers and eligible activities; do not extend its benefits to every company located in an SEZ.",
+          "File the annual CIT return and pay tax by the statutory deadline; confirm the current DGI calendar and any provisional-payment regime.",
+          "Register for VAT, file periodic VAT returns and remit tax within the statutory period; confirm the registration threshold and reduced/zero-rated supplies.",
+          "Apply withholding taxes on payments to non-residents and specified payments; rates and bases must be confirmed against the Code Général des Impôts.",
+          "Comply with minimum tax (reported 1.5% of turnover, monthly) and any presumptive regime for small taxpayers.",
+          "Maintain accounting records, issue compliant invoices and support assessments with statutory documentation.",
+          "Confirm customs, excise and sector-specific taxes (mining, telecom, banking) with the relevant administrator."
         ],
         "sourceUrls": [
           "https://www.observatoire.td/en/applications",
-          "https://ecofinances.gouv.td/wp-content/uploads/2026/06/Loi-n008-AN-SENAT-2025-Portant-loi-de-Finances-2026-LF-2026.pdf"
+          "https://ecofinances.gouv.td/wp-content/uploads/2026/06/Loi-n008-AN-SENAT-2025-Portant-loi-de-Finances-2026-LF-2026.pdf",
+          "https://afriref.dev/td/",
+          "https://uggcafrica.com/investing-in-chad-ohada/",
+          "https://a-tla.org/country/chad"
         ],
-        "status": "official-CGI-service-and-2026-finance-law-identified-general-rates-and-calendar-extraction-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authority": "Caisse Nationale de Prévoyance Sociale (CNPS Tchad) / competent social security authority; tax administration for payroll withholding",
@@ -1051,6 +1062,12 @@
         "Current CEMAC AML text, national ANIF instruments, BO registry and sector guidance.",
         "OHADA audit thresholds and filing/retention rules.",
         "Province/commune permits, local fees and sector-specific environmental approvals."
+      ],
+      "verificationIssues": [
+        "CIT/VAT rates conflict between the 2023 Finance Law (30%/17.5%) and earlier PwC/ATLA summaries (35%/18%); reconcile against the 2026 Finance Act.",
+        "Minimum-tax base, payment frequency and small-taxpayer relief need confirmation.",
+        "Withholding schedule and non-resident treaty positions need confirmation.",
+        "VAT reduced/zero-rated list and e-invoicing rules need the primary text."
       ]
     }
   ],

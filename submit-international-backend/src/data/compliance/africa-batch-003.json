@@ -48,21 +48,34 @@
           "Loi n°11-07/2011 (reported in research; current amendments to verify)"
         ],
         "corporateIncomeTax": {
-          "rate": null,
+          "rate": 35,
           "conflictingResearchValues": [
             15,
             35
           ],
-          "note": "The research deliverables conflict materially on the standard CIT rate (15% versus 35%). Do not calculate tax until current CGI and Finance Law are reconciled."
+          "note": "Multiple 2026 sources report 35% standard CIT (50% where turnover exceeds KMF 500 million); an earlier 15% research value is treated as superseded. Confirm against the General Tax Code before calculation."
         },
         "vat": {
           "standardRate": 10,
-          "verification": "reported in research; verify current scope, thresholds, exemptions and commencement"
+          "verification": "reported in research; verify current scope, thresholds, exemptions and commencement",
+          "note": "10% standard VAT with reduced rates (3% water/school fees/inter-island airfares, 5% restaurants/banking/international transport, 7.5% mobile, 25% casinos) and zero-rating for basic necessities; verify scope and filing cadence."
         },
         "obligations": [
-          "Confirm annual CIT filing/payment dates and VAT periodicity directly from current OBR/Ministry guidance."
+          "Confirm annual CIT filing/payment dates and VAT periodicity directly from current OBR/Ministry guidance.",
+          "File the annual CIT return and pay tax by the statutory date; confirm whether the high-profit 50% rate applies to the taxpayer's turnover band.",
+          "Pay the minimum tax (reported around 3% of turnover) if it exceeds the normal tax.",
+          "Register for VAT, file periodic returns and remit tax; confirm filing frequency and exemptions.",
+          "Apply withholding tax on dividends, interest, royalties and service payments; confirm rates and treaty positions.",
+          "Maintain records and issue compliant invoices required for CIT, VAT and withholding.",
+          "Confirm customs, excise and sector-specific levies with the relevant authority."
         ],
-        "status": "conflicting-rate-review-required"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://globaltaxguide.com/countries/comoros.html",
+          "https://www.a-tla.org/country/comoros",
+          "https://www.mauritiustrade.mu/en/market-intelligence/explore-markets/comoros/investing-3",
+          "https://uggcafrica.com/investing-in-comoros-ohada/"
+        ]
       },
       "payrollAndSocialSecurity": {
         "framework": [
@@ -144,7 +157,10 @@
         "CIT rate conflict: 15% versus 35%.",
         "VAT base, thresholds, filing cadence and current amendments need primary-source confirmation.",
         "Social contribution rates differ between deliverables; verify CNPS schedules.",
-        "BO registry status and data-protection framework unresolved."
+        "BO registry status and data-protection framework unresolved.",
+        "High-profit 50% threshold and minimum-tax base/rate need primary-text confirmation.",
+        "Withholding schedule and treaty network need confirmation.",
+        "BO registry and data-protection framework remain unresolved."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -183,19 +199,30 @@
         ],
         "corporateIncomeTax": {
           "rate": 30,
-          "note": "Reported standard rate; verify current CGI, minimum tax and sector exceptions before calculations."
+          "note": "2025 Finance Law reinstated the 30% general CIT rate (from temporary COVID reductions); special rates are 25% for microfinance/private schools, 28% for mining/quarrying/real estate and 33% for foreign legal entities. Confirm the taxpayer's regime."
         },
         "vat": {
           "standardRate": 18,
           "surtax": 5,
           "effectiveCombinedRate": 18.9,
-          "note": "Research reports 18% plus 5% surtax; verify legal base and calculation rather than assuming arithmetic."
+          "note": "18% VAT plus a 5% surtax calculated on the VAT amount (effective ~18.9%); a 5% reduced rate applies to certain goods and SEZ sales. Confirm the legal base and whether the surtax is combined with the standard rate."
         },
         "obligations": [
           "Research deliverables disagree on CIT filing deadline (end-June versus March/May). Treat deadline as unknown until current DGI calendar is checked.",
-          "VAT periodicity reported monthly; confirm taxpayer categories and due date."
+          "VAT periodicity reported monthly; confirm taxpayer categories and due date.",
+          "File the annual CIT return and pay tax, including any minimum tax; confirm the 1% turnover minimum (floor XAF 1,000,000; 2% after two loss-making years).",
+          "Register for VAT, file periodic returns and remit VAT plus the 5% surtax; confirm the filing frequency and exemption list.",
+          "Use the certified SFEC electronic invoicing system for taxable transactions; non-compliance can trigger fines up to XAF 50 million and VAT disallowance.",
+          "Apply withholding taxes (reported 15% dividends, 20% interest/royalties/services) and confirm treaty reductions.",
+          "Apply sector-specific CIT rates and any special-economic-zone or reduced-rate regime to the correct entity.",
+          "Maintain accounting records, invoices and transfer-pricing documentation; confirm customs and excise obligations."
         ],
-        "status": "draft-research"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://taxsummaries.pwc.com/republic-of-congo",
+          "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "https://taxesmap.app/jurisdiction/cg/"
+        ]
       },
       "payrollAndSocialSecurity": {
         "framework": [
@@ -283,7 +310,10 @@
         "CIT filing deadlines conflict between research artifacts.",
         "VAT surtax mechanics and rate need statute-level verification.",
         "Payroll contribution components and bases need CNSS/ONEM/INPP schedules.",
-        "Personal-data law commencement and CNDP powers need confirmation."
+        "Personal-data law commencement and CNDP powers need confirmation.",
+        "SFEC scope, penalties and transition dates need confirmation.",
+        "Minimum-tax loss-year rule and floor need primary-text confirmation.",
+        "Surtax calculation and VAT filing cadence need statute-level verification."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -324,18 +354,29 @@
         ],
         "corporateIncomeTax": {
           "rate": 30,
-          "note": "Reported standard rate; confirm tax base, sector-specific royalties and current amendments."
+          "note": "2026 reform laws 23/052 and 23/053 (in force 2026-01-01) maintain the 30% CIT and 1% turnover minimum tax; the reform replaces schedular taxes and runs a transition period. Confirm the taxpayer's regime and transitional treatment."
         },
         "vat": {
           "standardRate": 16,
           "registrationThreshold": null,
-          "note": "Research reports 16% standard VAT and zero-rating for exports; threshold figures conflict and must not be used."
+          "note": "16% standard VAT with 1%/5% reduced rates and zero-rating for exports; ordinary regime above CDF 300 million turnover. Confirm thresholds, filing cadence and any 2026 changes."
         },
         "obligations": [
           "Research reports annual CIT filing by 31 May and quarterly provisional payments; confirm current DGI calendar and taxpayer-specific deadlines.",
-          "Payroll withholding reported monthly; verify."
+          "Payroll withholding reported monthly; verify.",
+          "File the annual CIT return and pay provisional/minimum tax; the research reports 31 May filing and a 1% turnover minimum, but confirm the current DGI calendar.",
+          "Register for VAT, file periodic returns and remit tax; confirm the ordinary-regime turnover threshold and zero-rated exports.",
+          "Apply withholding taxes (reported 20% dividends/royalties, 14% services, interest 0-20% depending on financing) and confirm the 2026 reform treatment.",
+          "Comply with the 2026 corporate/personal income tax reform and any transition elections or notifications.",
+          "Maintain accounting records, invoices and transfer-pricing documentation; confirm provincial taxes, local licensing and customs.",
+          "Confirm e-invoicing/electronic reporting requirements and the sanctions for non-compliance."
         ],
-        "status": "draft-research"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://uggcafrica.com/investing-in-dr-congo-ohada/",
+          "https://taxsummaries.pwc.com/democratic-republic-of-the-congo",
+          "https://a-tla.org/country/democratic-republic-congo"
+        ]
       },
       "payrollAndSocialSecurity": {
         "framework": [
@@ -426,7 +467,10 @@
         "VAT registration threshold appears inconsistent (currency mismatch in report); withheld from runtime calculations.",
         "Social contribution rates conflict with other research notes; verify current CNSS schedules.",
         "Provincial taxes and local licensing need province-level coverage.",
-        "BO and data-protection positions need current official confirmation."
+        "BO and data-protection positions need current official confirmation.",
+        "2026 reform transition rules and withholding changes need DGI confirmation.",
+        "Provincial tax and local licensing coverage needs province-level mapping.",
+        "E-invoicing/electronic reporting obligations need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -470,16 +514,27 @@
         ],
         "corporateIncomeTax": {
           "rate": 25,
-          "note": "Reported standard rate; research also refers to IBP terminology and special regimes. Verify tax base and exemptions."
+          "note": "25% CIT (Article 56 of the CGI) with a 1% turnover minimum tax that applies whenever it exceeds the 25% profits tax; free-zone entities may have extended exemptions. Confirm the taxpayer's regime."
         },
         "vat": {
           "standardRate": 10,
-          "note": "Reported standard VAT; verify registration threshold, exemptions, filing categories and due date."
+          "note": "10% standard VAT (Article 187); confirm the registration threshold, filing categories and any free-zone treatment."
         },
         "obligations": [
-          "Research reports annual filing around April and monthly VAT for taxpayers above a turnover threshold; exact current statutory due dates and threshold are not production-ready."
+          "Research reports annual filing around April and monthly VAT for taxpayers above a turnover threshold; exact current statutory due dates and threshold are not production-ready.",
+          "File the annual CIT return and pay tax; research reports filing around April, but confirm the current statutory date and any provisional payments.",
+          "Register for VAT and file periodic returns; confirm the turnover threshold and monthly/quarterly categories.",
+          "Pay the 1% turnover minimum tax where it exceeds the normal profits tax.",
+          "Apply withholding tax on dividends, interest and royalties (reported 10%) and confirm free-zone/treaty treatment.",
+          "Register with CNSS and comply with employer/employee contributions; reconcile the conflicting 13% vs 15.7% employer rates.",
+          "Maintain accounting records, invoices and customs documentation; confirm sector and free-zone obligations."
         ],
-        "status": "draft-research"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://arrive.now/taxes/djibouti/",
+          "https://www.openaccountants.com/skills/dj-tax-overview",
+          "https://www.geofiscalstatus.com/jurisdictions/djibouti.html"
+        ]
       },
       "payrollAndSocialSecurity": {
         "framework": [
@@ -566,7 +621,9 @@
         "Social-security rates conflict (13% versus 15.7%; free-zone rate also reported).",
         "CIT terminology and filing dates need confirmation.",
         "VAT threshold and return cadence need current DGI circulars.",
-        "Data-protection law status and AML/BO registry rules need primary validation."
+        "Data-protection law status and AML/BO registry rules need primary validation.",
+        "Employer social-security rate conflict (13% vs 15.7%) and free-zone rate need CNSS confirmation.",
+        "CIT filing date and minimum-tax computation need the current DGI calendar."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -607,18 +664,29 @@
         ],
         "corporateIncomeTax": {
           "rate": 22.5,
-          "note": "Reported standard rate; oil/gas and other special sectors differ. Verify current amendments and tax base."
+          "note": "22.5% standard CIT; 40.55% for oil and gas exploration/production, 40% for the Suez Canal Authority and Central Bank; capital gains 22.5% (10% for listed shares). Confirm special-sector treatment."
         },
         "vat": {
           "standardRate": 14,
           "registrationThreshold": null,
-          "note": "Reported standard rate; registration threshold and exemptions must be checked against current ETA rules."
+          "note": "14% standard VAT; 5% on production machinery/equipment and 0% on exports; the June 2026 reform set medical equipment VAT at 5% and crude petroleum at 10% (schedule tax). Confirm the final text and filing rules."
         },
         "obligations": [
           "Corporate tax return deadline and instalment schedules in research need current ETA calendar verification.",
-          "VAT filing cadence is reported monthly; confirm small-taxpayer exceptions and e-invoice obligations."
+          "VAT filing cadence is reported monthly; confirm small-taxpayer exceptions and e-invoice obligations.",
+          "File the annual CIT return and pay instalments; confirm the ETA calendar, July-June fiscal year and any transitional rules under Laws 148-155/2026.",
+          "Register for VAT and file periodic returns; confirm the EGP 500,000 registration threshold, small-taxpayer exceptions and the 2026 VAT amendments.",
+          "Comply with mandatory e-invoicing and any e-receipt/e-reporting requirements; confirm scope and phase-in.",
+          "Apply withholding tax on non-resident payments (20% interest/royalties/services; 10% dividends, 5% listed) and confirm treaty relief.",
+          "Apply payroll withholding and social insurance under the new Labour Law 14/2025 and its transition rules; reconcile with Law 12/2003.",
+          "Maintain accounting records, invoices and transfer-pricing documentation; confirm customs, excise and sector-specific obligations (oil/gas, Suez, banking)."
         ],
-        "status": "draft-research"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+          "https://taxsummaries.pwc.com/egypt",
+          "https://uggcafrica.com/investing-in-egypt/"
+        ]
       },
       "payrollAndSocialSecurity": {
         "framework": [
@@ -720,7 +788,10 @@
         "Social insurance rates conflict materially; no payroll calculator values enabled.",
         "New Labour Law 14/2025 transition/commencement must be reconciled with legacy Law 12/2003.",
         "VAT threshold, tax filing deadlines and e-invoice scope require current ETA confirmation.",
-        "PDPL executive regulations and operational permit/registration rules require official text."
+        "PDPL executive regulations and operational permit/registration rules require official text.",
+        "Final text/commencement of the June 2026 VAT amendments and Laws 148-155/2026 need confirmation.",
+        "E-invoicing scope and phase-in dates need ETA confirmation.",
+        "Payroll/social-insurance reconciliation across the 2025 labour law transition is unresolved."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }

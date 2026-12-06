@@ -66,22 +66,31 @@
           "Annual Finance Laws and implementing ministerial orders"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Do not activate a CIT rate from secondary summaries; transcribe the current 2024 General Tax Law and subsequent Finance Law amendments first."
+          "rate": 25,
+          "note": "Law No. 1/2024 (December 2024, effective 2025) reduced CIT from 35% to 25%, with a minimum payment floor of 1.5% of quarterly revenues; a new financial activities tax applies to non-VAT transactions at 5-18%. Confirm the taxpayer's regime."
         },
         "vat": {
-          "standardRate": null,
-          "note": "VAT is governed by the current General Tax Law; the rate, exemptions, registration thresholds and return cadence must be transcribed from the consolidated official text."
+          "standardRate": 15,
+          "note": "15% standard VAT (lowest in CEMAC), 5% reduced rate and zero-rated listed products/equipment; the reduced rate was lowered from 6% and scope extended to e-commerce. Confirm the current consolidated text."
         },
         "obligations": [
           "Order No. 04/2025 of 5 September 2025 requires VAT to be reflected on invoices for taxable supplies; confirm exact scope, commencement and exceptions from the order and Tax Law.",
           "Maintain tax registration, compliant invoices, accounting records and returns required for each tax and taxpayer category.",
-          "Confirm annual tax returns, advance payments, withholding, VAT periods and payment deadlines directly from current official calendar."
+          "Confirm annual tax returns, advance payments, withholding, VAT periods and payment deadlines directly from current official calendar.",
+          "File the annual CIT return and pay tax, including the 1.5% minimum payment floor; confirm whether the floor is computed quarterly and credited against CIT.",
+          "Register for VAT, issue compliant invoices (Order No. 04/2025 requires VAT on invoices for taxable supplies) and file periodic returns.",
+          "Apply withholding tax on non-resident payments (services 10%; dividends/interest 15%; royalties 10% outside CEMAC) and confirm treaty/treaty-free positions.",
+          "Register with INSESO and comply with employer/employee contributions, wage bases and ceilings; confirm the current schedule.",
+          "Maintain accounting records, invoices and transfer-pricing documentation; confirm customs, excise and sector-specific oil/gas rules.",
+          "Confirm tax incentives, free-zone exemptions and any minimum-tax or anti-avoidance rules that apply to the entity."
         ],
         "sourceUrls": [
-          "https://www.guineaecuatorialpress.com/noticias/orden_ministerial_relativa_al_iva"
+          "https://www.guineaecuatorialpress.com/noticias/orden_ministerial_relativa_al_iva",
+          "https://documents1.worldbank.org/curated/en/099110226133018790/pdf/P512960-28d629a6-e6d1-4082-a028-96444ca40529.pdf",
+          "https://www.state.gov/reports/2026-investment-climate-statements/equatorial-guinea",
+          "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/"
         ],
-        "status": "2024-general-tax-law-and-2025-vat-invoice-order-identified-rates-and-filing-calendar-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -193,7 +202,10 @@
         "Verify INSESO contribution rates, wage bases, ceilings and payment calendar.",
         "Identify current Labour Code and OHS implementing regulations.",
         "Verify data-protection, AML/FIU and beneficial-owner registry rules.",
-        "Confirm accounting framework, auditor thresholds and customs/sector/environmental permits."
+        "Confirm accounting framework, auditor thresholds and customs/sector/environmental permits.",
+        "Final consolidated text of Law 1/2024 and 2025/2026 amendments need primary-source verification.",
+        "INSESO contribution bases/ceilings and payment calendar need confirmation.",
+        "Free-zone and tax-incentive eligibility needs confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -250,19 +262,30 @@
           "Business tax, customs and indirect-tax instruments; current operative law must be confirmed"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "No rate is enabled: publicly accessible consolidated primary law and current tax schedules were not sufficiently verified in this pass."
+          "rate": 30,
+          "note": "30% corporate income tax under Proc. 116/2001 art. 4; mining profits are taxed under the mining legislation, and profits set aside for reinvestment are taxed at 20%. There is no dividend tax. Confirm the current consolidated text."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Do not assume a VAT/GST regime or rate. Confirm the currently operative indirect-tax framework and any turnover, sales or excise taxes with the Ministry of Finance."
+          "standardRate": 4,
+          "note": "Eritrea has no formal VAT. The published framework is a sales tax: 5% on Schedule A goods, 12% on other goods (unless exempt), 5% on Schedule B services and 10% on Schedule C/other services, unless exempt. Do not present this as VAT."
         },
         "obligations": [
           "Obtain tax identification and confirm applicable business income tax, withholding, payroll tax and customs obligations before commencement.",
           "Build filing periods and payment deadlines only from current official tax notices and the taxpayer's licence/category.",
-          "Retain accounting records and tax invoices in the form and language required by the competent authority."
+          "Retain accounting records and tax invoices in the form and language required by the competent authority.",
+          "File the annual corporate income tax return and pay 30% tax on taxable profits; confirm the current return and payment calendar.",
+          "Apply the sales-tax/excise framework to goods and services by schedule, including exemptions and any turnover-based levies.",
+          "Apply withholding tax on dividends/interest/royalties (reported 10%) and confirm the rates and residency rules.",
+          "Maintain accounting records and tax invoices in the required form/language; confirm customs and export/import duties.",
+          "Register with the competent tax authority and obtain any business licence/permit required before commencing operations.",
+          "Confirm whether any social-security, pension or professional levy applies; public sources indicate no employer/employee social-security contribution."
         ],
-        "status": "tax-system-current-code-rates-and-return-calendar-primary-verification-required"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://investmentpolicy.unctad.org/investment-laws/laws/255/eritrea-investment-proclamation-",
+          "https://taxatlas.io/country/eritrea",
+          "https://www.openaccountants.com/skills/er-tax-overview"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -371,7 +394,10 @@
         "Confirm current Labour Proclamation status, national service interactions and OHS regulations.",
         "Identify data-protection/cybercrime rules and competent regulator.",
         "Obtain AML/CFT statute, FIU mandate and UBO requirements.",
-        "Verify accounting standards, audit triggers, customs and environmental licensing."
+        "Verify accounting standards, audit triggers, customs and environmental licensing.",
+        "No formal VAT; confirm whether any VAT/GST or replacement indirect tax has been introduced.",
+        "Mining-specific tax and royalty regime needs the mining code.",
+        "Current consolidated income-tax text, return calendar and withholding rates need official confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -433,24 +459,33 @@
           "Income Tax Amendment Act, 2023 (commencement by Gazette notice must be confirmed)"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Do not load a headline rate until the consolidated Income Tax Order and current 2026 tax tables are reconciled."
+          "rate": 25,
+          "note": "25% CIT for 2026 (OECD/ERS); the Income Tax Order and 2023 Amendment Act must be reconciled for commencement, rates and schedules. Presumptive tax is 1.75% of turnover (0% up to E50,000)."
         },
         "vat": {
-          "standardRate": null,
-          "note": "ERS confirms VAT Act 2011 and a 2025 amendment of schedules; current standard rate, registration threshold and exceptions must be transcribed from current law."
+          "standardRate": 15,
+          "note": "15% standard VAT under the VAT Act 2011; Legal Notice 130 of 2025 amends the schedules. Confirm the registration threshold, exemptions and filing cadence."
         },
         "obligations": [
           "Register with ERS and obtain tax compliance status as required for relevant transactions and licences.",
           "Apply current corporate income tax, withholding, VAT, PAYE, customs and excise rules by taxpayer and transaction category.",
           "The ERS tax legislation portal lists VAT Schedule Legal Notice 130 of 2025 and the Income Tax Amendment Act 2023; commencement and current schedules must be checked before calculation.",
-          "Confirm annual return dates, provisional payments, VAT filing frequency, PAYE remittance and electronic filing requirements from ERS notices."
+          "Confirm annual return dates, provisional payments, VAT filing frequency, PAYE remittance and electronic filing requirements from ERS notices.",
+          "File the annual CIT return within 120 days after the financial year-end and pay tax; confirm the current ERS calendar and provisional-payment rules.",
+          "Register with ERS, obtain tax compliance status and file VAT returns at the confirmed frequency; apply the 15% rate and 2025 schedule amendments.",
+          "Comply with the TaxCore/e-invoicing framework introduced in July 2026, including electronic fiscal devices and fiscal-data submission.",
+          "Register with ENPF and remit employer/employee contributions (2026 maxima E215 each) and PAYE; confirm ceilings and deadlines.",
+          "Apply presumptive tax where eligible (1.75% of turnover, 0% up to E50,000) and confirm the election/record-keeping rules.",
+          "Maintain accounting records, invoices and customs/excise documentation; confirm data-protection and AML/BO obligations."
         ],
         "sourceUrls": [
           "https://www.ers.org.sz/LegalandPolicy/TaxLegislation",
-          "https://www.ers.org.sz/documents/IncomeTaxAmendmentAct2023.pdf"
+          "https://www.ers.org.sz/documents/IncomeTaxAmendmentAct2023.pdf",
+          "https://taxsummaries.pwc.com/eswatini",
+          "https://www.openaccountants.com/skills/eswatini/sz-tax-overview.md",
+          "https://dddinvoices.com/learn/e-invoicing-in-eswatini"
         ],
-        "status": "official-revenue-authority-law-register-current-rates-and-deadlines-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -594,7 +629,10 @@
         "Verify Data Protection Act commencement, regulator establishment and regulations.",
         "Obtain current AML amendment text and beneficial ownership registry rules.",
         "Extract Companies Act annual return, audit thresholds and retention duties.",
-        "Compile municipality-specific permits, environmental approvals and current SACU customs rules."
+        "Compile municipality-specific permits, environmental approvals and current SACU customs rules.",
+        "Final Income Tax Order/2023 Amendment commencement and current rates need ERS confirmation.",
+        "VAT Act 2011/Legal Notice 130 of 2025 scope, threshold and cadence need confirmation.",
+        "ENPF ceilings, PAYE rates and TaxCore submission deadlines need current notices."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
