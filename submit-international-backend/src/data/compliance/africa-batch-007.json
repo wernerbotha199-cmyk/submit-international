@@ -58,24 +58,33 @@
           "Tax procedure code and implementing circulars"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "DGI publishes official CGI 2026 and 2026 fiscal annex; rates and sector exemptions must be extracted from the current consolidated code before activation."
+          "rate": 25,
+          "note": "25% standard CIT; 30% for telecommunications, IT/communication and gambling. Minimum tax is 0.5% of turnover (floor XOF 2,000,000, cap XOF 15,000,000 in the standard real regime). Confirm the 2026 CGI and fiscal annex."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Use CGI 2026 and current annex fiscal; no VAT rate/threshold is loaded without article-level verification."
+          "standardRate": 18,
+          "note": "18% standard VAT; a 9% reduced rate applies to certain essential goods. Confirm the current CGI 2026 annex, exemptions and filing cadence."
         },
         "obligations": [
           "DGI portal provides CGI 2026, 2026 fiscal annex, doctrine and official bulletin.",
           "Register and file corporate income, VAT, withholding, payroll, local taxes and customs according to taxpayer regime.",
           "Electronic invoicing platform FNE and standardised receipt terminal (TERNE) are referenced by DGI; verify compulsory taxpayer scope, phased dates and technical requirements.",
-          "Local tax sharing and local authority charges follow Law No. 2003-489 and local schedules."
+          "Local tax sharing and local authority charges follow Law No. 2003-489 and local schedules.",
+          "File the annual CIT return and pay tax, including the minimum tax; confirm the DGI calendar and the real/simplified regime.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced/zero rates and filing frequency.",
+          "Apply withholding tax on non-resident payments (20% standard; treaty rates may reduce royalties to about 10%/5%); confirm the applicable treaty.",
+          "Comply with payroll and social-security contributions; confirm the current CNPS/CGS-RES schedules and payment dates.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://www.dgi.gouv.ci/",
-          "https://www.fiscalitelocale.dgi.gouv.ci/legislation.php"
+          "https://www.fiscalitelocale.dgi.gouv.ci/legislation.php",
+          "https://uggcafrica.com/investing-in-cote-divoire-ohada/",
+          "https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605",
+          "https://www.pwc.com/gh/en/assets/pdf/cote-divoire-tax-facts-figures-2026.pdf"
         ],
-        "status": "2026-cgi-and-fiscal-annex-identified-tax-rates-and-filing-schedule-pending-transcription"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -197,7 +206,10 @@
         "Confirm Labour Code amendments, minimum wage, OHS decrees and sanctions.",
         "Verify Law 2013-450 implementing decrees, regulator and cross-border transfer process.",
         "Confirm current AML/CFT law, CENTIF guidance and UBO filing.",
-        "Map local authority taxes and sector/environmental permits."
+        "Map local authority taxes and sector/environmental permits.",
+        "30% telecom/IT/gambling rate and the minimum-tax floors/caps need CGI confirmation.",
+        "VAT reduced-rate list, thresholds and filing cadence need the current annex.",
+        "Withholding treaty rates and social-security schedules need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -252,23 +264,32 @@
           "UEMOA/ECOWAS tax and customs directives"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "DGI publishes the current CGI portal; extract current CIT rates and minimum tax rules from the live code and latest Finance Law."
+          "rate": 30,
+          "note": "30% CIT aligned with WAEMU directives; minimum tax of 1% of turnover is due even where no profit is recorded. Confirm the 2026 tax code and the actual-earnings/simplified VAT regime (XOF 50,000,000 threshold)."
         },
         "vat": {
-          "standardRate": null,
-          "note": "VAT rates, thresholds, exemptions and filing cadence must be confirmed from current CGI; no values enabled."
+          "standardRate": 18,
+          "note": "18% standard VAT; the actual-earnings regime applies above XOF 50,000,000 turnover (Tax Code arts. 70-71), with a simplified regime below. Confirm the current text and filing cadence."
         },
         "obligations": [
           "DGI portal hosts the Code Général des Impôts and current tax services; monthly tax declarations are publicly reminded by the 15th of the month, but exact tax-specific deadlines and exceptions must be checked.",
           "Maintain accounting under UEMOA/OHADA accounting rules and register for applicable tax obligations.",
-          "Confirm e-filing, withholding, payroll, VAT, customs and annual return rules from current code and DGI calendar."
+          "Confirm e-filing, withholding, payroll, VAT, customs and annual return rules from current code and DGI calendar.",
+          "File the annual CIT return and pay tax, including the 1% turnover minimum; confirm the DGI calendar.",
+          "Register for VAT, file periodic returns and remit tax; confirm the XOF 50M threshold and filing frequency.",
+          "Apply withholding tax on dividends (10%) and services/royalties (30% for non-residents without a PE); confirm treaty positions (the France-Mali treaty is terminated).",
+          "Comply with payroll and social-security contributions; confirm the current CNSS schedules and payment dates.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://www.dgi.gouv.ml/",
-          "https://www.dgi.gouv.ml/CGI/"
+          "https://www.dgi.gouv.ml/CGI/",
+          "https://uggcafrica.com/investing-in-mali-ohada/",
+          "https://uggcafrica.com/wp-content/uploads/2026/07/UGGC_Africa_Country_Factsheet_Mali_2026_PDF-design.pdf",
+          "https://taxesmap.app/jurisdiction/ml/"
         ],
-        "status": "official-current-cgi-portal-identified-rate-and-tax-calendar-transcription-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -380,7 +401,10 @@
         "Confirm Labour Code amendments, wage orders and OHS rules.",
         "Identify current data protection law, regulator and cross-border transfer controls.",
         "Verify AML transposition, CENTIF instructions and UBO register requirements.",
-        "Map local authority charges and mining/environmental permits."
+        "Map local authority charges and mining/environmental permits.",
+        "Minimum-tax base and the actual-earnings/simplified VAT threshold need primary-text confirmation.",
+        "Non-resident WHT rates and the absence of a France-Mali treaty need confirmation.",
+        "Social-security schedules and the filing calendar need DGI guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -438,19 +462,30 @@
           "Mining and petroleum tax/fiscal regimes"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Obtain consolidated current CGI and 2026 Finance Law before loading CIT rates, minimum tax or special sector bases."
+          "rate": 25,
+          "note": "25% CIT on net taxable profit, or 2% of taxable revenue where higher (Art. 51 GTC), with a minimum levy of MRU 100,000 under the standard real-profit regime. Confirm the 2026 Finance Law and the taxpayer's regime."
         },
         "vat": {
-          "standardRate": null,
-          "note": "VAT rates, threshold, exemptions and return periods require current official CGI and DGI calendar verification."
+          "standardRate": 16,
+          "note": "16% standard VAT; 20% on petroleum products and 18% on telephony, with 0% on exports. The registration threshold is MRU 3,000,000 of turnover (Art. 211), and importers are liable regardless of turnover. Confirm the current text."
         },
         "obligations": [
           "Register for tax and comply with income, VAT, withholding, payroll, customs and local taxes by taxpayer and sector.",
           "Mining and petroleum tax regimes, production sharing contracts and incentives may alter ordinary tax treatment.",
-          "Use current DGI filing calendar; no statutory due dates or rates inferred from secondary sources."
+          "Use current DGI filing calendar; no statutory due dates or rates inferred from secondary sources.",
+          "File the annual CIT return and pay tax, including the minimum levy; confirm the DGI calendar.",
+          "Register for VAT, file periodic returns and remit tax; confirm the MRU 3M threshold, sector rates and filing frequency.",
+          "Apply the financial transactions tax (16%) and electronic transactions tax (0.1%) where applicable; confirm the 2026 Finance Law rules.",
+          "Apply withholding tax on non-resident payments (15% royalties/services; 10% dividends/interest); confirm treaty relief.",
+          "Comply with payroll and social-security contributions; confirm the current CNSS schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments."
         ],
-        "status": "current-cgi-and-finance-law-primary-source-transcription-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://uggcafrica.com/investing-in-mauritania/",
+          "https://www.geofiscalstatus.com/jurisdictions/mauritania.html",
+          "https://tradingeconomics.com/mauritania/corporate-tax-rate"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -559,7 +594,10 @@
         "Confirm Law 2017-020 data protection status and APD powers.",
         "Verify AML law, CENTIF guidance and UBO register.",
         "Determine national accounting and audit framework (do not apply OHADA).",
-        "Map local charges and extractive/fisheries environmental permits."
+        "Map local charges and extractive/fisheries environmental permits.",
+        "2% revenue alternative, minimum levy and the TOF/TTE rates need 2026 Finance Law confirmation.",
+        "VAT sector rates and the MRU 3M threshold need the consolidated GTC.",
+        "Withholding treaty positions and social-security schedules need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -618,20 +656,31 @@
           "Finance (Miscellaneous Provisions) Act 2025 and subsequent Finance Acts"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Current rate, partial exemption and global business rules depend on activity and regime; use current MRA consolidated law and 2026 budget guidance."
+          "rate": 15,
+          "note": "15% standard CIT; companies engaged in export of goods are taxed at 3% on the chargeable income attributable to exports. An alternative minimum tax applies from 1 July 2026 to specified sectors (hotels, insurance, financial intermediaries, real estate, telecom). Confirm the taxpayer's regime."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Confirm current standard rate, registration threshold, exemptions and return periods from current MRA law and notices."
+          "standardRate": 15,
+          "note": "15% standard VAT; some supplies are zero-rated or exempt. Confirm the current registration threshold, exemptions and filing cadence."
         },
         "obligations": [
           "Register for corporate income tax, VAT, PAYE, withholding and other taxes as applicable.",
           "Apply current MRA filing/payment deadlines, electronic invoicing or fiscal device rules and record retention.",
           "Financial services and global business entities have separate FSC/MRA requirements and substance tests.",
-          "Annual Finance Acts amend rates, allowances and compliance requirements."
+          "Annual Finance Acts amend rates, allowances and compliance requirements.",
+          "File the annual CIT return and pay tax; confirm the MRA calendar and whether the 3% export regime or AMT applies.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold, zero-rating and filing frequency.",
+          "Apply the alternative minimum tax from 1 July 2026 where the entity is in a specified sector; confirm the computation and transition.",
+          "Comply with payroll and social-security contributions (SSD/NSRF); confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
-        "status": "MRA-tax-statutes-identified-current-2026-rate-and-return-schedule-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf",
+          "https://tradingeconomics.com/mauritius/corporate-tax-rate",
+          "https://www.geofiscalstatus.com/jurisdictions/mauritius.html"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -758,7 +807,10 @@
         "Map Data Protection Act registration, breach and international transfer rules.",
         "Verify FIAMLA 2024 amendments, FIU reporting person requirements and UBO registry.",
         "Confirm annual filing, audit and retention rules for each entity category.",
-        "Map municipal/Rodrigues permits and environmental licences."
+        "Map municipal/Rodrigues permits and environmental licences.",
+        "AMT scope, computation and the 1 July 2026 commencement need Mauritius Revenue Authority confirmation.",
+        "The 3% export regime and any partial exemptions need confirmation.",
+        "VAT threshold, zero-rating and social-security schedules need current guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -817,24 +869,33 @@
           "Tax procedures and customs code"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "CGI 2026 includes changes under Finance Law 50-25; corporate rates and phased schedules must be transcribed from current code."
+          "rate": 20,
+          "note": "20% CIT on net taxable profit up to MAD 100 million and 35% above that threshold (a threshold effect, not a progressive scale); 40% for credit institutions, Bank Al-Maghrib, CDG and insurance/reinsurance. A 2026-only surtax of 1.5%-5% applies above MAD 1 million. Confirm the 2026 Finance Act."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Current VAT rates, transition rules and sector exceptions require current CGI 2026 extraction."
+          "standardRate": 20,
+          "note": "20% standard VAT and 10% reduced rate since 1 January 2026; the 2026 Finance Act reform completed the two-rate structure. Confirm the current reduced-rate list and filing cadence."
         },
         "obligations": [
           "DGI published the 2026 CGI updated for Finance Law No. 50-25; it covers IS, IR, VAT, registration duties, tax procedures, controls, disputes and sanctions.",
           "Use current CGI for corporate tax, VAT, withholding, payroll, solidarity contributions and filing dates.",
           "Employers must submit annual salary declarations before 1 March under CGI Article 79; verify current article text and any electronic filing requirements.",
-          "Customs, transfer pricing, withholding and local business taxes require taxpayer and transaction-specific analysis."
+          "Customs, transfer pricing, withholding and local business taxes require taxpayer and transaction-specific analysis.",
+          "File the annual CIT return and pay tax, including the minimum contribution (0.25% of turnover, 0.15% for certain regulated products); confirm the DGI calendar.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced rates and filing frequency.",
+          "Apply the 2026 surtax (1.5%-5%) and any sector-specific rates; confirm the computation and year of application.",
+          "Apply withholding tax on non-resident payments (11.25% dividends; 10% interest/royalties/services); confirm treaty relief.",
+          "Comply with payroll and social-security contributions; confirm the current AMO/CNSS schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments."
         ],
         "sourceUrls": [
           "https://www.finances.gov.ma/Publication/dgi/2025/CGI-2026-FR.pdf",
-          "https://maroc.ma/fr/actualites/la-dgi-publie-ledition-2026-du-code-general-des-impots"
+          "https://maroc.ma/fr/actualites/la-dgi-publie-ledition-2026-du-code-general-des-impots",
+          "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf",
+          "https://uggcafrica.com/investing-in-morocco/",
+          "https://uggcafrica.com/wp-content/uploads/2026/09/UGGC_Africa_Country_Factsheet_Morocco_2026_PDF-design.pdf"
         ],
-        "status": "2026-cgi-and-finance-law-identified-rate-schedule-and-deadline-by-taxpayer-mapping-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -957,7 +1018,10 @@
         "Confirm current SMIG/SMAG and labour/OHS regulations.",
         "Verify CNDP declarations, authorisations, transfer approvals and cyber obligations.",
         "Confirm ANRF AML rules and beneficial ownership register filing/update requirements.",
-        "Map local commune taxes, permits, free-zone and sector/environmental requirements."
+        "Map local commune taxes, permits, free-zone and sector/environmental requirements.",
+        "The 2026-only surtax and the 35%/40% thresholds need DGM confirmation.",
+        "VAT reduced-rate list and the minimum-contribution base need the 2026 Finance Act.",
+        "Withholding treaty positions and social-security schedules need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }

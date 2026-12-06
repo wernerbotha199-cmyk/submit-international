@@ -149,3 +149,31 @@ test('the batch 4-6 openings carry researched rates, obligations and evidence', 
     }
   }
 });
+
+const batchFourOpenings = ['CI', 'ML', 'MR', 'MU', 'MA', 'MZ', 'NA', 'NE', 'NG', 'RW'];
+
+test('the batch 7-8 openings carry researched rates, obligations and evidence', async () => {
+  const batches = await Promise.all([readBatch(7), readBatch(8)]);
+  const profiles = new Map(batches.flatMap((batch) => batch.countries).map((profile) => [profile.code, profile]));
+
+  for (const code of batchFourOpenings) {
+    const profile = profiles.get(code);
+    assert(profile, `${code} should exist in batches 7-8`);
+    const cit = rateOf(profile.tax?.corporateIncomeTax);
+    const vat = rateOf(profile.tax?.vat);
+    assert.notEqual(cit, null, `${code} should expose a CIT rate`);
+    assert.notEqual(vat, null, `${code} should expose an indirect-tax rate`);
+    assert.ok(cit > 0 && cit <= 100, `${code} CIT rate should be 0-100, got ${cit}`);
+    assert.ok(vat >= 0 && vat <= 100, `${code} indirect-tax rate should be 0-100, got ${vat}`);
+    assert.ok((profile.tax?.obligations || []).length >= 5, `${code} should list at least five obligations`);
+    assert.ok((profile.tax?.sourceUrls || []).length >= 2, `${code} should cite at least two sources`);
+    assert.ok((profile.verificationIssues || []).length >= 3, `${code} should record open verification items`);
+    const status = profile.coverageStatus || profile.researchStatus;
+    assert.ok(status, `${code} should carry a publication status`);
+    assert.notEqual(status, 'production-verified', `${code} must stay non-production`);
+    for (const obligation of profile.obligations || []) {
+      assert.equal(obligation.publicationStatus, 'research-only', `${code} obligations must stay research-only`);
+      assert.equal(obligation.automationEligible, false, `${code} obligations must not be automation-eligible`);
+    }
+  }
+});

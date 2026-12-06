@@ -60,25 +60,34 @@
           "Customs Tariff and annual Finance Laws"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Use current 2026 Pacote Fiscal and consolidated IRPC code; no rate enabled until all amendments and commencement are checked."
+          "rate": 32,
+          "note": "32% CIT for domestic and foreign companies; a 10% rate applied to agricultural, livestock, aquaculture and urban-transport activities until 31 December 2025. Entities without a PE/permanent establishment may be taxed at a flat 10% or 20%. Confirm the 2026 Pacote Fiscal."
         },
         "vat": {
-          "standardRate": null,
-          "note": "VAT Law 22/2022 and 2026 updates are listed by the Tax Authority; confirm rate, threshold, exemptions and return periods from consolidated text."
+          "standardRate": 16,
+          "note": "16% standard VAT, with a 5% reduced rate for certain health and education services. Confirm the current threshold, exemptions and filing cadence."
         },
         "obligations": [
           "Tax Authority publishes current general and customs legislation; VAT Law 22/2022 and Excise Code Law 19/2022 appear in its 2026 legal catalogue.",
           "Register for IRPC, IRPS, VAT, withholding, payroll and customs obligations as applicable.",
           "Apply national and municipal taxes separately; finance law changes must be effective-dated.",
-          "Maintain tax invoices, electronic fiscal documents where required and statutory accounts."
+          "Maintain tax invoices, electronic fiscal documents where required and statutory accounts.",
+          "File the annual CIT return and pay tax; confirm the ATU calendar and any provisional payments.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced rates and filing frequency.",
+          "Apply withholding tax on non-resident payments and any sector-specific levies; confirm the rates and treaties.",
+          "Comply with payroll and social-security contributions (INSS); confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://www.at.gov.mz/legislacao",
           "https://www.at.gov.mz/legislacao/aduaneira",
-          "https://www.inss.gov.mz/legislacao/"
+          "https://www.inss.gov.mz/legislacao/",
+          "https://taxsummaries.pwc.com/mozambique",
+          "https://tradingeconomics.com/mozambique/corporate-tax-rate",
+          "https://www.rsm.global/mozambique/sites/default/files/media/documents/Mozambique%20Tax%20Pocket%20Guide%202026.EN%20_0.pdf"
         ],
-        "status": "2026-tax-package-and-vat-code-identified-rate-threshold-and-filing-calendar-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -200,7 +209,10 @@
         "Extract Labour Law 13/2023 and Decree 52/2026 obligations and penalties.",
         "Confirm comprehensive data protection law and competent authority status.",
         "Verify AML Law 14/2023 implementing regulations and UBO filing rules.",
-        "Map municipal taxes, special-zone incentives, environmental and extractive permits."
+        "Map municipal taxes, special-zone incentives, environmental and extractive permits.",
+        "The 10% agricultural/transport rate and its 31 December 2025 sunset need confirmation.",
+        "Non-resident 10%/20% flat rates and the VAT reduced-rate list need confirmation.",
+        "INSS contributions and the filing calendar need ATU guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -257,22 +269,30 @@
           "Customs and Excise legislation"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Current CIT rate depends on sector and incentives; extract from current Income Tax Act and NamRA notices."
+          "rate": 30,
+          "note": "30% CIT (financial years commencing on or after 1 January 2025); a proposed 28% from 2026/27 was not enacted at the time of the 2026 rate card, so 30% applies. Sector rates: 55% diamond mining, 37.5% other mining, 35% petroleum, 12% long-term insurance. Confirm the 2026/27 finance act."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Use current VAT Act 2000 and NamRA notices; rate, registration threshold and filing frequency must be verified."
+          "standardRate": 15,
+          "note": "15% standard VAT; direct exports are zero-rated and certain supplies are exempt. The registration threshold is N$1,000,000 turnover. Confirm the current threshold and filing cadence."
         },
         "obligations": [
           "NamRA official legislation page lists Income Tax Act 1981, VAT Act 2000, Transfer Duty, Stamp Duties and Petroleum Taxation Acts.",
           "Register for income tax, VAT, PAYE, withholding, customs and applicable levies.",
-          "Confirm provisional tax, annual returns, VAT periods, electronic filing and tax clearance certificate requirements."
+          "Confirm provisional tax, annual returns, VAT periods, electronic filing and tax clearance certificate requirements.",
+          "File the annual CIT return and pay tax; confirm the SARS Namibia calendar and any provisional payments.",
+          "Register for VAT, file periodic returns and remit tax; confirm the N$1M threshold and filing frequency.",
+          "Apply the 10% dividend tax (from 1 January 2026) and any other withholding taxes; confirm treaty relief.",
+          "Comply with payroll and social-security contributions (including the Employees' Compensation Fund); confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
-          "https://www.itas.namra.org.na/legislations"
+          "https://www.itas.namra.org.na/legislations",
+          "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026-september.pdf",
+          "https://www.lloydsbanktrade.com/en/market-potential/namibia/taxes"
         ],
-        "status": "official-tax-law-index-identified-current-rate-and-return-calendar-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -390,7 +410,10 @@
         "Confirm current minimum wage orders and OHS regulations.",
         "Establish enacted data protection law status and regulator; distinguish bills from Acts.",
         "Verify beneficial ownership filing rules and FIC directives.",
-        "Map local authority permits, property rates, environmental clearances and sector licences."
+        "Map local authority permits, property rates, environmental clearances and sector licences.",
+        "The proposed 28% CIT and the 2026/27 enactment status need confirmation.",
+        "Sector rates (diamond/mining/petroleum/insurance) and the 10% dividend tax need confirmation.",
+        "VAT threshold, filing cadence and social-security schedules need current guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -441,19 +464,30 @@
           "UEMOA and ECOWAS tax/customs directives"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Obtain current CGI and 2026 Finance Law; no corporate rate enabled until current text is verified."
+          "rate": 30,
+          "note": "30% ISB on business profits; a 26% reduced rate applies from 1 January 2026 to manufacturing, approved audiovisual/newspaper companies, and enterprises exclusively in education or healthcare. Minimum tax: 0.75% of turnover for industrial companies, 1.75% for other activities, and 3%/5% of gross margin (8% for hydrocarbon marketers). Confirm the 2026 code."
         },
         "vat": {
-          "standardRate": null,
-          "note": "VAT rates, thresholds, exemptions and return periods must be extracted from current CGI."
+          "standardRate": 19,
+          "note": "19% standard VAT (higher than the 18% of most WAEMU states); 10% on local land transport and hotels, and 5% on certain imports (sugar, cooking oil, animal feed, processed milk, flour, computer equipment). Exemptions include pharmaceuticals, ordinary rice and certain flours. Confirm the current text."
         },
         "obligations": [
           "Register for income tax, VAT, withholding, payroll and customs duties according to taxpayer status.",
           "Use current DGI tax calendar; no deadlines inferred from neighbouring UEMOA states.",
-          "Maintain SYSCOHADA records and compliant invoices; confirm electronic filing and e-invoicing."
+          "Maintain SYSCOHADA records and compliant invoices; confirm electronic filing and e-invoicing.",
+          "File the annual CIT return and pay tax, including the applicable IMF; confirm the DGI calendar and the 2026 reduced-rate eligibility.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced rates and filing frequency.",
+          "Apply withholding tax on non-resident payments and specified domestic payments; confirm the rates (no bilateral treaty relief beyond WAEMU).",
+          "Comply with CNSS employer/employee contributions, the ANPE unemployment contribution and the 3% apprenticeship tax; confirm the schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
-        "status": "current-cgi-and-2026-finance-law-primary-source-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending",
+        "sourceUrls": [
+          "https://uggcafrica.com/investing-in-niger-ohada/",
+          "https://www.healyconsultants.com/niger-company-registration/accounting-and-legal/",
+          "https://www.ensafrica.com/doing-business/download?termId=43"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -566,7 +600,10 @@
         "Confirm Labour Code amendments, minimum wage and OHS rules.",
         "Verify Law 2017-28, HAPDP authority and implementing decrees.",
         "Confirm UEMOA AML transposition, CENTIF directives and UBO registry.",
-        "Map local commune charges, mining/uranium permits and environmental approvals."
+        "Map local commune charges, mining/uranium permits and environmental approvals.",
+        "The 26% reduced-rate categories and IMF bases/ceilings need the 2026 GTC confirmation.",
+        "VAT 19% vs 18% WAEMU practice and the reduced-rate list need confirmation.",
+        "CNSS/ANPE/apprenticeship contributions and the filing calendar need DGI guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -626,25 +663,34 @@
           "Joint Revenue Board (Establishment) Act 2025"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "New Tax Act commenced 1 January 2026 and replaced several prior tax statutes; rates and incentives must be transcribed from the new Act and current guidance."
+          "rate": 30,
+          "note": "30% CIT for large/medium companies (turnover > NGN 100 million); small companies (turnover <= NGN 100 million and assets <= NGN 250 million) are at 0%. The NTA 2025 provides for a phased reduction to 25% by 2027. A 15% minimum effective tax rate applies to MNE groups (global turnover >= EUR 750m or local >= NGN 50bn). Confirm the 2026 Finance Act and the small-company definition."
         },
         "vat": {
-          "standardRate": null,
-          "note": "VAT is now under Nigeria Tax Act 2025; do not reuse old VAT Act rules without validating transitional provisions."
+          "standardRate": 7.5,
+          "note": "7.5% standard VAT (0% on listed essentials/exports). One 2026 reform summary proposes a phased increase to 10% in 2026, 12.5% in 2027 and 15% in 2030; the NIPC/Chambers figures remain 7.5%. Confirm the enacted rate before calculation."
         },
         "obligations": [
           "Federal Government transition guidelines dated 18 June 2026 state the 2025 Tax Acts apply from their respective commencement dates, including Nigeria Tax Act from 1 January 2026.",
           "Pre-2026 liabilities and returns for accounting periods ending before 1 January 2026 remain under repealed laws; returns due from 1 January 2026 onward are administered under the new framework.",
           "Tax Administration Act allocates federal and state tax authority functions and requires taxable persons to register and obtain Tax ID.",
-          "Map NRS, state and LGA responsibilities, filing periods, e-invoicing, withholding and tax incentive transition rules."
+          "Map NRS, state and LGA responsibilities, filing periods, e-invoicing, withholding and tax incentive transition rules.",
+          "File the annual CIT return and pay tax; confirm the FIRS/NRS calendar, the small-company threshold and any 2027 phase-down.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold, zero-rating and filing frequency.",
+          "Apply withholding tax (2% on goods, 10% on dividends, 7.5% under treaty) and the 4% development levy where applicable; confirm the NTA 2025 rules.",
+          "Comply with PAYE and pension/NSITF contributions; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, e-invoices and transfer-pricing documentation; comply with the unified Tax ID/NIN framework."
         ],
         "sourceUrls": [
           "https://www.nrs.gov.ng/tax-laws/nrs-act",
           "https://fmino.gov.ng/federal-government-issues-transition-guidelines-for-tax-acts-2025/",
-          "https://www.nipc.gov.ng/wp-content/uploads/2025/08/Nigeria-Tax-Act-2025-Gazette.pdf"
+          "https://www.nipc.gov.ng/wp-content/uploads/2025/08/Nigeria-Tax-Act-2025-Gazette.pdf",
+          "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-&-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf",
+          "https://chambers.com/practice-guides/guides/corporate-tax-2026/nigeria/law-and-practice",
+          "https://nidcom.gov.ng/wp-content/uploads/2026/01/NGEX_Diaspora_Guide_Nigeria_Tax_Reforms_2026_compressed.pdf"
         ],
-        "status": "2025-tax-acts-effective-2026-and-transition-guidelines-identified-detailed-rates-and-state-allocation-matrix-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -779,7 +825,10 @@
         "Confirm pension, NSITF and minimum wage obligations.",
         "Verify NDPA 2023 registration categories, breach deadlines and cross-border transfer rules.",
         "Map AML 2022 regulations, SCUML and NFIU reporting requirements, CAC PSC filings.",
-        "Build state-by-state and LGA permits, sector licences and environmental approvals."
+        "Build state-by-state and LGA permits, sector licences and environmental approvals.",
+        "The 7.5% vs phased 10% VAT rate and the 2026/2027 CIT phase-down need the enacted NTA 2025/Finance Act confirmation.",
+        "Small-company thresholds, the 15% ETR and the 4% development levy need confirmation.",
+        "WHT rates, pension/NSITF contributions and the unified Tax ID rules need current guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -839,25 +888,34 @@
           "2025/2026 ministerial orders and tax directives"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Use current Income Tax Law as amended in 2025 and 2026 ministerial orders; rate and incentives vary by regime."
+          "rate": 28,
+          "note": "28% CIT per PwC/Rwanda Revenue Authority (2026); some sources still report 30%. Confirm the current RRA rate card and any 2026 finance-law changes before calculation."
         },
         "vat": {
           "standardRate": 18,
-          "note": "RRA official VAT material confirms 18% standard rate and 0% for specified zero-rated supplies; Law 009/2025 amends VAT Law."
+          "note": "18% standard VAT; confirm the registration threshold, exemptions and filing cadence."
         },
         "obligations": [
           "RRA lists current income-tax laws and amendments, VAT Law 049/2023 amended by Law 009/2025 and Tax Procedures Law 020/2023.",
           "RRA VAT guidance reports standard 18% and zero-rated supplies; exemptions and special regimes require current law review.",
           "RRA administers local taxes and fees on behalf of districts, including property tax, trading licence, rental income tax and property transfer tax.",
-          "Map 2026 electronic invoicing, transfer pricing and other ministerial orders by effective date."
+          "Map 2026 electronic invoicing, transfer pricing and other ministerial orders by effective date.",
+          "File the annual CIT return within three months of the fiscal year-end and pay tax; confirm the RRA calendar.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.",
+          "Apply withholding tax on non-resident and specified domestic payments; confirm rates and treaty relief.",
+          "Comply with RSSB employer/employee contributions and payroll withholding; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://www.rra.gov.rw/en/domestic-tax-services/investors-starter-pack",
           "https://www.rra.gov.rw/en/taxes-fees/domestic-taxes/income-tax/about-income-tax",
-          "https://www.rra.gov.rw/en/domestic-tax-services"
+          "https://www.rra.gov.rw/en/domestic-tax-services",
+          "https://taxsummaries.pwc.com/Rwanda",
+          "https://tradingeconomics.com/rwanda/corporate-tax-rate",
+          "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/"
         ],
-        "status": "current-2025-tax-law-amendments-and-local-tax-framework-identified-2026-orders-and-rate-schedules-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -982,7 +1040,10 @@
         "Confirm Labour Law amendments, minimum wage and OHS regulations.",
         "Verify data protection registration, breach and cross-border transfer guidance.",
         "Confirm AML law and FIC beneficial ownership reporting.",
-        "Map district local tax and permit schedules and sectoral environmental licences."
+        "Map district local tax and permit schedules and sectoral environmental licences.",
+        "28% vs 30% CIT needs the current RRA rate card.",
+        "VAT threshold, filing cadence and RSSB contributions need confirmation.",
+        "Withholding rates and the filing calendar need RRA guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }
