@@ -336,18 +336,26 @@ The entries below reproduce the country-specific authorities, frameworks, requir
   - **rate:** 26%
   - **notes:**   - Mixed-activity taxpayers allocate taxable profit among activities using the applicable turnover proportions.
   - A 10% reinvested-profit rate exists subject to statutory conditions, including qualifying reinvestment and asset-retention conditions.
+  - **rate:** 19
+  - **note:** 19% goods production, 23% construction/public works/tourism, 26% other activities (trade/services); 10% on reinvested profits; additional 10% on tobacco manufacturing. Returns by 30 April.
 - **vat:**   - **rates:**   -   - **type:** standard
   - **rate:** 19%
   -   - **type:** reduced
   - **rate:** 9%
   - **filing:** For taxpayers under the ordinary regime, monthly G50 return and payment are generally due within the first 20 days of the following month. Specific regimes and transaction types differ.
+  - **standardRate:** 19
+  - **note:** 19% standard, 9% reduced; registration threshold depends on the actual/IFU regime; withholding 30% royalties/services, 15% dividends, 10% interest.
 - **otherObligations:**   - Tax existence declaration generally within 30 days of commencement.
   - Monthly G50 declaration covers applicable VAT, instalments and withholding taxes.
   - Annual corporate income tax return and tax package generally due by 30 April; liquidation balance generally due by 20 May, subject to taxpayer type and current Finance Law.
 - **regimes:**   - Régime réel
   - Régime simplifié where applicable
   - Impôt forfaitaire unique (IFU) subject to eligibility and turnover/activity rules; do not assume eligibility from turnover alone.
-- **Research status:** `partially-verified-primary-tax-authority`
+- **obligations:**   - Register with CNRC and AAPI (one-stop) for incorporation; obtain NIF and tax/VAT registration.
+  - Apply sector CIT: 19% goods, 23% construction/tourism, 26% other; 10% reinvested-profit rate where eligible.
+  - Register for VAT at 19% (9% reduced) and file by the applicable regime deadline.
+  - Apply withholding: 30% royalties/services, 15% dividends and 10% interest, subject to the France treaty.
+- **Research status:** `2026 rates confirmed via AAPI/UGGC; CNRC/APAPI workflow and 2026 finance-law changes to be transcribed`
 
 ### Payroll and social security
 
@@ -428,9 +436,11 @@ The entries below reproduce the country-specific authorities, frameworks, requir
 - <https://aapi.dz/en/creation-dentreprise-en/>
 - <https://aapi.dz/en/regimes-sociaux-en/>
 - <https://aapi.dz/en/systeme-fiscal-en/>
+- <https://companyformationwiki.com/company-formation/algeria/>
 - <https://douane.gov.dz/IMG/pdf/loi_18-07_du_24_07_2025_fr_dz.pdf>
 - <https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=107253>
 - <https://ocrc.gov.dz/en/legal-texts>
+- <https://uggcafrica.com/investing-in-algeria/>
 - <https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/ibs>
 - <https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/la-taxe-sur-la-valeur-ajoutee>
 
@@ -689,12 +699,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **authority:** Administração Geral Tributária (AGT)
 - **corporateIncomeTax:**   - **headlineRate:** 25%
   - **scope:** Industrial Tax (Imposto Industrial) applies to qualifying business profits; tax regimes, special sectors and incentives may alter the computation or rate.
+  - **rate:** 25
+  - **note:** 25% standard industrial/corporate tax; 35% for banking, insurance, telecommunications and oil companies. Oil and mining have separate fiscal regimes; priority-zone and sector reliefs apply.
 - **vat:**   - **headlineStandardRate:** 14%
   - **otherRates:**   - Reduced and zero/exempt treatments apply to specified supplies; check the current VAT Code and 2026 Budget amendments.
+  - **standardRate:** 14
+  - **note:** IVA 14% standard; 5% reduced on certain industrial equipment imports/transfers; exports zero-rated. Monthly electronic returns are due the last business day of the following month for general-regime taxpayers with turnover of Kz 350 million or more.
 - **invoicing:**   - From January 2026, large taxpayers and suppliers to the State are required to issue e-invoices under the applicable regime.
   - Transactions of AOA 25 million or more must be documented through electronic invoicing or the Taxpayer Portal under the rules described by AGT guidance and current implementing law.
   - Non-compliant invoices can trigger fines, denial of expense deduction and autonomous taxation; buyer input VAT deduction may also be denied.
-- **Research status:** `headline-and-selected-2026-einvoice-rules-verified; detailed-calendar-pending`
+- **obligations:**   - Register with the Commercial Registry through the Guiche Unique da Empresa (GUE); fee Kz 11,000 for an Lda and Kz 41,000 for an SA, with SA share capital of about USD 20,000.
+  - Register with the Autoridade Tributaria (AGT) for NIF and corporate tax/IVA, and with INSS as an employer.
+  - Register the investment with AIPEX to secure repatriation rights and incentive eligibility.
+  - Apply withholding: 10% on dividends to non-residents; confirm services/royalties and the 35% sector rates.
+  - Maintain organised accounting (subsidiaries and branches cannot use the simplified regime) and file monthly IVA and annual tax returns.
+- **Research status:** `2026 rates confirmed across 2026 sources; GUE/AIPEX workflow and sector regimes still to be transcribed`
 
 ### Payroll and social security
 
@@ -768,7 +787,10 @@ Source URLs are reproduced from the existing draft profile. This report generato
 ### Source URLs recorded in the profile
 
 - <https://a-tla.org/country/angola>
+- <https://companyformationwiki.com/company-formation/angola/>
+- <https://lexafrica.com/insights/doing-business-in-angola/>
 - <https://portaldocontribuinte.minfin.gov.ao/legislacao>
+- <https://remotepeople.com/countries/angola/company-registration/>
 - <https://taxsummaries.pwc.com/Angola/Corporate/Tax-administration>
 - <https://taxsummaries.pwc.com/angola/corporate/taxes-on-corporate-income>
 - <https://www.elibrary.imf.org/view/journals/002/2026/094/article-A001-en.xml>
@@ -1031,13 +1053,22 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **authority:** Direction Générale des Impôts (DGI)
 - **primaryLaw:** Code Général des Impôts 2026 (Law 2021-15 of 23 December 2021, as amended by subsequent Finance Laws)
 - **corporateIncomeTax:**   - **scope:** The 2026 CGI identifies taxable company forms and business-profit regimes; rates, minimum tax and incentives depend on legal form, activity and regime and must be calculated from the applicable chapter and Finance Law.
+  - **rate:** 30
+  - **note:** 30% standard CIT; 25% for industrial companies (excluding extractive) and private schools; 35-45% for oil exploration/production and hydrocarbons. Minimum tax 1% of collectible income (3% construction), floor XOF 250,000.
 - **vat:**   - **scope:** VAT applies to persons carrying out taxable economic transactions independently, habitually or occasionally, for consideration. Thresholds/exclusions and optional registration are specified in the 2026 CGI; do not assume universal registration.
+  - **standardRate:** 18
+  - **note:** 18% single VAT; exports zero-rated; banking/insurance and certain agricultural exports exempt. Registration threshold XOF 50,000,000; returns by the 10th of the following month.
 - **taxpayerIdentification:**   - Taxable natural and legal persons must request the unique tax identification number and provide a location plan.
   - The 2026 CGI requires beneficial-owner name and address information at tax registration.
   - IFU must appear on specified administrative, tax/customs and commercial documents; changes to listed company particulars are generally to be declared within 30 days.
 - **payroll:**   - Salary income is subject to ITS; employers must calculate and withhold tax under the applicable monthly rules.
   - The CGI also provides for employer payroll levies and withholding taxes; apply the correct base and exemptions.
-- **Research status:** `2026-primary-code-identified-selected-obligations-extracted-full-rate-calendar-pending`
+- **obligations:**   - Register with APIEx (one-stop, fully online), which files with the RCCM; obtain NIF and tax/VAT registration.
+  - Register with DGI for company tax and file annual returns within four months of fiscal year end.
+  - Pay the minimum tax of 1% of collectible income (3% construction, floor XOF 250,000).
+  - Apply withholding: 20% services/royalties, 5-15% dividends and 15% interest, subject to treaty relief.
+  - Check free-zone/industrial-zone incentives (up to 10-year CIT exemption) and the 35-45% extractive rates.
+- **Research status:** `2025 Code/2026 Finance Law rates confirmed; APIEx workflow and free-zone/incentive rules to be transcribed`
 
 ### Payroll and social security
 
@@ -1108,9 +1139,12 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Source URLs recorded in the profile
 
+- <https://afriref.dev/bj/>
 - <https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf>
 - <https://ccib.bj/en/pages/effectuer-ses-formalites-de-creation>
 - <https://entreprendre.bj/en/guides/creer/creer-entreprise-benin-en-ligne/>
+- <https://uggcafrica.com/investing-in-benin-ohada/>
+- <https://www.lloydsbanktrade.com/en/market-potential/benin/taxes>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -1410,12 +1444,18 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **effectiveDateNote:** The Income Tax Act, 2026 and Tax Administration Act, 2026 state a commencement date of 1 July 2026. S.I. No. 95 of 2026 brings the Value Added Tax Act, 2026 into operation on 1 July 2026, with specified exceptions: certain inbound-tourism provisions and the gig/share-economy platform rule are deferred. Do not apply legacy Cap. 52:01 or the old VAT Act without checking the relevant provision's commencement and transitional rule.
 - **vat:**   - **registrationThreshold:** Not stated in this draft; verify before relying on it.
   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** The 2026 VAT Act and S.I. No. 95 of 2026 have been identified; rates, registration thresholds, detailed filing rules and the deferred provisions still require extraction. Legacy rates/thresholds are not carried forward as current legal facts.
+  - **note:** 14% standard; compulsory registration above P1,000,000 taxable turnover; returns within 28 days; mandatory e-invoicing; VAT on non-resident remote services; exports zero-rated.
+  - **standardRate:** 14
 - **corporateIncomeTax:**   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** Use Income Tax Act 2026 and Income Tax Regulations 2026. A 2025/26 budget proposal is not sufficient evidence of enacted rate; extract exact section/schedule and commencement.
+  - **note:** 24.5% general corporate rate (raised from 22% by the Income Tax Act 2026, effective 1 July 2026); non-resident rate also 24.5%; 10% tax on repatriated profits; DMTT/Pillar Two applies; IFSC 15%/24.5%; mining uses a formula/special rate; SPEDU 5% for five years then 10%; approved manufacturing/BDIH 15%.
+  - **rate:** 24.5
 - **filingAndAdministration:**   - The new Acts contain taxpayer-registration, recordkeeping, tax-return, payment, withholding and enforcement provisions; exact taxpayer-specific triggers and filing dates must be derived from the enacted Acts and regulations.
   - S.I. No. 95 of 2026 defers the application of specified VAT provisions; platform and inbound-tourism cases require separate effective-date checks.
-- **Research status:** `2026-act-identifiers-and-general-commencement-verified-rates-thresholds-and-calendar-extraction-required`
+- **obligations:**   - Register with CIPA (about one day) and BURS for tax; name reservation P20 and registration P360.
+  - Register for VAT above P1,000,000; file within 28 days and comply with mandatory e-invoicing.
+  - Apply the 10% tax on repatriated profits and the DMTT where the entity is in scope.
+  - Map special rates: mining formula, IFSC 15%/24.5%, SPEDU 5%/10%, approved manufacturing/BDIH 15%.
+- **Research status:** `2026 Acts effective 1 July 2026 identified; CIPA/BURS workflow and sector rates to be transcribed`
 
 ### Payroll and social security
 
@@ -1511,7 +1551,9 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://elaws.gov.bw/historical-legislation/2026act/>
 - <https://elaws.gov.bw/historical-legislation/2026subsidiary/>
 - <https://elaws.gov.bw/principal-legislation/workers-compensation/>
+- <https://remotepeople.com/countries/botswana/company-registration/>
 - <https://www.burs.org.bw/index.php/tax/tax-laws-2026>
+- <https://www.burs.org.bw/index.php/tax/tax-laws-2026?download=954:income-tax-act-amendment-2026>
 - <https://www.cipa.co.bw/>
 - <https://www.cipa.co.bw/annualreturns>
 - <https://www.cipa.co.bw/wp-content/uploads/2025/03/Companies-Amendment-Act_2018.pdf>
@@ -1519,6 +1561,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://www.gov.bw/ministries/ministry-labour-and-home-affairs>
 - <https://www.gov.bw/occupational-health-safety/workers-compensation>
 - <https://www.gov.bw/trade/trade-license-application>
+- <https://www.state.gov/reports/2026-investment-climate-statements/botswana>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -1783,7 +1826,15 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - The 2026 CGI must be used as the governing edition; 2024 text is historical and not a safe basis for live rates/deadlines.
   - VAT applies to taxable persons and transactions under real taxation regimes and statutory thresholds; optional registration is available for certain categories subject to conditions.
   - Taxable entities must keep and file SYSCOHADA-normalised annual financial statements where required.
-- **Research status:** `current-2026-code-identified-detailed-rate-and-filing-extraction-pending`
+- **corporateIncomeTax:**   - **rate:** 27.5
+  - **note:** 27.5% standard CIT with no allowance; minimum lump-sum levy of 0.5% of turnover (floor XOF 1,000,000 normal / 300,000 simplified) due even at a loss (Art. 24 CGI).
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% single VAT; registration threshold XOF 50,000,000 annual turnover, with simplified regimes below. Withholding taxes broadly 12.5-20% by income type.
+- **obligations:**   - Register with the RCCM through CEFORE at the Maison de l'Entreprise; ABI is the one-stop investment shop.
+  - Register with DGI for tax and VAT; VAT is mandatory above the XOF 50 million turnover threshold.
+  - Pay the 0.5% minimum lump-sum levy (floors XOF 1,000,000 / 300,000) even at a loss.
+  - Apply withholding of 12.5-20% by income type; the France-Burkina treaty has terminated, so rely on the Tunisia/WAEMU network only where applicable.
+- **Research status:** `2026 rates confirmed; CEFORE/ABI workflow and 2026 finance-act changes still to be transcribed`
 
 ### Payroll and social security
 
@@ -1854,10 +1905,13 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Source URLs recorded in the profile
 
+- <https://afriref.dev/bf/>
 - <https://businessprocedures.bf/objective/9>
+- <https://companyformationwiki.com/company-formation/burkina-faso/>
 - <https://dgi.bf/code-general/>
 - <https://dgi.bf/lois/>
 - <https://dgi.bf/verification/CGI>
+- <https://uggcafrica.com/wp-content/uploads/2026/08/UGGC_Africa_Country_Factsheet_BurkinaFaso_2026_PDF-design.pdf>
 - <https://www.an.bf/loip/443>
 - <https://www.cnss.bf/?p=2066>
 - <https://www.fonction-publique.gov.bf/accueil/actualites/details?cHash=724c056883591a9ce899400abfddf821&tx_news_pi1%5Baction%5D=detail&tx_news_pi1%5Bcontroller%5D=News&tx_news_pi1%5Bnews%5D=2187>
@@ -1903,6 +1957,8 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Law No. 1/12 of 29 July 2013 on VAT, as amended
   - Annual Finance Laws; OBR currently lists the 2026/2027 budget law No. 1/10 of 30 June 2026
 - **corporateIncomeTax:**   - **headlineRate:** 30% (secondary tax atlas; verify against current consolidated statute and 2026/27 amendments before production)
+  - **rate:** 30
+  - **note:** 30% standard CIT; 1% of turnover where taxable profits are below turnover/30; free-zone 0% for 10 years then 15%; reduced 5-25% over five years for some investors; calendar tax year; returns by 30 April.
 - **vat:**   - **rates:**   -   - **type:** standard
   - **rate:** 18%
   -   - **type:** intermediate
@@ -1910,11 +1966,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - **scope:** Specified food imports, locally processed agricultural products and agricultural inputs under the VAT statute
   -   - **type:** zero
   - **scope:** Exports and qualifying international transport
-  - **note:** The VAT statute's 18%, 10% and zero rates are evidenced in the published law; confirm all subsequent amendments and current product classifications.
+  - **note:** 18% standard, 10% reduced, zero-rated/exempt for certain goods; mandatory VAT registration for corporate businesses; monthly returns by the 15th.
+  - **standardRate:** 18
 - **obligations:**   - OBR's laws page lists the 2026/2027 Budget Law and prior 2025/2026 amendment; the live tax calendar must be rebuilt from these enactments, not copied from an older tax guide.
   - Income tax, VAT, withholding, customs and local taxes apply according to taxpayer category and transactions.
   - VAT-registered persons must issue compliant invoices, maintain separate VAT accounting and observe input-credit restrictions. The published VAT text penalises invoice failures by loss of deduction and a 5% fine on the undeclared tax in the cited provision; check amendments before applying.
-- **Research status:** `primary-tax-laws-and-2026-27-finance-update-identified-current-full-rate-and-return-calendar-review-pending`
+  - Register with the Burundi Development Agency (ADB) one-stop shop (in-person submission) and OBR for TIN/NIF.
+  - Register for VAT (mandatory for corporate businesses) and file monthly by the 15th.
+  - Pay the 1% turnover minimum where taxable profits are below turnover/30.
+  - Map free-zone (0% for 10 years, then 15%) and investment-code incentives; obtain a municipal trade licence and CNSS registration.
+- **Research status:** `2026 rates confirmed; ADB/OBR workflow and incentive schedule to be transcribed`
 
 ### Payroll and social security
 
@@ -1982,9 +2043,12 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Source URLs recorded in the profile
 
+- <https://companyformationwiki.com/company-formation/burundi/>
 - <https://infocommerce.obr.bi/objective/1011?l=en>
 - <https://investburundi.bi/reglementation/>
 - <https://www.a-tla.org/country/burundi>
+- <https://www.eac.int/financial/eac-tax-matrices/income-tax-corporates>
+- <https://www.healyconsultants.com/burundi-company-registration/accounting-legal/>
 - <https://www.obr.bi/images/PDF/Loi_num_1_12_du_29_juillet_TVA_LOI_copy.pdf>
 - <https://www.obr.bi/index.php/lois-et-reglements>
 
@@ -2030,14 +2094,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - General Tax Code and annual budget/finance amendments
   - REMPE special regime for micro and small enterprises
 - **corporateIncomeTax:**   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** Rates and taxable bases must be extracted from current IUR/IRPC code and subsequent Law 82/IX/2024 amendments; do not copy historic rates without effective-date checks.
+  - **note:** 20% general CIT (reduced from 21% in 2025) plus the 2% fire-brigade surcharge = 20.4%; micro/small entities under the simplified regime pay 4% SST on gross turnover, replacing CIT/VAT/company social contribution; a special new-resident regime runs seven years; ZEET incentives apply.
+  - **rate:** 20
 - **vat:**   - **rates:** Not stated in this draft; verify before relying on it.
   - **registrationThreshold:** Not stated in this draft; verify before relying on it.
-  - **note:** Current VAT rates, exemptions, thresholds and filing periods require clause-level extraction from the updated VAT Code and 2024 amendments. The SIGA portal lists Decree-Law 47/2024 making e-Fatura mandatory from 2025.
+  - **note:** 15% standard IVA on supplies and imports; 0% on specific essential goods; registration declaration within 15 days of commercial registration; mandatory e-invoicing.
+  - **standardRate:** 15
 - **obligations:**   - Use e-Fatura requirements for in-scope taxpayers from the 2025 commencement date; determine covered taxpayers, exemptions, software certification and transition rules from Decree-Law 47/2024.
   - Assess eligibility for REMPE micro/small enterprise regime; eligibility and tax treatment are not interchangeable with ordinary VAT/IRPC registration.
   - Maintain compliant invoices, tax records, returns and payments under the current DNRE calendar.
-- **Research status:** `e-invoicing-law-and-tax-code-inventory-identified-rates-and-calendar-extraction-pending`
+  - Register the commercial name and incorporate at the Commercial Register (Empresa no Dia/Casa do Cidadao), then register with DNRE within 15 days.
+  - Apply 20% CIT plus the 2% surcharge (20.4%); micro/small entities use 4% SST on gross turnover.
+  - Register for IVA at 15% and comply with mandatory e-invoicing.
+  - Check ZEET/new-resident incentives and non-resident withholding (1-20% by category).
+- **Research status:** `2026 budget/Act rates confirmed; Empresa no Dia workflow and SST-regime details to be transcribed`
 
 ### Payroll and social security
 
@@ -2113,9 +2183,11 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Source URLs recorded in the profile
 
+- <https://companyformationwiki.com/company-formation/cabo-verde/>
 - <https://govt.cv/en/empresas-e-negocios>
 - <https://igt.gov.cv/legislacao>
 - <https://inps.cv/pagamento-2/>
+- <https://practiceguides.chambers.com/practice-guides/doing-business-in-2026/cabo-verde/trends-and-developments>
 - <https://sigacv.cv/en/recursos-fiscais>
 - <https://www.bcv.cv/pt/Supervisao/Mercado%20de%20Capitais/AGMVM/Paginas/AGMVM-EC.aspx>
 - <https://www.cnpd.cv/legislacao/>
@@ -2124,6 +2196,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://www.cvtradeinvest.cv/assets/files/INFORMAO-CONSTITUIO-DE-EMPRESA_ENG-.pdf>
 - <https://www.gov.cv/en/registo-nif>
 - <https://www.mf.gov.cv/web/mf/legislacao-sobre-a-organica/-/document_library/Zv3JbeqlHg4p/view_file/4153941>
+- <https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -2169,14 +2242,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Finance Law No. 2025/012 of 17 December 2025 for FY2026
   - Law No. 2024/020 of 23 December 2024 on local taxation, incorporated in Book III
 - **corporateIncomeTax:**   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** The 2026 CGI is the controlling source; rates, minimum tax and surtaxes depend on regime, turnover and sector. Extract exact provisions rather than relying on historic 38.5% summaries.
+  - **note:** 33% including the 10% additional council tax (30% base; 25% base for turnover at or below XAF 3bn, giving 27.5%); digital-sector 3% gross minimum; listed companies 25%; minimum tax 2.2%/5.5% of turnover; annual returns by 15 March.
+  - **rate:** 33
 - **vat:**   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** Use the 2026 CGI for VAT rate, additional council tax, exemptions, withholding and return deadlines; do not rely on older secondary summaries.
+  - **note:** 19.25% including the 10% additional council tax (17.5% base + 10%); 10% reduced and 0% zero-rate; exports zero-rated; monthly returns by the 15th.
+  - **standardRate:** 19.25
 - **obligations:**   - Tax registration within 15 working days of commencement; declare material changes and change of business location within 15 working days (2026 CGI Section M1).
   - Taxpayers are classified by tax regime and turnover; the 2026 CGI sets the comprehensive tax system thresholds at under XAF 50 million for commercial/industrial/handicraft/agro-pastoral activity and under XAF 30 million for liberal professions, with actual-earnings regimes above the relevant limits, subject to statutory exceptions.
   - The 2026 CGI includes a Book III local tax system; business licence tax and additional council charges must be modelled as local-tax obligations with turnover bands and council recipients.
   - DGI issued an order dated 5 January 2026 specifying private companies, public enterprises, mixed companies and non-profits required to withhold VAT and income-tax instalments during 2026.
-- **Research status:** `2026-official-tax-code-and-withholding-order-identified-full-rate-calendar-extraction-pending`
+  - Register with the RCCM through the CFCE business-creation centre; obtain NIF and tax/VAT registration.
+  - Apply 33% CIT including council tax (27.5% for turnover at or below XAF 3bn where eligible); file by 15 March.
+  - Register for VAT at 19.25% and file monthly by the 15th; comply with the 2.2%/5.5% minimum tax.
+  - Map the digital-sector 3% gross tax, listed-company 25% and extractive/energy special regimes.
+- **Research status:** `2026 GTC rates confirmed; CFCE/RCCM workflow and 2026 finance-law changes to be transcribed`
 
 ### Payroll and social security
 
@@ -2252,9 +2331,12 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Source URLs recorded in the profile
 
+- <https://companyformationwiki.com/company-formation/cameroon/>
 - <https://impots.cm/en/documents>
 - <https://impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf>
+- <https://impots.cm/sites/default/files/publications/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf>
 - <https://minfi.gov.cm/en/formalities-for-setting-up-an-enterprise-in-cameroon/>
+- <https://uggcafrica.com/investing-in-cameroon-ohada/>
 - <https://www.cnps.cm/en/employeurs/regles-generales-pour-les-employeurs1.html>
 - <https://www.cnps.cm/fr/component/content/article/employeurs.html?Itemid=203&catid=25>
 - <https://www.impots.cm/en/documents>
@@ -2303,14 +2385,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Finance Law 2026, published 29 December 2025
   - CEMAC tax and customs instruments
 - **corporateIncomeTax:**   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** 2026 Finance Law is published by the Ministry of Finance, but exact corporate tax rates and amendments must be extracted from the complete Finance Law and current consolidated CGI before production.
+  - **note:** 30% standard CIT; 20% for agricultural activities; minimum tax 3% of turnover for taxpayers not subject to CIT/PIT (rate for CIT-paying companies to verify); OHADA/CEMAC framework.
+  - **rate:** 30
 - **vat:**   - **rates:** Not stated in this draft; verify before relying on it.
   - **thresholds:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not assume historic CEMAC VAT headline rates; verify current RCA CGI, Finance Law 2026 and taxpayer regime.
+  - **note:** 19% standard; registration threshold XAF 30,000,000 turnover; withholding about 15% on services (10-20% by category), reducible by treaty.
+  - **standardRate:** 19
 - **obligations:**   - The Ministry of Finance published the 2026 Finance Law on 29 December 2025; it is the mandatory annual amendment layer for tax obligations.
   - Taxpayer identification, filing regime, withholding, VAT, payroll taxes, business licence and local tax obligations must be drawn from the current CGI and 2026 Finance Law.
   - The GUFE legal library identifies the CGI, Customs Code and Investment Charter as key business texts.
-- **Research status:** `2026-finance-law-and-code-library-identified-tax-rates-and-calendar-extraction-required`
+  - Register with the RCCM through the GUFE one-stop shop; ACIP provides investment guidance.
+  - Register with the Directorate of Taxes and Domains for CIT/VAT and obtain a TIN.
+  - Apply 30% CIT (20% agriculture) and confirm the minimum-tax rule for CIT-paying companies.
+  - Register for VAT above XAF 30m; apply withholding of about 15% on services (10-20% by category).
+- **Research status:** `2026 GTC rates confirmed; minimum-tax applicability and WHT schedule to be verified against the GTC`
 
 ### Payroll and social security
 
@@ -2382,8 +2470,11 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Source URLs recorded in the profile
 
+- <https://afriref.dev/cf/>
+- <https://companyformationwiki.com/company-formation/central-african-republic/>
 - <https://finances.gouv.cf/finances/les-lois-de-finances-ldf>
 - <https://gufe-rca.org/actualites-annonces/textes-juridiques/>
+- <https://uggcafrica.com/investing-in-central-african-republic-ohada/>
 - <https://www.ohada.org/en/uniform-acts/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -2426,14 +2517,22 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Finance Law No. 008/AN/SENAT/2025 for FY2026
   - CEMAC tax and customs instruments
 - **corporateIncomeTax:**   - **rates:** Not stated in this draft; verify before relying on it.
-  - **note:** Use the official CGI digital edition and Finance Law 2026. Exact corporate income tax rates, minimum tax, withholding and incentives require article-level extraction.
+  - **note:** Loi n°031/PT/2023 (in force 2024-01-01) reports 30% CIT; earlier research reported 35% (PwC/ATLA Aug 2024). Treat 30% as the enacted post-2023 rate and confirm against the 2026 Finance Act before calculation.
+  - **rate:** 30
 - **vat:**   - **rates:** Not stated in this draft; verify before relying on it.
   - **thresholds:** Not stated in this draft; verify before relying on it.
-  - **note:** Current VAT rates, registration threshold, returns and exemptions must be confirmed from the official CGI and Finance Law 2026; not asserted here.
+  - **note:** Loi n°031/PT/2023 reports 17.5% standard VAT from 2024-01-01; earlier research reported 18%. Registration threshold XAF 50,000,000; confirm reduced/zero rates and filing cadence.
+  - **standardRate:** 17.5
 - **obligations:**   - The Public Finance Observatory provides an official CGI application described as a complete, up-to-date tax code with amendment alerts; this should be the reference for tax rule versioning.
   - Finance Law No. 008/AN/SENAT/2025 governs FY2026. It creates a special tax/customs regime for qualifying Special Economic Zone developers from 1 January 2026, with conditions including investment of at least XAF 250 million, eligible zones, a grouping/portfolio of at least five enterprises, national workforce ratio and training programme.
   - The 2026 SEZ regime applies only to qualifying developers and eligible activities; do not extend its benefits to every company located in an SEZ.
-- **Research status:** `official-CGI-service-and-2026-finance-law-identified-general-rates-and-calendar-extraction-pending`
+  - File the annual CIT return and pay tax by the statutory deadline; confirm the current DGI calendar and any provisional-payment regime.
+  - Register for VAT, file periodic VAT returns and remit tax within the statutory period; confirm the registration threshold and reduced/zero-rated supplies.
+  - Apply withholding taxes on payments to non-residents and specified payments; rates and bases must be confirmed against the Code Général des Impôts.
+  - Comply with minimum tax (reported 1.5% of turnover, monthly) and any presumptive regime for small taxpayers.
+  - Maintain accounting records, issue compliant invoices and support assessments with statutory documentation.
+  - Confirm customs, excise and sector-specific taxes (mining, telecom, banking) with the relevant administrator.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -2504,7 +2603,10 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 ### Source URLs recorded in the profile
 
+- <https://a-tla.org/country/chad>
+- <https://afriref.dev/td/>
 - <https://ecofinances.gouv.td/wp-content/uploads/2026/06/Loi-n008-AN-SENAT-2025-Portant-loi-de-Finances-2026-LF-2026.pdf>
+- <https://uggcafrica.com/investing-in-chad-ohada/>
 - <https://www.observatoire.td/en/applications>
 - <https://www.ohada.org/en/uniform-acts/>
 
@@ -2538,14 +2640,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 
 - **primaryLaw:**   - Code Général des Impôts
   - Loi n°11-07/2011 (reported in research; current amendments to verify)
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
+- **corporateIncomeTax:**   - **rate:** 35
   - **conflictingResearchValues:**   - 15
   - 35
-  - **note:** The research deliverables conflict materially on the standard CIT rate (15% versus 35%). Do not calculate tax until current CGI and Finance Law are reconciled.
+  - **note:** Multiple 2026 sources report 35% standard CIT (50% where turnover exceeds KMF 500 million); an earlier 15% research value is treated as superseded. Confirm against the General Tax Code before calculation.
 - **vat:**   - **standardRate:** 10
   - **verification:** reported in research; verify current scope, thresholds, exemptions and commencement
+  - **note:** 10% standard VAT with reduced rates (3% water/school fees/inter-island airfares, 5% restaurants/banking/international transport, 7.5% mobile, 25% casinos) and zero-rating for basic necessities; verify scope and filing cadence.
 - **obligations:**   - Confirm annual CIT filing/payment dates and VAT periodicity directly from current OBR/Ministry guidance.
-- **Research status:** `conflicting-rate-review-required`
+  - File the annual CIT return and pay tax by the statutory date; confirm whether the high-profit 50% rate applies to the taxpayer's turnover band.
+  - Pay the minimum tax (reported around 3% of turnover) if it exceeds the normal tax.
+  - Register for VAT, file periodic returns and remit tax; confirm filing frequency and exemptions.
+  - Apply withholding tax on dividends, interest, royalties and service payments; confirm rates and treaty positions.
+  - Maintain records and issue compliant invoices required for CIT, VAT and withholding.
+  - Confirm customs, excise and sector-specific levies with the relevant authority.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -2598,10 +2707,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - VAT base, thresholds, filing cadence and current amendments need primary-source confirmation.
 - Social contribution rates differ between deliverables; verify CNPS schedules.
 - BO registry status and data-protection framework unresolved.
+- High-profit 50% threshold and minimum-tax base/rate need primary-text confirmation.
+- Withholding schedule and treaty network need confirmation.
+- BO registry and data-protection framework remain unresolved.
 
 ### Source URLs recorded in the profile
 
-- No source URL is recorded. Source discovery and primary-source verification remain required.
+- <https://globaltaxguide.com/countries/comoros.html>
+- <https://uggcafrica.com/investing-in-comoros-ohada/>
+- <https://www.a-tla.org/country/comoros>
+- <https://www.mauritiustrade.mu/en/market-intelligence/explore-markets/comoros/investing-3>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -2632,14 +2747,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts
   - Annual Finance Laws
 - **corporateIncomeTax:**   - **rate:** 30
-  - **note:** Reported standard rate; verify current CGI, minimum tax and sector exceptions before calculations.
+  - **note:** 2025 Finance Law reinstated the 30% general CIT rate (from temporary COVID reductions); special rates are 25% for microfinance/private schools, 28% for mining/quarrying/real estate and 33% for foreign legal entities. Confirm the taxpayer's regime.
 - **vat:**   - **standardRate:** 18
   - **surtax:** 5
   - **effectiveCombinedRate:** 18.9
-  - **note:** Research reports 18% plus 5% surtax; verify legal base and calculation rather than assuming arithmetic.
+  - **note:** 18% VAT plus a 5% surtax calculated on the VAT amount (effective ~18.9%); a 5% reduced rate applies to certain goods and SEZ sales. Confirm the legal base and whether the surtax is combined with the standard rate.
 - **obligations:**   - Research deliverables disagree on CIT filing deadline (end-June versus March/May). Treat deadline as unknown until current DGI calendar is checked.
   - VAT periodicity reported monthly; confirm taxpayer categories and due date.
-- **Research status:** `draft-research`
+  - File the annual CIT return and pay tax, including any minimum tax; confirm the 1% turnover minimum (floor XAF 1,000,000; 2% after two loss-making years).
+  - Register for VAT, file periodic returns and remit VAT plus the 5% surtax; confirm the filing frequency and exemption list.
+  - Use the certified SFEC electronic invoicing system for taxable transactions; non-compliance can trigger fines up to XAF 50 million and VAT disallowance.
+  - Apply withholding taxes (reported 15% dividends, 20% interest/royalties/services) and confirm treaty reductions.
+  - Apply sector-specific CIT rates and any special-economic-zone or reduced-rate regime to the correct entity.
+  - Maintain accounting records, invoices and transfer-pricing documentation; confirm customs and excise obligations.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -2694,9 +2815,15 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - VAT surtax mechanics and rate need statute-level verification.
 - Payroll contribution components and bases need CNSS/ONEM/INPP schedules.
 - Personal-data law commencement and CNDP powers need confirmation.
+- SFEC scope, penalties and transition dates need confirmation.
+- Minimum-tax loss-year rule and floor need primary-text confirmation.
+- Surtax calculation and VAT filing cadence need statute-level verification.
 
 ### Source URLs recorded in the profile
 
+- <https://taxesmap.app/jurisdiction/cg/>
+- <https://taxsummaries.pwc.com/republic-of-congo>
+- <https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/>
 - <https://www.ohada.org/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -2730,13 +2857,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - VAT legislation
   - Annual Finance Laws
 - **corporateIncomeTax:**   - **rate:** 30
-  - **note:** Reported standard rate; confirm tax base, sector-specific royalties and current amendments.
+  - **note:** 2026 reform laws 23/052 and 23/053 (in force 2026-01-01) maintain the 30% CIT and 1% turnover minimum tax; the reform replaces schedular taxes and runs a transition period. Confirm the taxpayer's regime and transitional treatment.
 - **vat:**   - **standardRate:** 16
   - **registrationThreshold:** Not stated in this draft; verify before relying on it.
-  - **note:** Research reports 16% standard VAT and zero-rating for exports; threshold figures conflict and must not be used.
+  - **note:** 16% standard VAT with 1%/5% reduced rates and zero-rating for exports; ordinary regime above CDF 300 million turnover. Confirm thresholds, filing cadence and any 2026 changes.
 - **obligations:**   - Research reports annual CIT filing by 31 May and quarterly provisional payments; confirm current DGI calendar and taxpayer-specific deadlines.
   - Payroll withholding reported monthly; verify.
-- **Research status:** `draft-research`
+  - File the annual CIT return and pay provisional/minimum tax; the research reports 31 May filing and a 1% turnover minimum, but confirm the current DGI calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the ordinary-regime turnover threshold and zero-rated exports.
+  - Apply withholding taxes (reported 20% dividends/royalties, 14% services, interest 0-20% depending on financing) and confirm the 2026 reform treatment.
+  - Comply with the 2026 corporate/personal income tax reform and any transition elections or notifications.
+  - Maintain accounting records, invoices and transfer-pricing documentation; confirm provincial taxes, local licensing and customs.
+  - Confirm e-invoicing/electronic reporting requirements and the sanctions for non-compliance.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -2791,9 +2924,15 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Social contribution rates conflict with other research notes; verify current CNSS schedules.
 - Provincial taxes and local licensing need province-level coverage.
 - BO and data-protection positions need current official confirmation.
+- 2026 reform transition rules and withholding changes need DGI confirmation.
+- Provincial tax and local licensing coverage needs province-level mapping.
+- E-invoicing/electronic reporting obligations need confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://a-tla.org/country/democratic-republic-congo>
+- <https://taxsummaries.pwc.com/democratic-republic-of-the-congo>
+- <https://uggcafrica.com/investing-in-dr-congo-ohada/>
 - <https://www.ohada.org/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -2837,15 +2976,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts 2026
   - Annexe fiscale à la Loi de Finances No. 2025-987 for 2026
   - Tax procedure code and implementing circulars
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** DGI publishes official CGI 2026 and 2026 fiscal annex; rates and sector exemptions must be extracted from the current consolidated code before activation.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Use CGI 2026 and current annex fiscal; no VAT rate/threshold is loaded without article-level verification.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% standard CIT; 30% for telecommunications, IT/communication and gambling. Minimum tax is 0.5% of turnover (floor XOF 2,000,000, cap XOF 15,000,000 in the standard real regime). Confirm the 2026 CGI and fiscal annex.
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% standard VAT; a 9% reduced rate applies to certain essential goods. Confirm the current CGI 2026 annex, exemptions and filing cadence.
 - **obligations:**   - DGI portal provides CGI 2026, 2026 fiscal annex, doctrine and official bulletin.
   - Register and file corporate income, VAT, withholding, payroll, local taxes and customs according to taxpayer regime.
   - Electronic invoicing platform FNE and standardised receipt terminal (TERNE) are referenced by DGI; verify compulsory taxpayer scope, phased dates and technical requirements.
   - Local tax sharing and local authority charges follow Law No. 2003-489 and local schedules.
-- **Research status:** `2026-cgi-and-fiscal-annex-identified-tax-rates-and-filing-schedule-pending-transcription`
+  - File the annual CIT return and pay tax, including the minimum tax; confirm the DGI calendar and the real/simplified regime.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced/zero rates and filing frequency.
+  - Apply withholding tax on non-resident payments (20% standard; treaty rates may reduce royalties to about 10%/5%); confirm the applicable treaty.
+  - Comply with payroll and social-security contributions; confirm the current CNPS/CGS-RES schedules and payment dates.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -2927,13 +3072,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify Law 2013-450 implementing decrees, regulator and cross-border transfer process.
 - Confirm current AML/CFT law, CENTIF guidance and UBO filing.
 - Map local authority taxes and sector/environmental permits.
+- 30% telecom/IT/gambling rate and the minimum-tax floors/caps need CGI confirmation.
+- VAT reduced-rate list, thresholds and filing cadence need the current annex.
+- Withholding treaty rates and social-security schedules need confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605>
+- <https://uggcafrica.com/investing-in-cote-divoire-ohada/>
 - <https://www.cepici.gouv.ci/>
 - <https://www.dgi.gouv.ci/>
 - <https://www.fiscalitelocale.dgi.gouv.ci/legislation.php>
 - <https://www.ohada.org/>
+- <https://www.pwc.com/gh/en/assets/pdf/cote-divoire-tax-facts-figures-2026.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -2968,11 +3119,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Investment Code
   - Free-zone legislation
 - **corporateIncomeTax:**   - **rate:** 25
-  - **note:** Reported standard rate; research also refers to IBP terminology and special regimes. Verify tax base and exemptions.
+  - **note:** 25% CIT (Article 56 of the CGI) with a 1% turnover minimum tax that applies whenever it exceeds the 25% profits tax; free-zone entities may have extended exemptions. Confirm the taxpayer's regime.
 - **vat:**   - **standardRate:** 10
-  - **note:** Reported standard VAT; verify registration threshold, exemptions, filing categories and due date.
+  - **note:** 10% standard VAT (Article 187); confirm the registration threshold, filing categories and any free-zone treatment.
 - **obligations:**   - Research reports annual filing around April and monthly VAT for taxpayers above a turnover threshold; exact current statutory due dates and threshold are not production-ready.
-- **Research status:** `draft-research`
+  - File the annual CIT return and pay tax; research reports filing around April, but confirm the current statutory date and any provisional payments.
+  - Register for VAT and file periodic returns; confirm the turnover threshold and monthly/quarterly categories.
+  - Pay the 1% turnover minimum tax where it exceeds the normal profits tax.
+  - Apply withholding tax on dividends, interest and royalties (reported 10%) and confirm free-zone/treaty treatment.
+  - Register with CNSS and comply with employer/employee contributions; reconcile the conflicting 13% vs 15.7% employer rates.
+  - Maintain accounting records, invoices and customs documentation; confirm sector and free-zone obligations.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3028,10 +3185,14 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - CIT terminology and filing dates need confirmation.
 - VAT threshold and return cadence need current DGI circulars.
 - Data-protection law status and AML/BO registry rules need primary validation.
+- Employer social-security rate conflict (13% vs 15.7%) and free-zone rate need CNSS confirmation.
+- CIT filing date and minimum-tax computation need the current DGI calendar.
 
 ### Source URLs recorded in the profile
 
-- No source URL is recorded. Source discovery and primary-source verification remain required.
+- <https://arrive.now/taxes/djibouti/>
+- <https://www.geofiscalstatus.com/jurisdictions/djibouti.html>
+- <https://www.openaccountants.com/skills/dj-tax-overview>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -3064,13 +3225,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - VAT Law No. 67/2016
   - Annual Finance Laws
 - **corporateIncomeTax:**   - **rate:** 22.5
-  - **note:** Reported standard rate; oil/gas and other special sectors differ. Verify current amendments and tax base.
+  - **note:** 22.5% standard CIT; 40.55% for oil and gas exploration/production, 40% for the Suez Canal Authority and Central Bank; capital gains 22.5% (10% for listed shares). Confirm special-sector treatment.
 - **vat:**   - **standardRate:** 14
   - **registrationThreshold:** Not stated in this draft; verify before relying on it.
-  - **note:** Reported standard rate; registration threshold and exemptions must be checked against current ETA rules.
+  - **note:** 14% standard VAT; 5% on production machinery/equipment and 0% on exports; the June 2026 reform set medical equipment VAT at 5% and crude petroleum at 10% (schedule tax). Confirm the final text and filing rules.
 - **obligations:**   - Corporate tax return deadline and instalment schedules in research need current ETA calendar verification.
   - VAT filing cadence is reported monthly; confirm small-taxpayer exceptions and e-invoice obligations.
-- **Research status:** `draft-research`
+  - File the annual CIT return and pay instalments; confirm the ETA calendar, July-June fiscal year and any transitional rules under Laws 148-155/2026.
+  - Register for VAT and file periodic returns; confirm the EGP 500,000 registration threshold, small-taxpayer exceptions and the 2026 VAT amendments.
+  - Comply with mandatory e-invoicing and any e-receipt/e-reporting requirements; confirm scope and phase-in.
+  - Apply withholding tax on non-resident payments (20% interest/royalties/services; 10% dividends, 5% listed) and confirm treaty relief.
+  - Apply payroll withholding and social insurance under the new Labour Law 14/2025 and its transition rules; reconcile with Law 12/2003.
+  - Maintain accounting records, invoices and transfer-pricing documentation; confirm customs, excise and sector-specific obligations (oil/gas, Suez, banking).
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3130,10 +3297,15 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - New Labour Law 14/2025 transition/commencement must be reconciled with legacy Law 12/2003.
 - VAT threshold, tax filing deadlines and e-invoice scope require current ETA confirmation.
 - PDPL executive regulations and operational permit/registration rules require official text.
+- Final text/commencement of the June 2026 VAT amendments and Laws 148-155/2026 need confirmation.
+- E-invoicing scope and phase-in dates need ETA confirmation.
+- Payroll/social-insurance reconciliation across the 2025 labour law transition is unresolved.
 
 ### Source URLs recorded in the profile
 
-- No source URL is recorded. Source discovery and primary-source verification remain required.
+- <https://taxsummaries.pwc.com/egypt>
+- <https://uggcafrica.com/investing-in-egypt/>
+- <https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -3183,14 +3355,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **authority:** Administración Tributaria / Ministry responsible for Finance
 - **primaryLaw:**   - General Tax Law No. 1/2024 of 19 November 2024
   - Annual Finance Laws and implementing ministerial orders
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate a CIT rate from secondary summaries; transcribe the current 2024 General Tax Law and subsequent Finance Law amendments first.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT is governed by the current General Tax Law; the rate, exemptions, registration thresholds and return cadence must be transcribed from the consolidated official text.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** Law No. 1/2024 (December 2024, effective 2025) reduced CIT from 35% to 25%, with a minimum payment floor of 1.5% of quarterly revenues; a new financial activities tax applies to non-VAT transactions at 5-18%. Confirm the taxpayer's regime.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT (lowest in CEMAC), 5% reduced rate and zero-rated listed products/equipment; the reduced rate was lowered from 6% and scope extended to e-commerce. Confirm the current consolidated text.
 - **obligations:**   - Order No. 04/2025 of 5 September 2025 requires VAT to be reflected on invoices for taxable supplies; confirm exact scope, commencement and exceptions from the order and Tax Law.
   - Maintain tax registration, compliant invoices, accounting records and returns required for each tax and taxpayer category.
   - Confirm annual tax returns, advance payments, withholding, VAT periods and payment deadlines directly from current official calendar.
-- **Research status:** `2024-general-tax-law-and-2025-vat-invoice-order-identified-rates-and-filing-calendar-pending`
+  - File the annual CIT return and pay tax, including the 1.5% minimum payment floor; confirm whether the floor is computed quarterly and credited against CIT.
+  - Register for VAT, issue compliant invoices (Order No. 04/2025 requires VAT on invoices for taxable supplies) and file periodic returns.
+  - Apply withholding tax on non-resident payments (services 10%; dividends/interest 15%; royalties 10% outside CEMAC) and confirm treaty/treaty-free positions.
+  - Register with INSESO and comply with employer/employee contributions, wage bases and ceilings; confirm the current schedule.
+  - Maintain accounting records, invoices and transfer-pricing documentation; confirm customs, excise and sector-specific oil/gas rules.
+  - Confirm tax incentives, free-zone exemptions and any minimum-tax or anti-avoidance rules that apply to the entity.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3263,11 +3441,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify current Labour Code and OHS implementing regulations.
 - Verify data-protection, AML/FIU and beneficial-owner registry rules.
 - Confirm accounting framework, auditor thresholds and customs/sector/environmental permits.
+- Final consolidated text of Law 1/2024 and 2025/2026 amendments need primary-source verification.
+- INSESO contribution bases/ceilings and payment calendar need confirmation.
+- Free-zone and tax-incentive eligibility needs confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://documents1.worldbank.org/curated/en/099110226133018790/pdf/P512960-28d629a6-e6d1-4082-a028-96444ca40529.pdf>
+- <https://uggcafrica.com/investing-in-equatorial-guinea-ohada/>
 - <https://www.guineaecuatorialpress.com/>
 - <https://www.guineaecuatorialpress.com/noticias/orden_ministerial_relativa_al_iva>
+- <https://www.state.gov/reports/2026-investment-climate-statements/equatorial-guinea>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -3312,14 +3496,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **authority:** Ministry of Finance / Inland Revenue Department
 - **primaryLaw:**   - Income Tax Proclamation and amendments (current consolidated instrument number and text to verify)
   - Business tax, customs and indirect-tax instruments; current operative law must be confirmed
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** No rate is enabled: publicly accessible consolidated primary law and current tax schedules were not sufficiently verified in this pass.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not assume a VAT/GST regime or rate. Confirm the currently operative indirect-tax framework and any turnover, sales or excise taxes with the Ministry of Finance.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% corporate income tax under Proc. 116/2001 art. 4; mining profits are taxed under the mining legislation, and profits set aside for reinvestment are taxed at 20%. There is no dividend tax. Confirm the current consolidated text.
+- **vat:**   - **standardRate:** 4
+  - **note:** Eritrea has no formal VAT. The published framework is a sales tax: 5% on Schedule A goods, 12% on other goods (unless exempt), 5% on Schedule B services and 10% on Schedule C/other services, unless exempt. Do not present this as VAT.
 - **obligations:**   - Obtain tax identification and confirm applicable business income tax, withholding, payroll tax and customs obligations before commencement.
   - Build filing periods and payment deadlines only from current official tax notices and the taxpayer's licence/category.
   - Retain accounting records and tax invoices in the form and language required by the competent authority.
-- **Research status:** `tax-system-current-code-rates-and-return-calendar-primary-verification-required`
+  - File the annual corporate income tax return and pay 30% tax on taxable profits; confirm the current return and payment calendar.
+  - Apply the sales-tax/excise framework to goods and services by schedule, including exemptions and any turnover-based levies.
+  - Apply withholding tax on dividends/interest/royalties (reported 10%) and confirm the rates and residency rules.
+  - Maintain accounting records and tax invoices in the required form/language; confirm customs and export/import duties.
+  - Register with the competent tax authority and obtain any business licence/permit required before commencing operations.
+  - Confirm whether any social-security, pension or professional levy applies; public sources indicate no employer/employee social-security contribution.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3393,11 +3583,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify data-protection/cybercrime rules and competent regulator.
 - Obtain AML/CFT statute, FIU mandate and UBO requirements.
 - Verify accounting standards, audit triggers, customs and environmental licensing.
+- No formal VAT; confirm whether any VAT/GST or replacement indirect tax has been introduced.
+- Mining-specific tax and royalty regime needs the mining code.
+- Current consolidated income-tax text, return calendar and withholding rates need official confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://investmentpolicy.unctad.org/investment-laws/laws/255/eritrea-investment-proclamation->
+- <https://taxatlas.io/country/eritrea>
 - <https://www.ilo.org/dyn/natlex/natlex4.detail?p_lang=en&p_isn=40134>
 - <https://www.ilo.org/dyn/natlex/natlex4.detail?p_lang=en&p_isn=61854>
+- <https://www.openaccountants.com/skills/er-tax-overview>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -3444,15 +3640,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Customs and Excise Act, 1971
   - Revenue Authority Act, 2008
   - Income Tax Amendment Act, 2023 (commencement by Gazette notice must be confirmed)
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not load a headline rate until the consolidated Income Tax Order and current 2026 tax tables are reconciled.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** ERS confirms VAT Act 2011 and a 2025 amendment of schedules; current standard rate, registration threshold and exceptions must be transcribed from current law.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% CIT for 2026 (OECD/ERS); the Income Tax Order and 2023 Amendment Act must be reconciled for commencement, rates and schedules. Presumptive tax is 1.75% of turnover (0% up to E50,000).
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT under the VAT Act 2011; Legal Notice 130 of 2025 amends the schedules. Confirm the registration threshold, exemptions and filing cadence.
 - **obligations:**   - Register with ERS and obtain tax compliance status as required for relevant transactions and licences.
   - Apply current corporate income tax, withholding, VAT, PAYE, customs and excise rules by taxpayer and transaction category.
   - The ERS tax legislation portal lists VAT Schedule Legal Notice 130 of 2025 and the Income Tax Amendment Act 2023; commencement and current schedules must be checked before calculation.
   - Confirm annual return dates, provisional payments, VAT filing frequency, PAYE remittance and electronic filing requirements from ERS notices.
-- **Research status:** `official-revenue-authority-law-register-current-rates-and-deadlines-pending`
+  - File the annual CIT return within 120 days after the financial year-end and pay tax; confirm the current ERS calendar and provisional-payment rules.
+  - Register with ERS, obtain tax compliance status and file VAT returns at the confirmed frequency; apply the 15% rate and 2025 schedule amendments.
+  - Comply with the TaxCore/e-invoicing framework introduced in July 2026, including electronic fiscal devices and fiscal-data submission.
+  - Register with ENPF and remit employer/employee contributions (2026 maxima E215 each) and PAYE; confirm ceilings and deadlines.
+  - Apply presumptive tax where eligible (1.75% of turnover, 0% up to E50,000) and confirm the election/record-keeping rules.
+  - Maintain accounting records, invoices and customs/excise documentation; confirm data-protection and AML/BO obligations.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3536,9 +3738,14 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Obtain current AML amendment text and beneficial ownership registry rules.
 - Extract Companies Act annual return, audit thresholds and retention duties.
 - Compile municipality-specific permits, environmental approvals and current SACU customs rules.
+- Final Income Tax Order/2023 Amendment commencement and current rates need ERS confirmation.
+- VAT Act 2011/Legal Notice 130 of 2025 scope, threshold and cadence need confirmation.
+- ENPF ceilings, PAYE rates and TaxCore submission deadlines need current notices.
 
 ### Source URLs recorded in the profile
 
+- <https://dddinvoices.com/learn/e-invoicing-in-eswatini>
+- <https://taxsummaries.pwc.com/eswatini>
 - <https://www.ers.org.sz/LegalandPolicy/TaxLegislation>
 - <https://www.ers.org.sz/documents/IncomeTaxAmendmentAct2023.pdf>
 - <https://www.esric.co.sz/corporate/legislation/>
@@ -3546,6 +3753,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://www.gov.sz/images/2023-NATIONAL-OSH-POLICY-FINAL.pdf>
 - <https://www.gov.sz/images/ICT/DATA-PROTECTION-ACT.pdf>
 - <https://www.gov.sz/index.php?id=1296>
+- <https://www.openaccountants.com/skills/eswatini/sz-tax-overview.md>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -3591,15 +3799,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Federal Tax Administration Proclamation No. 983/2016 as amended by Proclamation No. 1434/2026 (30 July 2026)
   - VAT Regulation No. 570/2025 and amendment Regulation No. 596/2026 (3 December 2026)
   - Customs Proclamation and further amendment No. 1425/2026
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** The 2024 income-tax proclamation was amended in 2025 and the regulation amended in 2026; do not reuse legacy 30% headline rates until the consolidated amended schedule and commencement are transcribed.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT Proclamation No. 1341/2024 and Regulation 570/2025 were amended by Regulation 596/2026 on 3 December 2026. Rate, threshold, exemptions and special rules require consolidated current-text review.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% standard CIT (RCA/Trading Economics, 2026); 15% reduced rates apply to selected SEZ, carbon-market and renewable-energy/recycled-input investors. Confirm the 2025 amendment (Proclamation 1395/2025) and the taxpayer's incentive status.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT with no reduced rates; confirm exemptions, zero-rating and filing cadence.
 - **obligations:**   - Register with the competent federal or regional revenue bureau and maintain TIN and tax accounting records.
   - Apply current income tax, withholding, VAT, turnover tax (where applicable), excise, customs and tax administration rules by taxpayer category.
   - Tax Administration Proclamation 983/2016 was amended by Proclamation 1434/2026; update objection, audit, collection, interest and procedure workflows against the amendment.
   - VAT Regulation 596/2026 is a very recent amendment; no VAT workflow should use older regulation text without checking the new article and commencement.
-- **Research status:** `current-federal-tax-framework-and-2026-amendments-identified-consolidated-rate-and-regional-tax-matrix-pending`
+  - File the annual CIT return and pay tax/instalments; confirm the current ETAC calendar and any provisional-payment regime.
+  - Register for VAT, file periodic returns and remit tax; confirm the registration threshold, exemptions and filing frequency.
+  - Apply withholding tax on rents, interest, royalties, dividends and service payments; confirm rates and treaty positions.
+  - Comply with payroll withholding (PAYE) and social-security contributions; confirm the current schedules and payment dates.
+  - Confirm customs, excise and sector-specific taxes with the relevant administrator.
+  - Maintain accounting records, invoices and transfer-pricing documentation; support any assessment or incentive claim.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3685,9 +3899,13 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm Data Protection Authority implementation, registration and cross-border transfer rules.
 - Verify AML/CFT consolidated law, FIC directives and beneficial-owner registry requirements.
 - Map audit thresholds, sector licences, customs and regional permits.
+- 15% incentive eligibility, duration and the 50% entity category (if any) need confirmation.
+- Presumptive-tax schedule for small businesses needs the current proclamation text.
+- Withholding schedule, treaty positions and VAT filing cadence need ETAC guidance.
 
 ### Source URLs recorded in the profile
 
+- <https://ifs.org.uk/system/files/2026-10/IFS%20Report%20A%20survey%20of%20the%20Ethiopian%20tax%20system%20(2025-26)_0.pdf>
 - <https://justice.gov.et/en/law/%E1%8B%A8%E1%8D%8C%E1%8B%B4%E1%88%AB%E1%88%8D-%E1%8B%A8%E1%89%B0%E1%8D%8D%E1%8D%8B%E1%88%AA-%E1%8A%A5%E1%8E%9F%E1%89%B5-%E1%89%B3%E1%8A%AD%E1%88%B5-%E1%8B%B0%E1%8A%95%E1%89%A5%E1%8A%95-%E1%88%88/>
 - <https://justice.gov.et/en/law/%E1%8B%A8%E1%8D%8C%E1%8B%B4%E1%88%AB%E1%88%8D-%E1%8B%A8%E1%89%B0%E1%8D%A8%E1%88%9B%E1%88%AA-%E1%8A%A5%E1%88%B4%E1%89%B5-%E1%89%B3%E1%8A%AD%E1%88%B5-%E1%8B%B0%E1%8A%95%E1%89%A5%E1%8A%95-%E1%88%88/>
 - <https://justice.gov.et/en/law/570-2025-value-added-tax-regulation/>
@@ -3699,6 +3917,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://justice.gov.et/en/sector/business-trade-investment/>
 - <https://justice.gov.et/en/sector/finance-tax/>
 - <https://justice.gov.et/en/sector/trade-commercial-regulations/>
+- <https://tradingeconomics.com/ethiopia/corporate-tax-rate>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -3750,15 +3969,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts (CGI), consolidated by DGI; amendments by annual Finance Laws
   - Finance Law No. 041/2025 of 29 December 2025 for fiscal year 2026
   - CEMAC directives harmonising taxation, including Directive No. 0119/25-UEAC-177-CM-42 of 9 January 2025
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** The official 2022 CGI edition is superseded by later Finance Laws; 2026 rates must be transcribed from DGI's current consolidated CGI 2025/2026 text before use.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** The 2026 Finance Law amended VAT and electronic invoicing; no headline rate is enabled pending current consolidated CGI and commencement review.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% standard CIT, raised to 35% for oil & gas and mining companies; minimum lump-sum tax of 1% of turnover with an XAF 500,000 floor. Confirm the taxpayer's sector and the 2025/2026 finance acts.
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% standard VAT; 10% and 5% reduced rates on certain transactions and 0% on exports. The registration threshold is XAF 60 million turnover; confirm activity-based thresholds.
 - **obligations:**   - Use the DGI's current consolidated CGI and 2026 Finance Law rather than the 2022/2025 historical editions alone.
   - The 2026 Finance Law (Law No. 041/2025) was promulgated 29 December 2025 and governs 2026 fiscal-year measures.
   - The government legal portal reports that the 2026 Finance Law changed VAT and made standardised electronic invoices mandatory; verify exact taxpayer scope, technical standards and commencement with DGI.
   - Confirm corporate tax, minimum tax, VAT, withholding, payroll taxes, local business licence contribution, monthly/quarterly filing and annual return dates from current DGI schedules.
-- **Research status:** `2026-finance-law-and-dgi-current-code-index-identified-consolidated-rate-and-e-invoice-specification-pending`
+  - File the annual CIT return and pay tax, including the 1% turnover minimum lump-sum; confirm the DGI calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced/zero rates and filing frequency.
+  - Apply withholding tax on dividends, interest and royalties (20%) and services rendered in Gabon by non-residents (10%); confirm treaty reductions.
+  - Register with the social-security body and comply with employer/employee contributions; confirm the current schedule.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments and incentive claims.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3841,15 +4066,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Reconcile current CEMAC AML/CFT framework, ANIF rules and UBO filings.
 - Map OHADA statutory audit thresholds, sector licences, customs and environmental permits.
 - Build municipality-level licences, local charges and site approvals.
+- 35% oil/mining rate and the minimum-tax floor need primary-text confirmation.
+- Reduced-rate list, thresholds and VAT filing cadence need official text.
+- Withholding treaty positions and the social-security schedule need confirmation.
 
 ### Source URLs recorded in the profile
 
 - <https://dgi.ga/document/code-du-travail-gabonais/>
 - <https://dgi.ga/documents/>
 - <https://dgi.ga/documents/categorie/textes-generaux/>
+- <https://gaboneco.ga/en/procedures/fiche/impot-societes-tva-obligations/pdf>
 - <https://gaboneco.ga/en/procedures/textes>
 - <https://gaboneco.ga/en/procedures/textes/code-general-impots-2026>
 - <https://gouvernement.ga/wp-content/uploads/2026/02/Journal-Officiel_n%C2%B096-Quater-du-30-decembre-2025_LOI-FIN-2026-1.pdf>
+- <https://taxsummaries.pwc.com/gabon>
+- <https://uggcafrica.com/investing-in-gabon-ohada/>
 - <https://www.ohada.org/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -3900,15 +4131,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Customs and Excise Act
   - Gambia Revenue Authority Act No. 13 of 2004, as amended
   - Annual Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** GRA law register confirms Income and VAT Act; reconcile current 2026 Finance Act and taxpayer schedules before loading corporate tax rates.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT is administered under the Income and Value Added Tax Act; confirm current rate, registration threshold, exemptions and filing periods from consolidated GRA guidance.
+- **corporateIncomeTax:**   - **rate:** 27
+  - **note:** 27% national CIT (Orbifacts/Trading Economics, read from law and checked 19 Nov 2026); confirm the Income and VAT Tax Act amendments and any 2026 Finance Act changes.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT/GST; confirm exemptions, zero-rating and filing cadence.
 - **obligations:**   - GRA administers taxpayer registration, Income and VAT Tax, Payroll Tax, Customs and Excise and Stamp duties.
   - Register for each applicable tax, file returns and pay by taxpayer-specific due dates.
   - GRA 2024 tax-law alignment project indicates the Income and VAT Tax Act 2012 was under review; confirm whether any replacement bill has since been enacted before relying on the 2012 text.
   - Maintain compliant invoices, payroll records, customs declarations and accounting books.
-- **Research status:** `revenue-law-framework-identified-current-finance-act-and-return-calendar-pending`
+  - File the annual CIT return and pay tax by the statutory date; confirm the current GRA calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.
+  - Apply withholding tax on dividends, interest, royalties and services; confirm rates and treaty positions.
+  - Comply with PAYE and SSHFC contributions; confirm the current schedules and payment dates.
+  - Confirm customs, excise and stamp-duty obligations; maintain the records required for assessments.
+  - Maintain accounting records and invoices; support any audit or incentive claim.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -3991,6 +4228,8 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm personal-data/cybersecurity statute, regulator and cross-border transfer rules.
 - Verify AML amendments, UBO filings and sector FIU directives.
 - Confirm Companies Act annual returns, audit thresholds and local council schedules.
+- 2026 Finance Act and Income and VAT Tax Act amendments need confirmation.
+- Withholding schedule, SSHFC contributions and the filing calendar need GRA guidance.
 
 ### Source URLs recorded in the profile
 
@@ -3998,6 +4237,8 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://fiu.gov.gm/>
 - <https://fiu.gov.gm/downloads/>
 - <https://motie.gov.gm/actsandregulations/>
+- <https://orbifacts.com/country/GMB>
+- <https://tradingeconomics.com/gambia/corporate-tax-rate>
 - <https://www.giepa.gm/>
 - <https://www.gra.gm/legal>
 - <https://www.gra.gm/media/job/eoi-tax-law-alignment-16012465ae8f450615f.pdf>
@@ -4044,14 +4285,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Revenue Administration Act, 2016
   - Customs Act, 2015 (Act 891)
   - Annual Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not load a single headline rate: sector incentives and 2026 amendments require current Act 896/Act 1178 schedule review.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** GRA lists the replacement Value Added Tax Act 2025 (Act 1151); use that Act and its commencement/implementation notices rather than legacy Act 870 rate summaries.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% standard CIT; 35% mining/upstream petroleum, 22% hotels, 20% certain loan/lottery income, 15% free-zone export income after the concession, 18.5%/12.5% manufacturing outside/inside Accra-Tema (subject to conditions) and 8% non-traditional exports. Confirm the applicable regime.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT plus 2.5% NHIL and 2.5% GETFund, giving a 20% effective rate; Act 1151/2025 raised the registration threshold to GHS 750,000 from January 2026. Confirm the final Act 1151 rules and filing cadence.
 - **obligations:**   - GRA's official Acts page lists Income Tax Act 2015, 2026 amendment Act 1178, VAT Act 2025 Act 1151, Revenue Administration Act and Customs Act.
   - Determine corporate income tax, withholding, VAT, PAYE, levies, e-invoicing and return cadence from current GRA notices and amended statutes.
   - Annual Finance Act changes can alter rates, exemptions, levies and deadlines; maintain effective-dated rule versions.
-- **Research status:** `2025-vat-act-and-2026-income-tax-amendment-identified-consolidated-rate-and-filing-calendar-pending`
+  - File the annual CIT return and pay tax/instalments; confirm the GRA calendar and any 2026 Budget changes.
+  - Register for VAT, file periodic returns and remit VAT plus NHIL/GETFund; confirm the GHS 750,000 threshold and filing frequency.
+  - Apply withholding tax on non-resident payments and specified domestic payments; confirm rates and treaty relief.
+  - Comply with PAYE and SSNIT contributions; confirm the current schedules and payment dates.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments and incentives.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -4136,12 +4383,18 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Map current minimum wage order, labour/OHS regulations and penalties.
 - Verify ORC beneficial ownership filings, annual return and audit requirements.
 - Map district assembly fees and sector/environmental permits.
+- Act 1151/2025 commencement, the GHS 750,000 threshold and NHIL/GETFund mechanics need confirmation.
+- Sector-specific CIT conditions (mining, manufacturing, free zones, exports) need confirmation.
+- 2026 Budget measures, withholding rates and the filing calendar need GRA confirmation.
 
 ### Source URLs recorded in the profile
 
 - <https://gra.gov.gh/acts/>
 - <https://gra.gov.gh/implementation-of-new-tax-laws-and-amendments/>
+- <https://mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf>
 - <https://www.bog.gov.gh/wp-content/uploads/2025/09/National-AML-CFT-CPF-Policy-2025-2029.pdf>
+- <https://www.deloitte.com/gh/en/services/tax/research/doing-business-guide-2026.html>
+- <https://www.mofep.gov.gh/sites/default/files/reports/revenue/2025%20Annual%20Tax%20Revenue%20Performance%20Report.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -4184,15 +4437,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts (current consolidated edition and annual Finance Laws)
   - Code des Douanes
   - OHADA accounting framework
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not rely on secondary rate summaries; transcribe current CGI and latest Finance Law before activating CIT calculation.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current VAT rate, thresholds, exemptions and return cadence require current consolidated CGI and DGI tax calendar verification.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% standard CIT under Art. 229 GTC; 30% for mining exploration/exploitation permits (bauxite/Simandou) and 35% for telecoms, banks/insurance and petroleum import/distribution. Minimum lump-sum tax of 0.5% of prior-year turnover (Art. 244) with floors/ceilings. Confirm the taxpayer's regime.
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% standard VAT; registration is mandatory above GNF 500 million turnover and optional from GNF 150 million. Confirm filing cadence and exemptions.
 - **obligations:**   - Register for tax and obtain taxpayer identification before commencing taxable activity.
   - Apply current corporate tax, minimum tax, VAT, withholding, payroll taxes and customs duties by legal form and sector.
   - Keep statutory invoices and accounts; confirm e-filing and electronic invoice requirements from DGI circulars.
   - Finance Law changes must be effective-dated; no filing deadlines are asserted without the current official calendar.
-- **Research status:** `official-code-index-identified-current-cgi-and-finance-law-rate-calendar-review-pending`
+  - File the annual CIT return and pay tax, including the 0.5% minimum lump-sum; confirm the DGTR calendar and floors/ceilings.
+  - Register for VAT, file periodic returns and remit tax; confirm the GNF 500M/150M thresholds and filing frequency.
+  - Apply withholding tax at 15% on dividends/investment income and on royalties/services; confirm treaty reductions.
+  - Comply with employer/employee social contributions and payroll withholding; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -4272,6 +4531,9 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm Law L/2016/037 regulator, commencement, registrations and cross-border transfer approvals.
 - Verify AML/CFT current law, FIU and UBO register requirements.
 - Map mining local-content, municipal levies, environmental and sector licences.
+- 30%/35% sector rates and mining-permit eligibility need primary-text confirmation.
+- Minimum-tax floors/ceilings, VAT thresholds and WHT treaty positions need confirmation.
+- Social-contribution schedules and the filing calendar need DGTR guidance.
 
 ### Source URLs recorded in the profile
 
@@ -4279,6 +4541,8 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://apip.gov.gn/reglementation/>
 - <https://apip.gov.gn/wp-content/uploads/2025/03/CODE-DU-TRAVAIL.pdf>
 - <https://apip.gov.gn/wp-content/uploads/2025/03/LOI-L-2016-037-AN-Relative-a-la-Cybersecurite-et-la-Protection-des-donnees-a-caractere-personnel.pdf>
+- <https://uggcafrica.com/investing-in-guinea-ohada/>
+- <https://uggcafrica.com/wp-content/uploads/2026/08/UGGC_Africa_Country_Factsheet_Guinea_2026_PDF-design.pdf>
 - <https://www.ohada.org/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -4320,15 +4584,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - General Tax Code and annual Finance Laws (current consolidated text to obtain)
   - WAEMU/UEMOA tax harmonisation directives
   - WAEMU customs and common external tariff instruments
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** No corporate tax rate is enabled until the current General Tax Code and Finance Law are obtained from official government sources.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Confirm VAT regime, rate, registration threshold, exemptions and filing frequency from current DGCI primary texts.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** Approximately 25% CIT within the WAEMU harmonised band; confirm the Portuguese-language tax code and any 2025/2026 amendments. Sources vary; do not apply until the current code is confirmed.
+- **vat:**   - **standardRate:** 19
+  - **note:** 19% standard VAT (10% reduced), introduced 1 Jan 2025; normal regime above XOF 40M, simplified XOF 10-40M, exempt below XOF 10M. Some sources report 15% — confirm the enacted rate before calculation.
 - **obligations:**   - Obtain tax identification and register for applicable taxes before trading.
   - Map corporate income tax, industrial/commercial tax, VAT, withholding, payroll, customs and local taxes from current national code and WAEMU rules.
   - Maintain Portuguese-language statutory invoices and accounting records as required.
   - Do not import tax rates or deadlines from neighbouring Senegal or other WAEMU states.
-- **Research status:** `primary-tax-code-and-current-finance-law-retrieval-pending`
+  - File the annual CIT return by 30 April following the fiscal year-end and pay tax; confirm the current DGCI calendar.
+  - Register for VAT, file monthly returns and remit tax; confirm the normal/simplified/exemption regimes and thresholds.
+  - Apply withholding tax on dividends, interest, royalties and services paid to non-residents; confirm the rates in the tax code.
+  - Comply with payroll and social-security contributions; confirm the current schedules and payment dates.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records and invoices in the required language; support any audit or incentive claim.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -4403,10 +4673,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify enacted personal-data protection law and competent regulator.
 - Verify national AML/CFT transposition, CENTIF-GB reporting rules and beneficial ownership register.
 - Confirm environmental, fisheries, mining and municipal licensing schedules.
+- 15% vs 19% VAT conflict and the 2025 commencement/registration rules need the enacted text.
+- CIT 25%, WHT rates and social contributions need confirmation in Portuguese.
+- The annual return deadline and filing cadence need current DGCI guidance.
 
 ### Source URLs recorded in the profile
 
+- <https://a-tla.org/country/guinea-bissau>
+- <https://uggcafrica.com/investing-in-guinea-bissau-ohada/>
 - <https://www.gov.gw/>
+- <https://www.healyconsultants.com/guinea-bissau-company-registration/accounting-legal/>
 - <https://www.ohada.org/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -4451,14 +4727,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Value Added Tax Act (Cap. 476), version 1 July 2026 and 2026 amendments
   - Tax Procedures Act (Cap. 469B), updated 1 September 2026
   - Finance Act 2026 and Finance Act 2025
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** The 2026 Finance Act amended the Income Tax Act; current entity and sector rates must be taken from KRA's 2026 consolidated text, not prior-year summaries.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT Act is amended by 2026 Act and rate orders; current rate, thresholds and effective dates must be read from KRA's 1 July 2026 consolidated version.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% resident-company CIT; 37.5% for non-resident companies; branch tax 30% plus a 15% branch repatriation tax. Confirm residency and any special regime (EPZ, SEZ, manufacturing, shipping).
+- **vat:**   - **standardRate:** 16
+  - **note:** 16% standard VAT; 0% on listed exports/zero-rating; the 8% petroleum rate was removed by the Finance Act 2023. The registration threshold is KSh 5 million turnover. Confirm filing cadence and 2026 Finance Act changes.
 - **obligations:**   - KRA reports Finance Act 2026 amendments to Income Tax, VAT, Excise, Tax Procedures and other laws; most effective 1 July 2026, some 1 September 2026, and new return filing timelines from 1 January 2027.
   - Use KRA's 2026 consolidated Acts and notices for corporate tax, instalments, VAT, withholding, PAYE, eTIMS/e-invoicing, excise and return filing.
   - Finance Act 2025 and 2026 amendments have staggered effective dates; each obligation must carry a statutory effective-from date.
-- **Research status:** `2026-finance-act-and-consolidated-tax-acts-identified-effective-date-and-return-calendar-transcription-pending`
+  - File the annual CIT return and pay tax/instalments; confirm the KRA calendar and any 2026 Finance Act changes.
+  - Register for VAT, file periodic returns and remit tax; confirm the KSh 5 million threshold and filing frequency.
+  - Apply withholding tax on non-resident payments (dividends, interest, royalties, services) and the branch repatriation tax; confirm treaty relief.
+  - Comply with PAYE and social-security contributions (including NSSF/SHIF/NHIF as applicable); confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -4552,6 +4834,9 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Map Companies Act UBO filing, POCAMLA current amendments and FRC sector directives.
 - Verify ODPC registration thresholds, breach deadlines, cross-border transfer rules and sector guidance.
 - Map DOSHS workplace registration, WIBA insurance, wage orders and audit thresholds.
+- Non-resident/branch rates and the 2026 Finance Act changes need KRA confirmation.
+- VAT threshold, filing cadence and social-security contributions need current guidance.
+- Withholding and branch-repatriation rates need treaty confirmation.
 
 ### Source URLs recorded in the profile
 
@@ -4562,7 +4847,10 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://kenyalaw.org/akn/ke/act/2013/35/eng%402026-07-01>
 - <https://kenyalaw.org/akn/ke/act/2019/24/eng%402022-12-31>
 - <https://kenyalaw.org/legislation/>
+- <https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-kenyahighlights-2026.pdf>
+- <https://www.kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/companies-partnerships-file-pay>
 - <https://www.kra.go.ke/finance-act-2026-what-it-means-for-you>
+- <https://www.rsm.global/kenya/sites/default/files/media/EA%20Booklets/Kenya%20Tax%20Guide%20-%202026-27.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -4604,15 +4892,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Value Added Tax Act 2001, as amended
   - Customs and Excise legislation and SACU instruments
   - Annual Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current rates and incentive conditions must be taken from the latest consolidated LRA statutes and Finance Act.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not enable a VAT rate or threshold until current LRA Act and amendments are reconciled.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% standard CIT; 10% for manufacturing and commercial farming. The annual return is due by 30 June. Confirm the 2026 amendment and any incentive regimes.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT; 10% on electricity, 0% on exports/basic commodities, 15% on telecommunications and other goods/services. Confirm the LSL 2,000,000 registration threshold and filing cadence.
 - **obligations:**   - Register for applicable taxes and maintain tax invoices and records.
   - Map corporate income tax, VAT, PAYE, withholding, fringe benefits, customs and provisional tax requirements by entity and transaction.
   - SACU customs tariff and origin rules apply to cross-border trade; confirm current tariff schedule.
   - Confirm LRA return periods, due dates, e-filing and penalties from current tax calendar.
-- **Research status:** `tax-statutes-and-current-rates-thresholds-calendar-require-primary-source-extraction`
+  - File the annual CIT return by 30 June and pay tax; confirm the current RSA calendar and any provisional payments.
+  - Register for VAT, file periodic returns and remit tax; confirm the LSL 2,000,000 threshold and filing frequency.
+  - Apply the eight withholding taxes (0-25% across categories); confirm the rates and any exemptions.
+  - Comply with PAYE and social-security contributions under the Labour Act 2024; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -4689,11 +4983,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Establish private-sector pension/social-security coverage and rates.
 - Verify AML amendments, FIU directives and company UBO filings.
 - Map district/local council fees and sector/environmental permits.
+- 2026 Income Tax Amendment and the 10% manufacturing/farming conditions need confirmation.
+- VAT threshold, reduced rates and the eight-tax WHT schedule need RSL confirmation.
+- Labour Act 2024 commencement and social-security contributions need confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://afriref.dev/ls/>
+- <https://invest.sadc.int/how-invest/lesotho>
 - <https://www.gov.ls/>
 - <https://www.lra.org.ls/>
+- <https://www.rsl.org.ls/tax-rates>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -4736,15 +5036,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Tax Amendment Act of December 2024
   - Tax Amendment Act of December 2025
   - Customs and Excise laws
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** The 2025 amendment is enacted and published by LRA; obtain the consolidated 2026 Revenue Code before loading rates and tax bases.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Revenue Code VAT chapter and amendments require current consolidated reading; no VAT/GST rate or filing cadence enabled here.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% standard CIT; mining/petroleum 30% or 2% of gross income (whichever is greater), renewable resources 25% or 2% (excluding rice), and rice 15% or 2%. Minimum tax is 2% of gross income (4% presumptive for small taxpayers). Confirm the project category.
+- **vat:**   - **standardRate:** 10
+  - **note:** GST 10% general (15% telecom) per the 2026 Revenue Commission table; PwC reports 12%, and VAT is expected to replace GST by 1 July 2026. Confirm the enacted GST/VAT rate and transition.
 - **obligations:**   - LRA lists a December 2025 Tax Amendment Act and December 2024 amendments to the Revenue Code.
   - The December 2025 Act states it takes effect upon publication into handbills unless transitional rules provide otherwise; confirm publication date and affected sections.
   - Register for applicable income, goods/services, payroll, withholding, excise and customs taxes; use current LRA schedules.
   - Maintain tax invoices, books, withholding records and customs declarations.
-- **Research status:** `2024-and-2025-tax-amendments-identified-consolidated-code-and-effective-date-review-pending`
+  - File the annual CIT return and pay tax, including the 2% minimum tax (or 4% presumptive); confirm the LRA calendar.
+  - Register for GST/VAT, file periodic returns and remit tax; confirm the applicable rate and the 2026 VAT transition.
+  - Apply withholding tax on non-resident payments and specified domestic payments; confirm rates and treaty relief.
+  - Comply with payroll and pension/contribution obligations; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -4828,14 +5134,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify enacted privacy/cybersecurity legislation and regulator.
 - Extract 2026 AML regulation, UBO and sector-specific obligations.
 - Verify county licences, environmental permits and concession/local content requirements.
+- GST 10% vs 12% and the 1 July 2026 VAT replacement need confirmation.
+- Minimum-tax/presumptive rules and the sector-specific CIT rates need LRA confirmation.
+- Withholding rates and pension/contribution schedules need current guidance.
 
 ### Source URLs recorded in the profile
 
 - <https://revenue.lra.gov.lr/laws-issuances/>
 - <https://revenue.lra.gov.lr/wp-content/uploads/2026/04/LRC-Amendment-December-2025.pdf>
+- <https://revenue.lra.gov.lr/wp-content/uploads/2026/09/Consolidated-Tax-Types-Web.pdf>
 - <https://www.fialiberia.gov.lr/aml-cft-laws/>
 - <https://www.fialiberia.gov.lr/liberia-issues-revised-aml-cft-regulations-to-strengthen-fight-against-financial-crimes/>
+- <https://www.geofiscalstatus.com/jurisdictions/liberia.html>
 - <https://www.lra.gov.lr/tax-laws-and-amendments/>
+- <https://www.pwc.com/lr/en/assets/pdf/2026-liberia-tax-facts-and-figures.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -4879,15 +5191,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Income Tax Law No. 7 of 2010 and amendments (reconcile repeal/transition)
   - Customs Law No. 10 and implementing rules
   - Stamp tax legislation
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Official sources list multiple income-tax enactments (Law 11/2004 and Law 7/2010); reconcile repeal, amendments and taxpayer scope before loading rates.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** No VAT rate is enabled; current consumption tax regime and any recent amendments require official confirmation.
+- **corporateIncomeTax:**   - **rate:** 20
+  - **note:** 20% annual income tax for companies and foreign branches (Income Tax Law No. 7 of 2010, art. 70); oil companies may be under special petroleum regimes with rates up to 65%. Confirm the operative law and any 2026 amendments.
+- **vat:**   - **standardRate:** 0
+  - **note:** Libya has no VAT or general sales tax; customs duties were abolished in 2005 except tobacco, with a 5% import service fee and other dues. Do not present a VAT rate.
 - **obligations:**   - Tax authority lists implementing regulations for Income Tax Law 7/2010 and labour legislation; Central Bank lists Income Tax Law 11/2004, so legal succession and current operative law must be resolved.
   - Register with the tax authority, maintain accounting records and comply with applicable income, withholding, stamp and customs duties.
   - No VAT/GST should be assumed; confirm the current tax base and any replacement indirect tax before transaction treatment.
   - Territorial split and collection authority require transaction and location-specific review.
-- **Research status:** `conflicting-income-tax-instrument-history-and-current-regime-review-required`
+  - File the annual CIT return and pay 20% tax; confirm the Tax Authority calendar and any petroleum-regime filing.
+  - Pay stamp duty (1% on main supply contracts, 0.1% on subcontracts) and the 0.5% duty on payments to the Tax Department where applicable.
+  - Comply with INAS social-security contributions (20.5% total) and remit monthly within ten days of month-end.
+  - Confirm customs and the 5% import service fee; maintain the records required for assessments.
+  - Register only where a specific indirect tax applies; there is no VAT registration.
+  - Maintain accounting records and withhold/report any applicable payments; support assessments.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -4968,13 +5286,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify personal-data/cybercrime laws and territorial applicability.
 - Consolidate AML Law 2/2005 and Law 1013/2017, FIU directives and UBO requirements.
 - Map commercial registry, accounting/audit, municipal licences and territorial enforcement.
+- No VAT: confirm whether any replacement indirect tax is introduced.
+- Special petroleum regimes and rates up to 65% need the applicable convention/licence.
+- Stamp-duty and INAS schedules need current confirmation, as does any 2026 amendment.
 
 ### Source URLs recorded in the profile
 
+- <https://askmetax.ai/guides/libya/tax-overview>
 - <https://cbl.gov.ly/en/laws/>
 - <https://civil-service.gov.ly/Laws>
 - <https://mof.gov.ly/legislation/>
 - <https://tax.gov.ly/Law2.aspx>
+- <https://taxatlas.io/country/libya>
+- <https://taxsummaries.pwc.com/libya/corporate/other-taxes>
 - <https://www.fiu.gov.ly/legislation-category/laws/>
 - <https://www.publicguardian.gov.ly/Law6.php>
 
@@ -5019,14 +5343,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts (CGI) and Code des Procédures Fiscales
   - Finance Law No. 2025-021 for 2026
   - Annual Finance Laws and DGI circulars
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** 2026 Finance Law amends the CGI including income tax regime thresholds; extract the full amended tax tables before loading rates.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current VAT rates, thresholds and filing frequency must be transcribed from 2026 CGI and DGI notices.
+- **corporateIncomeTax:**   - **rate:** 20
+  - **note:** 20% CIT (Direction Générale des Impôts); 30% was the historical high. Confirm the 2026 Fiscal Code and any sector incentives.
+- **vat:**   - **standardRate:** 20
+  - **note:** 20% standard VAT; confirm the registration threshold, exemptions and filing cadence.
 - **obligations:**   - Finance Law No. 2025-021 for 2026 amends the Code des Impôts; one reported threshold change concerns income-tax regime eligibility at MGA 400m and optional regime at MGA 200m, subject to full statutory text review.
   - Determine income tax, VAT, payroll, withholding, local taxes, customs and e-invoice requirements by taxpayer regime.
   - Use the current 2026 Finance Law and DGI tax calendar; do not carry forward old thresholds or filing deadlines.
-- **Research status:** `2026-finance-law-and-official-gazette-library-identified-full-tax-table-and-calendar-review-pending`
+  - File the annual CIT return and pay tax; confirm the DGI calendar and any minimum tax.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.
+  - Apply withholding tax on non-resident payments and specified domestic payments; confirm rates and treaties.
+  - Comply with payroll and social-security contributions; confirm the current CNaPS schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -5108,9 +5438,14 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify Law 2014-038 implementing decrees, CMIL powers and cross-border transfer process.
 - Confirm AML amendments, SAMIFIN rules and beneficial ownership filings.
 - Map commune-level taxes and site permits; confirm audit thresholds and retention.
+- 2026 Fiscal Code amendments and any sector rates need confirmation.
+- VAT threshold/filing and the WHT schedule need DGI guidance.
+- CNaPS social-security rates need confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://tradingeconomics.com/madagascar/corporate-tax-rate>
+- <https://www.a-tla.org/country/madagascar>
 - <https://www.cnlegis.gov.mg/>
 - <https://www.mef.gov.mg/assets/vendor/ckeditor/plugins/kcfinder/upload/files/2026/janv/LOI_n%C2%B0_2025-021_VF_LFI__2026.pdf>
 
@@ -5156,14 +5491,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Customs and Excise Act
   - Tax Administration Act, 2021 (Act No. 13 of 2021)
   - Annual Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Rates and thresholds must be transcribed from current Taxation Act and 2026 Finance Act amendments.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current VAT rate, thresholds, exemptions and return deadlines require MRA's current Act and notices.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% CIT up to MWK 5 billion taxable income and 40% above (effective 30 December 2025); MAT of 0.5% of turnover for companies above K5 billion and operating at least 3 years. Confirm the amended Taxation Act.
+- **vat:**   - **standardRate:** 17.5
+  - **note:** 17.5% from 1 January 2026 (previously 16.5%); the registration threshold is MWK 50 million. Confirm the amended VAT Act, exemptions and the 15 April 2026 digital-services reverse-charge rules.
 - **obligations:**   - MRA administers income tax, PAYE, fringe benefits, presumptive tax, VAT, capital gains, dividend, non-resident, withholding, excise and customs taxes.
   - Tax Administration Act 2021 establishes registration, assessment, payment, enforcement and taxpayer rights framework.
   - Confirm current 2026 Finance Act amendments, MRA filing periods, e-filing and electronic invoicing requirements.
-- **Research status:** `tax-statutes-and-tax-administration-act-identified-current-rate-threshold-and-filing-calendar-pending`
+  - File the annual CIT return and pay tax or MAT; confirm the MRA calendar and the K5 billion thresholds.
+  - Register for VAT, file periodic returns and remit tax; confirm the MWK 50 million threshold and filing frequency.
+  - Pay the 0.05% mobile-money/bank-transfer levy on applicable transactions; confirm the MRA guidance.
+  - Comply with PAYE and the 30% fringe-benefits tax; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -5249,12 +5590,18 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm FIA current AML/CFT rules and company beneficial ownership filing.
 - Map district/local council permits, environmental, mining and sector licences.
 - Confirm company audit thresholds and record-retention periods.
+- The 40% top rate and MAT thresholds need the amended Act confirmation.
+- VAT 17.5%, the digital-services reverse charge and the MWK 50 million threshold need MRA confirmation.
+- The mobile-money levy and fringe-benefits rules need current guidance.
 
 ### Source URLs recorded in the profile
 
 - <https://elibrary.rat.gov.mw/items/6e9b6d2c-5810-4541-93ad-4c581bcf49eb>
 - <https://malawi.gov.mw/index.php/resources/publications/acts>
+- <https://tradingeconomics.com/malawi/indicators>
+- <https://www.ensafrica.com/doing-business/download?termId=37>
 - <https://www.justice.gov.mw/resources/laws-and-regulations>
+- <https://www.mra.mw/admin/storage/download_files/1774423425_NEW%20TAX%20MEASURES%20UNDER%20AMENDED%20TAXATION%20AND%20VALUE%20ADDED%20TAX%20LAWS%20%20March%202026.pdf>
 - <https://www.mra.mw/assets/upload/downloads/ATI_MANUAL.pdf>
 - <https://www.mra.mw/assets/upload/downloads/Taxation_Gvt_Notices%2C_2023.pdf>
 
@@ -5297,14 +5644,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts (CGI) and Livre de Procédures Fiscales, current consolidated edition
   - Annual Finance Laws
   - UEMOA/ECOWAS tax and customs directives
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** DGI publishes the current CGI portal; extract current CIT rates and minimum tax rules from the live code and latest Finance Law.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT rates, thresholds, exemptions and filing cadence must be confirmed from current CGI; no values enabled.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% CIT aligned with WAEMU directives; minimum tax of 1% of turnover is due even where no profit is recorded. Confirm the 2026 tax code and the actual-earnings/simplified VAT regime (XOF 50,000,000 threshold).
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% standard VAT; the actual-earnings regime applies above XOF 50,000,000 turnover (Tax Code arts. 70-71), with a simplified regime below. Confirm the current text and filing cadence.
 - **obligations:**   - DGI portal hosts the Code Général des Impôts and current tax services; monthly tax declarations are publicly reminded by the 15th of the month, but exact tax-specific deadlines and exceptions must be checked.
   - Maintain accounting under UEMOA/OHADA accounting rules and register for applicable tax obligations.
   - Confirm e-filing, withholding, payroll, VAT, customs and annual return rules from current code and DGI calendar.
-- **Research status:** `official-current-cgi-portal-identified-rate-and-tax-calendar-transcription-pending`
+  - File the annual CIT return and pay tax, including the 1% turnover minimum; confirm the DGI calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the XOF 50M threshold and filing frequency.
+  - Apply withholding tax on dividends (10%) and services/royalties (30% for non-residents without a PE); confirm treaty positions (the France-Mali treaty is terminated).
+  - Comply with payroll and social-security contributions; confirm the current CNSS schedules and payment dates.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -5379,10 +5732,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify current data protection law, regulator and cross-border transfer controls.
 - Verify AML transposition, CENTIF instructions and UBO register requirements.
 - Map local authority charges and mining/environmental permits.
+- Minimum-tax base and the actual-earnings/simplified VAT threshold need primary-text confirmation.
+- Non-resident WHT rates and the absence of a France-Mali treaty need confirmation.
+- Social-security schedules and the filing calendar need DGI guidance.
 
 ### Source URLs recorded in the profile
 
 - <https://apimali.gov.ml/>
+- <https://taxesmap.app/jurisdiction/ml/>
+- <https://uggcafrica.com/investing-in-mali-ohada/>
+- <https://uggcafrica.com/wp-content/uploads/2026/07/UGGC_Africa_Country_Factsheet_Mali_2026_PDF-design.pdf>
 - <https://www.dgi.gouv.ml/>
 - <https://www.dgi.gouv.ml/CGI/>
 - <https://www.ohada.org/>
@@ -5429,14 +5788,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts and Code des Douanes
   - Annual Finance Laws
   - Mining and petroleum tax/fiscal regimes
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Obtain consolidated current CGI and 2026 Finance Law before loading CIT rates, minimum tax or special sector bases.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT rates, threshold, exemptions and return periods require current official CGI and DGI calendar verification.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% CIT on net taxable profit, or 2% of taxable revenue where higher (Art. 51 GTC), with a minimum levy of MRU 100,000 under the standard real-profit regime. Confirm the 2026 Finance Law and the taxpayer's regime.
+- **vat:**   - **standardRate:** 16
+  - **note:** 16% standard VAT; 20% on petroleum products and 18% on telephony, with 0% on exports. The registration threshold is MRU 3,000,000 of turnover (Art. 211), and importers are liable regardless of turnover. Confirm the current text.
 - **obligations:**   - Register for tax and comply with income, VAT, withholding, payroll, customs and local taxes by taxpayer and sector.
   - Mining and petroleum tax regimes, production sharing contracts and incentives may alter ordinary tax treatment.
   - Use current DGI filing calendar; no statutory due dates or rates inferred from secondary sources.
-- **Research status:** `current-cgi-and-finance-law-primary-source-transcription-pending`
+  - File the annual CIT return and pay tax, including the minimum levy; confirm the DGI calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the MRU 3M threshold, sector rates and filing frequency.
+  - Apply the financial transactions tax (16%) and electronic transactions tax (0.1%) where applicable; confirm the 2026 Finance Law rules.
+  - Apply withholding tax on non-resident payments (15% royalties/services; 10% dividends/interest); confirm treaty relief.
+  - Comply with payroll and social-security contributions; confirm the current CNSS schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -5515,10 +5880,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify AML law, CENTIF guidance and UBO register.
 - Determine national accounting and audit framework (do not apply OHADA).
 - Map local charges and extractive/fisheries environmental permits.
+- 2% revenue alternative, minimum levy and the TOF/TTE rates need 2026 Finance Law confirmation.
+- VAT sector rates and the MRU 3M threshold need the consolidated GTC.
+- Withholding treaty positions and social-security schedules need confirmation.
 
 ### Source URLs recorded in the profile
 
 - <https://apim.gov.mr/>
+- <https://tradingeconomics.com/mauritania/corporate-tax-rate>
+- <https://uggcafrica.com/investing-in-mauritania/>
+- <https://www.geofiscalstatus.com/jurisdictions/mauritania.html>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -5561,15 +5932,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Value Added Tax Act 1998
   - Customs Act
   - Finance (Miscellaneous Provisions) Act 2025 and subsequent Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current rate, partial exemption and global business rules depend on activity and regime; use current MRA consolidated law and 2026 budget guidance.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Confirm current standard rate, registration threshold, exemptions and return periods from current MRA law and notices.
+- **corporateIncomeTax:**   - **rate:** 15
+  - **note:** 15% standard CIT; companies engaged in export of goods are taxed at 3% on the chargeable income attributable to exports. An alternative minimum tax applies from 1 July 2026 to specified sectors (hotels, insurance, financial intermediaries, real estate, telecom). Confirm the taxpayer's regime.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT; some supplies are zero-rated or exempt. Confirm the current registration threshold, exemptions and filing cadence.
 - **obligations:**   - Register for corporate income tax, VAT, PAYE, withholding and other taxes as applicable.
   - Apply current MRA filing/payment deadlines, electronic invoicing or fiscal device rules and record retention.
   - Financial services and global business entities have separate FSC/MRA requirements and substance tests.
   - Annual Finance Acts amend rates, allowances and compliance requirements.
-- **Research status:** `MRA-tax-statutes-identified-current-2026-rate-and-return-schedule-pending`
+  - File the annual CIT return and pay tax; confirm the MRA calendar and whether the 3% export regime or AMT applies.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold, zero-rating and filing frequency.
+  - Apply the alternative minimum tax from 1 July 2026 where the entity is in a specified sector; confirm the computation and transition.
+  - Comply with payroll and social-security contributions (SSD/NSRF); confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -5656,13 +6033,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify FIAMLA 2024 amendments, FIU reporting person requirements and UBO registry.
 - Confirm annual filing, audit and retention rules for each entity category.
 - Map municipal/Rodrigues permits and environmental licences.
+- AMT scope, computation and the 1 July 2026 commencement need Mauritius Revenue Authority confirmation.
+- The 3% export regime and any partial exemptions need confirmation.
+- VAT threshold, zero-rating and social-security schedules need current guidance.
 
 ### Source URLs recorded in the profile
 
 - <https://companies.govmu.org/>
 - <https://dataprotection.govmu.org/Documents/2026/Financial%20Guide%202026.pdf>
+- <https://tradingeconomics.com/mauritius/corporate-tax-rate>
+- <https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf>
 - <https://www.edbmauritius.org/>
 - <https://www.fscmauritius.org/regulatory-framework/legal-framework/our-enabling-laws>
+- <https://www.geofiscalstatus.com/jurisdictions/mauritius.html>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -5705,15 +6088,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts 2026
   - Finance Law No. 50-25 for 2026, promulgated by Dahir No. 1-25-67 of 10 December 2025
   - Tax procedures and customs code
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** CGI 2026 includes changes under Finance Law 50-25; corporate rates and phased schedules must be transcribed from current code.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current VAT rates, transition rules and sector exceptions require current CGI 2026 extraction.
+- **corporateIncomeTax:**   - **rate:** 20
+  - **note:** 20% CIT on net taxable profit up to MAD 100 million and 35% above that threshold (a threshold effect, not a progressive scale); 40% for credit institutions, Bank Al-Maghrib, CDG and insurance/reinsurance. A 2026-only surtax of 1.5%-5% applies above MAD 1 million. Confirm the 2026 Finance Act.
+- **vat:**   - **standardRate:** 20
+  - **note:** 20% standard VAT and 10% reduced rate since 1 January 2026; the 2026 Finance Act reform completed the two-rate structure. Confirm the current reduced-rate list and filing cadence.
 - **obligations:**   - DGI published the 2026 CGI updated for Finance Law No. 50-25; it covers IS, IR, VAT, registration duties, tax procedures, controls, disputes and sanctions.
   - Use current CGI for corporate tax, VAT, withholding, payroll, solidarity contributions and filing dates.
   - Employers must submit annual salary declarations before 1 March under CGI Article 79; verify current article text and any electronic filing requirements.
   - Customs, transfer pricing, withholding and local business taxes require taxpayer and transaction-specific analysis.
-- **Research status:** `2026-cgi-and-finance-law-identified-rate-schedule-and-deadline-by-taxpayer-mapping-pending`
+  - File the annual CIT return and pay tax, including the minimum contribution (0.25% of turnover, 0.15% for certain regulated products); confirm the DGI calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced rates and filing frequency.
+  - Apply the 2026 surtax (1.5%-5%) and any sector-specific rates; confirm the computation and year of application.
+  - Apply withholding tax on non-resident payments (11.25% dividends; 10% interest/royalties/services); confirm treaty relief.
+  - Comply with payroll and social-security contributions; confirm the current AMO/CNSS schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -5799,10 +6188,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify CNDP declarations, authorisations, transfer approvals and cyber obligations.
 - Confirm ANRF AML rules and beneficial ownership register filing/update requirements.
 - Map local commune taxes, permits, free-zone and sector/environmental requirements.
+- The 2026-only surtax and the 35%/40% thresholds need DGM confirmation.
+- VAT reduced-rate list and the minimum-contribution base need the 2026 Finance Act.
+- Withholding treaty positions and social-security schedules need confirmation.
 
 ### Source URLs recorded in the profile
 
 - <https://maroc.ma/fr/actualites/la-dgi-publie-ledition-2026-du-code-general-des-impots>
+- <https://uggcafrica.com/investing-in-morocco/>
+- <https://uggcafrica.com/wp-content/uploads/2026/09/UGGC_Africa_Country_Factsheet_Morocco_2026_PDF-design.pdf>
+- <https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf>
 - <https://www.finances.gov.ma/>
 - <https://www.finances.gov.ma/Publication/dgi/2025/CGI-2026-FR.pdf>
 - <https://www.ompic.ma/>
@@ -5850,15 +6245,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - VAT Law No. 22/2022 and amendments
   - Tax Base System Law No. 15/2002, as amended
   - Customs Tariff and annual Finance Laws
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Use current 2026 Pacote Fiscal and consolidated IRPC code; no rate enabled until all amendments and commencement are checked.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT Law 22/2022 and 2026 updates are listed by the Tax Authority; confirm rate, threshold, exemptions and return periods from consolidated text.
+- **corporateIncomeTax:**   - **rate:** 32
+  - **note:** 32% CIT for domestic and foreign companies; a 10% rate applied to agricultural, livestock, aquaculture and urban-transport activities until 31 December 2025. Entities without a PE/permanent establishment may be taxed at a flat 10% or 20%. Confirm the 2026 Pacote Fiscal.
+- **vat:**   - **standardRate:** 16
+  - **note:** 16% standard VAT, with a 5% reduced rate for certain health and education services. Confirm the current threshold, exemptions and filing cadence.
 - **obligations:**   - Tax Authority publishes current general and customs legislation; VAT Law 22/2022 and Excise Code Law 19/2022 appear in its 2026 legal catalogue.
   - Register for IRPC, IRPS, VAT, withholding, payroll and customs obligations as applicable.
   - Apply national and municipal taxes separately; finance law changes must be effective-dated.
   - Maintain tax invoices, electronic fiscal documents where required and statutory accounts.
-- **Research status:** `2026-tax-package-and-vat-code-identified-rate-threshold-and-filing-calendar-pending`
+  - File the annual CIT return and pay tax; confirm the ATU calendar and any provisional payments.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced rates and filing frequency.
+  - Apply withholding tax on non-resident payments and any sector-specific levies; confirm the rates and treaties.
+  - Comply with payroll and social-security contributions (INSS); confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -5937,12 +6338,18 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm comprehensive data protection law and competent authority status.
 - Verify AML Law 14/2023 implementing regulations and UBO filing rules.
 - Map municipal taxes, special-zone incentives, environmental and extractive permits.
+- The 10% agricultural/transport rate and its 31 December 2025 sunset need confirmation.
+- Non-resident 10%/20% flat rates and the VAT reduced-rate list need confirmation.
+- INSS contributions and the filing calendar need ATU guidance.
 
 ### Source URLs recorded in the profile
 
+- <https://taxsummaries.pwc.com/mozambique>
+- <https://tradingeconomics.com/mozambique/corporate-tax-rate>
 - <https://www.at.gov.mz/legislacao>
 - <https://www.at.gov.mz/legislacao/aduaneira>
 - <https://www.inss.gov.mz/legislacao/>
+- <https://www.rsm.global/mozambique/sites/default/files/media/documents/Mozambique%20Tax%20Pocket%20Guide%202026.EN%20_0.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -5985,14 +6392,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Value Added Tax Act 2000 (Act No. 10 of 2000)
   - Transfer Duty Act and Stamp Duties Act
   - Customs and Excise legislation
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current CIT rate depends on sector and incentives; extract from current Income Tax Act and NamRA notices.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Use current VAT Act 2000 and NamRA notices; rate, registration threshold and filing frequency must be verified.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% CIT (financial years commencing on or after 1 January 2025); a proposed 28% from 2026/27 was not enacted at the time of the 2026 rate card, so 30% applies. Sector rates: 55% diamond mining, 37.5% other mining, 35% petroleum, 12% long-term insurance. Confirm the 2026/27 finance act.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT; direct exports are zero-rated and certain supplies are exempt. The registration threshold is N$1,000,000 turnover. Confirm the current threshold and filing cadence.
 - **obligations:**   - NamRA official legislation page lists Income Tax Act 1981, VAT Act 2000, Transfer Duty, Stamp Duties and Petroleum Taxation Acts.
   - Register for income tax, VAT, PAYE, withholding, customs and applicable levies.
   - Confirm provisional tax, annual returns, VAT periods, electronic filing and tax clearance certificate requirements.
-- **Research status:** `official-tax-law-index-identified-current-rate-and-return-calendar-pending`
+  - File the annual CIT return and pay tax; confirm the SARS Namibia calendar and any provisional payments.
+  - Register for VAT, file periodic returns and remit tax; confirm the N$1M threshold and filing frequency.
+  - Apply the 10% dividend tax (from 1 January 2026) and any other withholding taxes; confirm treaty relief.
+  - Comply with payroll and social-security contributions (including the Employees' Compensation Fund); confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -6073,11 +6486,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Establish enacted data protection law status and regulator; distinguish bills from Acts.
 - Verify beneficial ownership filing rules and FIC directives.
 - Map local authority permits, property rates, environmental clearances and sector licences.
+- The proposed 28% CIT and the 2026/27 enactment status need confirmation.
+- Sector rates (diamond/mining/petroleum/insurance) and the 10% dividend tax need confirmation.
+- VAT threshold, filing cadence and social-security schedules need current guidance.
 
 ### Source URLs recorded in the profile
 
 - <https://www.bipa.na/>
 - <https://www.itas.namra.org.na/legislations>
+- <https://www.lloydsbanktrade.com/en/market-potential/namibia/taxes>
+- <https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026-september.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -6118,14 +6536,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Code Général des Impôts and Livre des Procédures Fiscales
   - Annual Finance Laws
   - UEMOA and ECOWAS tax/customs directives
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Obtain current CGI and 2026 Finance Law; no corporate rate enabled until current text is verified.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT rates, thresholds, exemptions and return periods must be extracted from current CGI.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% ISB on business profits; a 26% reduced rate applies from 1 January 2026 to manufacturing, approved audiovisual/newspaper companies, and enterprises exclusively in education or healthcare. Minimum tax: 0.75% of turnover for industrial companies, 1.75% for other activities, and 3%/5% of gross margin (8% for hydrocarbon marketers). Confirm the 2026 code.
+- **vat:**   - **standardRate:** 19
+  - **note:** 19% standard VAT (higher than the 18% of most WAEMU states); 10% on local land transport and hotels, and 5% on certain imports (sugar, cooking oil, animal feed, processed milk, flour, computer equipment). Exemptions include pharmaceuticals, ordinary rice and certain flours. Confirm the current text.
 - **obligations:**   - Register for income tax, VAT, withholding, payroll and customs duties according to taxpayer status.
   - Use current DGI tax calendar; no deadlines inferred from neighbouring UEMOA states.
   - Maintain SYSCOHADA records and compliant invoices; confirm electronic filing and e-invoicing.
-- **Research status:** `current-cgi-and-2026-finance-law-primary-source-review-pending`
+  - File the annual CIT return and pay tax, including the applicable IMF; confirm the DGI calendar and the 2026 reduced-rate eligibility.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced rates and filing frequency.
+  - Apply withholding tax on non-resident payments and specified domestic payments; confirm the rates (no bilateral treaty relief beyond WAEMU).
+  - Comply with CNSS employer/employee contributions, the ANPE unemployment contribution and the 3% apprenticeship tax; confirm the schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -6201,10 +6625,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify Law 2017-28, HAPDP authority and implementing decrees.
 - Confirm UEMOA AML transposition, CENTIF directives and UBO registry.
 - Map local commune charges, mining/uranium permits and environmental approvals.
+- The 26% reduced-rate categories and IMF bases/ceilings need the 2026 GTC confirmation.
+- VAT 19% vs 18% WAEMU practice and the reduced-rate list need confirmation.
+- CNSS/ANPE/apprenticeship contributions and the filing calendar need DGI guidance.
 
 ### Source URLs recorded in the profile
 
 - <https://impots.gouv.ne/>
+- <https://uggcafrica.com/investing-in-niger-ohada/>
+- <https://www.ensafrica.com/doing-business/download?termId=43>
+- <https://www.healyconsultants.com/niger-company-registration/accounting-and-legal/>
 - <https://www.ohada.org/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -6248,15 +6678,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Nigeria Tax Administration Act 2025 (Act No. 5)
   - Nigeria Revenue Service (Establishment) Act 2025
   - Joint Revenue Board (Establishment) Act 2025
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** New Tax Act commenced 1 January 2026 and replaced several prior tax statutes; rates and incentives must be transcribed from the new Act and current guidance.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** VAT is now under Nigeria Tax Act 2025; do not reuse old VAT Act rules without validating transitional provisions.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% CIT for large/medium companies (turnover > NGN 100 million); small companies (turnover <= NGN 100 million and assets <= NGN 250 million) are at 0%. The NTA 2025 provides for a phased reduction to 25% by 2027. A 15% minimum effective tax rate applies to MNE groups (global turnover >= EUR 750m or local >= NGN 50bn). Confirm the 2026 Finance Act and the small-company definition.
+- **vat:**   - **standardRate:** 7.5
+  - **note:** 7.5% standard VAT (0% on listed essentials/exports). One 2026 reform summary proposes a phased increase to 10% in 2026, 12.5% in 2027 and 15% in 2030; the NIPC/Chambers figures remain 7.5%. Confirm the enacted rate before calculation.
 - **obligations:**   - Federal Government transition guidelines dated 18 June 2026 state the 2025 Tax Acts apply from their respective commencement dates, including Nigeria Tax Act from 1 January 2026.
   - Pre-2026 liabilities and returns for accounting periods ending before 1 January 2026 remain under repealed laws; returns due from 1 January 2026 onward are administered under the new framework.
   - Tax Administration Act allocates federal and state tax authority functions and requires taxable persons to register and obtain Tax ID.
   - Map NRS, state and LGA responsibilities, filing periods, e-invoicing, withholding and tax incentive transition rules.
-- **Research status:** `2025-tax-acts-effective-2026-and-transition-guidelines-identified-detailed-rates-and-state-allocation-matrix-pending`
+  - File the annual CIT return and pay tax; confirm the FIRS/NRS calendar, the small-company threshold and any 2027 phase-down.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold, zero-rating and filing frequency.
+  - Apply withholding tax (2% on goods, 10% on dividends, 7.5% under treaty) and the 4% development levy where applicable; confirm the NTA 2025 rules.
+  - Comply with PAYE and pension/NSITF contributions; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, e-invoices and transfer-pricing documentation; comply with the unified Tax ID/NIN framework.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -6347,10 +6783,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify NDPA 2023 registration categories, breach deadlines and cross-border transfer rules.
 - Map AML 2022 regulations, SCUML and NFIU reporting requirements, CAC PSC filings.
 - Build state-by-state and LGA permits, sector licences and environmental approvals.
+- The 7.5% vs phased 10% VAT rate and the 2026/2027 CIT phase-down need the enacted NTA 2025/Finance Act confirmation.
+- Small-company thresholds, the 15% ETR and the 4% development levy need confirmation.
+- WHT rates, pension/NSITF contributions and the unified Tax ID rules need current guidance.
 
 ### Source URLs recorded in the profile
 
+- <https://chambers.com/practice-guides/guides/corporate-tax-2026/nigeria/law-and-practice>
 - <https://fmino.gov.ng/federal-government-issues-transition-guidelines-for-tax-acts-2025/>
+- <https://nidcom.gov.ng/wp-content/uploads/2026/01/NGEX_Diaspora_Guide_Nigeria_Tax_Reforms_2026_compressed.pdf>
+- <https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-&-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf>
 - <https://www.cac.gov.ng/>
 - <https://www.nipc.gov.ng/wp-content/uploads/2025/08/Nigeria-Tax-Act-2025-Gazette.pdf>
 - <https://www.nrs.gov.ng/tax-laws/nrs-act>
@@ -6398,15 +6840,21 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Tax Procedures Law No. 020/2023
   - Decentralised Entities Revenue Law No. 048/2023
   - 2025/2026 ministerial orders and tax directives
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Use current Income Tax Law as amended in 2025 and 2026 ministerial orders; rate and incentives vary by regime.
+- **corporateIncomeTax:**   - **rate:** 28
+  - **note:** 28% CIT per PwC/Rwanda Revenue Authority (2026); some sources still report 30%. Confirm the current RRA rate card and any 2026 finance-law changes before calculation.
 - **vat:**   - **standardRate:** 18
-  - **note:** RRA official VAT material confirms 18% standard rate and 0% for specified zero-rated supplies; Law 009/2025 amends VAT Law.
+  - **note:** 18% standard VAT; confirm the registration threshold, exemptions and filing cadence.
 - **obligations:**   - RRA lists current income-tax laws and amendments, VAT Law 049/2023 amended by Law 009/2025 and Tax Procedures Law 020/2023.
   - RRA VAT guidance reports standard 18% and zero-rated supplies; exemptions and special regimes require current law review.
   - RRA administers local taxes and fees on behalf of districts, including property tax, trading licence, rental income tax and property transfer tax.
   - Map 2026 electronic invoicing, transfer pricing and other ministerial orders by effective date.
-- **Research status:** `current-2025-tax-law-amendments-and-local-tax-framework-identified-2026-orders-and-rate-schedules-pending`
+  - File the annual CIT return within three months of the fiscal year-end and pay tax; confirm the RRA calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.
+  - Apply withholding tax on non-resident and specified domestic payments; confirm rates and treaty relief.
+  - Comply with RSSB employer/employee contributions and payroll withholding; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -6487,9 +6935,15 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify data protection registration, breach and cross-border transfer guidance.
 - Confirm AML law and FIC beneficial ownership reporting.
 - Map district local tax and permit schedules and sectoral environmental licences.
+- 28% vs 30% CIT needs the current RRA rate card.
+- VAT threshold, filing cadence and RSSB contributions need confirmation.
+- Withholding rates and the filing calendar need RRA guidance.
 
 ### Source URLs recorded in the profile
 
+- <https://taxsummaries.pwc.com/Rwanda>
+- <https://tradingeconomics.com/rwanda/corporate-tax-rate>
+- <https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/>
 - <https://www.rra.gov.rw/en/domestic-tax-services>
 - <https://www.rra.gov.rw/en/domestic-tax-services/investors-starter-pack>
 - <https://www.rra.gov.rw/en/domestic-tax-services/registration-de-registration/default-title?cHash=998f462f7c2672b625856bc11f27f08f&form=MG0AV3>
@@ -6539,14 +6993,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **authority:** Direção dos Impostos / Ministry of Finance
 - **primaryLaw:**   - Código Geral Tributário and annual Finance Laws
   - VAT and indirect tax legislation; current consolidated texts required
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% IRC; 10% for approved investment projects under the Investment Code general regime. Confirm the 2026 Finance Law and the approved-project conditions.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% IVA (Law 13/2019, in force 2023); 7.5% reduced on basic sundries; 2%/7% rates for companies below STN 100,000/1 million. Confirm the current consolidated text.
 - **obligations:**   - Register taxable activity and obtain taxpayer identification.
   - Determine corporate income tax, VAT, withholding, payroll and customs obligations from current tax code and annual Finance Law.
   - Confirm Príncipe autonomous region local administration, permits and fees.
-- **Research status:** `current-tax-code-rate-threshold-and-filing-calendar-review-pending`
+  - File the annual CIT return and pay tax; confirm the AUTAREC calendar and any approved-project rate.
+  - Register for VAT, file periodic returns and remit tax; confirm the thresholds and filing frequency.
+  - Apply withholding tax of 15-20% on non-resident payments; confirm the rate by income type.
+  - Comply with INSS employer/employee contributions; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -6620,10 +7080,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify data protection statute/regulator and AML/FIU legal basis.
 - Confirm whether and how OHADA/CEMAC rules apply; do not assume.
 - Map Príncipe autonomous region and municipal permit differences.
+- The 10% investment-project rate and eligibility need the Investment Code confirmation.
+- VAT small-company rates and the reduced list need the consolidated law.
+- WHT rates and INSS schedules need confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://marsfservicos.com/sao-tome-taxes>
+- <https://www.geofiscalstatus.com/jurisdictions/sao-tome-and-principe.html>
 - <https://www.gov.st/>
+- <https://www.state.gov/reports/2026-investment-climate-statements/sao-tome-and-principe>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -6662,14 +7128,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **authority:** Direction Générale des Impôts et des Domaines (DGID)
 - **primaryLaw:**   - Code Général des Impôts, current official edition 2025 plus Finance Laws
   - Finance Law 2026 and subsequent fiscal amendments
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% CIT; 15% for free-export companies and SEZ-status companies. Minimum lump-sum tax of 0.5% of turnover capped at XOF 5,000,000. Confirm the 2026 Finance Law.
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% standard VAT; 10% reduced for certain tourist accommodation. Confirm the threshold, exemptions and filing cadence.
 - **obligations:**   - DGID publishes CGI 2025, annual tax calendars and annual Finance Laws.
   - Map corporate tax, VAT, withholding, payroll, minimum tax and customs using current CGI and Finance Law 2026.
   - A new Labour Code Law No. 2026-18 and Social Security Code Law No. 2026-19 were enacted in September 2026; implementation and commencement must be verified.
-- **Research status:** `current-tax-code-rate-threshold-and-filing-calendar-review-pending`
+  - File the annual CIT return and pay tax, including the 0.5% minimum lump-sum; confirm the DGID calendar.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.
+  - Apply withholding tax on services/royalties (20%), dividends (10%) and interest (8%); confirm treaty relief.
+  - Comply with payroll and social-security contributions; confirm the current CNSS schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -6748,10 +7220,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Map CDP declarations/authorisations, breach and international transfer requirements.
 - Confirm national AML transposition and CENTIF/UBO obligations.
 - Map commune/local taxes, APIX investment incentives and sector/environmental permits.
+- The 15% free-export/SEZ rate and the 0.5% minimum tax need confirmation.
+- The VAT reduced rate and thresholds need the GTC.
+- WHT rates and social-security contributions need confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://uggcafrica.com/wp-content/uploads/2026/06/UGGC_Africa_Country_Factsheet_Senegal_2026_PDF-design.pdf>
+- <https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf>
 - <https://www.dgid.sn/loi-reglement>
+- <https://www.geofiscalstatus.com/jurisdictions/senegal.html>
 - <https://www.vie-publique.sn/documents/codes>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -6797,14 +7275,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Value Added Tax Act
   - Revenue Administration Act 2009 and amendments
   - Finance Acts and statutory instruments
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** Business tax 15% on the first SCR 1 million of profit and 25% above; 25%/33% for banks, insurers, telecommunications and alcohol/tobacco manufacturers. Territorial system (foreign-source income exempt); no CGT. Confirm the current Income Tax Act.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% VAT; exports and listed items zero-rated; health, education and financial services exempt. Confirm the threshold and filing cadence.
 - **obligations:**   - SRC official legislation index includes Business Tax, VAT, Social Security, Pension Fund, Customs and revenue administration laws.
   - SRC 2025 regulations include electronic filing and registration changes; map all commencement dates and return periods.
   - Business tax rates depend on legal form, sector and turnover regime; do not use a single default rate.
-- **Research status:** `current-tax-code-rate-threshold-and-filing-calendar-review-pending`
+  - File the annual business-tax return and pay tax; confirm the SRC calendar and the applicable band.
+  - Register for VAT, file periodic returns and remit tax; confirm the threshold and filing frequency.
+  - Apply withholding tax of 15% on dividends/royalties to non-residents; confirm the rates and territorial rules.
+  - Comply with Seychelles Pension Fund contributions; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -6883,11 +7367,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm social security/pension contribution schedules and payroll due dates.
 - Map employment and OHS amendments, minimum wage and permit rules.
 - Confirm audit thresholds, island/local authority permits and environmental licences.
+- The 15%/25% and 25%/33% bands need the current Income Tax Act confirmation.
+- VAT exemptions/zero-rating and the threshold need SRC guidance.
+- Territorial-system and WHT positions need confirmation.
 
 ### Source URLs recorded in the profile
 
+- <https://arrive.now/taxes/seychelles/>
+- <https://companyformationwiki.com/company-formation/seychelles/>
 - <https://src.gov.sc/enabling-laws/>
 - <https://src.gov.sc/legislation/>
+- <https://tradingeconomics.com/seychelles/corporate-tax-rate>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -6928,14 +7418,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Goods and Services Tax Act 2009
   - Revenue Administration Act 2017
   - Finance Act 2026 and annual Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% CIT; confirm the 2026 Finance Act and any minimum-tax or sector incentives.
+- **vat:**   - **standardRate:** 15
+  - **note:** 15% standard VAT/GST; confirm the registration threshold, exemptions and filing cadence.
 - **obligations:**   - NRA tax laws page lists Finance Acts through 2026, Income Tax Act, GST Act 2009, Revenue Administration Act and Customs Act.
   - NRA describes GST at 15% for the majority of taxable supplies under GST Act; verify current amendments, thresholds and exceptions.
   - Map corporate income, GST, PAYE, withholding, payroll tax, customs and extractive industry taxes by taxpayer type.
-- **Research status:** `current-tax-code-rate-threshold-and-filing-calendar-review-pending`
+  - File the annual CIT return and pay tax; confirm the NRA calendar and any minimum tax.
+  - Register for VAT/GST, file periodic returns and remit tax; confirm the threshold and filing frequency.
+  - Apply withholding tax on non-resident and specified domestic payments; confirm the current schedule.
+  - Comply with PAYE and NSSI contributions; confirm the current schedules.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -7014,11 +7510,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify Data Protection Act commencement and Commission powers.
 - Confirm current AML statute and FIA reporting rules.
 - Map local council business licences, extractive tax regimes and environmental permits.
+- The 2026 Finance Act and any rate changes need NRA confirmation.
+- VAT/GST threshold and the WHT schedule need NRA guidance.
+- NSSI/payroll contributions need confirmation.
 
 ### Source URLs recorded in the profile
 
 - <https://nra.gov.sl/dtd/1>
 - <https://nra.gov.sl/tax-laws>
+- <https://taxesmap.app/jurisdiction/sl/>
+- <https://tradingeconomics.com/sierra-leone/indicators>
+- <https://www.a-tla.org/country/sierra-leone>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -7061,14 +7563,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Income Tax Regulation 2025
   - Revenue Administration Law No. 13 of 27 October 2019
   - Federal and state sales/excise/customs instruments
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate a corporate rate until current consolidated law, amendments, incentives and commencement dates have been transcribed.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Do not activate VAT/GST rate, threshold or filing cadence until current primary law and regulator schedules are verified.
+- **corporateIncomeTax:**   - **rate:** 15
+  - **note:** 15% CIT for resident companies with sales above USD 50,000 (1.5% between USD 10,000 and 50,000; USD 150/year below USD 10,000); non-resident companies 18%. Some directories report 30%. Confirm the Income Tax Act 2025 and the operative rate.
+- **vat:**   - **standardRate:** 5
+  - **note:** 5% sales tax under Law No. 2 of 1984 on imports, wholesale trade, hotel bills and factory output; charged on landed value including customs duty for imports. Confirm whether this is the only indirect tax.
 - **obligations:**   - Income Tax Law 37/2025 and Income Tax Regulation 2025 state federal territorial applicability.
   - Map federal tax administration and any federal member state taxes/fees; avoid assuming full harmonisation of collection or enforcement.
   - Separate federal statutory income tax from state/local levies and customs administration.
-- **Research status:** `current-tax-code-rate-threshold-and-filing-calendar-review-pending`
+  - File the annual CIT return and pay tax under the applicable sales-band rate; confirm the SDR calendar.
+  - Register for sales tax, file periodic returns and remit tax; confirm the 5% scope and filing frequency.
+  - Apply withholding tax of 10% on interest, 15% on royalties and 5% on dividends; confirm the rates.
+  - Comply with monthly PAYE remittance by the 15th; confirm the bands and procedures.
+  - Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.
+  - Maintain accounting records, invoices and transfer-pricing documentation.
+- **Research status:** `rates-obligations-researched-legal-review-pending`
 
 ### Payroll and social security
 
@@ -7144,12 +7652,18 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify AML amendment Law 40/2025 and FRC regulations.
 - Map UBO Regulation LR.167 implementation and company registration across federal/member states.
 - Identify current audit/accounting rules, local permits and environmental/sector licences.
+- The 15% vs 30% CIT conflict needs the Income Tax Act 2025 confirmation.
+- The 5% sales-tax scope and whether VAT applies need confirmation.
+- WHT rates and PAYE bands need clarification.
 
 ### Source URLs recorded in the profile
 
+- <https://arrive.now/taxes/somalia/>
 - <https://moci.gov.so/en/laws-regulations/>
 - <https://mof.gov.so/sites/default/files/Publications/Income%20Tax%20Regulation_%200141%2C%202025.pdf>
 - <https://namlc.gov.so/regulatory-framework/>
+- <https://taxesmap.app/jurisdiction/so/>
+- <https://withouttaxes.com/world/somalia/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -7200,14 +7714,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Taxation Act 2009 as amended
   - Taxation Amendment Act 2012 and subsequent Finance Acts
   - Finance Bill FY 2026/2027
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Use current consolidated Taxation Act and Finance Act; no corporate rate enabled pending exact current schedules.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Confirm whether VAT or sales tax regime is in force for each transaction and authority; do not assume a regional rate.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** Flat 30% business profit tax on net profit for small, medium and large business enterprises; insurance businesses 10% (Finance Bill FY2026/27, Chapter 3, applying the Taxation Act 2009 as amended). The Bill is not proof of enactment; verify the enacted Act and consolidated text.
+- **vat:**   - **standardRate:** 18
+  - **note:** South Sudan uses a sales-tax regime rather than a classic VAT: 18% standard, with 20% on imported goods and specified services and 1-20% on produced goods under the FY2026/27 Bill. Treat the headline as provisional until the enacted schedule is confirmed.
 - **obligations:**   - Ministry of Finance FY2026/27 Finance Bill contains updated personal income tax bands and references Taxation Act 2009 as amended.
   - Register taxpayers and employers with relevant authority; map federal/state revenue allocation and applicable taxes.
   - Confirm corporate income tax, sales/VAT, withholding, payroll, customs and oil-sector fiscal rules from enacted Finance Act and current circulars.
-- **Research status:** `finance-bill-2026-27-not-yet-verified-as-enacted-consolidated-tax-law-required`
+  - Register the entity with the Registrar of Companies under the Companies Act 2012 and obtain the registration certificate.
+  - Register with the National Revenue Authority for a tax identification number and obtain a tax clearance/compliance certificate before banking or licensed activity.
+  - Obtain a state operating licence from the state revenue authority and a trading licence from the Payam or city/municipal council.
+  - Register with the South Sudan Chamber of Commerce, Industry and Agriculture; membership is required for tax clearance and certain commercial operations.
+  - Register employers and employees with the Ministry of Labour, deposit work regulations and obtain employment-contract approval where required.
+  - Foreign investors should obtain an investment certificate from the South Sudan Investment Authority and confirm reserved sectors, capital and work permits.
+- **Research status:** `2026/27 Finance Bill reviewed; enacted consolidated Act, sales-tax schedule and state/Revenue Authority allocation still required`
 
 ### Payroll and social security
 
@@ -7284,11 +7804,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify data protection/cyber statutes and competent authority.
 - Confirm AML amendments, FIU guidance and company UBO filings.
 - Map accounting/audit, petroleum, customs and environmental rules.
+- Confirm the enacted FY2026/27 Finance Act and the consolidated Taxation Act; the Bill is not proof of enactment.
+- Reconcile the 18% standard sales-tax figure with the 20% import/service and 1-20% produced-goods schedules in the Bill.
+- Confirm which state revenue authority issues the operating licence for each location, and whether Chamber membership is enforced as a condition of tax clearance.
 
 ### Source URLs recorded in the profile
 
 - <https://mofp.gov.ss/publications/finance-bill-fy-2026-27/download>
 - <https://mojca.gov.ss/laws-of-the-republic-of-south-sudan/>
+- <https://www.a-tla.org/country/south-sudan>
+- <https://www.ensafrica.com/doing-business/download?termId=64>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -7329,14 +7854,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - Income Tax Law and amendments
   - Value Added Tax Law and regulations
   - Stamp Duty Law and annual Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Sudan Taxation Chamber lists Income Tax Law and amendments; rates and taxpayer categories must be read from current consolidated Arabic text.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Tax authority lists VAT Law and 2017 regulations; current rates, registration and exemptions require latest amendment review.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** General companies and public companies 30% of net income; industrial companies 15%; oil and gas companies 35%; telecommunications 7% of total income (Income Tax Act 1986, Schedule III as amended 2019). The 35% headline in some aggregators reflects the top/sector rate. Reconcile to the current Schedule III before production.
+- **vat:**   - **standardRate:** 17
+  - **note:** Standard VAT 17%; the VAT Act 2001 still prints 15%, the rate was raised by Council of Ministers order and confirmed by the Taxation Chamber in March 2026. 40% applies to telecommunications services and tobacco; exports are zero-rated.
 - **obligations:**   - Official Sudan Tax portal provides tax registration procedures, Income Tax Law, VAT Law, VAT Regulations 2017 and amendment instruments through 2022.
   - The portal states persons subject to tax must register within 30 days of starting activity and employers must register employees within one month; confirm current validity and exceptions.
   - Conflict conditions may disrupt tax administration and payment channels; validate territorial authority and current notices.
-- **Research status:** `official-tax-law-and-registration-procedure-identified-current-amendments-and-conflict-era-enforcement-pending`
+  - Register for commercial registration with the Registrar General of Commercial Registration and obtain the trade licence and Taxation Chamber taxpayer number.
+  - Register with the National Social Security Authority and payroll/withholding authorities before employing staff.
+  - Apply the sector rate: 30% general, 15% industrial, 35% oil and gas, 7% telecommunications.
+  - Reconcile the printed 15% VAT Act rate with the operative 17% rate and confirm the amending order and commencement.
+  - Assess operational feasibility: conflict, currency and access constraints make physical registration and banking difficult in much of the country.
+- **Research status:** `Sector-rate schedule and VAT rate confirmation pending; registration feasibility constrained by conflict`
 
 ### Payroll and social security
 
@@ -7413,11 +7943,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Identify data protection/cyber statute and competent authority.
 - Confirm AML/CFT law, FIU operational status and UBO rules.
 - Assess legal enforceability and actual authority in each state/locality due to conflict.
+- Corporate-rate sources conflict (15% / 30% / 35%); reconcile to the current Income Tax Act Schedule III and the 2019 amending Act before publication.
+- VAT Act prints 15% while the operative rate is 17%; confirm the amending order and effective date.
+- Company formation is described as not practicable in much of the country; capture conflict/access constraints in applicability and notes rather than presenting a normal registration flow.
 
 ### Source URLs recorded in the profile
 
+- <https://askmetax.ai/guides/sudan/tax-overview>
 - <https://tax.gov.sd/en/tax-laws/>
 - <https://tax.gov.sd/en/tax-procedures/>
+- <https://tradingeconomics.com/sudan/corporate-tax-rate>
+- <https://www.a-tla.org/country/sudan>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -7462,15 +7998,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Tax Administration Act Cap. 438, version 1 July 2026
   - Finance Act No. 2 of 2026 (commenced 1 July 2026)
   - EAC Customs Management Act
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Finance Act 2026 amends 27 revenue and related laws; transcribe current rates, exemptions and sector rules before calculation.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Mainland VAT Act version 1 July 2026; Zanzibar has distinct VAT administration. Do not apply one rate or exemption matrix across both without separate verification.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% resident companies and permanent establishments; 25% for newly listed companies (at least 25% public) for three years; 10% for qualifying assemblers and 20% for qualifying pharmaceutical/leather manufacturers with performance agreements; branch tax 30% plus 10% on repatriated profits.
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% mainland standard (15% Zanzibar, except banking, postal and telecommunication at 18%); 16% on supplies to unregistered persons paid electronically or by bank; 0% exports; 3% withholding VAT on goods and 6% on services; 3% digital services tax.
 - **obligations:**   - Finance Act 2026 (Act 2 of 2026) enacted 25 June, published 30 June and commenced 1 July 2026; it amends 27 laws including Income Tax, VAT, customs-related and local government rating provisions.
   - Income Tax Act version 1 July 2026 expressly applies to Mainland and Zanzibar; VAT Act applies to Mainland Tanzania and Zanzibar VAT arrangements require separate treatment.
   - Tax Administration Act governs TIN, records, filing, audit, objections and recovery; obtain TIN within statutory period and maintain tax records.
   - Map TRA and ZRA responsibilities, VAT withholding, digital supplies, excise, local rating and Finance Act 2026 changes.
-- **Research status:** `2026-finance-act-and-consolidated-tax-statutes-identified-mainland-zanzibar-vat-and-schedules-pending`
+  - Register with the Business Registrations and Licensing Agency (BRELA) and obtain a TIN within 15 days of starting a business.
+  - Register for VAT when taxable turnover exceeds TZS 200 million, or immediately for designated services and professional providers regardless of turnover.
+  - File monthly VAT returns by the 20th; withheld VAT must be remitted within 10 days after month end from 1 July 2026.
+  - Apply the 1% alternative minimum tax where there are unrelieved losses for three years (1% of turnover).
+  - Zanzibar: apply the separate Zanzibar VAT law (15% standard) for island operations.
+- **Research status:** `2026 Finance Act and consolidated statutes reviewed; CRA registration and Zanzibar variation still to be transcribed`
 
 ### Payroll and social security
 
@@ -7559,12 +8100,17 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm Personal Data Protection Commission registration and cross-border transfer requirements.
 - Verify AML amendments and company beneficial ownership filings.
 - Map local government fees and sector permits.
+- Confirm BRELA registration workflow and fees against the current registrar portal.
+- Confirm the 16% reduced rate on electronic/bank payments and the 3% digital services tax registration route.
+- Zanzibar has a separate VAT law and threshold; capture as subnational variation, not a single national rate.
 
 ### Source URLs recorded in the profile
 
 - <https://africanlii.org/en/akn/tz/act/2004/11/eng%402026-07-01>
 - <https://africanlii.org/en/akn/tz/act/2015/10/eng%402026-07-01>
 - <https://oagmis.oag.go.tz/portal/acts/337>
+- <https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-tanzaniahighlights-2026.pdf>
+- <https://www.pwc.co.tz/assets/pdf/tanzania-tax-datacard-2026-2027.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -7605,14 +8151,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - **primaryLaw:**   - General Tax Code Law No. 2018-024 of 20 November 2018, as amended
   - Annual Finance Laws
   - Tax procedure and customs legislation
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current CGI is amended annually; rates, incentives and minimum taxes must be extracted from Finance Law 2026 and OTR notices.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Use current consolidated CGI and 2026 Finance Law; no rate enabled without article-level verification.
+- **corporateIncomeTax:**   - **rate:** 27
+  - **note:** 27% flat CIT on taxable profit, with no sector-specific rate under general law; minimum lump-sum tax of 1% of pre-tax turnover with a floor of XOF 20,000, payable even where there is no profit. The Finance Act 2026 made no change to the rate.
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% single VAT rate; exports zero-rated with sector exemptions; 10% reduced rate for accommodation, catering and services of approved hotels/restaurants and tourist tour operators. Registration threshold is reported as both XOF 100m and XOF 60m - reconcile.
 - **obligations:**   - OTR administers current General Tax Code, corporate/income tax, VAT, customs and local tax collection.
   - Tax Code Law 2018-024 is amended by annual Finance Laws; use 2026 edition and effective dates.
   - Confirm electronic invoicing, filing frequency, withholding, payroll and customs procedures from OTR circulars.
-- **Research status:** `general-tax-code-and-annual-amendment-framework-identified-2026-schedule-pending`
+  - Register with the Centre de Formalites des Entreprises (CFE), which files with the RCCM and issues a combined card carrying the RCCM number, NIF tax ID and social-security number.
+  - Register with the Togolese Revenue Office (OTR) for tax and VAT; VAT is mandatory above the turnover threshold and voluntary below it.
+  - Comply with the minimum lump-sum tax of 1% of turnover (floor XOF 20,000) even at a loss.
+  - Apply withholding taxes of 20% on services/royalties and 13% on dividends for non-residents, subject to treaty relief.
+  - OHADA corporate law (Uniform Acts) governs forms (SA, SAS, SARL); branch duration limits apply.
+- **Research status:** `2026 Finance Act and CGI reviewed; OTR registration and threshold variance pending`
 
 ### Payroll and social security
 
@@ -7690,11 +8241,16 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify IPDCP implementation, registration and international transfer rules.
 - Confirm WAEMU AML transposition, CENTIF guidance and UBO filings.
 - Map commune permits, free-zone, mining and environmental approvals.
+- VAT registration threshold is reported as both XOF 60m and XOF 100m; confirm the current Finance Act figure.
+- Confirm the 10% reduced VAT rate for hotels/restaurants/tour operators against the CGI text and any 2026 change.
+- Treat OHADA Uniform Act versions as versioned; branch duration and formation formalities differ by form.
 
 ### Source URLs recorded in the profile
 
 - <https://otr.tg/>
+- <https://uggcafrica.com/wp-content/uploads/2026/07/UGGC_Africa_Country_Factsheet_Togo_2026_PDF-design.pdf>
 - <https://www.intercom.tg/en/reglementations/textes/code-general-impots-togo>
+- <https://www.pwc.com/gh/en/assets/pdf/2026-togo-tax-facts-and-figures.pdf>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
 
@@ -7738,14 +8294,18 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Code de la TVA
   - Loi de Finances 2026 and annual Finance Laws
   - Tax procedures and customs code
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** 2026 Finance Law may amend tax rates and minimum contributions; extract current company/sector regimes and transitional provisions.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Current VAT rates and sector exceptions require consolidated code and 2026 Finance Law review.
+- **corporateIncomeTax:**   - **rate:** 20
+  - **note:** 20% general rate since the 2025 Finance Act (raised from 15%); 10% for certain activities; 35% for telecoms, car dealers and large retail; 40% for banks, finance and insurance; minimum tax 0.2% of local turnover. A 4% permanent contribution applies to banks, financial institutions, insurers, telecoms and car dealers (minimum TND 10,000), plus a social solidarity contribution of 4% (3% for others).
+- **vat:**   - **standardRate:** 19
+  - **note:** 19% standard; 13% and 7% reduced rates for designated operations; registration/transfer stamps and 0.5% contract registration apply.
 - **obligations:**   - Register for applicable corporate tax, personal income tax, VAT, withholding, payroll, stamp and customs duties.
   - Apply onshore/offshore regime, incentives and sector-specific tax treatment correctly.
   - Use current 2026 Finance Law, tax calendar and electronic filing notices; do not reuse older rates without checking amendments.
-- **Research status:** `2026-finance-law-and-tax-code-rate-and-calendar-transcription-pending`
+  - Register with the National Business Register (RNE) and obtain the tax ID; the SARL/SUARL registration fee is published at TND 50.
+  - File corporate tax and the 0.2% minimum tax; comply with the 4% permanent contribution for the listed sectors.
+  - Register for VAT at 19% and apply the 13%/7% reduced rates by transaction.
+  - Apply non-resident withholding: 15% services/royalties, 10% dividends and 20% interest (25% for privileged regimes), subject to treaty relief.
+- **Research status:** `2026 Finance Act and tax code reviewed; RNE registration and sector schedules still to be transcribed`
 
 ### Payroll and social security
 
@@ -7826,9 +8386,14 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify INPDP authorisations and cross-border transfer requirements.
 - Confirm CTAF AML directives and RNE beneficial ownership filings.
 - Map onshore/offshore regimes, municipal charges and sector/environmental permits.
+- Confirm the RNE fee (TND 50) and whether it is current for each legal form.
+- Confirm the 4% permanent contribution base, minimum and whether it is deductible.
+- Sector-specific 10/35/40% rates must be mapped by activity, not by a single corporate rate.
 
 ### Source URLs recorded in the profile
 
+- <https://taxsummaries.pwc.com/tunisia/corporate/other-taxes>
+- <https://uggcafrica.com/wp-content/uploads/2026/09/UGGC_Africa_Country_Factsheet_Tunisia_2026_PDF-design.pdf>
 - <https://www.registre-entreprises.tn/>
 - <https://www.tia.gov.tn/>
 
@@ -7873,15 +8438,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - VAT Act Cap. 349 and amendments
   - Tax Procedures Code Act 2014
   - Excise Duty Act 2014 and Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** URA confirms Income Tax Amendment Act 2026 commenced 1 July 2026; extract full rates and incentives from current consolidated text.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** Use current VAT Act and 2026 Finance Act; do not assume the 2025/26 rate or thresholds without current text.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% of chargeable income for companies and bodies of persons; capital gains included at 30%; stamp duty 0.5% on incorporation and capital increases; VAT registration threshold raised to UGX 300 million from 1 July 2026 (75 million in any three months).
+- **vat:**   - **standardRate:** 18
+  - **note:** 18% standard; exports zero-rated; registration threshold UGX 300m annual or UGX 75m in three months from 1 July 2026; monthly returns filed by the 15th.
 - **obligations:**   - URA notice states Income Tax Amendment Act 2026 and Excise Duty Amendment Act 2026 were assented to with commencement 1 July 2026.
   - URA warns PAYE, excise, withholding and VAT returns may require adjustments for July/August 2026 and onward.
   - Register for applicable income tax, VAT, PAYE, withholding, excise, stamp duty and customs obligations.
   - Local government taxes and trading licences must be managed separately from URA national taxes.
-- **Research status:** `2026-income-tax-and-excise-amendments-identified-full-rate-and-return-calendar-transcription-pending`
+  - Register with the Uganda Registration Services Bureau (URSB) for a certificate of registration or incorporation.
+  - Obtain a TIN from the Uganda Revenue Authority and register for corporate tax, PAYE and VAT where thresholds are met.
+  - File monthly VAT by the 15th and comply with PAYE/withholding remittances.
+  - Register employers with the NSSA and comply with the 0.5% stamp duty on incorporation and capital increases.
+  - Register for the Tourism Levy where applicable and maintain accounting records for annual returns.
+- **Research status:** `2026 income tax and excise amendments identified; URSB/URA filing calendar and threshold change to be transcribed`
 
 ### Payroll and social security
 
@@ -7965,14 +8535,19 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Verify PDPO registration, DPO, breach and cross-border transfer requirements.
 - Confirm FIA AML rules, URSB beneficial ownership filings and sector directives.
 - Map district/city local taxes, trading licences and sector/environmental permits.
+- Confirm the UGX 300m annual / 75m three-month VAT threshold is in force from the stated date and for all categories.
+- Confirm URSB fees and whether a local director or shareholding is required for each foreign-investor structure.
+- One source cites a US$4,700 income threshold inconsistent with the UGX-based regime; disregard unless reconciled.
 
 ### Source URLs recorded in the profile
 
+- <https://taxsummaries.pwc.com/uganda/corporate/other-taxes>
 - <https://ulii.org/en/akn/ug/act/1985/8/eng%402024-12-23>
 - <https://ulii.org/en/akn/ug/act/2006/6/eng%402026-06-05>
 - <https://ulii.org/en/akn/ug/act/2019/9/eng%402023-12-31>
 - <https://ura.go.ug/download-category/laws-and-acts/>
 - <https://ura.go.ug/en/effective-date-of-the-income-tax-amendment-act-2026-and-the-excise-duty-amendment-act-2026/>
+- <https://ura.go.ug/storage/2026/01/REAL-ESTATE-SECTOR-FY-2025-26.pdf>
 - <https://ursb.go.ug/>
 
 Source URLs are reproduced from the existing draft profile. This report generator does not fetch or independently validate them.
@@ -8017,15 +8592,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Value Added Tax Act Cap. 331 and 2026 changes
   - Customs and Excise Act Cap. 322
   - 2026 Budget and Finance Acts
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** 2026 budget amendments and sector rates must be transcribed from enacted Acts and ZRA notices; no universal rate enabled.
-- **vat:**   - **standardRate:** Not stated in this draft; verify before relying on it.
-  - **note:** ZRA's 2026 budget highlights identify legislative amendments; current rate and registration thresholds must be checked in consolidated VAT Act.
+- **corporateIncomeTax:**   - **rate:** 30
+  - **note:** 30% standard; 35% telecommunications; 15% tourism, farming/agro-processing and public benefit organisations; 10% organic/chemical fertiliser manufacturing and non-traditional export farming; 0% ceramic products; 20% copper-cathode value addition; mining 30%; 5% turnover tax for turnover above ZMW 30,000 up to ZMW 5 million; minimum alternative tax 1% of turnover from 1 January 2026.
+- **vat:**   - **standardRate:** 16
+  - **note:** 16% standard; 0% reduced; registration threshold ZMW 800,000 annual or ZMW 200,000 per quarter; voluntary registration for ZMW 400,000-800,000.
 - **obligations:**   - ZRA 2026 Budget Highlights summarises amendments to tax laws for 2026 and distinguishes measures requiring parliamentary approval from measures effective as announced.
   - Register TPIN and applicable income tax, VAT, withholding, PAYE, turnover and customs obligations.
   - Use enacted 2026 legislation and statutory commencement, not every budget proposal as law.
   - Confirm e-invoicing/Smart Invoice requirements, filing cadence and payment deadlines from ZRA current notices.
-- **Research status:** `2026-budget-and-tax-statute-framework-identified-enacted-amendments-and-current-rate-schedules-pending`
+  - Register with the Patents and Companies Registration Agency (OPC) for a private company (minimum nominal capital ZMW 20,000; two directors, at least one resident; company secretary except small private companies).
+  - Register with the Zambia Revenue Authority for a single taxpayer identification number and VAT where thresholds are met.
+  - Register employers with NAPSA and comply with the 1% skills development levy, 1% NHIF and tourism levy where applicable.
+  - Register with the local municipal council for a business/trading licence and pay the business levy; obtain fire clearance.
+  - Apply the 1% minimum alternative tax and the 5% turnover tax band where applicable.
+- **Research status:** `2026 budget and tax statutes reviewed; OPC registration fees and minimum alternative tax commencement to be transcribed`
 
 ### Payroll and social security
 
@@ -8110,10 +8690,15 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm Data Protection Act regulations, registration, breach and transfer rules.
 - Verify current AML amendments, FIC guidance and PACRA beneficial ownership filings.
 - Map local council fees, mining licences, environmental permits and sector requirements.
+- Confirm the 1% minimum alternative tax commenced 1 January 2026 and its interaction with turnover tax.
+- Confirm OPC fees and the resident-director/company-secretary rules for small private companies.
+- Mining and manufacturing rates vary by activity and charge year; map by activity rather than a single rate.
 
 ### Source URLs recorded in the profile
 
+- <https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-zambiahighlights-2026.pdf>
 - <https://www.pacra.org.zm/>
+- <https://www.undp.org/sites/g/files/zskgke326/files/2025-10/undp_kpmg_zambia_2026_national_budget_highlights.pdf>
 - <https://www.zra.org.zm/>
 - <https://www.zra.org.zm/wp-content/uploads/2026/11/2026-Budget-Highlights.pdf>
 
@@ -8160,15 +8745,20 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - Finance Act No. 7 of 2025 and 2026 measures
   - Customs and Excise Act Chapter 23:02
   - Tax Administration and Revenue Authority legislation
-- **corporateIncomeTax:**   - **rate:** Not stated in this draft; verify before relying on it.
-  - **note:** ZIMRA lists rates and exemptions by category; currency and sector-specific regimes and 2026 amendments require current verification.
+- **corporateIncomeTax:**   - **rate:** 25
+  - **note:** 25% corporate income tax plus a 3% AIDS levy on tax payable, giving 25.75% effective; 15% for pension funds and qualifying BKPO foreign specialists; 20% on dividends from companies incorporated outside Zimbabwe; DMTT applies from 1 January 2026 to covered persons in groups with EUR 750m+ consolidated revenue in at least two of four preceding years, to reach a 15% effective rate.
 - **vat:**   - **standardRate:** 15.5
-  - **note:** ZIMRA current VAT mechanics page states 15.5%; verify subsequent Finance Act 2025/2026 changes and currency/transaction scope.
+  - **note:** 15.5% from 1 January 2026 (15% previously); compulsory registration above USD 25,000 taxable supplies per 12-month moving period; increased thresholds for Category C/D operators.
 - **obligations:**   - ZIMRA Public Notice 50 of 2026 states Finance Act No. 7 of 2025 changes effective 1 January 2026 have been configured in TaRMS, including gaming operator tax, presumptive rental income tax and withholding tax on digital services.
   - ZIMRA official acts index lists Income Tax Act, VAT Act, Finance Acts and Customs and Excise Act; index currently shows consolidations to 1 December 2024, so 2025/2026 amendments must be applied separately.
   - ZIMRA rate page lists company/trust income tax at 25% but sector, export and special zone rates vary; verify current currency and Finance Act amendments before use.
   - VAT standard rate stated by ZIMRA at 15.5%; confirm effective date and any special rates/zero-rating changes.
-- **Research status:** `2026-finance-act-7-of-2025-tax-changes-identified-consolidated-currency-and-rate-verification-pending`
+  - Register with the Office of the Registrar of Companies (Companies and Intellectual Property Office) and obtain a certificate; private company registration is USD 60.
+  - Register with ZIMRA for a Business Partner Number and register for CIT, PAYE and VAT above the threshold.
+  - Register with NSSA and comply with 4.5% employer/employee contributions, 1% manpower development levy and 0.5% standards development levy.
+  - Account for the 3% AIDS levy on tax payable and the DMTT where applicable.
+  - Apply 20% CGT on immovable property and unlisted securities acquired on or after 22 February 2019; 15% CGWT at source.
+- **Research status:** `Finance Act 7 of 2025 and ZIMRA rates reviewed; DMTT, CGT and registration fees to be transcribed`
 
 ### Payroll and social security
 
@@ -8255,9 +8845,13 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - Confirm Cyber and Data Protection Act registration, breach and cross-border transfer regulations.
 - Verify AML/FIU directives and company beneficial ownership filings.
 - Map local authority fees, special economic zone incentives, mining and environmental permits.
+- Confirm the DMTT scope and filing mechanism for the company's group revenue.
+- Confirm the VAT threshold treatment for Category C/D operators and the currency of account (USD/ZiG).
+- Registration fees and the one-stop OSISC process should be confirmed against current Companies Registry guidance.
 
 ### Source URLs recorded in the profile
 
+- <https://wts-global.com/wts.com/publications/2026/investors-guide.pdf>
 - <https://www.zida.co.zw/>
 - <https://www.zimra.co.zw/domestic-taxes/corporate/tax-rates>
 - <https://www.zimra.co.zw/domestic-taxes/vat/mechanics-of-vat>
