@@ -13,7 +13,8 @@
     "dev:desktop": "electron .",
     "build:frontend": "node scripts/build-frontend-desktop.cjs",
     "install:backend": "npm install --omit=dev --prefix submit-international-backend",
-    "dist:win": "npm run install:backend && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
+    "dist:win": "npm run fetch:postgres && npm run install:backend && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
+    "fetch:postgres": "node scripts/fetch-postgres.cjs",
     "install:frontend": "npm install --prefix submit-international-frontend"
   },
   "devDependencies": {
@@ -61,9 +62,17 @@
         "to": "submit-international-backend",
         "filter": [
           "src/**/*",
+          "scripts/**/*",
           "migrations/**/*",
           "package.json",
           "node_modules/**/*"
+        ]
+      },
+      {
+        "from": "resources/postgresql/pgsql",
+        "to": "postgresql/pgsql",
+        "filter": [
+          "**/*"
         ]
       },
       {
@@ -74,5 +83,8 @@
         ]
       }
     ]
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
   }
 }

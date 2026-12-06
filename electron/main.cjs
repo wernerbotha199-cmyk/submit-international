@@ -1,4 +1,5 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
+const { ensureProvisioned } = require('./bootstrapper.cjs');
 const { spawn, execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const path = require('node:path');
@@ -97,42 +98,50 @@ async function startBackend() {
   if (backendStarting) return backendStarting;
   backendStarting = (async () => {
     if (backendProcess) {
-      try {
-        const response = await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(1000) });
-        if (response.ok) return { url: API_URL };
-      } catch {
-        backendProcess = null;
-      }
-    }
+          try {
+            const response = await fetch(`${API_URL}/health`, { signal: AbortSignal.timeout(1000) });
+            if (response.ok) return { url: API_URL };
+          } catch {
+            backendProcess = null;
+          }
+        }
 
-    const entry = backendEntry();
-    const fs = require('node:fs');
-    if (!fs.existsSync(entry)) {
-      throw new Error(`Backend entry point was not packaged correctly: ${entry}`);
-    }
-    const frontendDist = frontendDistRoot();
-    const frontendEntry = path.join(frontendDist, 'index.html');
-    if (!fs.existsSync(frontendEntry)) {
-      throw new Error(`Frontend build was not found: ${frontendEntry}. Run npm run build:frontend before launching the desktop app.`);
-    }
+        const runtime = await ensureProvisioned({
+          onProgress: (event) => {
+            if (win && !win.isDestroyed()) win.webContents.send('setup:provision-progress', event);
+          },
+        });
 
-    let backendListening = false;
-    let backendOutput = '';
-    const appendOutput = (chunk) => { backendOutput = (backendOutput + chunk.toString()).slice(-12000); };
-    const child = spawn(process.execPath, [entry], {
-      cwd: backendRoot(),
-      windowsHide: true,
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: {
-        ...process.env,
-        ELECTRON_RUN_AS_NODE: '1',
-        HOST: API_HOST,
-        PORT: String(API_PORT),
-        NODE_ENV: app.isPackaged ? 'production' : 'development',
-        LOG_DIR: path.join(app.getPath('userData'), 'logs'),
-        FRONTEND_DIST_DIR: frontendDist,
-      },
-    });
+        const entry = backendEntry();
+        const fs = require('node:fs');
+        if (!fs.existsSync(entry)) {
+          throw new Error(`Backend entry point was not packaged correctly: ${entry}`);
+        }
+        const frontendDist = frontendDistRoot();
+        const frontendEntry = path.join(frontendDist, 'index.html');
+        if (!fs.existsSync(frontendEntry)) {
+          throw new Error(`Frontend build was not found: ${frontendEntry}. Run npm run build:frontend before launching the desktop app.`);
+        }
+
+        let backendListening = false;
+        let backendOutput = '';
+        const appendOutput = (chunk) => { backendOutput = (backendOutput + chunk.toString()).slice(-12000); };
+        const child = spawn(process.execPath, [entry], {
+          cwd: backendRoot(),
+          windowsHide: true,
+          stdio: ['ignore', 'pipe', 'pipe'],
+          env: {
+            ...process.env,
+            ELECTRON_RUN_AS_NODE: '1',
+            HOST: API_HOST,
+            PORT: String(API_PORT),
+            NODE_ENV: app.isPackaged ? 'production' : 'development',
+            LOG_DIR: path.join(app.getPath('userData'), 'logs'),
+            FRONTEND_DIST_DIR: frontendDist,
+            DATABASE_URL: runtime.databaseUrl,
+            JWT_SECRET: runtime.jwtSecret,
+          },
+        });
     backendProcess = child;
     child.stdout.on('data', (chunk) => {
       appendOutput(chunk);
@@ -197,6 +206,18 @@ ipcMain.handle('setup:cancel-pull', async () => {
   return { cancelled: true };
 });
 ipcMain.handle('setup:launch-app', startBackend);
+ipcMain.handle('setup:provision-database', async () => {
+  try {
+    const runtime = await ensureProvisioned({
+      onProgress: (event) => {
+        if (win && !win.isDestroyed()) win.webContents.send('setup:provision-progress', event);
+      },
+    });
+    return { ok: true, mode: runtime.mode, port: runtime.port };
+  } catch (error) {
+    return { ok: false, error: error.message };
+  }
+});
 
 async function stopBackend() {
   if (!backendProcess) return;

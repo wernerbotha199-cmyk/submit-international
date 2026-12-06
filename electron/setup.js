@@ -4,6 +4,8 @@ const stepItems = [...document.querySelectorAll('.stepper li')];
 let currentStep = 0;
 let ollamaStatus = null;
 let backendReady = false;
+let dbReady = false;
+let provisioning = false;
 
 function showStep(index) {
   currentStep = Math.max(0, Math.min(index, panels.length - 1));
@@ -18,8 +20,9 @@ function showStep(index) {
   $('back').disabled = currentStep === 0;
   $('next').hidden = currentStep === panels.length - 1;
   $('stepStatus').textContent = `Step ${currentStep + 1} of ${panels.length}`;
-  if (currentStep === 2 && !ollamaStatus) checkOllama();
-  (currentStep === panels.length - 1 ? $('launch') : $('next')).focus();
+  if (currentStep === 3 && !ollamaStatus) checkOllama();
+    const focusId = currentStep === 2 ? 'dbButton' : (currentStep === panels.length - 1 ? 'launch' : 'next');
+    $(focusId).focus();
 }
 
 async function checkOllama() {
@@ -81,10 +84,47 @@ $('cancel').addEventListener('click', async () => {
   }
 });
 
+async function provisionDatabase() {
+  if (provisioning) return dbReady;
+  provisioning = true;
+  $('dbButton').disabled = true;
+  $('dbButton').textContent = 'Setting up…';
+  $('dbStatus').textContent = 'Preparing the local database…';
+  $('dbHelp').textContent = 'This can take a minute on first run. Later launches are quick.';
+  $('dbLog').textContent = 'Starting the database setup…';
+  try {
+    const result = await window.submitSetup.provisionDatabase();
+    if (!result.ok) throw new Error(result.error || 'Database setup failed.');
+    dbReady = true;
+    $('dbStatus').textContent = 'Local database is ready.';
+    $('dbHelp').textContent = 'SubMIT is connected and the compliance schema is applied.';
+    $('dbLog').textContent += `\nReady: ${result.mode} on port ${result.port}.`;
+    $('dbButton').textContent = 'Recheck database';
+    return true;
+  } catch (error) {
+    dbReady = false;
+    $('dbStatus').textContent = 'Database setup needs attention.';
+    $('dbHelp').textContent = 'Review the log below, then retry. Nothing was uploaded.';
+    $('dbLog').textContent += `\n${error.message}`;
+    $('dbButton').textContent = 'Retry database setup';
+    return false;
+  } finally {
+    provisioning = false;
+    $('dbButton').disabled = false;
+  }
+}
+
+$('dbButton').addEventListener('click', provisionDatabase);
+
 $('launch').addEventListener('click', async () => {
   $('launch').disabled = true;
   $('launchStatus').textContent = 'Starting the local SubMIT service…';
   try {
+    if (!dbReady) {
+      $('launchStatus').textContent = 'Preparing the local database…';
+      const ready = await provisionDatabase();
+      if (!ready) throw new Error('Database setup failed.');
+    }
     await window.submitSetup.launchApp();
     backendReady = true;
     $('launchStatus').textContent = 'The local service is ready.';
@@ -104,6 +144,13 @@ $('openApp').addEventListener('click', () => {
 window.submitSetup.onPullProgress((text) => {
   $('log').textContent = (`${$('log').textContent}\n${text}`).slice(-10000);
   $('log').scrollTop = $('log').scrollHeight;
+});
+
+window.submitSetup.onProvisionProgress((event) => {
+  if (event?.message) {
+    $('dbLog').textContent = `${event.message}\n${$('dbLog').textContent}`.slice(-10000);
+    $('dbLog').scrollTop = $('dbLog').scrollHeight;
+  }
 });
 
 showStep(0);

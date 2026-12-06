@@ -77,8 +77,9 @@
   <ol class="stepper" aria-label="Setup progress">
     <li aria-current="step"><span class="step-number">1</span><span>Welcome</span></li>
     <li><span class="step-number">2</span><span>Your data</span></li>
-    <li><span class="step-number">3</span><span>Optional AI</span></li>
-    <li><span class="step-number">4</span><span>Launch</span></li>
+        <li><span class="step-number">3</span><span>Database</span></li>
+        <li><span class="step-number">4</span><span>Optional AI</span></li>
+        <li><span class="step-number">5</span><span>Launch</span></li>
   </ol>
 
   <section class="card">
@@ -97,32 +98,43 @@
       <p class="eyebrow">Before you continue</p>
       <h2>Know where your data goes</h2>
       <div class="notice" role="note">
-        <strong>PostgreSQL and a signing secret are required for accounts.</strong>
-        <p>This installer does not bundle or provision PostgreSQL. Before launching, configure DATABASE_URL (or the DATABASE_* settings) and a unique JWT_SECRET of at least 64 characters in the Windows environment, apply the packaged SQL migrations to that database, then restart SubMIT. The application will refuse production startup when required settings or the database connection are missing. Do not enter sensitive information until your organization has approved the configured services and storage.</p>
-      </div>
-      <div class="privacy-grid">
-        <article class="privacy-item"><h3>Application service</h3><p>The local backend runs on this computer and serves the desktop interface over a loopback address.</p></article>
-        <article class="privacy-item"><h3>Accounts and files</h3><p>Account registration, login, and onboarding use PostgreSQL. This application package does not install or configure that database service.</p></article>
-        <article class="privacy-item"><h3>AI processing</h3><p>Local Ollama requests stay on this computer. Do not send sensitive records to an AI model unless your organization has approved that processing.</p></article>
-        <article class="privacy-item"><h3>Legal accuracy</h3><p>AI output is assistive, can be incorrect or out of date, and is not legal advice or proof of compliance.</p></article>
-      </div>
-    </div>
+              <strong>Your data stays on this computer.</strong>
+              <p>Accounts, compliance records and documents are stored in the local PostgreSQL database that SubMIT creates during setup. The application does not upload your records to a cloud service.</p>
+            </div>
+            <div class="privacy-grid">
+              <article class="privacy-item"><h3>Application service</h3><p>The local backend runs on this computer and serves the desktop interface over a loopback address.</p></article>
+              <article class="privacy-item"><h3>Accounts and files</h3><p>Account registration, login and records use the local PostgreSQL database created by SubMIT. Database files stay in your user data folder unless you choose to back them up.</p></article>
+              <article class="privacy-item"><h3>AI processing</h3><p>Local Ollama requests stay on this computer. Do not send sensitive records to an AI model unless your organization has approved that processing.</p></article>
+              <article class="privacy-item"><h3>Legal accuracy</h3><p>AI output is assistive, can be incorrect or out of date, and is not legal advice or proof of compliance.</p></article>
+            </div>
+          </div>
 
-    <div class="step-panel" data-step="2" hidden>
-      <p class="eyebrow">Optional service</p>
-      <h2>Set up local AI, or skip it for now</h2>
-      <p>Emma-i can use Ollama running locally. You choose whether to install Ollama and download the starter model. Nothing is installed or downloaded automatically.</p>
-      <div class="ai-status"><strong id="status" role="status">Checking Ollama…</strong><p class="helper" id="aiHelp">Ollama is optional. SubMIT can open without it.</p></div>
-      <div class="actions" style="margin-top:0">
-        <button id="check" class="small">Check again</button>
-        <button id="install" class="small">Open official Ollama download</button>
-        <button id="pull" class="small" disabled>Download starter model</button>
-        <button id="cancel" class="small quiet">Cancel download</button>
-      </div>
-      <pre id="log" class="log" aria-live="polite">No model download started.</pre>
-    </div>
+          <div class="step-panel" data-step="2" hidden>
+            <p class="eyebrow">Database</p>
+            <h2>Set up the local database</h2>
+            <p>SubMIT installs or uses its bundled PostgreSQL, creates the database and user, applies the compliance schema and loads the Africa profile catalogue. This runs once; later launches reconnect.</p>
+            <div class="ai-status"><strong id="dbStatus" role="status">Not set up yet.</strong><p class="helper" id="dbHelp">Local PostgreSQL is bundled with SubMIT. No port or database name is needed.</p></div>
+            <div class="actions" style="margin-top:0">
+              <button id="dbButton" class="primary">Set up local database</button>
+            </div>
+            <pre id="dbLog" class="log" aria-live="polite">No database setup started.</pre>
+          </div>
 
-    <div class="step-panel" data-step="3" hidden>
+          <div class="step-panel" data-step="3" hidden>
+            <p class="eyebrow">Optional service</p>
+            <h2>Set up local AI, or skip it for now</h2>
+            <p>Emma-i can use Ollama running locally. You choose whether to install Ollama and download the starter model. Nothing is installed or downloaded automatically.</p>
+            <div class="ai-status"><strong id="status" role="status">Checking Ollama…</strong><p class="helper" id="aiHelp">Ollama is optional. SubMIT can open without it.</p></div>
+            <div class="actions" style="margin-top:0">
+              <button id="check" class="small">Check again</button>
+              <button id="install" class="small">Open official Ollama download</button>
+              <button id="pull" class="small" disabled>Download starter model</button>
+              <button id="cancel" class="small quiet">Cancel download</button>
+            </div>
+            <pre id="log" class="log" aria-live="polite">No model download started.</pre>
+          </div>
+
+          <div class="step-panel" data-step="4" hidden>
       <p class="eyebrow">Ready when you are</p>
       <h2>Start the local application</h2>
       <p>SubMIT starts its local service only when you choose to launch. You can return to this setup screen later to review the guidance.</p>
@@ -140,7 +152,7 @@
     <nav class="actions" aria-label="Setup navigation">
       <button id="back" class="quiet" disabled>Back</button>
       <span class="spacer"></span>
-      <span id="stepStatus" class="helper" aria-live="polite">Step 1 of 4</span>
+      <span id="stepStatus" class="helper" aria-live="polite">Step 1 of 5</span>
       <button id="next" class="primary">Continue</button>
     </nav>
   </section>

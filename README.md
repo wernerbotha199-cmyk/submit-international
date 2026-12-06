@@ -70,12 +70,22 @@ npm install
 npm run dist:win
 ```
 
-The installer is written to `release\\`. The build installs backend/frontend dependencies and compiles the frontend before packaging. The GitHub Actions workflow performs the same build on a Windows runner.
+The installer is written to `release\\`. The build installs backend/frontend dependencies, downloads the pinned PostgreSQL binaries, compiles the frontend before packaging. The GitHub Actions workflow performs the same build on a Windows runner.
+
+### Local database
+
+The desktop app bundles PostgreSQL 19 Windows binaries under `resources/postgresql/pgsql` and provisions a private cluster per user under the Electron user-data folder (`%LOCALAPPDATA%\SubMIT International\pg\data`). The first-run wizard initializes the cluster, creates the app database, applies the three migrations, and syncs the 53 profile rows. It is idempotent: later launches start the existing cluster and skip completed work. To refresh the bundled binaries before packaging:
+
+```cmd
+npm run fetch:postgres
+```
+
+`npm run dist:win` runs the fetch automatically. The binaries are downloaded from the EnterpriseDB Windows x64 archive, extracted, and verified to contain `bin/postgres.exe`; they are not committed to git. External/company-managed PostgreSQL remains available through `DATABASE_URL` (or the discrete `DATABASE_*` settings) for cloud and multi-tenant B2B deployments.
 
 ### Current functional limitations
 
 - First-run setup opens the official Ollama download page; it does not silently install Ollama. After installing Ollama, restart the setup screen/app if Windows has not refreshed PATH.
-- The desktop package does not provision PostgreSQL. Before starting it for account use, configure `DATABASE_URL` (or all `DATABASE_HOST`, `DATABASE_NAME`, `DATABASE_USER`, and `DATABASE_PASSWORD` values) and a unique random `JWT_SECRET` of at least 64 characters in the Windows environment. Apply `migrations/001_international_runtime_core.sql`, `002_jurisdiction_compliance_profiles.sql`, and `003_users_registration_onboarding.sql` from the packaged backend resources folder to that database (or use `npm run migrate --prefix submit-international-backend` in a source checkout). Registration creates a persistent user and owned company; optional company registration/tax details and onboarding completion are persisted. Missing production settings or a database connection prevent startup; there is no demo-account or local-token fallback. This application does not currently establish durable vault storage or certify the rest of the compliance modules as production-ready.
+- First-run setup provisions a bundled PostgreSQL 19 cluster (or uses an external `DATABASE_URL`), creates the database/user, applies `migrations/001_international_runtime_core.sql`, `002_jurisdiction_compliance_profiles.sql`, and `003_users_registration_onboarding.sql`, and loads the 53-profile Africa catalogue. The wizard never asks for psql, SQL, or environment variables. Registration creates a persistent user and owned company; optional company registration/tax details and onboarding completion are persisted. Missing production settings or a database connection prevent startup; there is no demo-account or local-token fallback. This application does not currently establish durable vault storage or certify the rest of the compliance modules as production-ready.
 - AI endpoints currently provide generic assistance based on the supplied request body; they are not yet grounded in a customer's stored compliance records. Local AI requires Ollama and the model to be installed.
 - Ollama Cloud authorization, secure cloud credential storage, and persistent AI provider preferences are not implemented. No cloud fallback is enabled.
 - Windows installer compilation and clean-machine acceptance tests must pass before calling this a customer-ready release. GitHub Actions build output is a test artifact, not a signed production release.
