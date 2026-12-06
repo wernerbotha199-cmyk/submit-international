@@ -54,23 +54,32 @@
           "Annual Finance Acts"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Current rates and incentive conditions must be taken from the latest consolidated LRA statutes and Finance Act."
+          "rate": 25,
+          "note": "25% standard CIT; 10% for manufacturing and commercial farming. The annual return is due by 30 June. Confirm the 2026 amendment and any incentive regimes."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Do not enable a VAT rate or threshold until current LRA Act and amendments are reconciled."
+          "standardRate": 15,
+          "note": "15% standard VAT; 10% on electricity, 0% on exports/basic commodities, 15% on telecommunications and other goods/services. Confirm the LSL 2,000,000 registration threshold and filing cadence."
         },
         "obligations": [
           "Register for applicable taxes and maintain tax invoices and records.",
           "Map corporate income tax, VAT, PAYE, withholding, fringe benefits, customs and provisional tax requirements by entity and transaction.",
           "SACU customs tariff and origin rules apply to cross-border trade; confirm current tariff schedule.",
-          "Confirm LRA return periods, due dates, e-filing and penalties from current tax calendar."
+          "Confirm LRA return periods, due dates, e-filing and penalties from current tax calendar.",
+          "File the annual CIT return by 30 June and pay tax; confirm the current RSA calendar and any provisional payments.",
+          "Register for VAT, file periodic returns and remit tax; confirm the LSL 2,000,000 threshold and filing frequency.",
+          "Apply the eight withholding taxes (0-25% across categories); confirm the rates and any exemptions.",
+          "Comply with PAYE and social-security contributions under the Labour Act 2024; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
-          "https://www.lra.org.ls/"
+          "https://www.lra.org.ls/",
+          "https://invest.sadc.int/how-invest/lesotho",
+          "https://www.rsl.org.ls/tax-rates",
+          "https://afriref.dev/ls/"
         ],
-        "status": "tax-statutes-and-current-rates-thresholds-calendar-require-primary-source-extraction"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -184,7 +193,10 @@
         "Confirm current labour code amendment, wage orders and OHS rules.",
         "Establish private-sector pension/social-security coverage and rates.",
         "Verify AML amendments, FIU directives and company UBO filings.",
-        "Map district/local council fees and sector/environmental permits."
+        "Map district/local council fees and sector/environmental permits.",
+        "2026 Income Tax Amendment and the 10% manufacturing/farming conditions need confirmation.",
+        "VAT threshold, reduced rates and the eight-tax WHT schedule need RSL confirmation.",
+        "Labour Act 2024 commencement and social-security contributions need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -237,24 +249,33 @@
           "Customs and Excise laws"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "The 2025 amendment is enacted and published by LRA; obtain the consolidated 2026 Revenue Code before loading rates and tax bases."
+          "rate": 25,
+          "note": "25% standard CIT; mining/petroleum 30% or 2% of gross income (whichever is greater), renewable resources 25% or 2% (excluding rice), and rice 15% or 2%. Minimum tax is 2% of gross income (4% presumptive for small taxpayers). Confirm the project category."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Revenue Code VAT chapter and amendments require current consolidated reading; no VAT/GST rate or filing cadence enabled here."
+          "standardRate": 10,
+          "note": "GST 10% general (15% telecom) per the 2026 Revenue Commission table; PwC reports 12%, and VAT is expected to replace GST by 1 July 2026. Confirm the enacted GST/VAT rate and transition."
         },
         "obligations": [
           "LRA lists a December 2025 Tax Amendment Act and December 2024 amendments to the Revenue Code.",
           "The December 2025 Act states it takes effect upon publication into handbills unless transitional rules provide otherwise; confirm publication date and affected sections.",
           "Register for applicable income, goods/services, payroll, withholding, excise and customs taxes; use current LRA schedules.",
-          "Maintain tax invoices, books, withholding records and customs declarations."
+          "Maintain tax invoices, books, withholding records and customs declarations.",
+          "File the annual CIT return and pay tax, including the 2% minimum tax (or 4% presumptive); confirm the LRA calendar.",
+          "Register for GST/VAT, file periodic returns and remit tax; confirm the applicable rate and the 2026 VAT transition.",
+          "Apply withholding tax on non-resident payments and specified domestic payments; confirm rates and treaty relief.",
+          "Comply with payroll and pension/contribution obligations; confirm the current schedules.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://www.lra.gov.lr/tax-laws-and-amendments/",
-          "https://revenue.lra.gov.lr/laws-issuances/"
+          "https://revenue.lra.gov.lr/laws-issuances/",
+          "https://revenue.lra.gov.lr/wp-content/uploads/2026/09/Consolidated-Tax-Types-Web.pdf",
+          "https://www.pwc.com/lr/en/assets/pdf/2026-liberia-tax-facts-and-figures.pdf",
+          "https://www.geofiscalstatus.com/jurisdictions/liberia.html"
         ],
-        "status": "2024-and-2025-tax-amendments-identified-consolidated-code-and-effective-date-review-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -386,7 +407,10 @@
         "Map Decent Work Act rules, wage orders, OHS and work injury provisions.",
         "Identify enacted privacy/cybersecurity legislation and regulator.",
         "Extract 2026 AML regulation, UBO and sector-specific obligations.",
-        "Verify county licences, environmental permits and concession/local content requirements."
+        "Verify county licences, environmental permits and concession/local content requirements.",
+        "GST 10% vs 12% and the 1 July 2026 VAT replacement need confirmation.",
+        "Minimum-tax/presumptive rules and the sector-specific CIT rates need LRA confirmation.",
+        "Withholding rates and pension/contribution schedules need current guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },

@@ -692,26 +692,34 @@
           "Customs Proclamation and further amendment No. 1425/2026"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "The 2024 income-tax proclamation was amended in 2025 and the regulation amended in 2026; do not reuse legacy 30% headline rates until the consolidated amended schedule and commencement are transcribed."
+          "rate": 30,
+          "note": "30% standard CIT (RCA/Trading Economics, 2026); 15% reduced rates apply to selected SEZ, carbon-market and renewable-energy/recycled-input investors. Confirm the 2025 amendment (Proclamation 1395/2025) and the taxpayer's incentive status."
         },
         "vat": {
-          "standardRate": null,
-          "note": "VAT Proclamation No. 1341/2024 and Regulation 570/2025 were amended by Regulation 596/2026 on 3 December 2026. Rate, threshold, exemptions and special rules require consolidated current-text review."
+          "standardRate": 15,
+          "note": "15% standard VAT with no reduced rates; confirm exemptions, zero-rating and filing cadence."
         },
         "obligations": [
           "Register with the competent federal or regional revenue bureau and maintain TIN and tax accounting records.",
           "Apply current income tax, withholding, VAT, turnover tax (where applicable), excise, customs and tax administration rules by taxpayer category.",
           "Tax Administration Proclamation 983/2016 was amended by Proclamation 1434/2026; update objection, audit, collection, interest and procedure workflows against the amendment.",
-          "VAT Regulation 596/2026 is a very recent amendment; no VAT workflow should use older regulation text without checking the new article and commencement."
+          "VAT Regulation 596/2026 is a very recent amendment; no VAT workflow should use older regulation text without checking the new article and commencement.",
+          "File the annual CIT return and pay tax/instalments; confirm the current ETAC calendar and any provisional-payment regime.",
+          "Register for VAT, file periodic returns and remit tax; confirm the registration threshold, exemptions and filing frequency.",
+          "Apply withholding tax on rents, interest, royalties, dividends and service payments; confirm rates and treaty positions.",
+          "Comply with payroll withholding (PAYE) and social-security contributions; confirm the current schedules and payment dates.",
+          "Confirm customs, excise and sector-specific taxes with the relevant administrator.",
+          "Maintain accounting records, invoices and transfer-pricing documentation; support any assessment or incentive claim."
         ],
         "sourceUrls": [
           "https://justice.gov.et/en/law/proclamation-to-amend-federal-income-tax-proclamation-no-1395-2024/",
           "https://justice.gov.et/en/law/570-2025-value-added-tax-regulation/",
           "https://justice.gov.et/en/law/a-proclamation-to-amend-the-tax-administration-proclamation/",
-          "https://justice.gov.et/en/law/%E1%8B%A8%E1%8D%8C%E1%8B%B4%E1%88%AB%E1%88%8D-%E1%8B%A8%E1%89%B0%E1%8D%A8%E1%88%9B%E1%88%AA-%E1%8A%A5%E1%88%B4%E1%89%B5-%E1%89%B3%E1%8A%AD%E1%88%B5-%E1%8B%B0%E1%8A%95%E1%89%A5%E1%8A%95-%E1%88%88/"
+          "https://justice.gov.et/en/law/%E1%8B%A8%E1%8D%8C%E1%8B%B4%E1%88%AB%E1%88%8D-%E1%8B%A8%E1%89%B0%E1%8D%A8%E1%88%9B%E1%88%AA-%E1%8A%A5%E1%88%B4%E1%89%B5-%E1%89%B3%E1%8A%AD%E1%88%B5-%E1%8B%B0%E1%8A%95%E1%89%A5%E1%8A%95-%E1%88%88/",
+          "https://ifs.org.uk/system/files/2026-10/IFS%20Report%20A%20survey%20of%20the%20Ethiopian%20tax%20system%20(2025-26)_0.pdf",
+          "https://tradingeconomics.com/ethiopia/corporate-tax-rate"
         ],
-        "status": "current-federal-tax-framework-and-2026-amendments-identified-consolidated-rate-and-regional-tax-matrix-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -886,7 +894,10 @@
         "Verify POESSA current contribution rates, caps and filing dates.",
         "Confirm Data Protection Authority implementation, registration and cross-border transfer rules.",
         "Verify AML/CFT consolidated law, FIC directives and beneficial-owner registry requirements.",
-        "Map audit thresholds, sector licences, customs and regional permits."
+        "Map audit thresholds, sector licences, customs and regional permits.",
+        "15% incentive eligibility, duration and the 50% entity category (if any) need confirmation.",
+        "Presumptive-tax schedule for small businesses needs the current proclamation text.",
+        "Withholding schedule, treaty positions and VAT filing cadence need ETAC guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -952,25 +963,34 @@
           "CEMAC directives harmonising taxation, including Directive No. 0119/25-UEAC-177-CM-42 of 9 January 2025"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "The official 2022 CGI edition is superseded by later Finance Laws; 2026 rates must be transcribed from DGI's current consolidated CGI 2025/2026 text before use."
+          "rate": 30,
+          "note": "30% standard CIT, raised to 35% for oil & gas and mining companies; minimum lump-sum tax of 1% of turnover with an XAF 500,000 floor. Confirm the taxpayer's sector and the 2025/2026 finance acts."
         },
         "vat": {
-          "standardRate": null,
-          "note": "The 2026 Finance Law amended VAT and electronic invoicing; no headline rate is enabled pending current consolidated CGI and commencement review."
+          "standardRate": 18,
+          "note": "18% standard VAT; 10% and 5% reduced rates on certain transactions and 0% on exports. The registration threshold is XAF 60 million turnover; confirm activity-based thresholds."
         },
         "obligations": [
           "Use the DGI's current consolidated CGI and 2026 Finance Law rather than the 2022/2025 historical editions alone.",
           "The 2026 Finance Law (Law No. 041/2025) was promulgated 29 December 2025 and governs 2026 fiscal-year measures.",
           "The government legal portal reports that the 2026 Finance Law changed VAT and made standardised electronic invoices mandatory; verify exact taxpayer scope, technical standards and commencement with DGI.",
-          "Confirm corporate tax, minimum tax, VAT, withholding, payroll taxes, local business licence contribution, monthly/quarterly filing and annual return dates from current DGI schedules."
+          "Confirm corporate tax, minimum tax, VAT, withholding, payroll taxes, local business licence contribution, monthly/quarterly filing and annual return dates from current DGI schedules.",
+          "File the annual CIT return and pay tax, including the 1% turnover minimum lump-sum; confirm the DGI calendar.",
+          "Register for VAT, file periodic returns and remit tax; confirm the threshold, reduced/zero rates and filing frequency.",
+          "Apply withholding tax on dividends, interest and royalties (20%) and services rendered in Gabon by non-residents (10%); confirm treaty reductions.",
+          "Register with the social-security body and comply with employer/employee contributions; confirm the current schedule.",
+          "Confirm customs, excise and sector-specific taxes; maintain the records required for assessments and incentive claims.",
+          "Maintain accounting records, invoices and transfer-pricing documentation."
         ],
         "sourceUrls": [
           "https://dgi.ga/documents/categorie/textes-generaux/",
           "https://gouvernement.ga/wp-content/uploads/2026/02/Journal-Officiel_n%C2%B096-Quater-du-30-decembre-2025_LOI-FIN-2026-1.pdf",
-          "https://gaboneco.ga/en/procedures/textes/code-general-impots-2026"
+          "https://gaboneco.ga/en/procedures/textes/code-general-impots-2026",
+          "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "https://gaboneco.ga/en/procedures/fiche/impot-societes-tva-obligations/pdf",
+          "https://taxsummaries.pwc.com/gabon"
         ],
-        "status": "2026-finance-law-and-dgi-current-code-index-identified-consolidated-rate-and-e-invoice-specification-pending"
+        "status": "rates-obligations-researched-legal-review-pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -1121,7 +1141,10 @@
         "Obtain official Gazette text and commencement of 2023 personal-data law; confirm CNPDCP powers.",
         "Reconcile current CEMAC AML/CFT framework, ANIF rules and UBO filings.",
         "Map OHADA statutory audit thresholds, sector licences, customs and environmental permits.",
-        "Build municipality-level licences, local charges and site approvals."
+        "Build municipality-level licences, local charges and site approvals.",
+        "35% oil/mining rate and the minimum-tax floor need primary-text confirmation.",
+        "Reduced-rate list, thresholds and VAT filing cadence need official text.",
+        "Withholding treaty positions and the social-security schedule need confirmation."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }
