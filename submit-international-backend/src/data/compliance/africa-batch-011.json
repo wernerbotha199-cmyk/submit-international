@@ -59,24 +59,31 @@
           "Excise Duty Act 2014 and Finance Acts"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "URA confirms Income Tax Amendment Act 2026 commenced 1 July 2026; extract full rates and incentives from current consolidated text."
+          "rate": 30,
+          "note": "30% of chargeable income for companies and bodies of persons; capital gains included at 30%; stamp duty 0.5% on incorporation and capital increases; VAT registration threshold raised to UGX 300 million from 1 July 2026 (75 million in any three months)."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Use current VAT Act and 2026 Finance Act; do not assume the 2025/26 rate or thresholds without current text."
+          "standardRate": 18,
+          "note": "18% standard; exports zero-rated; registration threshold UGX 300m annual or UGX 75m in three months from 1 July 2026; monthly returns filed by the 15th."
         },
         "obligations": [
           "URA notice states Income Tax Amendment Act 2026 and Excise Duty Amendment Act 2026 were assented to with commencement 1 July 2026.",
           "URA warns PAYE, excise, withholding and VAT returns may require adjustments for July/August 2026 and onward.",
           "Register for applicable income tax, VAT, PAYE, withholding, excise, stamp duty and customs obligations.",
-          "Local government taxes and trading licences must be managed separately from URA national taxes."
+          "Local government taxes and trading licences must be managed separately from URA national taxes.",
+          "Register with the Uganda Registration Services Bureau (URSB) for a certificate of registration or incorporation.",
+          "Obtain a TIN from the Uganda Revenue Authority and register for corporate tax, PAYE and VAT where thresholds are met.",
+          "File monthly VAT by the 15th and comply with PAYE/withholding remittances.",
+          "Register employers with the NSSA and comply with the 0.5% stamp duty on incorporation and capital increases.",
+          "Register for the Tourism Levy where applicable and maintain accounting records for annual returns."
         ],
         "sourceUrls": [
           "https://ura.go.ug/en/effective-date-of-the-income-tax-amendment-act-2026-and-the-excise-duty-amendment-act-2026/",
-          "https://ura.go.ug/download-category/laws-and-acts/"
+          "https://ura.go.ug/download-category/laws-and-acts/",
+          "https://ura.go.ug/storage/2026/01/REAL-ESTATE-SECTOR-FY-2025-26.pdf",
+          "https://taxsummaries.pwc.com/uganda/corporate/other-taxes"
         ],
-        "status": "2026-income-tax-and-excise-amendments-identified-full-rate-and-return-calendar-transcription-pending"
+        "status": "2026 income tax and excise amendments identified; URSB/URA filing calendar and threshold change to be transcribed"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -207,6 +214,20 @@
           "sourceDate": "2019-05-03",
           "effectiveDate": "2019-05-03",
           "verification": "ULII current text and commencement."
+        },
+        {
+          "instrument": "URA - Guide to taxation of the real estate sector, FY2025-26",
+          "sourceUrl": "https://ura.go.ug/storage/2026/01/REAL-ESTATE-SECTOR-FY-2025-26.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Official revenue authority guidance; confirms 30% CIT, 18% VAT and the UGX 150m/37.5m legacy thresholds."
+        },
+        {
+          "instrument": "PwC - Uganda other taxes",
+          "sourceUrl": "https://taxsummaries.pwc.com/uganda/corporate/other-taxes",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm summary of the 2026 UGX 300m VAT threshold, 0.5% stamp duty and excise schedules."
         }
       ],
       "verificationIssues": [
@@ -216,7 +237,10 @@
         "Map Employment Act 2026 amendment, minimum wage and OSH obligations.",
         "Verify PDPO registration, DPO, breach and cross-border transfer requirements.",
         "Confirm FIA AML rules, URSB beneficial ownership filings and sector directives.",
-        "Map district/city local taxes, trading licences and sector/environmental permits."
+        "Map district/city local taxes, trading licences and sector/environmental permits.",
+        "Confirm the UGX 300m annual / 75m three-month VAT threshold is in force from the stated date and for all categories.",
+        "Confirm URSB fees and whether a local director or shareholding is required for each foreign-investor structure.",
+        "One source cites a US$4,700 income threshold inconsistent with the UGX-based regime; disregard unless reconciled."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -274,24 +298,31 @@
           "2026 Budget and Finance Acts"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "2026 budget amendments and sector rates must be transcribed from enacted Acts and ZRA notices; no universal rate enabled."
+          "rate": 30,
+          "note": "30% standard; 35% telecommunications; 15% tourism, farming/agro-processing and public benefit organisations; 10% organic/chemical fertiliser manufacturing and non-traditional export farming; 0% ceramic products; 20% copper-cathode value addition; mining 30%; 5% turnover tax for turnover above ZMW 30,000 up to ZMW 5 million; minimum alternative tax 1% of turnover from 1 January 2026."
         },
         "vat": {
-          "standardRate": null,
-          "note": "ZRA's 2026 budget highlights identify legislative amendments; current rate and registration thresholds must be checked in consolidated VAT Act."
+          "standardRate": 16,
+          "note": "16% standard; 0% reduced; registration threshold ZMW 800,000 annual or ZMW 200,000 per quarter; voluntary registration for ZMW 400,000-800,000."
         },
         "obligations": [
           "ZRA 2026 Budget Highlights summarises amendments to tax laws for 2026 and distinguishes measures requiring parliamentary approval from measures effective as announced.",
           "Register TPIN and applicable income tax, VAT, withholding, PAYE, turnover and customs obligations.",
           "Use enacted 2026 legislation and statutory commencement, not every budget proposal as law.",
-          "Confirm e-invoicing/Smart Invoice requirements, filing cadence and payment deadlines from ZRA current notices."
+          "Confirm e-invoicing/Smart Invoice requirements, filing cadence and payment deadlines from ZRA current notices.",
+          "Register with the Patents and Companies Registration Agency (OPC) for a private company (minimum nominal capital ZMW 20,000; two directors, at least one resident; company secretary except small private companies).",
+          "Register with the Zambia Revenue Authority for a single taxpayer identification number and VAT where thresholds are met.",
+          "Register employers with NAPSA and comply with the 1% skills development levy, 1% NHIF and tourism levy where applicable.",
+          "Register with the local municipal council for a business/trading licence and pay the business levy; obtain fire clearance.",
+          "Apply the 1% minimum alternative tax and the 5% turnover tax band where applicable."
         ],
         "sourceUrls": [
           "https://www.zra.org.zm/wp-content/uploads/2026/11/2026-Budget-Highlights.pdf",
-          "https://www.zra.org.zm/"
+          "https://www.zra.org.zm/",
+          "https://www.undp.org/sites/g/files/zskgke326/files/2025-10/undp_kpmg_zambia_2026_national_budget_highlights.pdf",
+          "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-zambiahighlights-2026.pdf"
         ],
-        "status": "2026-budget-and-tax-statute-framework-identified-enacted-amendments-and-current-rate-schedules-pending"
+        "status": "2026 budget and tax statutes reviewed; OPC registration fees and minimum alternative tax commencement to be transcribed"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -412,6 +443,20 @@
           "sourceDate": null,
           "effectiveDate": null,
           "verification": "Official company registry portal."
+        },
+        {
+          "instrument": "UNDP/KPMG - 2026 Zambia National Budget Highlights",
+          "sourceUrl": "https://www.undp.org/sites/g/files/zskgke326/files/2025-10/undp_kpmg_zambia_2026_national_budget_highlights.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Budget document; corroborates sector CIT rates, the 1% minimum alternative tax and registration fees."
+        },
+        {
+          "instrument": "Deloitte - Zambia International Tax Highlights 2026",
+          "sourceUrl": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-zambiahighlights-2026.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm summary of 30% CIT, 16% VAT and the ZMW 800,000 threshold."
         }
       ],
       "verificationIssues": [
@@ -420,7 +465,10 @@
         "Verify NAPSA and Workers' Compensation rates and payroll deadlines.",
         "Confirm Data Protection Act regulations, registration, breach and transfer rules.",
         "Verify current AML amendments, FIC guidance and PACRA beneficial ownership filings.",
-        "Map local council fees, mining licences, environmental permits and sector requirements."
+        "Map local council fees, mining licences, environmental permits and sector requirements.",
+        "Confirm the 1% minimum alternative tax commenced 1 January 2026 and its interaction with turnover tax.",
+        "Confirm OPC fees and the resident-director/company-secretary rules for small private companies.",
+        "Mining and manufacturing rates vary by activity and charge year; map by activity rather than a single rate."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -481,26 +529,32 @@
           "Tax Administration and Revenue Authority legislation"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "ZIMRA lists rates and exemptions by category; currency and sector-specific regimes and 2026 amendments require current verification."
+          "rate": 25,
+          "note": "25% corporate income tax plus a 3% AIDS levy on tax payable, giving 25.75% effective; 15% for pension funds and qualifying BKPO foreign specialists; 20% on dividends from companies incorporated outside Zimbabwe; DMTT applies from 1 January 2026 to covered persons in groups with EUR 750m+ consolidated revenue in at least two of four preceding years, to reach a 15% effective rate."
         },
         "vat": {
           "standardRate": 15.5,
-          "note": "ZIMRA current VAT mechanics page states 15.5%; verify subsequent Finance Act 2025/2026 changes and currency/transaction scope."
+          "note": "15.5% from 1 January 2026 (15% previously); compulsory registration above USD 25,000 taxable supplies per 12-month moving period; increased thresholds for Category C/D operators."
         },
         "obligations": [
           "ZIMRA Public Notice 50 of 2026 states Finance Act No. 7 of 2025 changes effective 1 January 2026 have been configured in TaRMS, including gaming operator tax, presumptive rental income tax and withholding tax on digital services.",
           "ZIMRA official acts index lists Income Tax Act, VAT Act, Finance Acts and Customs and Excise Act; index currently shows consolidations to 1 December 2024, so 2025/2026 amendments must be applied separately.",
           "ZIMRA rate page lists company/trust income tax at 25% but sector, export and special zone rates vary; verify current currency and Finance Act amendments before use.",
-          "VAT standard rate stated by ZIMRA at 15.5%; confirm effective date and any special rates/zero-rating changes."
+          "VAT standard rate stated by ZIMRA at 15.5%; confirm effective date and any special rates/zero-rating changes.",
+          "Register with the Office of the Registrar of Companies (Companies and Intellectual Property Office) and obtain a certificate; private company registration is USD 60.",
+          "Register with ZIMRA for a Business Partner Number and register for CIT, PAYE and VAT above the threshold.",
+          "Register with NSSA and comply with 4.5% employer/employee contributions, 1% manpower development levy and 0.5% standards development levy.",
+          "Account for the 3% AIDS levy on tax payable and the DMTT where applicable.",
+          "Apply 20% CGT on immovable property and unlisted securities acquired on or after 22 February 2019; 15% CGWT at source."
         ],
         "sourceUrls": [
           "https://www.zimra.co.zw/legislation/17-acts",
           "https://www.zimra.co.zw/domestic-taxes/corporate/tax-rates",
           "https://www.zimra.co.zw/domestic-taxes/vat/mechanics-of-vat",
-          "https://zimra.co.zw/public-notices?download=4539%3Apublic-notice-50-of-2026-new-2026-legislation-changes-deployed-in-tarms"
+          "https://zimra.co.zw/public-notices?download=4539%3Apublic-notice-50-of-2026-new-2026-legislation-changes-deployed-in-tarms",
+          "https://wts-global.com/wts.com/publications/2026/investors-guide.pdf"
         ],
-        "status": "2026-finance-act-7-of-2025-tax-changes-identified-consolidated-currency-and-rate-verification-pending"
+        "status": "Finance Act 7 of 2025 and ZIMRA rates reviewed; DMTT, CGT and registration fees to be transcribed"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -622,6 +676,20 @@
           "sourceDate": null,
           "effectiveDate": null,
           "verification": "Official ZIMRA page states standard rate 15.5%; recheck amendments."
+        },
+        {
+          "instrument": "WTS - 2026 Investor's Guide to Zimbabwe",
+          "sourceUrl": "https://wts-global.com/wts.com/publications/2026/investors-guide.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Investor guide; corroborates 25% + 3% AIDS levy, 15.5% VAT and registration fees."
+        },
+        {
+          "instrument": "ZIMRA - Corporate tax rates",
+          "sourceUrl": "https://www.zimra.co.zw/domestic-taxes/corporate/tax-rates",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Official revenue authority rate table; primary for the statutory rates and AIDS levy."
         }
       ],
       "verificationIssues": [
@@ -631,7 +699,10 @@
         "Verify Labour Act amendments, minimum wage orders and OHS rules.",
         "Confirm Cyber and Data Protection Act registration, breach and cross-border transfer regulations.",
         "Verify AML/FIU directives and company beneficial ownership filings.",
-        "Map local authority fees, special economic zone incentives, mining and environmental permits."
+        "Map local authority fees, special economic zone incentives, mining and environmental permits.",
+        "Confirm the DMTT scope and filing mechanism for the company's group revenue.",
+        "Confirm the VAT threshold treatment for Category C/D operators and the currency of account (USD/ZiG).",
+        "Registration fees and the one-stop OSISC process should be confirmed against current Companies Registry guidance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }

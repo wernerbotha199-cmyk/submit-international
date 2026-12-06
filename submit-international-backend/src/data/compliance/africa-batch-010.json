@@ -57,23 +57,31 @@
           "Finance Bill FY 2026/2027"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Use current consolidated Taxation Act and Finance Act; no corporate rate enabled pending exact current schedules."
+          "rate": 30,
+          "note": "Flat 30% business profit tax on net profit for small, medium and large business enterprises; insurance businesses 10% (Finance Bill FY2026/27, Chapter 3, applying the Taxation Act 2009 as amended). The Bill is not proof of enactment; verify the enacted Act and consolidated text."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Confirm whether VAT or sales tax regime is in force for each transaction and authority; do not assume a regional rate."
+          "standardRate": 18,
+          "note": "South Sudan uses a sales-tax regime rather than a classic VAT: 18% standard, with 20% on imported goods and specified services and 1-20% on produced goods under the FY2026/27 Bill. Treat the headline as provisional until the enacted schedule is confirmed."
         },
         "obligations": [
           "Ministry of Finance FY2026/27 Finance Bill contains updated personal income tax bands and references Taxation Act 2009 as amended.",
           "Register taxpayers and employers with relevant authority; map federal/state revenue allocation and applicable taxes.",
-          "Confirm corporate income tax, sales/VAT, withholding, payroll, customs and oil-sector fiscal rules from enacted Finance Act and current circulars."
+          "Confirm corporate income tax, sales/VAT, withholding, payroll, customs and oil-sector fiscal rules from enacted Finance Act and current circulars.",
+          "Register the entity with the Registrar of Companies under the Companies Act 2012 and obtain the registration certificate.",
+          "Register with the National Revenue Authority for a tax identification number and obtain a tax clearance/compliance certificate before banking or licensed activity.",
+          "Obtain a state operating licence from the state revenue authority and a trading licence from the Payam or city/municipal council.",
+          "Register with the South Sudan Chamber of Commerce, Industry and Agriculture; membership is required for tax clearance and certain commercial operations.",
+          "Register employers and employees with the Ministry of Labour, deposit work regulations and obtain employment-contract approval where required.",
+          "Foreign investors should obtain an investment certificate from the South Sudan Investment Authority and confirm reserved sectors, capital and work permits."
         ],
         "sourceUrls": [
           "https://mofp.gov.ss/publications/finance-bill-fy-2026-27/download",
-          "https://mojca.gov.ss/laws-of-the-republic-of-south-sudan/"
+          "https://mojca.gov.ss/laws-of-the-republic-of-south-sudan/",
+          "https://www.a-tla.org/country/south-sudan",
+          "https://www.ensafrica.com/doing-business/download?termId=64"
         ],
-        "status": "finance-bill-2026-27-not-yet-verified-as-enacted-consolidated-tax-law-required"
+        "status": "2026/27 Finance Bill reviewed; enacted consolidated Act, sales-tax schedule and state/Revenue Authority allocation still required"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -178,6 +186,20 @@
           "sourceDate": "2026",
           "effectiveDate": null,
           "verification": "Official Ministry of Finance publication; bill must not be treated as enacted until assent/Gazette verified."
+        },
+        {
+          "instrument": "ATLA - South Sudan tax summary",
+          "sourceUrl": "https://www.a-tla.org/country/south-sudan",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Aggregator headline rates; used to corroborate 30% CIT and 18% sales tax, not as primary law."
+        },
+        {
+          "instrument": "ENS Africa country profile - South Sudan",
+          "sourceUrl": "https://www.ensafrica.com/doing-business/download?termId=64",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Secondary practitioner profile used for the registration chain (SSRA, CES, Payam, SSCCIA, labour)."
         }
       ],
       "verificationIssues": [
@@ -187,7 +209,10 @@
         "Verify Labour Act 2017 amendments, minimum wage and OHS regulations.",
         "Identify data protection/cyber statutes and competent authority.",
         "Confirm AML amendments, FIU guidance and company UBO filings.",
-        "Map accounting/audit, petroleum, customs and environmental rules."
+        "Map accounting/audit, petroleum, customs and environmental rules.",
+        "Confirm the enacted FY2026/27 Finance Act and the consolidated Taxation Act; the Bill is not proof of enactment.",
+        "Reconcile the 18% standard sales-tax figure with the 20% import/service and 1-20% produced-goods schedules in the Bill.",
+        "Confirm which state revenue authority issues the operating licence for each location, and whether Chamber membership is enforced as a condition of tax clearance."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -239,23 +264,31 @@
           "Stamp Duty Law and annual Finance Acts"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Sudan Taxation Chamber lists Income Tax Law and amendments; rates and taxpayer categories must be read from current consolidated Arabic text."
+          "rate": 30,
+          "note": "General companies and public companies 30% of net income; industrial companies 15%; oil and gas companies 35%; telecommunications 7% of total income (Income Tax Act 1986, Schedule III as amended 2019). The 35% headline in some aggregators reflects the top/sector rate. Reconcile to the current Schedule III before production."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Tax authority lists VAT Law and 2017 regulations; current rates, registration and exemptions require latest amendment review."
+          "standardRate": 17,
+          "note": "Standard VAT 17%; the VAT Act 2001 still prints 15%, the rate was raised by Council of Ministers order and confirmed by the Taxation Chamber in March 2026. 40% applies to telecommunications services and tobacco; exports are zero-rated."
         },
         "obligations": [
           "Official Sudan Tax portal provides tax registration procedures, Income Tax Law, VAT Law, VAT Regulations 2017 and amendment instruments through 2022.",
           "The portal states persons subject to tax must register within 30 days of starting activity and employers must register employees within one month; confirm current validity and exceptions.",
-          "Conflict conditions may disrupt tax administration and payment channels; validate territorial authority and current notices."
+          "Conflict conditions may disrupt tax administration and payment channels; validate territorial authority and current notices.",
+          "Register for commercial registration with the Registrar General of Commercial Registration and obtain the trade licence and Taxation Chamber taxpayer number.",
+          "Register with the National Social Security Authority and payroll/withholding authorities before employing staff.",
+          "Apply the sector rate: 30% general, 15% industrial, 35% oil and gas, 7% telecommunications.",
+          "Reconcile the printed 15% VAT Act rate with the operative 17% rate and confirm the amending order and commencement.",
+          "Assess operational feasibility: conflict, currency and access constraints make physical registration and banking difficult in much of the country."
         ],
         "sourceUrls": [
           "https://tax.gov.sd/en/tax-laws/",
-          "https://tax.gov.sd/en/tax-procedures/"
+          "https://tax.gov.sd/en/tax-procedures/",
+          "https://www.a-tla.org/country/sudan",
+          "https://askmetax.ai/guides/sudan/tax-overview",
+          "https://tradingeconomics.com/sudan/corporate-tax-rate"
         ],
-        "status": "official-tax-law-and-registration-procedure-identified-current-amendments-and-conflict-era-enforcement-pending"
+        "status": "Sector-rate schedule and VAT rate confirmation pending; registration feasibility constrained by conflict"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -360,6 +393,27 @@
           "sourceDate": "2026-12-05",
           "effectiveDate": null,
           "verification": "Official tax authority procedures portal; verify conflict-era operation."
+        },
+        {
+          "instrument": "ATLA - Sudan tax summary",
+          "sourceUrl": "https://www.a-tla.org/country/sudan",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Aggregator headline 35%; conflicts with the 30% general rate, so recorded as a verification item."
+        },
+        {
+          "instrument": "Ask Me Tax - Sudan rates 2026",
+          "sourceUrl": "https://askmetax.ai/guides/sudan/tax-overview",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Secondary source giving 30% general / 15% industrial / 35% oil and gas and the 17% VAT position."
+        },
+        {
+          "instrument": "Trading Economics - Sudan corporate tax",
+          "sourceUrl": "https://tradingeconomics.com/sudan/corporate-tax-rate",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Market indicator only; 35% headline, not a legal source."
         }
       ],
       "verificationIssues": [
@@ -369,7 +423,10 @@
         "Verify Labour Act amendments and state/local implementation.",
         "Identify data protection/cyber statute and competent authority.",
         "Confirm AML/CFT law, FIU operational status and UBO rules.",
-        "Assess legal enforceability and actual authority in each state/locality due to conflict."
+        "Assess legal enforceability and actual authority in each state/locality due to conflict.",
+        "Corporate-rate sources conflict (15% / 30% / 35%); reconcile to the current Income Tax Act Schedule III and the 2019 amending Act before publication.",
+        "VAT Act prints 15% while the operative rate is 17%; confirm the amending order and effective date.",
+        "Company formation is described as not practicable in much of the country; capture conflict/access constraints in applicability and notes rather than presenting a normal registration flow."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -428,25 +485,32 @@
           "EAC Customs Management Act"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Finance Act 2026 amends 27 revenue and related laws; transcribe current rates, exemptions and sector rules before calculation."
+          "rate": 30,
+          "note": "30% resident companies and permanent establishments; 25% for newly listed companies (at least 25% public) for three years; 10% for qualifying assemblers and 20% for qualifying pharmaceutical/leather manufacturers with performance agreements; branch tax 30% plus 10% on repatriated profits."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Mainland VAT Act version 1 July 2026; Zanzibar has distinct VAT administration. Do not apply one rate or exemption matrix across both without separate verification."
+          "standardRate": 18,
+          "note": "18% mainland standard (15% Zanzibar, except banking, postal and telecommunication at 18%); 16% on supplies to unregistered persons paid electronically or by bank; 0% exports; 3% withholding VAT on goods and 6% on services; 3% digital services tax."
         },
         "obligations": [
           "Finance Act 2026 (Act 2 of 2026) enacted 25 June, published 30 June and commenced 1 July 2026; it amends 27 laws including Income Tax, VAT, customs-related and local government rating provisions.",
           "Income Tax Act version 1 July 2026 expressly applies to Mainland and Zanzibar; VAT Act applies to Mainland Tanzania and Zanzibar VAT arrangements require separate treatment.",
           "Tax Administration Act governs TIN, records, filing, audit, objections and recovery; obtain TIN within statutory period and maintain tax records.",
-          "Map TRA and ZRA responsibilities, VAT withholding, digital supplies, excise, local rating and Finance Act 2026 changes."
+          "Map TRA and ZRA responsibilities, VAT withholding, digital supplies, excise, local rating and Finance Act 2026 changes.",
+          "Register with the Business Registrations and Licensing Agency (BRELA) and obtain a TIN within 15 days of starting a business.",
+          "Register for VAT when taxable turnover exceeds TZS 200 million, or immediately for designated services and professional providers regardless of turnover.",
+          "File monthly VAT returns by the 20th; withheld VAT must be remitted within 10 days after month end from 1 July 2026.",
+          "Apply the 1% alternative minimum tax where there are unrelieved losses for three years (1% of turnover).",
+          "Zanzibar: apply the separate Zanzibar VAT law (15% standard) for island operations."
         ],
         "sourceUrls": [
           "https://oagmis.oag.go.tz/portal/acts/337",
           "https://africanlii.org/en/akn/tz/act/2004/11/eng%402026-07-01",
-          "https://africanlii.org/en/akn/tz/act/2015/10/eng%402026-07-01"
+          "https://africanlii.org/en/akn/tz/act/2015/10/eng%402026-07-01",
+          "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-tanzaniahighlights-2026.pdf",
+          "https://www.pwc.co.tz/assets/pdf/tanzania-tax-datacard-2026-2027.pdf"
         ],
-        "status": "2026-finance-act-and-consolidated-tax-statutes-identified-mainland-zanzibar-vat-and-schedules-pending"
+        "status": "2026 Finance Act and consolidated statutes reviewed; CRA registration and Zanzibar variation still to be transcribed"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -571,6 +635,20 @@
           "sourceDate": "2026-07-01",
           "effectiveDate": null,
           "verification": "Consolidated legal text; cross-check OAG Gazette."
+        },
+        {
+          "instrument": "Deloitte - Tanzania Tax Highlights 2026",
+          "sourceUrl": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-tanzaniahighlights-2026.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm tax summary of the 2026 Finance Act; corroborates 30% CIT, 18% VAT and the 10/20% incentive rates."
+        },
+        {
+          "instrument": "PwC - Tanzania Tax Data 2026/2027",
+          "sourceUrl": "https://www.pwc.co.tz/assets/pdf/tanzania-tax-datacard-2026-2027.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm datacard; corroborates rates, threshold and filing dates."
         }
       ],
       "verificationIssues": [
@@ -579,7 +657,10 @@
         "Verify NSSF/PSSSF/WCF contribution rates and due dates.",
         "Confirm Personal Data Protection Commission registration and cross-border transfer requirements.",
         "Verify AML amendments and company beneficial ownership filings.",
-        "Map local government fees and sector permits."
+        "Map local government fees and sector permits.",
+        "Confirm BRELA registration workflow and fees against the current registrar portal.",
+        "Confirm the 16% reduced rate on electronic/bank payments and the 3% digital services tax registration route.",
+        "Zanzibar has a separate VAT law and threshold; capture as subnational variation, not a single national rate."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -635,23 +716,30 @@
           "Tax procedure and customs legislation"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "Current CGI is amended annually; rates, incentives and minimum taxes must be extracted from Finance Law 2026 and OTR notices."
+          "rate": 27,
+          "note": "27% flat CIT on taxable profit, with no sector-specific rate under general law; minimum lump-sum tax of 1% of pre-tax turnover with a floor of XOF 20,000, payable even where there is no profit. The Finance Act 2026 made no change to the rate."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Use current consolidated CGI and 2026 Finance Law; no rate enabled without article-level verification."
+          "standardRate": 18,
+          "note": "18% single VAT rate; exports zero-rated with sector exemptions; 10% reduced rate for accommodation, catering and services of approved hotels/restaurants and tourist tour operators. Registration threshold is reported as both XOF 100m and XOF 60m - reconcile."
         },
         "obligations": [
           "OTR administers current General Tax Code, corporate/income tax, VAT, customs and local tax collection.",
           "Tax Code Law 2018-024 is amended by annual Finance Laws; use 2026 edition and effective dates.",
-          "Confirm electronic invoicing, filing frequency, withholding, payroll and customs procedures from OTR circulars."
+          "Confirm electronic invoicing, filing frequency, withholding, payroll and customs procedures from OTR circulars.",
+          "Register with the Centre de Formalites des Entreprises (CFE), which files with the RCCM and issues a combined card carrying the RCCM number, NIF tax ID and social-security number.",
+          "Register with the Togolese Revenue Office (OTR) for tax and VAT; VAT is mandatory above the turnover threshold and voluntary below it.",
+          "Comply with the minimum lump-sum tax of 1% of turnover (floor XOF 20,000) even at a loss.",
+          "Apply withholding taxes of 20% on services/royalties and 13% on dividends for non-residents, subject to treaty relief.",
+          "OHADA corporate law (Uniform Acts) governs forms (SA, SAS, SARL); branch duration limits apply."
         ],
         "sourceUrls": [
           "https://otr.tg/",
-          "https://www.intercom.tg/en/reglementations/textes/code-general-impots-togo"
+          "https://www.intercom.tg/en/reglementations/textes/code-general-impots-togo",
+          "https://uggcafrica.com/wp-content/uploads/2026/07/UGGC_Africa_Country_Factsheet_Togo_2026_PDF-design.pdf",
+          "https://www.pwc.com/gh/en/assets/pdf/2026-togo-tax-facts-and-figures.pdf"
         ],
-        "status": "general-tax-code-and-annual-amendment-framework-identified-2026-schedule-pending"
+        "status": "2026 Finance Act and CGI reviewed; OTR registration and threshold variance pending"
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -758,6 +846,20 @@
           "sourceDate": "2026-09-22",
           "effectiveDate": null,
           "verification": "Secondary legal verification record citing OTR and Official Journal; official 2026 code still required."
+        },
+        {
+          "instrument": "UGGC Africa - Togo country factsheet 2026",
+          "sourceUrl": "https://uggcafrica.com/wp-content/uploads/2026/07/UGGC_Africa_Country_Factsheet_Togo_2026_PDF-design.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm factsheet citing CGI Togo articles and the 2025/2026 Finance Acts."
+        },
+        {
+          "instrument": "PwC - Togo tax facts and figures 2026",
+          "sourceUrl": "https://www.pwc.com/gh/en/assets/pdf/2026-togo-tax-facts-and-figures.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm summary of CIT/VAT and the 10% reduced rate."
         }
       ],
       "verificationIssues": [
@@ -766,7 +868,10 @@
         "Confirm Labour Code amendments, minimum wage and OHS decrees.",
         "Verify IPDCP implementation, registration and international transfer rules.",
         "Confirm WAEMU AML transposition, CENTIF guidance and UBO filings.",
-        "Map commune permits, free-zone, mining and environmental approvals."
+        "Map commune permits, free-zone, mining and environmental approvals.",
+        "VAT registration threshold is reported as both XOF 60m and XOF 100m; confirm the current Finance Act figure.",
+        "Confirm the 10% reduced VAT rate for hotels/restaurants/tour operators against the CGI text and any 2026 change.",
+        "Treat OHADA Uniform Act versions as versioned; branch duration and formation formalities differ by form."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     },
@@ -825,19 +930,27 @@
           "Tax procedures and customs code"
         ],
         "corporateIncomeTax": {
-          "rate": null,
-          "note": "2026 Finance Law may amend tax rates and minimum contributions; extract current company/sector regimes and transitional provisions."
+          "rate": 20,
+          "note": "20% general rate since the 2025 Finance Act (raised from 15%); 10% for certain activities; 35% for telecoms, car dealers and large retail; 40% for banks, finance and insurance; minimum tax 0.2% of local turnover. A 4% permanent contribution applies to banks, financial institutions, insurers, telecoms and car dealers (minimum TND 10,000), plus a social solidarity contribution of 4% (3% for others)."
         },
         "vat": {
-          "standardRate": null,
-          "note": "Current VAT rates and sector exceptions require consolidated code and 2026 Finance Law review."
+          "standardRate": 19,
+          "note": "19% standard; 13% and 7% reduced rates for designated operations; registration/transfer stamps and 0.5% contract registration apply."
         },
         "obligations": [
           "Register for applicable corporate tax, personal income tax, VAT, withholding, payroll, stamp and customs duties.",
           "Apply onshore/offshore regime, incentives and sector-specific tax treatment correctly.",
-          "Use current 2026 Finance Law, tax calendar and electronic filing notices; do not reuse older rates without checking amendments."
+          "Use current 2026 Finance Law, tax calendar and electronic filing notices; do not reuse older rates without checking amendments.",
+          "Register with the National Business Register (RNE) and obtain the tax ID; the SARL/SUARL registration fee is published at TND 50.",
+          "File corporate tax and the 0.2% minimum tax; comply with the 4% permanent contribution for the listed sectors.",
+          "Register for VAT at 19% and apply the 13%/7% reduced rates by transaction.",
+          "Apply non-resident withholding: 15% services/royalties, 10% dividends and 20% interest (25% for privileged regimes), subject to treaty relief."
         ],
-        "status": "2026-finance-law-and-tax-code-rate-and-calendar-transcription-pending"
+        "status": "2026 Finance Act and tax code reviewed; RNE registration and sector schedules still to be transcribed",
+        "sourceUrls": [
+          "https://uggcafrica.com/wp-content/uploads/2026/09/UGGC_Africa_Country_Factsheet_Tunisia_2026_PDF-design.pdf",
+          "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes"
+        ]
       },
       "payrollAndSocialSecurity": {
         "authorities": [
@@ -947,6 +1060,20 @@
           "sourceDate": null,
           "effectiveDate": null,
           "verification": "Official investment authority portal."
+        },
+        {
+          "instrument": "UGGC Africa - Tunisia country factsheet 2026",
+          "sourceUrl": "https://uggcafrica.com/wp-content/uploads/2026/09/UGGC_Africa_Country_Factsheet_Tunisia_2026_PDF-design.pdf",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm factsheet citing the 2025/2026 Finance Act (Law 2025-17)."
+        },
+        {
+          "instrument": "PwC - Tunisia other taxes",
+          "sourceUrl": "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes",
+          "sourceDate": "2026-12-06",
+          "effectiveDate": null,
+          "verification": "Firm summary of VAT rates, SSC and stamp duties."
         }
       ],
       "verificationIssues": [
@@ -955,7 +1082,10 @@
         "Confirm Labour Code amendments, minimum wage and OHS regulations.",
         "Verify INPDP authorisations and cross-border transfer requirements.",
         "Confirm CTAF AML directives and RNE beneficial ownership filings.",
-        "Map onshore/offshore regimes, municipal charges and sector/environmental permits."
+        "Map onshore/offshore regimes, municipal charges and sector/environmental permits.",
+        "Confirm the RNE fee (TND 50) and whether it is current for each legal form.",
+        "Confirm the 4% permanent contribution base, minimum and whether it is deductible.",
+        "Sector-specific 10/35/40% rates must be mapped by activity, not by a single corporate rate."
       ],
       "coverageStatus": "draft-researched-profile-not-production-verified"
     }
