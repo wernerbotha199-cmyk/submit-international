@@ -10,7 +10,7 @@ South Africa remains the existing detailed product baseline. The 53 other profil
 
 Each sweep covers all 54 jurisdictions, including a regression pass over South Africa. They are sequential gates, not claims that all legal research is complete.
 
-The machine-readable [country-by-country research handoff](AFRICA_RESEARCH_HANDOFF.csv) contains ten minimum research targets per country, expected evidence fields, and source standards. Its rows are research requests, not verified legal obligations.
+The machine-readable [country-by-country research handoff](AFRICA_RESEARCH_HANDOFF.csv) contains ten minimum research targets per country, expected evidence fields, and source standards. Rows linked to draft records are explicitly labelled research-only; unlinked rows remain not-started. Neither state represents verified legal obligations.
 
 ## Supplemental research inputs reviewed
 
@@ -32,7 +32,7 @@ The supplied `deep-research-report.md`, `deep-research-report-0-15-african-addit
 
 Use these as structured research slots; applicability, exact forms, thresholds, cadence, deadlines, and sanctions must be sourced country by country. Add obligations where the local model needs them; do not force a false universal rule.
 
-The current country profiles are research profiles organized by topic, not ten normalized, legally verified obligation records per country. Sweep 2 must create and source those records before the product can claim that target is met.
+The first-five research slice has draft records mapped to these slot counts: DZ 10/10, AO 10/10, BJ 10/10, BW 10/10, BF 10/10. These are structured research leads, not ten legally verified obligations; applicability, exact forms, thresholds, cadence, deadlines, commencement and sanctions remain unknown unless independently verified in the record. Other profiles are topic-level or partially normalized and still require slot-by-slot work.
 
 1. Entity formation, tax identification, and registration/change filings.
 2. Annual company returns, statutory registers, financial statements, and beneficial-owner filings where required.
@@ -90,6 +90,227 @@ The entries below reproduce the country-specific authorities, frameworks, requir
   - businessAddress
   - regulatedActivity
   - **subnationalRuleStatus:** Local authority by-laws and permit schedules require location-specific primary-source verification; no province-specific tax rates are asserted.
+
+### Normalized obligation research records
+
+#### Register the business through the CNRC-managed company-creation portal
+
+- **id:** DZ-S1-ENTITY-REGISTRATION
+- **researchSlotId:** S1-entity-registration
+- **category:** businessFormation
+- **authority:** CNRC, coordinated with tax authorities, CNAS, CASNOS and ONS
+- **applicability:** Applicants establishing an Algerian business, subject to legal-form and activity-specific rules.
+- **trigger:** Starting a business or registering a new entity.
+- **requiredAction:** Submit the electronic registration application and supporting documents; confirm the resulting trade-register extract and identification numbers.
+- **formOrPortal:** https://aapi.dz/en/creation-dentreprise-en/
+- **deadline:** AAPI guidance says the administrations validate and confirm a complete application within three days; this is a service-processing time, not an applicant filing deadline.
+- **deadlineStatus:** Government guidance checked; the decree and exceptions still require review.
+- **legalInstrument:** Executive Decree No. 23-169 of 24 April 2023; exact provisions pending.
+- **sourceCitations:**   -   - **url:** https://aapi.dz/en/creation-dentreprise-en/
+  - **citation:** AAPI company-creation guidance describes the CNRC-managed portal and a three-day administration validation/confirmation period.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-guidance-checked-primary-text-review-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Confirm legal forms, activity authorisations, fees, supporting evidence and decree provisions in current primary texts.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Verify annual registry, statutory-register and financial-statement filings
+
+- **id:** DZ-S2-ANNUAL-RETURNS
+- **researchSlotId:** S2-annual-returns
+- **category:** businessFormation
+- **authority:** CNRC and competent accounting/audit authorities
+- **applicability:** Applicability depends on entity form, size, activity and current corporate law.
+- **trigger:** Annual reporting cycle or a change to registered particulars.
+- **requiredAction:** Determine whether annual returns, register updates, financial-statement filing or audit submissions apply; do not assume a filing or deadline until verified.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Not established from the official sources reviewed for this batch.
+- **legalInstrument:** Commercial Code and applicable accounting/audit legislation; provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Obtain current CNRC rules and consolidated commercial/accounting texts, including due dates, exemptions and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess and file applicable business income taxes
+
+- **id:** DZ-S3-DIRECT-TAX
+- **researchSlotId:** S3-direct-tax
+- **category:** tax
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Business taxpayers under the applicable real, simplified or forfaitary tax regime.
+- **trigger:** Taxable business activity and the applicable tax year or filing event.
+- **requiredAction:** Identify the taxpayer's regime, calculate the applicable tax, and file required declarations using current DGI forms and instructions.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Taxpayer-specific dates and current 2026 changes require verification before use.
+- **legalInstrument:** Income-tax legislation and current Finance Law; section-level mapping pending.
+- **sourceCitations:**   -   - **url:** https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/ibs
+  - **citation:** DGI official corporate income-tax guidance; current taxpayer-specific filing rules remain to be mapped.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-topic-source-identified-filing-calendar-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current tax base, rates, thresholds, return dates, instalments, exceptions and penalties for the taxpayer's regime.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Register for and file applicable VAT returns
+
+- **id:** DZ-S4-INDIRECT-TAX
+- **researchSlotId:** S4-indirect-tax
+- **category:** tax
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Taxpayers required to register for VAT; regime and transaction exceptions apply.
+- **trigger:** VAT registration criteria or the end of a reporting period.
+- **requiredAction:** Confirm VAT registration status, apply the correct treatment to transactions, and file/pay the applicable return.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** For ordinary-regime taxpayers, the profile records a monthly G50 return generally due within the first 20 days of the following month; verify the taxpayer's regime and current official calendar.
+- **deadlineStatus:** DGI VAT source identified; deadline is not safe for automation until taxpayer-specific confirmation.
+- **legalInstrument:** VAT legislation and current Finance Law; exact provisions pending.
+- **sourceCitations:**   -   - **url:** https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/la-taxe-sur-la-valeur-ajoutee
+  - **citation:** DGI official VAT guidance; regime-specific returns and exceptions must be confirmed.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-topic-source-identified-regime-check-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify registration thresholds, exemptions, filing period, due date and payment rules against current law and taxpayer status.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Withhold and report employment income tax
+
+- **id:** DZ-S5-PAYROLL-WITHHOLDING
+- **researchSlotId:** S5-payroll-withholding
+- **category:** payrollAndSocialSecurity
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Employers paying employment income subject to withholding.
+- **trigger:** Payroll payment and applicable monthly tax reporting.
+- **requiredAction:** Calculate applicable payroll withholding, retain payroll evidence and submit the required declarations through the current DGI process.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Current withholding forms, cadence and remittance dates require verification.
+- **legalInstrument:** Income-tax and withholding legislation; provisions pending.
+- **sourceCitations:**   -   - **url:** https://www.mfdgi.gov.dz/fr/professionnels/services-pro/regime-reel/ibs
+  - **citation:** DGI tax guidance is a source lead; payroll-specific rules have not been independently extracted.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** source-lead-payroll-rule-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify employee categories, taxable bases, rates, declarations, remittance dates and payroll-record retention.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Register employers and workers with the applicable social-security fund
+
+- **id:** DZ-S6-SOCIAL-INSURANCE
+- **researchSlotId:** S6-social-insurance
+- **category:** payrollAndSocialSecurity
+- **authority:** CNAS for salaried employees; CASNOS for non-salaried workers
+- **applicability:** Employers with employees and persons conducting covered self-employed activities.
+- **trigger:** Hiring the first employee, hiring an employee, or commencing self-employed activity.
+- **requiredAction:** Complete the required activity and worker declarations and pay applicable contributions; use the relevant CNAS/CASNOS process.
+- **formOrPortal:** https://aapi.dz/en/regimes-sociaux-en/
+- **deadline:** AAPI guidance states activity and employee declarations within 10 days; contribution declarations within 30 days after month-end for employers with over nine employees or quarter-end for employers with fewer than ten.
+- **deadlineStatus:** AAPI official guidance checked; reconcile all timing and exceptions against current statutes before automation.
+- **legalInstrument:** Laws No. 83-11, 83-12, 83-13, 83-14 and 08-08; amendments include Law No. 04-17.
+- **sourceCitations:**   -   - **url:** https://aapi.dz/en/regimes-sociaux-en/
+  - **citation:** AAPI social-regime guidance identifies CNAS/CASNOS scope and declaration timelines; the page references the listed social-security laws.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-guidance-checked-statutory-reconciliation-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Confirm thresholds, all entity classes, contribution rates/bases, payment dates, forms and penalties in current legal texts.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Apply current employment terms and maintain required employee records
+
+- **id:** DZ-S7-EMPLOYMENT
+- **researchSlotId:** S7-employment
+- **category:** employmentAndOhs
+- **authority:** Labour inspectorate and competent social-protection authorities
+- **applicability:** Employers and workers within the scope of Algerian labour legislation.
+- **trigger:** Hiring, changing employment terms, managing working time/leave, or ending employment.
+- **requiredAction:** Review contracts, pay, time, leave, worker representation, termination and employee records against the current consolidated labour rules.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No filing deadline asserted; specific notice periods and records require primary-text review.
+- **legalInstrument:** Law No. 90-11 and amendments; current consolidated provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current consolidated Labour Code, employer records, wage and working-time rules, notices, procedures and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess workplace safety, accident reporting and activity-specific hygiene duties
+
+- **id:** DZ-S8-OHS-HYGIENE
+- **researchSlotId:** S8-ohs-hygiene
+- **category:** employmentAndOhs
+- **authority:** Labour inspectorate and competent OHS, health and sector authorities
+- **applicability:** Employers and operators whose workplace or regulated activity triggers safety, health or hygiene controls.
+- **trigger:** Operating a workplace, a work accident, or conducting a regulated health/food activity.
+- **requiredAction:** Identify required prevention, training, incident reporting, workplace controls and sector hygiene measures for the specific activity.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Incident and filing timelines are not verified in this research slice.
+- **legalInstrument:** Occupational health and safety, workplace accident and sector-specific legislation; provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Map current OHS and hygiene texts, reportable events, forms, timelines, inspection powers and penalties.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Check wilaya and commune permits for the business address and activity
+
+- **id:** DZ-S9-LOCAL-PERMITS
+- **researchSlotId:** S9-local-permits
+- **category:** sectorCustomsEnvironment
+- **authority:** Relevant wilaya, commune and sector regulators
+- **applicability:** Businesses whose premises, activity or sector require local or sectoral permission.
+- **trigger:** Selecting premises, beginning a regulated activity, or changing location/activity.
+- **requiredAction:** Identify and obtain applicable land-use, premises, trade, environmental, fire, waste and sector permissions for the exact locality.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Local permit calendars and fees are not verified.
+- **legalInstrument:** Applicable national, wilaya, commune and sector rules; location-specific provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** location-specific-primary-source-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Confirm the wilaya/commune and activity, then collect current permit schedules, forms, fees, renewals and appeal routes.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess data-protection, AML, customs and sector-specific overlays
+
+- **id:** DZ-S10-RISK-OVERLAYS
+- **researchSlotId:** S10-risk-overlays
+- **category:** dataProtectionAndCyber
+- **authority:** ANPDP, OC-PRALUTAB and competent sector/customs authorities
+- **applicability:** Depends on personal-data processing, regulated-sector status, transactions and import/export activity.
+- **trigger:** Processing personal data, conducting covered financial activity, or engaging in regulated trade.
+- **requiredAction:** Determine which registration, governance, due-diligence, reporting, recordkeeping, transfer and permit duties apply; do not treat them as universal.
+- **formOrPortal:** https://ocrc.gov.dz/en/legal-texts
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No general deadline asserted; overlay-specific filing dates require verification.
+- **legalInstrument:** Law No. 18-07 as amended by Law No. 25-11; Law No. 05-01 as amended; sector laws pending.
+- **sourceCitations:**   -   - **url:** https://douane.gov.dz/IMG/pdf/loi_18-07_du_24_07_2025_fr_dz.pdf
+  - **citation:** Profile source for the 2025 amendment to Algeria's data-protection law; detailed provisions and commencement require review.
+  -   - **url:** https://ocrc.gov.dz/en/legal-texts
+  - **citation:** Official OCRC legal-texts index; sector-specific AML rules are not mapped by this index alone.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-framework-sources-detailed-scope-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Confirm current data-protection commencement/implementing rules and AML applicability by entity sector, including beneficial-owner duties.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
 
 ### Business registration and formation
 
@@ -232,6 +453,224 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - regulatedActivity
   - **subnationalRuleStatus:** Local fee schedules and municipal permits need municipality-specific verification; no provincial corporate tax variation is asserted.
 
+### Normalized obligation research records
+
+#### Register a company and obtain tax identification
+
+- **id:** AO-S1-ENTITY-REGISTRATION
+- **researchSlotId:** S1-entity-registration
+- **category:** businessFormation
+- **authority:** Guiché Único da Empresa (GUE), Commercial Registry and Administração Geral Tributária (AGT)
+- **applicability:** Persons establishing an Angolan entity; legal form, activity and sector authorisations affect the process.
+- **trigger:** Establishing or changing a business.
+- **requiredAction:** Confirm current GUE/registry steps, register constitutive documents and obtain the applicable NIF; verify supporting documents and amendments with the competent authority.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** The linked AGT legislation page is an official source locator, not a verified applicant filing calendar; deadline unknown.
+- **legalInstrument:** Commercial Companies Law, Commercial Registry legislation and General Tax Code; current provisions pending extraction.
+- **sourceCitations:**   -   - **url:** https://portaldocontribuinte.minfin.gov.ao/legislacao
+  - **citation:** Official AGT taxpayer-portal legislation index; used as a legal-source locator only, not as evidence of specific registration deadlines.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-source-index-identified-primary-provisions-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current registration steps, filings, fees, tax-ID requirements and effective provisions against official texts and GUE/AGT guidance.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Verify annual company returns, statutory registers and accounts
+
+- **id:** AO-S2-ANNUAL-RETURNS
+- **researchSlotId:** S2-annual-returns
+- **category:** businessFormation
+- **authority:** Commercial Registry and competent accounting/audit authorities
+- **applicability:** Depends on legal form, entity classification, size, sector and current company/accounting rules.
+- **trigger:** Annual reporting cycle or a change to registered particulars.
+- **requiredAction:** Determine which annual registry returns, registers, financial statements, audit and beneficial-owner filings apply; do not assume a universal filing.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No filing date verified in the official sources linked for this batch.
+- **legalInstrument:** Commercial Companies Law, Commercial Registry legislation and accounting/audit requirements; provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Identify current official legal texts, entity-specific exemptions, filing recipients, due dates, forms and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Determine and file applicable Industrial Tax
+
+- **id:** AO-S3-DIRECT-TAX
+- **researchSlotId:** S3-direct-tax
+- **category:** tax
+- **authority:** Administração Geral Tributária (AGT)
+- **applicability:** Business taxpayers subject to Industrial Tax under the applicable regime; rates and computation vary by taxpayer/activity.
+- **trigger:** Taxable business activity and the relevant tax-year or filing event.
+- **requiredAction:** Determine taxpayer classification, taxable base and current return/payment obligations from the consolidated Code and applicable annual budget law.
+- **formOrPortal:** https://portaldocontribuinte.minfin.gov.ao/legislacao
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Taxpayer-specific dates and current 2026 changes have not been verified.
+- **legalInstrument:** General Tax Code and Industrial Tax Code, as amended; section-level mapping pending.
+- **sourceCitations:**   -   - **url:** https://portaldocontribuinte.minfin.gov.ao/legislacao
+  - **citation:** Official AGT legislation index identifies the authority's source collection; applicable tax provisions and calendar were not extracted.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-source-index-identified-rate-and-calendar-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify tax base, rates, thresholds, return dates, instalments, exemptions and penalties against current primary texts.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess VAT registration, invoicing and returns
+
+- **id:** AO-S4-INDIRECT-TAX
+- **researchSlotId:** S4-indirect-tax
+- **category:** tax
+- **authority:** Administração Geral Tributária (AGT)
+- **applicability:** Persons carrying out taxable transactions, subject to statutory thresholds, regimes, exclusions and exemptions.
+- **trigger:** Making taxable supplies or reaching an applicable registration trigger/reporting period.
+- **requiredAction:** Confirm whether VAT registration and electronic-invoicing requirements apply, then determine the applicable invoicing, return and payment rules from current law.
+- **formOrPortal:** https://portaldocontribuinte.minfin.gov.ao/legislacao
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No current official VAT deadline is established by the non-primary source noted in the profile; verify the enacted Code and 2026 amendments.
+- **legalInstrument:** VAT Code and current annual budget law; provisions and commencement pending extraction.
+- **sourceCitations:**   -   - **url:** https://portaldocontribuinte.minfin.gov.ao/legislacao
+  - **citation:** Official AGT legislation index; third-party VAT summaries are not treated as legal verification.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-source-index-identified-vat-scope-and-calendar-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify registration thresholds, rates, exemptions, e-invoicing scope, reporting cadence, due dates and penalties from current official texts.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Withhold and report employment income tax
+
+- **id:** AO-S5-PAYROLL-WITHHOLDING
+- **researchSlotId:** S5-payroll-withholding
+- **category:** payrollAndSocialSecurity
+- **authority:** Administração Geral Tributária (AGT)
+- **applicability:** Employers paying employment income within the applicable IRT rules and employee categories.
+- **trigger:** Payroll payment and any statutory employer reporting period.
+- **requiredAction:** Determine taxable remuneration, employee category, withholding, declarations and remittance obligations under the current tax rules.
+- **formOrPortal:** https://portaldocontribuinte.minfin.gov.ao/legislacao
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Withholding cadence and remittance dates are not verified from primary text.
+- **legalInstrument:** Personal Income Tax Code and General Tax Code, as amended; provisions pending.
+- **sourceCitations:**   -   - **url:** https://portaldocontribuinte.minfin.gov.ao/legislacao
+  - **citation:** Official AGT legislation index is a source locator; payroll-specific rules have not been independently extracted.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** source-index-identified-payroll-rules-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify employee categories, taxable bases, rates, exemptions, forms, remittance dates and records from current official texts.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Register covered employers and workers with INSS
+
+- **id:** AO-S6-SOCIAL-INSURANCE
+- **researchSlotId:** S6-social-insurance
+- **category:** payrollAndSocialSecurity
+- **authority:** Instituto Nacional de Segurança Social (INSS)
+- **applicability:** Employers and workers within the statutory social-security scheme; scope and exceptions require confirmation.
+- **trigger:** Commencing covered employment or another statutory affiliation event.
+- **requiredAction:** Confirm employer and employee registration, contribution bases/rates, declarations and payment procedures with INSS and current legislation.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Registration and contribution dates are unknown in the official sources recorded for this topic.
+- **legalInstrument:** Social Protection Bases Law and social-security implementing legislation; current provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** authority-identified-primary-source-and-calendar-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Obtain current INSS official registration instructions, contribution schedules, deadlines, forms and applicable exceptions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Apply current employment terms and maintain required records
+
+- **id:** AO-S7-EMPLOYMENT
+- **researchSlotId:** S7-employment
+- **category:** employmentAndOhs
+- **authority:** Labour inspectorate and competent labour authorities
+- **applicability:** Employers and workers within the scope of the General Labour Law and applicable special rules.
+- **trigger:** Hiring, changing employment terms, managing employment or terminating a worker.
+- **requiredAction:** Assess contracts, working time, remuneration, leave, termination, employee records and required notices against the current consolidated law.
+- **formOrPortal:** https://www.lgt.gov.ao/wp-content/themes/Lei%20Geral%20do%20Trabalho/assets/pdf/LEI-GERAL-DO-TRABALHO-2023.pdf
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No generalized filing deadline asserted; notice and record periods require article-level review.
+- **legalInstrument:** Law No. 12/23 of 27 December 2023 (General Labour Law); implementing rules pending.
+- **sourceCitations:**   -   - **url:** https://www.lgt.gov.ao/wp-content/themes/Lei%20Geral%20do%20Trabalho/assets/pdf/LEI-GERAL-DO-TRABALHO-2023.pdf
+  - **citation:** Government-hosted text of the 2023 General Labour Law; commencement, amendments and detailed employer duties still require review.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-primary-law-identified-commencement-and-duty-mapping-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify promulgation/commencement and amendments, then map contract, wage, time, leave, termination, record, notice and sanction provisions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Map occupational safety, injury reporting and activity-specific hygiene
+
+- **id:** AO-S8-OHS-HYGIENE
+- **researchSlotId:** S8-ohs-hygiene
+- **category:** employmentAndOhs
+- **authority:** Labour inspectorate and competent OHS, health and sector authorities
+- **applicability:** Employers and operators whose workplace or regulated activity triggers safety, health or hygiene controls.
+- **trigger:** Operating a workplace, work-related incident or carrying on a regulated activity.
+- **requiredAction:** Identify applicable prevention, training, medical surveillance, incident reporting and sector hygiene duties from current official rules.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Incident classes, forms and reporting deadlines are not verified.
+- **legalInstrument:** General Labour Law, occupational safety and health implementing legislation, and sector-specific rules; provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Locate current OHS texts and verify covered events, reporting timelines, required forms, inspection powers and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Check provincial and municipal permissions for the premises and activity
+
+- **id:** AO-S9-LOCAL-PERMITS
+- **researchSlotId:** S9-local-permits
+- **category:** sectorCustomsEnvironment
+- **authority:** Relevant provincial and municipal authorities and sector regulators
+- **applicability:** Businesses whose address, premises or activity requires local or sector-specific authorisation.
+- **trigger:** Selecting premises, starting a regulated activity or changing location/activity.
+- **requiredAction:** Identify applicable land-use, premises, trade, construction, environmental, health and sector permits for the exact municipality.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Local permit calendars, fees and renewal periods are unknown.
+- **legalInstrument:** Applicable national, provincial, municipal and sector rules; location-specific sources pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** location-specific-primary-source-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Capture province, municipality and activity, then verify official permit schedules, forms, fees, renewal rules and appeals.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess data-protection, AML, customs and sector overlays
+
+- **id:** AO-S10-RISK-OVERLAYS
+- **researchSlotId:** S10-risk-overlays
+- **category:** dataProtectionAndCyber
+- **authority:** Agência de Protecção de Dados (APD), UIF and competent sector/customs authorities
+- **applicability:** Depends on personal-data processing, obliged-entity/sector status, transactions and import/export activity.
+- **trigger:** Processing personal data, conducting covered financial activity or engaging in regulated trade.
+- **requiredAction:** Determine applicable registration, governance, due-diligence, reporting, recordkeeping, transfer and permit duties; do not treat them as universal.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No general deadline asserted; overlay-specific filing dates require primary-source verification.
+- **legalInstrument:** Data Protection Law No. 22/11; AML Law No. 5/20, as amended; customs and sector legislation; provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** frameworks-identified-official-text-and-sector-scope-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current consolidated data-protection/AML texts, commencement and implementing rules, sector scope and any beneficial-owner register duties.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+
 ### Business registration and formation
 
 - **authorities:**   - Guiché Único da Empresa (GUE)
@@ -354,6 +793,225 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - regulatedActivity
   - **regionalLaw:**   - OHADA Uniform Acts, including commercial companies and economic interest groups, commercial law, security interests and accounting.
   - **subnationalRuleStatus:** Commune-specific authorisations and local charges require local authority verification; no departmental corporate tax differences are asserted.
+
+### Normalized obligation research records
+
+#### Formalize the business and obtain RCCM and IFU registrations
+
+- **id:** BJ-S1-ENTITY-REGISTRATION
+- **researchSlotId:** S1-entity-registration
+- **category:** businessFormation
+- **authority:** APIEx/GUFE, RCCM and Direction Générale des Impôts (DGI)
+- **applicability:** Persons establishing an enterprise in Benin; required steps depend on legal form and regulated activity.
+- **trigger:** Starting a business or changing registered particulars.
+- **requiredAction:** Use the one-stop formalization guidance to identify current registration documents and confirm RCCM, IFU and any sector approvals with the competent authority.
+- **formOrPortal:** https://entreprendre.bj/en/guides/creer/creer-entreprise-benin-en-ligne/
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** The linked business-creation guide describes a formalization route; a statutory deadline was not verified.
+- **legalInstrument:** OHADA Uniform Acts on Commercial Companies and General Commercial Law; national registry/tax provisions pending.
+- **sourceCitations:**   -   - **url:** https://entreprendre.bj/en/guides/creer/creer-entreprise-benin-en-ligne/
+  - **citation:** Government-supported Benin business portal guide for online company creation; it is procedural guidance, not a complete statement of legal provisions or deadlines.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** government-supported-guidance-checked-primary-law-mapping-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify current one-stop process, legal-form requirements, fees, supporting evidence, changes/closure filings and governing provisions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Verify annual company returns, statutory registers and accounts
+
+- **id:** BJ-S2-ANNUAL-RETURNS
+- **researchSlotId:** S2-annual-returns
+- **category:** businessFormation
+- **authority:** RCCM, competent tax authorities and OHADA corporate/accounting authorities
+- **applicability:** Depends on company form, size, accounting regime, sector and applicable OHADA/national rules.
+- **trigger:** Annual reporting cycle or a change to registered particulars.
+- **requiredAction:** Determine which annual registry updates, statutory registers, financial statements, audit and beneficial-owner disclosures apply; do not assume a universal return.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No filing date verified in the official sources linked for this batch.
+- **legalInstrument:** OHADA Uniform Acts on Commercial Companies and Accounting Law/Financial Reporting; current provisions pending extraction.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Obtain current official OHADA and Benin sources for filing recipients, due dates, exemptions, audit thresholds and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Determine and file applicable business-profit taxes
+
+- **id:** BJ-S3-DIRECT-TAX
+- **researchSlotId:** S3-direct-tax
+- **category:** tax
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Taxable businesses under the legal-form and tax regimes described by the current CGI.
+- **trigger:** Taxable business activity and the relevant tax-year or filing event.
+- **requiredAction:** Determine the applicable regime, tax base, rate, return and payment obligations from the current 2026 CGI and Finance Law.
+- **formOrPortal:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Rates, taxpayer-specific filing dates and payment dates have not yet been extracted.
+- **legalInstrument:** Code Général des Impôts 2026 (Law No. 2021-15, as amended); chapter and article mapping pending.
+- **sourceCitations:**   -   - **url:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+  - **citation:** DGI-hosted 2026 General Tax Code PDF identified in the profile; relevant rates, provisions and filing calendar remain to be extracted and checked.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-primary-code-identified-rate-and-calendar-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify tax regimes, bases, rates, thresholds, return dates, instalments, exemptions and sanctions in the current code and Finance Law.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess VAT registration, invoicing and returns
+
+- **id:** BJ-S4-INDIRECT-TAX
+- **researchSlotId:** S4-indirect-tax
+- **category:** tax
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Persons carrying out taxable economic transactions, subject to statutory thresholds, exclusions and optional-registration rules.
+- **trigger:** Making taxable supplies or reaching an applicable registration/reporting trigger.
+- **requiredAction:** Confirm VAT status and apply the current CGI rules for registration, invoicing, return and payment; do not presume every business must register.
+- **formOrPortal:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Thresholds, return frequency and due dates remain unverified at article level.
+- **legalInstrument:** Code Général des Impôts 2026, VAT provisions; section-level mapping pending.
+- **sourceCitations:**   -   - **url:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+  - **citation:** DGI-hosted 2026 General Tax Code PDF; VAT scope and threshold references are identified in the profile but have not been independently transcribed here.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-primary-code-identified-vat-calendar-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify thresholds, rates, taxable/exempt supplies, invoicing, filing cadence, payment dates, exemptions and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Withhold and report salary income tax
+
+- **id:** BJ-S5-PAYROLL-WITHHOLDING
+- **researchSlotId:** S5-payroll-withholding
+- **category:** payrollAndSocialSecurity
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Employers paying salary income subject to ITS and associated payroll levies under the applicable rules.
+- **trigger:** Payroll payment and any statutory employer reporting period.
+- **requiredAction:** Determine employee categories, taxable bases, withholding, employer levies and declarations under the current CGI.
+- **formOrPortal:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Monthly rules are noted in the profile, but forms, payment dates and exceptions remain to be verified in the code.
+- **legalInstrument:** Code Général des Impôts 2026, salary-income and employer-withholding provisions; article mapping pending.
+- **sourceCitations:**   -   - **url:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+  - **citation:** DGI-hosted 2026 General Tax Code PDF identified as the primary text; payroll rates, forms and filing dates have not been extracted.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-primary-code-identified-payroll-calendar-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify applicable employee categories, tax bases, rates, exemptions, forms, remittance dates and records from current official law.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Notify CNSS and affiliate covered employees
+
+- **id:** BJ-S6-SOCIAL-INSURANCE
+- **researchSlotId:** S6-social-insurance
+- **category:** payrollAndSocialSecurity
+- **authority:** Caisse Nationale de Sécurité Sociale (CNSS)
+- **applicability:** Employers and employees within the statutory Benin social-security scheme; exceptions and timing require confirmation.
+- **trigger:** Employing covered staff or another statutory affiliation event.
+- **requiredAction:** Confirm employer notification, worker affiliation, contributions and declaration/payment process with CNSS and current legislation.
+- **formOrPortal:** https://ccib.bj/en/pages/effectuer-ses-formalites-de-creation
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** One-stop guidance identifies employer notification as a formalization step; statutory contribution and filing dates are not verified.
+- **legalInstrument:** Benin social-security legislation and applicable CNSS rules; current provisions pending extraction.
+- **sourceCitations:**   -   - **url:** https://ccib.bj/en/pages/effectuer-ses-formalites-de-creation
+  - **citation:** Chamber of Commerce guidance describes employer notification in the business-creation process; it is not primary legislation and does not establish current contribution dates.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** procedural-guidance-identified-primary-contribution-schedule-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current CNSS official registration instructions, rates, ceilings, payment due dates, forms and exceptions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Apply current employment terms and maintain required records
+
+- **id:** BJ-S7-EMPLOYMENT
+- **researchSlotId:** S7-employment
+- **category:** employmentAndOhs
+- **authority:** Inspection du Travail / Direction Générale du Travail
+- **applicability:** Employers and workers within the scope of Benin's Labour Code and implementing rules.
+- **trigger:** Hiring, changing employment terms, managing working conditions or termination.
+- **requiredAction:** Assess contracts, wages, hours, leave, termination, employee records, notices and inspection requirements against current consolidated law.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No generalized filing or notice deadline verified in the sources linked for this batch.
+- **legalInstrument:** Law No. 2017-05 of 29 August 2017 (Labour Code) and implementing decrees; current consolidation pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** framework-identified-primary-consolidation-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Obtain current Labour Code and decrees, minimum-wage rules, records, notices, procedures and sanctions from official sources.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Map occupational safety, injury reporting and activity-specific hygiene
+
+- **id:** BJ-S8-OHS-HYGIENE
+- **researchSlotId:** S8-ohs-hygiene
+- **category:** employmentAndOhs
+- **authority:** Labour inspectorate and competent OHS, health and sector authorities
+- **applicability:** Employers and operators whose workplace or regulated activity triggers safety, health or hygiene controls.
+- **trigger:** Operating a workplace, workplace incident or conducting a regulated activity.
+- **requiredAction:** Identify prevention, training, incident reporting, workplace hygiene and sector-specific public-health duties from current official rules.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Covered incidents, forms and reporting deadlines are not verified.
+- **legalInstrument:** Labour Code, OHS implementing rules and sector-specific health legislation; provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Locate current OHS/hygiene texts and verify event scope, reporting timelines, forms, inspection powers and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Check commune permissions for premises and regulated activity
+
+- **id:** BJ-S9-LOCAL-PERMITS
+- **researchSlotId:** S9-local-permits
+- **category:** sectorCustomsEnvironment
+- **authority:** Relevant commune authorities and sector regulators
+- **applicability:** Businesses whose address, premises or activity requires local or sector-specific authorisation.
+- **trigger:** Selecting premises, commencing a regulated activity or changing location/activity.
+- **requiredAction:** Identify applicable land-use, premises, trade, market, environmental, health and local-tax permissions for the exact commune.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Commune-specific permit calendars, fees and renewal periods are unknown.
+- **legalInstrument:** Applicable national, commune and sector rules; location-specific sources pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** location-specific-primary-source-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Capture commune and activity, then verify official permit schedules, forms, fees, renewal rules and appeals.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess data-protection, AML, customs and sector overlays
+
+- **id:** BJ-S10-RISK-OVERLAYS
+- **researchSlotId:** S10-risk-overlays
+- **category:** dataProtectionAndCyber
+- **authority:** APDP, CENTIF-Bénin, DGI and competent sector/customs authorities
+- **applicability:** Depends on personal-data processing, obliged-entity/sector status, beneficial-owner disclosure, transactions and trade activity.
+- **trigger:** Processing personal data, conducting covered financial activity or engaging in regulated trade.
+- **requiredAction:** Determine applicable processing formalities, due diligence, beneficial-owner disclosure, reporting, recordkeeping and trade permits; do not treat them as universal.
+- **formOrPortal:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No general deadline asserted; overlay-specific filing dates and the public-register scope require verification.
+- **legalInstrument:** Digital Code Law No. 2017-20, WAEMU AML/CFT instruments and Benin implementation, OHADA/company rules and 2026 CGI; provisions pending.
+- **sourceCitations:**   -   - **url:** https://api.impots.bj/media/6984ebbbb7bc0_B%C3%A9nin-Code%20G%C3%A9n%C3%A9ral%20des%20Imp%C3%B4ts%202026.pdf
+  - **citation:** DGI-hosted 2026 CGI is identified in the profile as requiring beneficial-owner identity/address at tax registration; this does not establish a universal public beneficial-owner register or data-protection/AML filing deadlines.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** limited-tax-disclosure-source-identified-other-overlays-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current Digital Code/APDP rules, AML transposition/CENTIF processes, beneficial-owner scope, customs duties and sector triggers.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
 
 ### Business registration and formation
 
@@ -478,6 +1136,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 #### File the annual company return
 
 - **id:** BW-CIPA-ANNUAL-RETURN
+- **researchSlotId:** S2-annual-returns
 - **category:** businessFormation
 - **authority:** Companies and Intellectual Property Authority (CIPA)
 - **applicability:** Registered companies; confirm entity-specific exemptions and account requirements with CIPA.
@@ -495,6 +1154,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 #### Report a workplace injury
 
 - **id:** BW-WC-INJURY-REPORT
+- **researchSlotId:** S8-ohs-hygiene
 - **category:** employmentAndOhs
 - **authority:** Department of Labour and Social Security
 - **applicability:** Employers where an employee suffers a workplace injury.
@@ -512,6 +1172,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 #### Apply for workers' compensation
 
 - **id:** BW-WC-COMPENSATION-CLAIM
+- **researchSlotId:** S6-social-insurance
 - **category:** employmentAndOhs
 - **authority:** Department of Labour and Social Security
 - **applicability:** Workers seeking compensation for a workplace injury.
@@ -529,6 +1190,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 #### Assess personal-data processing under the Data Protection Act
 
 - **id:** BW-DATA-PROTECTION-ACT
+- **researchSlotId:** S10-risk-overlays
 - **category:** dataProtectionAndCyber
 - **authority:** Information and Data Protection Commission (IDPC)
 - **applicability:** Controllers and processors handling personal data in scope of Botswana's Data Protection Act.
@@ -548,6 +1210,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 #### Obtain the premises environmental-health report for a trade licence
 
 - **id:** BW-TRADE-LICENSE-HEALTH-REPORT
+- **researchSlotId:** S9-local-permits
 - **category:** sectorCustomsEnvironment
 - **authority:** District Council Environmental Health Department
 - **applicability:** Applicants for trade licences where the licence process requires premises inspection.
@@ -601,6 +1264,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 #### Lodge income-tax returns and pay tax
 
 - **id:** BW-INCOME-TAX-RETURN
+- **researchSlotId:** S3-direct-tax
 - **category:** tax
 - **authority:** Botswana Unified Revenue Service (BURS)
 - **applicability:** Taxpayers required to lodge returns or pay income tax under the applicable rules.
@@ -639,6 +1303,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 #### Lodge VAT returns and pay VAT
 
 - **id:** BW-VAT-RETURNS
+- **researchSlotId:** S4-indirect-tax
 - **category:** tax
 - **authority:** Botswana Unified Revenue Service (BURS)
 - **applicability:** VAT-registered persons, subject to the applicable rules and deferred provisions.
@@ -654,6 +1319,72 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - **citation:** S.I. No. 95 of 2026, paragraphs 2–3; specified provisions have deferred or conditional commencement.
 - **effectiveFrom:** 2026-07-01
 - **reviewStatus:** section-identified-cadence-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Register the company and maintain registered particulars
+
+- **id:** BW-CIPA-REGISTRATION
+- **researchSlotId:** S1-entity-registration
+- **category:** businessFormation
+- **authority:** Companies and Intellectual Property Authority (CIPA)
+- **applicability:** Persons forming a company or registering a business under the applicable company laws.
+- **trigger:** Establishing a company or making a change requiring registry notification.
+- **requiredAction:** Confirm the current CIPA incorporation process, required documents, fees and particulars to be registered; verify exact duties with the current Act and CIPA.
+- **formOrPortal:** https://www.cipa.co.bw/
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No formation or change-filing deadline is asserted from the sources recorded here.
+- **legalInstrument:** Companies Act (Cap. 42:01), as amended; current consolidation and applicable provisions pending.
+- **sourceCitations:**   -   - **url:** https://www.cipa.co.bw/
+  - **citation:** CIPA official website, included as an authority/process source; registration steps and statutory provisions have not been independently extracted.
+  -   - **url:** https://elaws.gov.bw/
+  - **citation:** Botswana e-Laws portal is an official legislation source; applicable company-law provisions remain to be identified.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-authority-identified-current-company-provisions-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Withhold and report PAYE on employee remuneration
+
+- **id:** BW-PAYE-WITHHOLDING
+- **researchSlotId:** S5-payroll-withholding
+- **category:** payrollAndSocialSecurity
+- **authority:** Botswana Unified Revenue Service (BURS)
+- **applicability:** Employers paying remuneration subject to PAYE under the applicable Income Tax Act and Tax Administration Act.
+- **trigger:** Payment of employee remuneration and the applicable reporting period.
+- **requiredAction:** Determine current employee tax treatment, withholding calculations, record requirements and reporting/payment procedure under the 2026 tax laws.
+- **formOrPortal:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/013.pdf
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Withholding cadence, remittance dates, exemptions and forms have not been extracted.
+- **legalInstrument:** Income Tax Act, 2026 (Act No. 13 of 2026) and Tax Administration Act, 2026 (Act No. 14 of 2026); exact provisions pending.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/013.pdf
+  - **citation:** Official e-Laws PDF for the Income Tax Act, 2026; payroll provisions and schedules have not been extracted.
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026Actpdf/014.pdf
+  - **citation:** Official e-Laws PDF for the Tax Administration Act, 2026; applicable administration and remittance provisions require review.
+- **effectiveFrom:** 2026-07-01
+- **reviewStatus:** official-primary-acts-identified-payroll-rules-pending
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Apply current employment terms and retain required records
+
+- **id:** BW-EMPLOYMENT-CONDITIONS
+- **researchSlotId:** S7-employment
+- **category:** employmentAndOhs
+- **authority:** Department of Labour and Social Security
+- **applicability:** Employers and workers within the scope of the Employment and Labour Relations Act, 2025 and applicable rules.
+- **trigger:** Hiring, changing employment terms, managing conditions or ending employment.
+- **requiredAction:** Map contract, wage, working-time, leave, termination, employee-record and notice duties to the current Act and commencement instruments.
+- **formOrPortal:** https://elaws.gov.bw/PDF/Bulletin/2025Actpdf/027.pdf
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No generalized filing deadline asserted; notice and record periods require article-level review.
+- **legalInstrument:** Employment and Labour Relations Act, 2025 (Act No. 27 of 2025), commenced 1 September 2026 under S.I. No. 130 of 2026; detailed duties pending.
+- **sourceCitations:**   -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2025Actpdf/027.pdf
+  - **citation:** Official e-Laws PDF for Act No. 27 of 2025; commencement and individual employer provisions require mapping.
+  -   - **url:** https://elaws.gov.bw/PDF/Bulletin/2026subsidiarypdf/130.pdf
+  - **citation:** Official e-Laws PDF for S.I. No. 130 of 2026, the commencement instrument identified in the profile.
+- **effectiveFrom:** 2026-09-01
+- **reviewStatus:** official-primary-law-and-commencement-identified-duty-mapping-pending
 - **publicationStatus:** research-only
 - **automationEligible:** false
 
@@ -781,6 +1512,7 @@ Source URLs are reproduced from the existing draft profile. This report generato
 - <https://elaws.gov.bw/historical-legislation/2026subsidiary/>
 - <https://elaws.gov.bw/principal-legislation/workers-compensation/>
 - <https://www.burs.org.bw/index.php/tax/tax-laws-2026>
+- <https://www.cipa.co.bw/>
 - <https://www.cipa.co.bw/annualreturns>
 - <https://www.cipa.co.bw/wp-content/uploads/2025/03/Companies-Amendment-Act_2018.pdf>
 - <https://www.gov.bw/labour-administration/labour-inspection>
@@ -809,6 +1541,227 @@ Source URLs are reproduced from the existing draft profile. This report generato
   - **regionalLaw:**   - OHADA Uniform Acts
   - WAEMU/UEMOA directives and regulations
   - **subnationalRuleStatus:** Commune-specific by-laws and charges require local verification; no provincial corporate tax variation is asserted.
+
+### Normalized obligation research records
+
+#### Formalize the business and obtain RCCM and tax identification
+
+- **id:** BF-S1-ENTITY-REGISTRATION
+- **researchSlotId:** S1-entity-registration
+- **category:** businessFormation
+- **authority:** Centre de Formalités des Entreprises (CEFORE), RCCM and tax administration
+- **applicability:** Persons establishing an enterprise in Burkina Faso; legal form and regulated activity affect requirements.
+- **trigger:** Starting, changing or closing a business.
+- **requiredAction:** Confirm current CEFORE steps, supporting documents, RCCM registration, tax identification and any sector approvals with the competent authority.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** A statutory formation/change filing deadline is not established by the sources recorded for this batch.
+- **legalInstrument:** OHADA Uniform Acts on Commercial Companies and General Commercial Law; national registry/tax provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** authority-framework-identified-official-procedure-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Obtain current official CEFORE/RCCM instructions, fees, forms, legal-form requirements, deadlines and closure/change procedures.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Verify annual company returns, statutory registers and accounts
+
+- **id:** BF-S2-ANNUAL-RETURNS
+- **researchSlotId:** S2-annual-returns
+- **category:** businessFormation
+- **authority:** RCCM, DGI and competent accounting/audit authorities
+- **applicability:** Depends on legal form, size, accounting regime, sector and applicable OHADA/national provisions.
+- **trigger:** Annual reporting cycle or a change to registered particulars.
+- **requiredAction:** Determine which annual registry updates, statutory registers, financial statements, audits and beneficial-owner filings apply; do not assume a universal return.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No filing date verified in the official sources linked for this batch.
+- **legalInstrument:** OHADA Uniform Acts on Commercial Companies and Accounting Law/Financial Reporting; current provisions pending extraction.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current official OHADA and Burkina Faso texts for filing recipients, deadlines, exemptions, audit thresholds and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Determine and file applicable business-profit taxes
+
+- **id:** BF-S3-DIRECT-TAX
+- **researchSlotId:** S3-direct-tax
+- **category:** tax
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Taxable businesses under the applicable legal-form and tax regimes in the 2026 CGI.
+- **trigger:** Taxable business activity and relevant tax-year or filing event.
+- **requiredAction:** Determine the applicable regime, tax base, rate, return and payment obligations from the current 2026 CGI and Finance Law.
+- **formOrPortal:** https://dgi.bf/verification/CGI
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Rates, taxpayer-specific filing dates and payment dates remain to be extracted from the current code.
+- **legalInstrument:** Code Général des Impôts 2026 and Finance Law 2026; article-level mapping pending.
+- **sourceCitations:**   -   - **url:** https://dgi.bf/verification/CGI
+  - **citation:** Official DGI code verification portal/source for the current CGI identified in the profile; relevant rates and deadlines have not been independently transcribed.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-current-code-identified-rate-and-calendar-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify regimes, bases, rates, thresholds, return dates, instalments, exemptions and sanctions in current official law.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess VAT registration, invoicing and returns
+
+- **id:** BF-S4-INDIRECT-TAX
+- **researchSlotId:** S4-indirect-tax
+- **category:** tax
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Taxable persons/transactions under real-regime thresholds and any applicable exclusion or optional-registration rule.
+- **trigger:** Making taxable supplies or reaching an applicable registration/reporting trigger.
+- **requiredAction:** Confirm VAT status and apply current CGI rules for registration, invoicing, returns and payments; do not presume universal registration.
+- **formOrPortal:** https://dgi.bf/verification/CGI
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** VAT thresholds, reporting cadence and due dates are not verified at article level.
+- **legalInstrument:** Code Général des Impôts 2026 and Finance Law 2026; VAT provisions pending extraction.
+- **sourceCitations:**   -   - **url:** https://dgi.bf/verification/CGI
+  - **citation:** Official DGI CGI verification portal; the profile identifies 2026 VAT rules but thresholds, exceptions and deadlines remain unverified.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-current-code-identified-vat-calendar-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify thresholds, rates, taxable/exempt supplies, invoicing, return cadence, payment dates and penalties from the current code.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Withhold and report payroll income taxes
+
+- **id:** BF-S5-PAYROLL-WITHHOLDING
+- **researchSlotId:** S5-payroll-withholding
+- **category:** payrollAndSocialSecurity
+- **authority:** Direction Générale des Impôts (DGI)
+- **applicability:** Employers paying salary income subject to IUTS and other applicable payroll levies.
+- **trigger:** Payroll payment and statutory employer reporting periods.
+- **requiredAction:** Determine applicable employee categories, taxable bases, withholding, employer levies, declarations and payment procedures under the current CGI.
+- **formOrPortal:** https://dgi.bf/verification/CGI
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Monthly withholding is described in the profile; forms, payment dates, exceptions and 2026 changes remain unverified.
+- **legalInstrument:** Code Général des Impôts 2026 and Finance Law 2026; article-level mapping pending.
+- **sourceCitations:**   -   - **url:** https://dgi.bf/verification/CGI
+  - **citation:** Official DGI CGI verification portal identified for payroll tax provisions; detailed rates, forms and calendar have not been extracted.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-current-code-identified-payroll-calendar-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify employee categories, rates, exemptions, employer levies, filing/payment dates, forms and records from current official law.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Register employer and covered workers with CNSS
+
+- **id:** BF-S6-SOCIAL-INSURANCE
+- **researchSlotId:** S6-social-insurance
+- **category:** payrollAndSocialSecurity
+- **authority:** Caisse Nationale de Sécurité Sociale (CNSS)
+- **applicability:** Employers and workers covered by the statutory social-security scheme.
+- **trigger:** Opening/acquiring an enterprise or first hiring, depending on which occurs first and applicable circumstances.
+- **requiredAction:** Confirm employer registration, worker affiliation, contributions and declarations with CNSS; the profile reports an eight-day registration period that requires primary-rule reconciliation.
+- **formOrPortal:** https://www.cnss.bf/?p=2066
+- **deadline:** The profile records an eight-day employer-registration period from opening/acquisition or first hiring, as applicable; do not automate until its current legal basis and trigger are checked.
+- **deadlineStatus:** Official CNSS topic page is identified, but the exact statutory trigger, exceptions and contribution calendar require verification.
+- **legalInstrument:** Social-security legislation and CNSS implementing rules; exact provision pending.
+- **sourceCitations:**   -   - **url:** https://www.cnss.bf/?p=2066
+  - **citation:** CNSS official site page identified for employer registration; detailed statutory provision and current contribution schedule were not verified.
+  -   - **url:** https://businessprocedures.bf/objective/9
+  - **citation:** Burkina Faso business-procedures portal describes employer-registration process; service guidance is not treated as a substitute for primary law.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-guidance-identified-eight-day-rule-primary-reconciliation-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify the eight-day rule and trigger in current law; obtain current rates, ceilings, payment dates, forms, exceptions and penalties.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Apply current employment terms and maintain required records
+
+- **id:** BF-S7-EMPLOYMENT
+- **researchSlotId:** S7-employment
+- **category:** employmentAndOhs
+- **authority:** Labour inspectorate and competent labour authorities
+- **applicability:** Employers and workers within the scope of current labour legislation and implementing rules.
+- **trigger:** Hiring, changing employment terms, managing conditions or ending employment.
+- **requiredAction:** Assess contracts, remuneration, working time, leave, termination, employee records, notices and inspection requirements against current law.
+- **formOrPortal:** https://www.an.bf/loip/443
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No generalized filing deadline asserted; notice and record periods require article-level review.
+- **legalInstrument:** Law No. 013-2026/ALP (new Labour Code identified in the profile); promulgation, commencement and transitional provisions require verification.
+- **sourceCitations:**   -   - **url:** https://www.an.bf/loip/443
+  - **citation:** Official National Assembly law publication record for the 2026 Labour Code; the record alone does not establish promulgation, commencement or transitional effect.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** official-law-record-identified-promulgation-and-commencement-pending
+- **evidenceConfidence:** medium
+- **unresolvedQuestions:** Verify official gazette publication, promulgation, commencement, repeal/transitional clauses and article-level employer duties and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Map occupational safety, injury reporting and activity-specific hygiene
+
+- **id:** BF-S8-OHS-HYGIENE
+- **researchSlotId:** S8-ohs-hygiene
+- **category:** employmentAndOhs
+- **authority:** Labour inspectorate and competent OHS, health and sector authorities
+- **applicability:** Employers and operators whose workplace or regulated activity triggers safety, health or hygiene controls.
+- **trigger:** Operating a workplace, workplace incident or conducting a regulated activity.
+- **requiredAction:** Identify prevention, training, incident reporting, workplace hygiene and sector-specific public-health duties from current official rules.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Covered incident classes, forms and reporting deadlines are not verified.
+- **legalInstrument:** Current Labour Code, OHS implementing rules and sector-specific health legislation; provisions pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** primary-source-review-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Locate current OHS/hygiene texts and verify event scope, reporting periods, forms, inspection powers and sanctions.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Check commune permissions for premises and regulated activity
+
+- **id:** BF-S9-LOCAL-PERMITS
+- **researchSlotId:** S9-local-permits
+- **category:** sectorCustomsEnvironment
+- **authority:** Relevant commune authorities and sector regulators
+- **applicability:** Businesses whose location, premises or activity requires local or sector-specific authorisation.
+- **trigger:** Selecting premises, commencing a regulated activity or changing location/activity.
+- **requiredAction:** Identify applicable land-use, premises, trade, market, environmental, health and local-tax permissions for the exact commune.
+- **formOrPortal:** Not stated in this draft; verify before relying on it.
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** Commune-specific permit calendars, fees and renewal periods are unknown.
+- **legalInstrument:** Applicable national, commune and sector rules; location-specific sources pending.
+- **sourceCitations:** No items recorded.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** location-specific-primary-source-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Capture region, province, commune and activity, then verify official permit schedules, forms, fees, renewal rules and appeals.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
+#### Assess data-protection, AML, beneficial-owner and trade overlays
+
+- **id:** BF-S10-RISK-OVERLAYS
+- **researchSlotId:** S10-risk-overlays
+- **category:** dataProtectionAndCyber
+- **authority:** Commission de l'Informatique et des Libertés (CIL), CENTIF-BF, DGI and competent sector/customs authorities
+- **applicability:** Depends on personal-data processing, obliged-entity/sector status, beneficial-owner disclosure, transactions and trade activity.
+- **trigger:** Processing personal data, conducting covered financial activity or engaging in regulated trade.
+- **requiredAction:** Determine applicable processing formalities, due diligence, beneficial-owner disclosures, reporting, recordkeeping and trade permits; do not treat them as universal.
+- **formOrPortal:** https://dgi.bf/verification/CGI
+- **deadline:** Not stated in this draft; verify before relying on it.
+- **deadlineStatus:** No general deadline asserted; overlay-specific filing dates and register scope require verification.
+- **legalInstrument:** Data Protection Law No. 001-2021/AN; UEMOA AML/CFT framework and national implementation; 2026 CGI beneficial-owner provisions; customs/sector rules pending.
+- **sourceCitations:**   -   - **url:** https://dgi.bf/verification/CGI
+  - **citation:** Official DGI CGI verification portal identified in the profile for a beneficial-owner register duty; it does not verify data-protection, AML or customs deadlines.
+- **effectiveFrom:** Not stated in this draft; verify before relying on it.
+- **reviewStatus:** limited-tax-source-identified-other-overlays-pending
+- **evidenceConfidence:** low
+- **unresolvedQuestions:** Verify current CIL rules, AML transposition/CENTIF processes, beneficial-owner scope, customs duties and sector triggers from official texts.
+- **publicationStatus:** research-only
+- **automationEligible:** false
+
 
 ### Business registration and formation
 

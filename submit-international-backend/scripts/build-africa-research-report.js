@@ -73,6 +73,7 @@ const researchSlots = [
     questions: 'List additional obligations triggered by personal data, customer/transaction risk, sector, imports/exports or environmental impact; add a row for each distinct duty and do not imply universal applicability.',
   },
 ];
+const firstResearchBatchCodes = ['DZ', 'AO', 'BJ', 'BW', 'BF'];
 const requiredReturnFields = 'Stable obligation ID; authority; applicability; trigger; required action; official form/portal; recurrence and deadline or explicit unknown; instrument and provision; official source URL; effective period and commencement; sanctions and appeals; evidence checklist; confidence; review state; reviewer; research date; unresolved questions.';
 const requiredSources = 'Current official primary legislation/consolidated text, amendments and commencement instruments, plus current regulator guidance. Secondary sources may identify leads but cannot alone verify a rule.';
 
@@ -108,7 +109,7 @@ function csvCell(value) {
   return `"${text.replace(/"/g, '""')}"`;
 }
 
-function buildResearchHandoff(entriesByCode) {
+export function buildResearchHandoff(entriesByCode) {
   const headers = [
     'country_code',
     'country_name',
@@ -143,6 +144,26 @@ function buildResearchHandoff(entriesByCode) {
   for (const country of africanJurisdictions) {
     const profile = entriesByCode.get(country.code)?.profile;
     for (const slot of researchSlots) {
+      if (!firstResearchBatchCodes.includes(country.code)) {
+        rows.push([
+          country.code,
+          country.name,
+          country.region,
+          profile?.officialWorkingLanguageForLegalSources?.join('; ') || 'Confirm from official sources',
+          slot.id,
+          slot.area,
+          slot.questions,
+          requiredReturnFields,
+          requiredSources,
+          'not-started',
+          ...Array(17).fill(''),
+        ]);
+        continue;
+      }
+
+      const entry = entriesByCode.get(country.code);
+      const obligation = profile?.obligations?.find(({ researchSlotId }) => researchSlotId === slot.id);
+      const sourceUrls = [...new Set((obligation?.sourceCitations || []).map(({ url }) => url).filter(Boolean))];
       rows.push([
         country.code,
         country.name,
@@ -153,24 +174,28 @@ function buildResearchHandoff(entriesByCode) {
         slot.questions,
         requiredReturnFields,
         requiredSources,
-        'not-started',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
-        '',
+        obligation
+          ? `draft-research-only; ${obligation.reviewStatus || 'review status unknown'}`
+          : 'not-started',
+        sourceUrls.join('; '),
+        obligation?.legalInstrument || 'Unknown; not recorded.',
+        obligation?.authority || 'Unknown; not recorded.',
+        obligation?.applicability || 'Unknown; not recorded.',
+        obligation?.trigger || 'Unknown; not recorded.',
+        obligation?.requiredAction || 'Unknown; not recorded.',
+        obligation?.formOrPortal || 'Unknown; not recorded.',
+        obligation?.deadline === null || obligation?.deadline === undefined
+          ? `Unknown; ${obligation?.deadlineStatus || 'deadline not recorded.'}`
+          : `${obligation.deadline}${obligation.deadlineStatus ? `; ${obligation.deadlineStatus}` : ''}`,
+        obligation?.effectiveFrom || 'Unknown; commencement/effective date not confirmed.',
+        obligation?.effectiveTo || 'Unknown; no end date recorded.',
+        obligation?.sanctionsAndAppeals || 'Unknown; not verified.',
+        obligation?.evidenceChecklist || obligation?.unresolvedQuestions || 'Unknown; evidence requirements not recorded.',
+        profile?.subnationalModel?.subnationalRuleStatus || 'Unknown; subnational variation not recorded.',
+        obligation?.evidenceConfidence || 'Unknown; not assessed.',
+        obligation?.reviewer || 'Unknown; no reviewer recorded.',
+        entry?.researchAsOf || 'Unknown; research date not recorded.',
+        obligation?.unresolvedQuestions || 'Unknown; no open questions recorded.',
       ]);
     }
   }
@@ -242,6 +267,13 @@ async function buildReport() {
   const missingProfiles = africanJurisdictions
     .filter(({ code }) => code !== 'ZA' && !byCode.has(code))
     .map(({ code, name }) => `${name} (${code})`);
+  const firstBatchCoverage = firstResearchBatchCodes.map((code) => {
+    const profile = byCode.get(code)?.profile;
+    const mappedSlots = new Set((profile?.obligations || [])
+      .map(({ researchSlotId }) => researchSlotId)
+      .filter(Boolean));
+    return `${code} ${mappedSlots.size}/${researchSlots.length}`;
+  });
 
   const lines = [
     '# Africa compliance research and execution plan',
@@ -256,7 +288,7 @@ async function buildReport() {
     '',
     'Each sweep covers all 54 jurisdictions, including a regression pass over South Africa. They are sequential gates, not claims that all legal research is complete.',
     '',
-    'The machine-readable [country-by-country research handoff](AFRICA_RESEARCH_HANDOFF.csv) contains ten minimum research targets per country, expected evidence fields, and source standards. Its rows are research requests, not verified legal obligations.',
+    'The machine-readable [country-by-country research handoff](AFRICA_RESEARCH_HANDOFF.csv) contains ten minimum research targets per country, expected evidence fields, and source standards. Rows linked to draft records are explicitly labelled research-only; unlinked rows remain not-started. Neither state represents verified legal obligations.',
     '',
     '## Supplemental research inputs reviewed',
     '',
@@ -278,7 +310,7 @@ async function buildReport() {
     '',
     'Use these as structured research slots; applicability, exact forms, thresholds, cadence, deadlines, and sanctions must be sourced country by country. Add obligations where the local model needs them; do not force a false universal rule.',
     '',
-    'The current country profiles are research profiles organized by topic, not ten normalized, legally verified obligation records per country. Sweep 2 must create and source those records before the product can claim that target is met.',
+    `The first-five research slice has draft records mapped to these slot counts: ${firstBatchCoverage.join(', ')}. These are structured research leads, not ten legally verified obligations; applicability, exact forms, thresholds, cadence, deadlines, commencement and sanctions remain unknown unless independently verified in the record. Other profiles are topic-level or partially normalized and still require slot-by-slot work.`,
     '',
     '1. Entity formation, tax identification, and registration/change filings.',
     '2. Annual company returns, statutory registers, financial statements, and beneficial-owner filings where required.',
@@ -362,7 +394,9 @@ async function buildReport() {
   }
 }
 
-buildReport().catch((error) => {
-  console.error(`Research report generation failed: ${error.message}`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  buildReport().catch((error) => {
+    console.error(`Research report generation failed: ${error.message}`);
+    process.exitCode = 1;
+  });
+}

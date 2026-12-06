@@ -5,6 +5,44 @@ import {
   getAllCountryProfileEntries,
   getCountryProfile,
 } from '../src/services/africaComplianceCatalogue.js';
+import { buildResearchHandoff } from '../scripts/build-africa-research-report.js';
+
+const firstFiveCountryCodes = ['DZ', 'AO', 'BJ', 'BW', 'BF'];
+const firstTenResearchSlots = [
+  'S1-entity-registration',
+  'S2-annual-returns',
+  'S3-direct-tax',
+  'S4-indirect-tax',
+  'S5-payroll-withholding',
+  'S6-social-insurance',
+  'S7-employment',
+  'S8-ohs-hygiene',
+  'S9-local-permits',
+  'S10-risk-overlays',
+];
+
+function parseCsvRow(row) {
+  const cells = [];
+  let cell = '';
+  let inQuotes = false;
+
+  for (let index = 0; index < row.length; index += 1) {
+    const character = row[index];
+    if (character === '"' && inQuotes && row[index + 1] === '"') {
+      cell += '"';
+      index += 1;
+    } else if (character === '"') {
+      inQuotes = !inQuotes;
+    } else if (character === ',' && !inQuotes) {
+      cells.push(cell);
+      cell = '';
+    } else {
+      cell += character;
+    }
+  }
+  cells.push(cell);
+  return cells;
+}
 
 describe('Africa compliance research catalogue', () => {
   it('covers the 53 non-South-African profiles in the 54-country catalogue', async () => {
@@ -39,7 +77,7 @@ describe('Africa compliance research catalogue', () => {
     const companyContext = await buildJurisdictionContext('BW', 'en', 'annual company return');
     const obligations = entry?.profile.obligations || [];
 
-    expect(obligations).toHaveLength(10);
+    expect(obligations.filter(({ researchSlotId }) => researchSlotId)).toHaveLength(10);
     expect(obligations.every((obligation) => (
       obligation.publicationStatus === 'research-only' && obligation.automationEligible === false
     ))).toBe(true);
@@ -49,6 +87,74 @@ describe('Africa compliance research catalogue', () => {
     expect(taxContext).not.toContain('"id":"BW-CIPA-ANNUAL-RETURN"');
     expect(companyContext).toContain('"id":"BW-CIPA-ANNUAL-RETURN"');
     expect(companyContext).not.toContain('"id":"BW-VAT-RETURNS"');
+  });
+
+  it('maps all ten handoff slots to cautious research-only records for the first five profiles', async () => {
+    const entries = await getAllCountryProfileEntries();
+    const entriesByCode = new Map(entries.map((entry) => [entry.profile.code, entry]));
+
+    for (const code of firstFiveCountryCodes) {
+      const obligations = entriesByCode.get(code)?.profile.obligations || [];
+      const mappedSlots = obligations.map(({ researchSlotId }) => researchSlotId).filter(Boolean);
+
+      expect(new Set(mappedSlots)).toEqual(new Set(firstTenResearchSlots));
+      expect(mappedSlots).toHaveLength(firstTenResearchSlots.length);
+      expect(obligations.every(({ publicationStatus, automationEligible }) => (
+        publicationStatus === 'research-only' && automationEligible === false
+      ))).toBe(true);
+    }
+  });
+
+  it('keeps draft records searchable by topic without making them operational', async () => {
+    const taxContext = await buildJurisdictionContext('AO', 'en', 'VAT return filing');
+    const companyContext = await buildJurisdictionContext('AO', 'en', 'company registration');
+
+    expect(taxContext).toContain('"id":"AO-S4-INDIRECT-TAX"');
+    expect(taxContext).not.toContain('"id":"AO-S1-ENTITY-REGISTRATION"');
+    expect(taxContext).not.toContain('"businessFormation":');
+    expect(taxContext).toContain('never use them to create due-date tasks, compliance scores, or submission triggers');
+    expect(companyContext).toContain('"id":"AO-S1-ENTITY-REGISTRATION"');
+    expect(companyContext).not.toContain('"id":"AO-S4-INDIRECT-TAX"');
+  });
+
+  it('writes draft evidence into first-five CSV rows and leaves unmapped slots not-started', async () => {
+    const entries = await getAllCountryProfileEntries();
+    const entriesByCode = new Map(entries.map((entry) => [entry.profile.code, entry]));
+    const csvRows = buildResearchHandoff(entriesByCode).trim().split('\r\n').map(parseCsvRow);
+    const [headers, ...rows] = csvRows;
+    const column = Object.fromEntries(headers.map((header, index) => [header, index]));
+
+    for (const code of firstFiveCountryCodes) {
+      for (const slotId of firstTenResearchSlots) {
+        const row = rows.find((cells) => cells[column.country_code] === code && cells[column.slot_id] === slotId);
+        expect(row).toBeDefined();
+        expect(row[column.research_status]).toMatch(/^draft-research-only;/);
+        expect(row[column.effective_to]).toContain('Unknown');
+        expect(row[column.sanctions_and_appeals]).toContain('Unknown');
+      }
+    }
+
+    const unresolved = rows.find((cells) => (
+      cells[column.country_code] === 'AO' && cells[column.slot_id] === 'S2-annual-returns'
+    ));
+    expect(unresolved[column.official_source_urls]).toBe('');
+    expect(unresolved[column.applicability]).toContain('Depends');
+    expect(unresolved[column.recurrence_or_deadline]).toContain('Unknown');
+    expect(unresolved[column.effective_from]).toContain('Unknown');
+
+    const blankRows = buildResearchHandoff(new Map()).trim().split('\r\n').map(parseCsvRow);
+    const blankHeaders = blankRows[0];
+    const blankColumn = Object.fromEntries(blankHeaders.map((header, index) => [header, index]));
+    const unmapped = blankRows.find((cells) => (
+      cells[blankColumn.country_code] === 'DZ' && cells[blankColumn.slot_id] === firstTenResearchSlots[0]
+    ));
+    expect(unmapped[blankColumn.research_status]).toBe('not-started');
+
+    const untouched = rows.find((cells) => (
+      cells[column.country_code] === 'MG' && cells[column.slot_id] === firstTenResearchSlots[0]
+    ));
+    expect(untouched[column.research_status]).toBe('not-started');
+    expect(untouched.slice(column.official_source_urls)).toEqual(Array(17).fill(''));
   });
 
   it('keeps South Africa on its existing module baseline', async () => {
