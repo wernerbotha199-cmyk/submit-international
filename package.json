@@ -86,5 +86,9 @@
   },
   "allowScripts": {
     "electron@33.4.11": true
+  },
+  "dependencies": {
+    "update": "^0.7.4",
+    "updates": "^20.1.0"
   }
 }
