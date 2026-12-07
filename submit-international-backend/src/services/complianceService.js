@@ -1,0 +1,405 @@
+import { randomUUID } from 'node:crypto';
+import db from '../config/database.js';
+
+const COMPLETED_STATUSES = new Set(['completed', 'complete', 'closed', 'done']);
+const MODULE_ALIASES = {
+  'bbee': 'bbbee',
+  'tax-engine': 'tax_engine',
+  'tax_engine': 'tax-engine',
+  'bbbee': 'bbee',
+};
+
+const FALLBACK_DASHBOARD = {
+  complianceScore: 0,
+  complianceTrend: 0,
+  previousScore: 0,
+  pendingFilings: 0,
+  pendingTrend: 0,
+  dueThisMonth: 0,
+  actionRequired: false,
+  allUpToDate: 0,
+  upToDateTrend: 0,
+  overdue: 0,
+  total: 0,
+  scoreTrend: [],
+  moduleHealth: {},
+  upcomingDeadlines: [],
+  overdueItems: [],
+  maturityLevel: 1,
+};
+
+const FALLBACK_MODULE_SUMMARY = {
+  total: 0,
+  completed: 0,
+  pending: 0,
+  overdue: 0,
+  atRisk: 0,
+};
+
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function daysAgoISO(days) {
+  return new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+}
+
+function daysAheadISO(days) {
+  return new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+}
+
+function endOfMonthISO() {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().slice(0, 10);
+}
+
+function isCompleted(task) {
+  return COMPLETED_STATUSES.has(String(task.status || '').toLowerCase());
+}
+
+function normalizeModuleKey(moduleKey) {
+  return MODULE_ALIASES[String(moduleKey || '').toLowerCase()] || String(moduleKey || '');
+}
+
+function canonicalModuleKey(moduleKey) {
+  const key = String(moduleKey || '').toLowerCase();
+  if (key === 'tax-engine') return 'tax_engine';
+  if (key === 'bbee') return 'bbbee';
+  return key;
+}
+
+function parseJson(value) {
+  if (value === null || value === undefined || value === '') return null;
+  if (typeof value !== 'string') return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return value;
+  }
+}
+
+function daysBetween(fromISO, toISO) {
+  const from = new Date(`${fromISO}T00:00:00Z`).getTime();
+  const to = new Date(`${toISO}T00:00:00Z`).getTime();
+  return Math.round((to - from) / 86400000);
+}
+
+async function getCompany(companyId) {
+  return db.oneOrNone('SELECT * FROM companies WHERE id = $1', [companyId]);
+}
+
+async function getObligations(companyId) {
+  return db.all(
+    'SELECT * FROM compliance_obligations WHERE company_id = $1 AND is_active = 1 ORDER BY module_key, obligation_code',
+    [companyId]
+  );
+}
+
+async function getTasks(companyId) {
+  return db.all(
+    'SELECT * FROM compliance_tasks WHERE company_id = $1 ORDER BY due_date IS NULL, due_date ASC, created_at ASC',
+    [companyId]
+  );
+}
+
+async function ensureTasks(companyId) {
+  const obligations = await getObligations(companyId);
+  if (!obligations.length) return;
+
+  const existing = await db.all(
+    'SELECT DISTINCT obligation_id FROM compliance_tasks WHERE company_id = $1 AND obligation_id IS NOT NULL',
+    [companyId]
+  );
+  const seen = new Set(existing.map((row) => row.obligation_id));
+  const now = new Date().toISOString();
+
+  for (const obligation of obligations) {
+    if (seen.has(obligation.id)) continue;
+    const dueDate = obligation.effective_from || obligation.effective_to || todayISO();
+    await db.run(
+      `INSERT INTO compliance_tasks
+        (id, company_id, obligation_id, title, description, due_date, status, priority, evidence, created_by_user_id, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, 'pending', 'medium', '', $7, $8, $8)`,
+      [
+        randomUUID(),
+        companyId,
+        obligation.id,
+        obligation.title,
+        obligation.description || '',
+        dueDate,
+        obligation.created_by_user_id || null,
+        now,
+      ]
+    );
+    seen.add(obligation.id);
+  }
+}
+
+function toTaskDto(task, obligation) {
+  const dueDate = task.due_date || null;
+  const isDone = isCompleted(task);
+  const daysUntil = dueDate ? daysBetween(todayISO(), dueDate) : null;
+  return {
+    id: task.id,
+    name: task.title,
+    title: task.title,
+    description: task.description,
+    status: task.status,
+    dueDate,
+    due_date: dueDate,
+    priority: task.priority,
+    evidence: task.evidence,
+    completed_at: task.completed_at,
+    module: obligation ? normalizeModuleKey(obligation.module_key) : null,
+    regulationCode: obligation ? obligation.obligation_code : null,
+    obligationId: obligation ? obligation.id : task.obligation_id,
+    daysUntil,
+    daysOverdue: !isDone && dueDate && dueDate < todayISO() ? daysBetween(dueDate, todayISO()) : 0,
+    penaltyAmount: 0,
+  };
+}
+
+function toRequirement(obligation, tasks) {
+  const completed = tasks.filter(isCompleted).length;
+  const overdue = tasks.filter((task) => !isCompleted(task) && task.due_date && task.due_date < todayISO()).length;
+  const dueDates = tasks.map((task) => task.due_date).filter(Boolean).sort();
+  const dueDate = dueDates[0] || obligation.effective_from || obligation.effective_to || null;
+  const status = tasks.length
+    ? completed === tasks.length
+      ? 'completed'
+      : completed > 0
+        ? 'in_progress'
+        : 'pending'
+    : 'pending';
+  return {
+    id: obligation.id,
+    name: obligation.title,
+    title: obligation.title,
+    description: obligation.description,
+    regulationCode: obligation.obligation_code,
+    module: normalizeModuleKey(obligation.module_key),
+    cadence: obligation.cadence,
+    status,
+    dueDate,
+    due_date: dueDate,
+    verificationStatus: obligation.verification_status,
+    sourceReferences: parseJson(obligation.source_references),
+    summary: {
+      total: tasks.length,
+      completed,
+      pending: tasks.length - completed,
+      overdue,
+    },
+    tasks: tasks.map((task) => toTaskDto(task, obligation)),
+  };
+}
+
+async function getRequirementRow(id, companyId) {
+  const task = await db.oneOrNone(
+    'SELECT * FROM compliance_tasks WHERE id = $1 AND company_id = $2',
+    [id, companyId]
+  );
+  if (task) {
+    const obligation = await db.oneOrNone('SELECT * FROM compliance_obligations WHERE id = $1', [task.obligation_id]);
+    return { type: 'task', task, obligation: obligation || null };
+  }
+
+  const obligation = await db.oneOrNone(
+    'SELECT * FROM compliance_obligations WHERE id = $1 AND company_id = $2',
+    [id, companyId]
+  );
+  if (obligation) {
+    const tasks = await db.all(
+      'SELECT * FROM compliance_tasks WHERE company_id = $1 AND obligation_id = $2 ORDER BY due_date ASC, created_at ASC',
+      [companyId, obligation.id]
+    );
+    return { type: 'obligation', obligation, tasks };
+  }
+
+  return null;
+}
+
+async function updateTask(task, data, userId) {
+  const now = new Date().toISOString();
+  const sets = ['status = $1', 'updated_at = $2'];
+  const params = [data.status, now];
+  if (data.status === 'completed') {
+    sets.push('completed_at = $3');
+    params.push(data.completionDate || now);
+  } else {
+    sets.push('completed_at = NULL');
+  }
+  params.push(task.id, task.company_id);
+  await db.run(
+    `UPDATE compliance_tasks SET ${sets.join(', ')} WHERE id = $${params.length - 1} AND company_id = $${params.length}`,
+    params
+  );
+  const updated = await db.one('SELECT * FROM compliance_tasks WHERE id = $1', [task.id]);
+  return toTaskDto(updated, await db.oneOrNone('SELECT * FROM compliance_obligations WHERE id = $1', [task.obligation_id]));
+}
+
+export async function getDashboardMetrics(companyId) {
+  const company = await getCompany(companyId);
+  if (!company) return { ...FALLBACK_DASHBOARD };
+
+  await ensureTasks(companyId);
+  const obligations = await getObligations(companyId);
+  const tasks = await getTasks(companyId);
+  if (!tasks.length) return { ...FALLBACK_DASHBOARD };
+
+  const obligationById = new Map(obligations.map((obligation) => [obligation.id, obligation]));
+  const completed = tasks.filter(isCompleted).length;
+  const pending = tasks.length - completed;
+  const overdueTasks = tasks.filter((task) => !isCompleted(task) && task.due_date && task.due_date < todayISO());
+  const overdue = overdueTasks.length;
+  const dueThisMonth = tasks.filter(
+    (task) => !isCompleted(task) && task.due_date && task.due_date >= todayISO() && task.due_date <= endOfMonthISO()
+  ).length;
+  const score = Math.round((completed / tasks.length) * 100);
+  const rawModuleHealth = {};
+
+  for (const obligation of obligations) {
+    const moduleTasks = tasks.filter((task) => task.obligation_id === obligation.id);
+    if (!moduleTasks.length) continue;
+    const moduleCompleted = moduleTasks.filter(isCompleted).length;
+    const key = normalizeModuleKey(obligation.module_key);
+    rawModuleHealth[key] = Math.round((moduleCompleted / moduleTasks.length) * 100);
+  }
+
+  const moduleHealth = {};
+  for (const [key, value] of Object.entries(rawModuleHealth)) {
+    moduleHealth[key] = value;
+    if (key === 'tax_engine') moduleHealth['tax-engine'] = value;
+    if (key === 'bbbee') moduleHealth['bbee'] = value;
+  }
+
+  const upcomingDeadlines = tasks
+    .filter((task) => !isCompleted(task) && task.due_date && task.due_date >= todayISO() && task.due_date <= daysAheadISO(30))
+    .map((task) => toTaskDto(task, obligationById.get(task.obligation_id) || null));
+
+  const overdueItems = overdueTasks.map((task) => toTaskDto(task, obligationById.get(task.obligation_id) || null));
+
+  return {
+    complianceScore: score,
+    complianceTrend: 0,
+    previousScore: 0,
+    pendingFilings: pending,
+    pendingTrend: 0,
+    dueThisMonth,
+    actionRequired: overdue > 0,
+    allUpToDate: completed,
+    upToDateTrend: 0,
+    overdue,
+    total: tasks.length,
+    scoreTrend: [],
+    moduleHealth,
+    upcomingDeadlines,
+    overdueItems,
+    maturityLevel: score >= 80 ? 4 : score >= 50 ? 3 : score >= 20 ? 2 : 1,
+  };
+}
+
+export async function getModuleRequirements(companyId, module) {
+  const canonical = canonicalModuleKey(module);
+  await ensureTasks(companyId);
+  const obligations = (await getObligations(companyId))
+    .filter((obligation) => canonicalModuleKey(obligation.module_key) === canonical);
+  const tasks = await getTasks(companyId);
+  if (!obligations.length) {
+    return { module, requirements: [], summary: { ...FALLBACK_MODULE_SUMMARY } };
+  }
+
+  const requirements = obligations.map((obligation) => {
+    const obligationTasks = tasks.filter((task) => task.obligation_id === obligation.id);
+    return toRequirement(obligation, obligationTasks);
+  });
+
+  const allTasks = obligations.flatMap((obligation) =>
+    tasks.filter((task) => task.obligation_id === obligation.id)
+  );
+  const completed = allTasks.filter(isCompleted).length;
+  const overdue = allTasks.filter(
+    (task) => !isCompleted(task) && task.due_date && task.due_date < todayISO()
+  ).length;
+  const atRisk = allTasks.filter(
+    (task) => !isCompleted(task) && task.due_date && task.due_date < daysAgoISO(7)
+  ).length;
+
+  return {
+    module,
+    requirements,
+    summary: {
+      total: allTasks.length || requirements.length,
+      completed,
+      pending: allTasks.length - completed,
+      overdue,
+      atRisk,
+    },
+  };
+}
+
+export async function getRequirementDetail(id, companyId) {
+  const row = await getRequirementRow(id, companyId);
+  if (!row) return null;
+  if (row.type === 'task') {
+    return toTaskDto(row.task, row.obligation);
+  }
+  const completed = row.tasks.filter(isCompleted).length;
+  return toRequirement(row.obligation, row.tasks);
+}
+
+export async function updateStatus(id, data, userId) {
+  const user = await db.oneOrNone('SELECT company_id FROM users WHERE id = $1', [userId]);
+  if (!user) return null;
+
+  const row = await getRequirementRow(id, user.company_id);
+  if (!row) return null;
+
+  if (row.type === 'task') {
+    return updateTask(row.task, data, userId);
+  }
+
+  // The request identifies an obligation rather than a task: create the first task if needed,
+  // then keep all tasks for that obligation in sync.
+  const existing = row.tasks || [];
+  if (!existing.length) {
+    const now = new Date().toISOString();
+    const taskId = randomUUID();
+    await db.run(
+      `INSERT INTO compliance_tasks
+        (id, company_id, obligation_id, title, description, due_date, status, priority, evidence, created_by_user_id, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'medium', '', $8, $9, $9)`,
+      [
+        taskId,
+        user.company_id,
+        row.obligation.id,
+        row.obligation.title,
+        row.obligation.description || '',
+        row.obligation.effective_from || row.obligation.effective_to || todayISO(),
+        data.status,
+        userId,
+        now,
+      ]
+    );
+    const task = await db.one('SELECT * FROM compliance_tasks WHERE id = $1', [taskId]);
+    return toTaskDto(task, row.obligation);
+  }
+
+  const updatedTasks = [];
+  for (const task of existing) {
+    updatedTasks.push(toTaskDto(await updateTask(task, data, userId), row.obligation));
+  }
+  return toRequirement(row.obligation, updatedTasks);
+}
+
+export async function recalculateScore(companyId) {
+  return getDashboardMetrics(companyId);
+}
+
+export default {
+  getDashboardMetrics,
+  getModuleRequirements,
+  getRequirementDetail,
+  updateStatus,
+  recalculateScore,
+};
