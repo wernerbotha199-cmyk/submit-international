@@ -29,7 +29,7 @@ async function syncProfiles() {
           source_hash=EXCLUDED.source_hash,
           profile=EXCLUDED.profile,
           updated_at=NOW()
-        WHERE jurisdiction_compliance_profiles.source_hash IS DISTINCT FROM EXCLUDED.source_hash`, values);
+        WHERE jurisdiction_compliance_profiles.source_hash <> EXCLUDED.source_hash`, values);
     }
   });
 

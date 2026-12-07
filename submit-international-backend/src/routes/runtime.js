@@ -75,16 +75,28 @@ router.patch('/companies/:companyId/tasks/:taskId', async (req, res, next) => {
   try {
     await assertCompanyAccess(req.params.companyId, actor(req));
     const allowed = ['open','in_progress','blocked','completed','waived'];
-    const { status, priority, dueDate, description } = req.body || {};
-    if (status && !allowed.includes(status)) throw new AppError('Invalid task status', 400);
-    if (priority && !['low','normal','high','critical'].includes(priority)) throw new AppError('Invalid task priority', 400);
-    const row = await db.oneOrNone(`UPDATE compliance_tasks SET
-      status=COALESCE($3,status),priority=COALESCE($4,priority),due_date=COALESCE($5,due_date),
-      description=COALESCE($6,description),completed_at=CASE WHEN $3='completed' THEN NOW() WHEN $3 IS NOT NULL THEN NULL ELSE completed_at END,updated_at=NOW()
-      WHERE id=$1 AND company_id=$2
-      RETURNING id,title,status,priority,due_date AS "dueDate",description,completed_at AS "completedAt",updated_at AS "updatedAt"`,
-      [req.params.taskId,req.params.companyId,status || null,priority || null,dueDate || null,description ?? null]);
-    if (!row) throw new AppError('Task not found', 404);
+        const { status, priority, dueDate, description } = req.body || {};
+        if (status && !allowed.includes(status)) throw new AppError('Invalid task status', 400);
+        if (priority && !['low','normal','high','critical'].includes(priority)) throw new AppError('Invalid task priority', 400);
+        const existing = await db.oneOrNone(
+          'SELECT id,status,priority,due_date,description,completed_at FROM compliance_tasks WHERE id=$1 AND company_id=$2',
+          [req.params.taskId, req.params.companyId],
+        );
+        if (!existing) throw new AppError('Task not found', 404);
+        const nextStatus = status || existing.status;
+        const nextPriority = priority || existing.priority;
+        const nextDueDate = dueDate === undefined ? existing.due_date : dueDate;
+        const nextDescription = description === undefined ? existing.description : description;
+        const nextCompletedAt = nextStatus === 'completed'
+          ? new Date().toISOString()
+          : status ? null : existing.completed_at;
+        const row = await db.one(
+          `UPDATE compliance_tasks SET
+            status=$3, priority=$4, due_date=$5, description=$6, completed_at=$7, updated_at=NOW()
+           WHERE id=$1 AND company_id=$2
+           RETURNING id,title,status,priority,due_date AS "dueDate",description,completed_at AS "completedAt",updated_at AS "updatedAt"`,
+          [req.params.taskId, req.params.companyId, nextStatus, nextPriority, nextDueDate, nextDescription, nextCompletedAt],
+        );
     await db.none('INSERT INTO audit_events (actor_user_id,action,resource_type,resource_id,details) VALUES ($1,$2,$3,$4,$5)',
       [actor(req),'task.updated','compliance_task',row.id,{ status:row.status,priority:row.priority }]);
     return res.json({ success: true, data: row });

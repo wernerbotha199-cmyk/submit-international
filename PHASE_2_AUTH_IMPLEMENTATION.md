@@ -83,9 +83,9 @@ Replaced placeholder logic with:
 New file: `src/config/database.js`
 
 Features:
-- pg-promise connection pool setup
+- better-sqlite3 embedded database setup
 - Environment variable configuration
-- Connection pool settings (max 30 connections, 30s idle timeout)
+- Embedded database file with WAL and foreign-key enforcement
 - testConnection() for health checks
 - healthCheck() for server readiness
 - closeConnection() for graceful shutdown
@@ -93,11 +93,7 @@ Features:
 
 ```javascript
 Configuration:
-- host: DATABASE_HOST (default: localhost)
-- port: DATABASE_PORT (default: 5432)
-- database: DATABASE_NAME (default: submit_international_db)
-- user: DATABASE_USER (default: postgres)
-- password: DATABASE_PASSWORD
+- path: DATABASE_PATH (default: ./data/submit.sqlite)
 ```
 
 #### 3. **Migration System**
@@ -221,11 +217,7 @@ PORT=5000
 FRONTEND_URL=http://localhost:5173
 
 # Database
-DATABASE_HOST=localhost
-DATABASE_PORT=5432
-DATABASE_NAME=submit_international_db
-DATABASE_USER=postgres
-DATABASE_PASSWORD=your_password
+DATABASE_PATH=./data/submit.sqlite
 
 # JWT
 JWT_SECRET=your-super-secret-jwt-key-change-in-production
@@ -313,9 +305,8 @@ Redirect to Dashboard
 ## 🚀 Next Steps (Phase 2D)
 
 1. **Database Setup**
-   - PostgreSQL installation and configuration
-   - Database creation (submit_international_db)
-   - Run migrations with runMigrations.js
+   - SQLite is created automatically; set DATABASE_PATH to a writable file
+   - Run migrations with `npm run migrate` (idempotent)
    - Populate test data
 
 2. **Real Authentication Implementation**
@@ -387,7 +378,7 @@ Redirect to Dashboard
 
 ### Known Limitations
 1. Password hashing not implemented (TODO - bcryptjs)
-2. Database queries not implemented (TODO - pg-promise)
+2. Database queries not implemented (historical note; the current backend uses SQLite)
 3. Email verification not implemented
 4. Password reset flow not implemented
 5. Token refresh not implemented

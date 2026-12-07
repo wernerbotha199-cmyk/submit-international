@@ -44,7 +44,7 @@
 | Constraint | Impact |
 |-----------|--------|
 | Solo developer (early stage) | Must automate heavily, keep complexity low |
-| Budget-limited | PostgreSQL over managed services, self-host where possible |
+| Budget-limited | SQLite for a desktop deployment; a hosted service needs a server-side DB client |
 | SA-based users | Latency to local hosting matters; POPIA data residency |
 | Feature completeness | All compliance features implemented end-to-end |
 | Annexure A legal agreement | Full IP ownership required — standalone application |
@@ -105,8 +105,8 @@
 │                        DATA LAYER                                     │
 │                                                                     │
 │  ┌───────────────────┐  ┌──────────────────┐  ┌────────────────┐   │
-│  │   PostgreSQL 15    │  │  File Storage    │  │  Redis Cache   │   │
-│  │   (pg-promise)     │  │  (local/S3)      │  │  (optional)    │   │
+│  │   SQLite 3        │  │  File Storage    │  │  Redis Cache   │   │
+│  │   (better-sqlite3) │  │  (local/S3)      │  │  (optional)    │   │
 │  │                    │  │                  │  │                │   │
 │  │  - users           │  │  - documents     │  │  - sessions    │   │
 │  │  - companies       │  │  - reports       │  │  - rate limits │   │
@@ -145,7 +145,7 @@
                                                         [Service Layer Logic]
                                                                     │
                                                                     ▼
-                                                        [Database Query (pg-promise)]
+                                                        [Database Query (better-sqlite3)]
 ```
 
 **Compliance Score Calculation Flow:**
@@ -392,13 +392,13 @@ CREATE INDEX idx_requirements_module ON compliance_requirements(module);
 
 | Data Type | Storage | Reason |
 |-----------|---------|--------|
-| User data | PostgreSQL | Relational, ACID |
-| Compliance requirements | PostgreSQL + JSON seed | Master data with configurable rules |
-| Compliance statuses | PostgreSQL | Transactional, queryable |
+| User data | SQLite | Relational, ACID |
+| Compliance requirements | SQLite + JSON seed | Master data with configurable rules |
+| Compliance statuses | SQLite | Transactional, queryable |
 | Documents | Local filesystem (dev) / S3 (prod) | Binary files, CDN-friendly |
-| Compliance scores | PostgreSQL (time-series) | Historical trends, date queries |
-| Notifications | PostgreSQL | ACID, user-specific queries |
-| Audit log | PostgreSQL (partitioned by month) | Compliance requirement, high-write |
+| Compliance scores | SQLite | Historical trends, date queries |
+| Notifications | SQLite | ACID, user-specific queries |
+| Audit log | SQLite | Compliance requirement, high-write |
 | Session cache | Redis (optional, later) | Performance optimization |
 
 ---
@@ -626,7 +626,7 @@ This is LOW scale. A single Express instance on a 2-core VPS handles this easily
 
 **Phase 1 (Current — up to 500 users):**
 - Single Express instance
-- Single PostgreSQL instance
+- Single SQLite file
 - Local file storage
 - No caching layer needed
 
@@ -634,12 +634,12 @@ This is LOW scale. A single Express instance on a 2-core VPS handles this easily
 - Add Redis for session caching and rate limiting
 - Move file storage to S3-compatible (e.g., Backblaze B2)
 - Add PM2 cluster mode (4 workers)
-- PostgreSQL read replicas if needed
+- SQLite backup copies if needed
 
 **Phase 3 (5,000+ users):**
 - Container orchestration (Docker Compose → Kubernetes)
 - Horizontal Express scaling behind load balancer
-- PostgreSQL connection pooling (PgBouncer)
+- N/A for a single local file; keep the app on one process
 - CDN for static assets
 - Background job queue (Bull/BullMQ with Redis)
 
@@ -648,7 +648,7 @@ This is LOW scale. A single Express instance on a 2-core VPS handles this easily
 | Component | Strategy | Recovery |
 |-----------|----------|----------|
 | Express server | PM2 auto-restart | < 5s automatic |
-| PostgreSQL | Daily pg_dump + WAL archiving | 1h RPO via restore |
+| SQLite | Daily `VACUUM INTO` backup + file copy | 24h RPO via restore |
 | File uploads | Redundant storage | Depends on provider |
 | External APIs | Circuit breaker pattern | Graceful degradation |
 | Entire system | Docker Compose with health checks | `docker-compose up` |
@@ -735,7 +735,7 @@ Frontend:
 
 Backend:
 ├── Joi schema validation on every endpoint
-├── SQL injection prevention (parameterized queries via pg-promise)
+├── SQL injection prevention (parameterized queries via better-sqlite3)
 ├── XSS prevention (no raw HTML rendering, Content-Security-Policy)
 ├── File upload validation (type whitelist, size limit, virus scan future)
 └── Rate limiting (express-rate-limit: 100 req/15min per IP)
@@ -750,8 +750,8 @@ Backend:
 | Decision | Chose | Over | Rationale |
 |----------|-------|------|-----------|
 | State management | Zustand | Redux, Context | Minimal boilerplate, fast for small team |
-| Database | PostgreSQL | MongoDB, Supabase | Relational data, ACID for compliance, no vendor lock |
-| ORM | pg-promise (raw queries) | Prisma, TypeORM | Full SQL control, lower abstraction overhead |
+| Database | SQLite | MongoDB, Supabase | Embedded relational data, ACID for a single-machine deployment |
+| ORM | better-sqlite3 (raw queries) | Prisma, TypeORM | Full SQL control, lower abstraction overhead |
 | Auth | JWT in localStorage | Cookies, NextAuth | SPA architecture, simpler CORS |
 | Styling | CSS Modules + Tailwind config | Styled-components, MUI | Performance, no runtime cost |
 | Build tool | Vite | CRA, Webpack | Fast HMR, modern defaults |
@@ -789,9 +789,9 @@ Backend:
 
 ```
 Day 1: Database Setup
-├── Install PostgreSQL locally
-├── Create submit_international_db database
-├── Run migration 001 (users table)
+├── Let the backend create the SQLite database
+├── Set DATABASE_PATH to a writable file
+├── Run migrations with `npm run migrate`
 ├── Create migrations 002-008
 ├── Seed compliance_requirements (60+ records)
 └── Verify schema with test queries
@@ -858,7 +858,7 @@ Day 5: Testing & Polish
 ├── Environment configuration for production
 ├── HTTPS with Let's Encrypt
 ├── PM2 process management
-├── Database backup strategy (pg_dump cron)
+├── Database backup strategy (VACUUM INTO cron)
 ├── Basic monitoring (health checks + Winston logs)
 ├── Deploy to VPS (DigitalOcean / Hetzner SA)
 ├── DNS configuration
@@ -871,7 +871,7 @@ Day 5: Testing & Polish
 ## 10. Assumptions & Risks
 
 ### Assumptions
-1. PostgreSQL will be hosted locally or on a SA-based VPS
+1. SQLite will be hosted locally or on a SA-based VPS
 2. File storage volume will be < 10GB for first year
 3. AI providers have stable APIs and reasonable rate limits
 4. SARS eFiling API access can be obtained (may require SARS vendor registration)
@@ -884,7 +884,7 @@ Day 5: Testing & Polish
 |------|-----------|--------|------------|
 | SARS API access denied | Medium | High | Manual filing support, mock SARS data |
 | AI provider costs spike | Low | Medium | Provider switching via factory pattern |
-| Data loss (no backups) | Medium | Critical | Implement automated pg_dump in Phase 2D |
+| Data loss (no backups) | Medium | Critical | Implement automated VACUUM INTO in Phase 2D |
 | POPIA audit failure | Low | High | Audit log, encryption, retention policy |
 | Solo developer burnout | Medium | High | Clear prioritization, MVP-first mindset |
 | Regulation changes | High | Medium | Configurable requirements (DB-driven, not hardcoded) |

@@ -141,9 +141,13 @@ export const register = async (req, res, next) => {
     const currentUser = accountPayload(user);
     res.status(201).json({ token: issueToken(user, jwtSecret), user: currentUser });
   } catch (error) {
-    if (error.code === '23505') return next(new AppError('Email already registered', 409));
-    return next(error);
-  }
+      const isUniqueViolation = error.code === '23505'
+        || error.code === 'SQLITE_CONSTRAINT_UNIQUE'
+        || error.code === 'SQLITE_CONSTRAINT_PRIMARYKEY'
+        || String(error.code || '').includes('SQLITE_CONSTRAINT');
+      if (isUniqueViolation) return next(new AppError('Email already registered', 409));
+      return next(error);
+    }
 };
 
 export const refreshToken = async (req, res, next) => {

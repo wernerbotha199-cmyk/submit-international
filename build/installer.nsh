@@ -20,9 +20,9 @@
     ${EndIf}
     ${NSD_CreateLabel} 0 0 100% 32u "SubMIT provides a local desktop workspace for compliance operations."
     Pop $1
-    ${NSD_CreateLabel} 0 38u 100% 52u "The first-run guide explains the dashboard, optional local AI, and automatic bundled PostgreSQL database setup. AI is optional and is never installed or enabled by this installer."
+    ${NSD_CreateLabel} 0 38u 100% 52u "The first-run guide explains the dashboard, optional local AI, and automatic local SQLite database setup. SubMIT launches automatically after installation. AI is optional and is never installed or enabled by this installer."
     Pop $1
-    ${NSD_CreateLabel} 0 98u 100% 52u "SubMIT stores accounts and records in a local PostgreSQL database that it provisions and manages. Review the first-run guide for data handling and backup guidance before using sensitive records."
+    ${NSD_CreateLabel} 0 98u 100% 52u "SubMIT stores accounts and records in a local SQLite database that it provisions and manages. Review the first-run guide for data handling and backup guidance before using sensitive records."
     Pop $1
     nsDialogs::Show
   FunctionEnd
@@ -60,10 +60,10 @@
   FunctionEnd
 
   !macro customInstall
-    ${If} $CreateDesktopShortcut == "1"
-      CreateShortCut "$DESKTOP\SubMIT International.lnk" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" "" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0
-    ${EndIf}
-  !macroend
+      ${If} $CreateDesktopShortcut == "1"
+        CreateShortCut "$DESKTOP\SubMIT International.lnk" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" "" "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0
+      ${EndIf}
+    !macroend
 !endif
 
 !macro customUnInstall

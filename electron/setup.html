@@ -99,11 +99,11 @@
       <h2>Know where your data goes</h2>
       <div class="notice" role="note">
               <strong>Your data stays on this computer.</strong>
-              <p>Accounts, compliance records and documents are stored in the local PostgreSQL database that SubMIT creates during setup. The application does not upload your records to a cloud service.</p>
+              <p>Accounts, compliance records and documents are stored in the local SQLite database that SubMIT creates during setup. The application does not upload your records to a cloud service.</p>
             </div>
             <div class="privacy-grid">
               <article class="privacy-item"><h3>Application service</h3><p>The local backend runs on this computer and serves the desktop interface over a loopback address.</p></article>
-              <article class="privacy-item"><h3>Accounts and files</h3><p>Account registration, login and records use the local PostgreSQL database created by SubMIT. Database files stay in your user data folder unless you choose to back them up.</p></article>
+              <article class="privacy-item"><h3>Accounts and files</h3><p>Account registration, login and records use the local SQLite database created by SubMIT. Database files stay in your user data folder unless you choose to back them up.</p></article>
               <article class="privacy-item"><h3>AI processing</h3><p>Local Ollama requests stay on this computer. Do not send sensitive records to an AI model unless your organization has approved that processing.</p></article>
               <article class="privacy-item"><h3>Legal accuracy</h3><p>AI output is assistive, can be incorrect or out of date, and is not legal advice or proof of compliance.</p></article>
             </div>
@@ -112,8 +112,8 @@
           <div class="step-panel" data-step="2" hidden>
             <p class="eyebrow">Database</p>
             <h2>Set up the local database</h2>
-            <p>SubMIT installs or uses its bundled PostgreSQL, creates the database and user, applies the compliance schema and loads the Africa profile catalogue. This runs once; later launches reconnect.</p>
-            <div class="ai-status"><strong id="dbStatus" role="status">Not set up yet.</strong><p class="helper" id="dbHelp">Local PostgreSQL is bundled with SubMIT. No port or database name is needed.</p></div>
+            <p>SubMIT creates a local SQLite database, applies the compliance schema and loads the Africa profile catalogue. This runs once; later launches reuse the file.</p>
+            <div class="ai-status"><strong id="dbStatus" role="status">Not set up yet.</strong><p class="helper" id="dbHelp">A local SQLite database is created for this install. No port or database name is needed.</p></div>
             <div class="actions" style="margin-top:0">
               <button id="dbButton" class="primary">Set up local database</button>
             </div>

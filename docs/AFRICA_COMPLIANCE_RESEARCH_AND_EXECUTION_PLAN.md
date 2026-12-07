@@ -56,14 +56,14 @@ For every obligation, store a stable identifier, responsible entity, trigger/app
 
 ### Sweep 4 — Database, AI, dashboards, and safe connectors (54/54)
 
-- Migrate the versioned country reference catalogue to PostgreSQL; seed idempotently; keep user/company completion, evidence, deadlines, and audit history tenant-scoped.
+- Migrate the versioned country reference catalogue to SQLite; seed idempotently; keep user/company completion, evidence, deadlines, and audit history tenant-scoped.
 - Ground Emma-i with jurisdiction-specific retrieved sources and the selected business context. Return citations and source dates; label unknowns and stale evidence; do not let an LLM invent duties, calculate unsupported deadlines, or mark tasks complete.
 - Populate dashboards, filing workflows, risk and maturity reports from verified rules plus user records/evidence, not from draft summaries alone.
 - Integrate a government portal only when the authority publishes a usable API, terms and authentication flow are understood, and a sandbox/idempotency/retry/audit design has passed review. Until then, create human-reviewed filing checklists or drafts only; do not claim automated submissions.
 
 ## Architecture and publication gates
 
-- **Canonical research:** version-controlled country profile files plus source registers; PostgreSQL reference tables hold versioned snapshots for runtime retrieval.
+- **Canonical research:** version-controlled country profile files plus source registers; SQLite reference tables hold versioned snapshots for runtime retrieval.
 - **Company execution:** existing company, obligation, task, and audit-event tables remain the tenant-specific workflow layer. A country rule is instantiated for a company only after its applicability has been resolved.
 - **Current AI grounding:** the backend supplies the selected country profile and uses keyword topic selection. It does not yet provide embeddings/vector search, live official-source retrieval, or document-grounded company compliance evaluation.
 - **Target AI retrieval:** select by country, topic, entity, location, and effective date; cite source records; separate draft from verified content; refuse definitive answers when evidence is absent.

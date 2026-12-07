@@ -33,7 +33,7 @@ export default function InternationalWorkspace(){
   ]);
   setTasks(t.data.data||[]);setObligations(o.data.data||[]);setDashboard(d.data.data||null);
  },[]);
- useEffect(()=>{let alive=true;(async()=>{try{await loadCompanies();}catch(e){if(alive)toast.error(e.response?.data?.error?.message||'Could not load companies. Confirm PostgreSQL is configured and migrated.');}finally{if(alive){setLoading(false);}}})();return()=>{alive=false;};},[loadCompanies]);
+ useEffect(()=>{let alive=true;(async()=>{try{await loadCompanies();}catch(e){if(alive)toast.error(e.response?.data?.error?.message||'Could not load companies. Confirm the local SQLite database is migrated.');}finally{if(alive){setLoading(false);}}})();return()=>{alive=false;};},[loadCompanies]);
  useEffect(()=>{if(companyId)loadWorkspace(companyId).catch(e=>toast.error(e.response?.data?.error?.message||'Could not load company workflows.'));},[companyId,loadWorkspace]);
  const createCompany=async(e)=>{e.preventDefault();setSaving(true);try{const r=await api.post('/companies',companyForm);setCompanies(old=>[...old,r.data.data]);setCompanyId(r.data.data.id);setCompanyForm(blankCompany);toast.success('Company saved to the database.');}catch(err){toast.error(err.response?.data?.error?.message||'Company could not be saved.');}finally{setSaving(false);}};
  const createTask=async(e)=>{e.preventDefault();if(!companyId)return;setSaving(true);try{await api.post(`/runtime/companies/${companyId}/tasks`,taskForm);setTaskForm({title:'',description:'',dueDate:'',priority:'normal'});await loadWorkspace(companyId);toast.success('Compliance task created.');}catch(err){toast.error(err.response?.data?.error?.message||'Task could not be created.');}finally{setSaving(false);}};

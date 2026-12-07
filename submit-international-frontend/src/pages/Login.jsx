@@ -44,7 +44,7 @@ export default function LoginPage() {
         </div>
         <div className="login-account-notice" role="note">
           <strong>Sign in to your account</strong>
-          <p>Your account and company profile are stored in the configured PostgreSQL service.</p>
+          <p>Your account and company profile are stored in the app's local SQLite database.</p>
         </div>
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">

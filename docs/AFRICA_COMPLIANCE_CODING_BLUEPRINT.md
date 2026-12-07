@@ -144,7 +144,7 @@ The JSON profile is the canonical research artifact. The database stores a versi
 
 ## 4. Backend
 
-**Shape:** Express + pg/pg-promise (already in `package.json`). Keep the catalogue read-mostly and the tenant workflow transactional.
+**Shape:** Express + better-sqlite3 with SQLite. Keep the catalogue read-mostly and the tenant workflow transactional.
 
 **Current pieces:** `scripts/sync-africa-compliance-profiles.js` upserts the live profile and appends a version on hash change. `scripts/build-africa-research-report.js` renders the report. Both should stay the only writers of reference data.
 
@@ -383,8 +383,8 @@ Do not put roles in a client-decodable claim without a server-side check on ever
 
 | Data | Store | Notes |
 |---|---|---|
-| Reference profiles, instruments, obligations | PostgreSQL | Versioned snapshots; JSONB only for immutable profile payloads, not for queryable obligation fields. |
-| Company workflow, tasks, evidence metadata, filings | PostgreSQL | ACID; FK integrity; tenant scoping. |
+| Reference profiles, instruments, obligations | SQLite | Versioned snapshots; JSON columns for immutable profile payloads, not for queryable obligation fields. |
+| Company workflow, tasks, evidence metadata, filings | SQLite | ACID; FK integrity; tenant scoping. |
 | Evidence bytes | Object storage (S3-compatible) | SSE-KMS, versioning, block public access, private bucket, presigned GET with short expiry. |
 | Exports/reports | Object storage or generated in-request | Avoid long-lived signed URLs. |
 | Cache/sessions | Redis (optional) | Never store tokens in localStorage. |

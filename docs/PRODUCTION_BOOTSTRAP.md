@@ -1,114 +1,91 @@
-# SubMIT International — Production Local Database Bootstrap
+# SubMIT International — Local SQLite Bootstrap
 
-Status: implementation in progress. Target: one Windows installer, one setup wizard, a working
-compliance engine with no end-user SQL or environment variables.
+Status: implemented for the desktop app. Target: one Windows installer, one setup wizard, a working compliance engine with no end-user SQL or environment variables.
 
 ## Product decision
 
-- **Default:** a private PostgreSQL 19 cluster bundled with the app, initialized per user under
-  `%LOCALAPPDATA%\SubMIT\pg\data`, started by Electron only while SubMIT is running.
-- **Optional/external:** the app can use an existing PostgreSQL server or a cloud database by
-  supplying `DATABASE_URL` (or discrete parts). This is the migration path to a multi-tenant B2B
-  service and to a cloud database. The same migrations and seed run against it.
-- **Never require:** psql, manual `CREATE DATABASE`, manual migrations, a hand-written
-  `DATABASE_URL`, or a generated JWT secret.
-- **Existing PostgreSQL:** detected and offered as “use existing server”; the default remains the
-  isolated bundled cluster so it cannot collide with or modify the user’s existing setup.
-- **Remote/multi-tenant:** the database stays loopback-private by default. Remote clients use the
-  authenticated backend API (or an explicit controlled tunnel), not a direct public PostgreSQL
-  port. The external-database mode is the path to cloud and shared B2B hosting.
+- **Default:** a local SQLite file per user at `app.getPath('userData')/submit.sqlite` (typically `%APPDATA%\SubMIT International\submit.sqlite` for the packaged app). No database server, no port, and no bundled database engine.
+- **Secrets:** a 48-byte JWT secret is generated with `crypto.randomBytes(48).toString('base64url')` on first run and stored in `secrets.bin` under the same user-data directory, encrypted with Electron `safeStorage` (DPAPI on Windows). The setup wizard never asks for a secret.
+- **Never require:** psql, manual `CREATE DATABASE`, manual migrations, a hand-written `DATABASE_URL`, or a generated JWT secret.
+- **Single-writer:** SQLite is a file database with one writer. The app keeps it on local disk and uses WAL; the backup script uses `VACUUM INTO` while the app is running. Network shares are not supported for the live database.
+- **Local-only:** the current build is a single-machine desktop deployment. A hosted multi-tenant service requires a server-side database client and tenant scoping; that is outside this release.
 
 ## Architecture
 
 ```
-Electron setup wizard
-  └─ electron/bootstrapper.cjs
-       ├─ generate/load secrets (JWT, DB password) via safeStorage
-       ├─ run scripts/provision-postgres.cjs
-       │    ├─ embedded: initdb → pg_ctl start → wait ready → create app DB
-       │    └─ external: verify/test DATABASE_URL (optional admin create)
-       │    └─ run migrations → sync 53 country profiles
-       └─ return connection settings to main.cjs
-            └─ backend child process (DATABASE_URL, JWT_SECRET, production)
-                 └─ /health verifies the database on every check
+Electron setup window
+  └─ electron/main.cjs
+       ├─ ensureDatabase()  (electron/bootstrapper.cjs)
+       │    ├─ secrets.ensureSecrets() -> generate/load encrypted JWT
+       │    └─ spawn Electron-as-node: scripts/migrate.js
+       │         └─ backend src/config/database.js
+       │              ├─ open DATABASE_PATH (creates parent dir)
+       │              ├─ apply pending migrations (schema_migrations)
+       │              └─ print "SQLite database ready"
+       └─ spawn backend with DATABASE_PATH + JWT_SECRET
+            └─ GET /health verifies SQLite
 ```
 
-The provisioning script is a normal CLI so it can be tested from a terminal and used by the
-packaged app without Electron-specific code.
+`electron/bootstrapper.cjs` owns the first-run contract; `scripts/migrate.js` is a normal CLI so the same path can be tested from a terminal. The backend opens the file, creates it if needed, and applies every numbered migration in `migrations/` exactly once. There is no database server process to start, stop, or upgrade.
 
-Status: Phase 0 and the Electron/Phase 1 wiring are implemented. Phase 2 packaging resources are wired; clean-VM and NSIS acceptance runs are pending. Phase 3 hardening (backup/restore, version guard, recovery action, cloud E2E) is still open.
+The 53-country Africa catalogue is served from the versioned JSON by default; `npm run sync:africa-compliance` can persist versioned copies for optional storage. The app labels all profiles research-only.
 
-## Status (2026-12-06)
+## Status (2026-12-07)
 
-- **Phase 0 — production first-run foundation:** provisioning CLI with `embedded`/`external` modes, `safeStorage`-protected secrets, idempotent migrations and 53-profile sync, and a wizard database step with progress and plain errors. The legacy “configure manually” copy and the non-functional `postgresql` npm dependency were removed.
-- **Phase 1 — bundled PostgreSQL:** `scripts/fetch-postgres.cjs` downloads and extracts the pinned EDB Windows x64 binaries; `electron/bootstrapper.cjs` provisions and verifies the cluster; `package.json` ships the binaries as an extra resource. Embedded provisioning was exercised against a clean data directory (initdb → start → create → 3 migrations → 53 profiles), including an idempotent rerun and external mode.
-- **Phase 2 — packaging/installer:** `extraResources` includes the backend (with `scripts/`), the PostgreSQL binaries, and the frontend; the NSIS welcome copy no longer mentions a demo build or manual configuration. A clean-VM install and full NSIS build remain to be verified.
-- **Phase 3 — hardening/operations:** backup/restore, PostgreSQL version guard, a “rebuild local database” recovery action, logs/diagnostics, and a cloud/external E2E pass are still to do.
+- **Phase 0 — first-run foundation:** implemented. Auto-generated/loaded JWT in `safeStorage` storage, idempotent SQLite migrations, setup wizard with progress and plain errors, backend startup with `DATABASE_PATH`/`JWT_SECRET`, and `/health` verification. The legacy "configure manually" copy and the non-functional `postgresql` npm dependency are gone.
+- **Phase 1 — SQLite bootstrap:** implemented. `scripts/migrate.js` opens/creates the database and applies `001`, `002`, and `003`; `electron/bootstrapper.cjs` runs it under Electron's Node runtime. No external binaries or cluster provisioning.
+- **Phase 2 — packaging/installer:** the x64 NSIS build script packages the backend (with `better-sqlite3` rebuilt for Electron), the built frontend, and the Electron shell; the installer welcome copy says "local SQLite database setup." Clean-VM and signed-release acceptance remain.
+- **Phase 3 — hardening/operations:** backup/restore, a "rebuild local database" recovery action, logs/diagnostics, uninstall data behavior, and a clean-install matrix are still to complete. The backup script (`scripts/backup-db.sh`) already uses `VACUUM INTO` with 30-day retention.
 
-## Phase 0 — Production first-run foundation
+## Phase 0 — First-run foundation
 
-- Provisioning CLI with `embedded` and `external` modes.
 - Secret generation and encrypted storage (Electron `safeStorage`/DPAPI on Windows).
-- Idempotent migrations and profile sync; explicit success/failure contracts.
-- Wizard database step with plain-English progress and errors.
-- Done: removed the “configure manually” and legacy demo copy; removed the non-functional `postgresql` npm dependency. The wizard provisions PostgreSQL and seeds the compliance schema.
-- Exit criteria: clean install runs the wizard, provisions a database, runs migrations and the
-  53-profile sync, and starts the backend with no manual DB work.
+- Idempotent migrations and explicit success/failure contracts.
+- Setup wizard database step with plain-English progress and errors.
+- No psql, SQL, or environment variables for the normal path.
+- Exit criteria: clean install runs the wizard, creates the SQLite file, applies the migrations, and starts the backend with no manual DB work.
 
-## Phase 1 — Bundled PostgreSQL
+## Phase 1 — SQLite bootstrap
 
-- Fetch the pinned PostgreSQL 19.0.3 Windows binaries at build time; verify SHA-256.
-- Package the binaries as an extra resource; do not commit them to git.
-- First-run extraction (or pre-extracted resource), `initdb`, cluster start, readiness check,
-  database creation, migrations, sync.
-- Idempotence: safe reruns, recovery from a stopped/corrupt-but-recoverable cluster, clear errors
-  for a port conflict or corrupt data directory.
-- Exit criteria: clean VM with no PostgreSQL installed installs and runs the app using the bundled
-  cluster; the user’s existing PostgreSQL is untouched.
+- First-run `ensureDatabase()` runs `scripts/migrate.js` with `DATABASE_PATH` and the JWT secret.
+- `src/config/database.js` creates the parent directory, opens SQLite, enables `journal_mode=WAL`, `foreign_keys=ON`, and `busy_timeout=5000`, and applies pending numbered migrations inside transactions.
+- The migration runner records filenames in `schema_migrations`; reruns are no-ops for applied files.
+- Exit criteria: a clean user-data directory produces a working database; a rerun is idempotent; a corrupt/unwritable path produces a clear setup error.
 
 ## Phase 2 — Packaging and installer
 
-- `extraResources` includes the PostgreSQL binaries and backend scripts.
+- `extraResources` includes the backend (with `scripts/`, `migrations/`, and production `node_modules`), the built frontend, and the Electron shell.
+- The build runs `electron-rebuild` for `better-sqlite3` so the native module matches Electron's Node ABI; it does not download or bundle a database engine.
 - Installer copy describes automatic local database setup, not manual configuration.
-- Uninstall retains data by default (with a clear choice); app data paths documented.
-- Code signing, antivirus/SmartScreen, installer size/time, Windows 10/11 clean-VM matrix.
-- Exit criteria: the installed app (not just the source tree) provisions and runs on a clean VM.
+- Uninstall retains data by default (`deleteAppDataOnUninstall: false`); app data paths documented.
+- Code signing, antivirus/SmartScreen, installer size/time, and the Windows 10/11 clean-VM matrix remain.
+- Exit criteria: the installed app provisions and runs on a clean VM.
 
 ## Phase 3 — Hardening and operations
 
-- `pg_dump`/`pg_restore` backup and restore tooling; backup before migrations/upgrades.
-- PostgreSQL major-version guard and a documented `pg_upgrade` path.
-- Health checks, logs, support diagnostics, and a “rebuild local database” recovery action.
-- Security review: secrets at rest, loopback binding, least-privilege roles, uninstall behavior.
-- Full E2E: registration/onboarding, compliance catalogue, documents, and a cloud/external mode
-  smoke test.
-- Exit criteria: production runbook, backup/restore test, upgrade test, and clean-install matrix.
+- `scripts/backup-db.sh` (`VACUUM INTO`, gzip, 30-day retention); restore by stopping the app and replacing the `.sqlite` file (and `-wal`/`-shm`).
+- A "rebuild local database" recovery action with an explicit data-loss warning.
+- Health checks, logs, support diagnostics, and a clear corrupt/unwritable-database error.
+- Security review: `safeStorage` secrets, loopback binding, uninstall behavior, and backup encryption at rest if the backup leaves the machine.
+- Full E2E: registration/onboarding, compliance catalogue, documents, and a clean-install matrix.
+- Exit criteria: production runbook, backup/restore test, recovery test, and clean-install matrix.
 
-## Pinned PostgreSQL artifact
+## SQLite runtime notes
 
-- Version: 19.0.3 (EDB Windows x64 binaries)
-- URL: `https://get.enterprisedb.com/postgresql/postgresql-19.0-3-windows-x64-binaries.zip`
-- SHA-256: `7e955688840cafb0a9d23a9fdb16143365df5b7c7b50fdd3e5a26a5c5aa23760` for `bin/postgres.exe` (verified by `scripts/fetch-postgres.cjs`)
-- Layout: `pgsql/bin/{initdb,pg_ctl,pg_isready,psql,postgres}.exe`
+- Driver: `better-sqlite3` (synchronous, embedded).
+- Migrations are SQL files with PostgreSQL-style placeholders converted by `convertSql` (`$1` -> `:p1`, `gen_random_uuid()` -> `randomblob`, `::cast` stripped, `NOW()` -> SQLite `strftime`).
+- SQLite features used: WAL, foreign keys, transactions, `VACUUM INTO`.
+- No PostgreSQL version guard or `pg_upgrade` path is required.
+
+## Acceptance matrix
+
+- Clean Windows 11 VM: no PostgreSQL, no Node, no `.env` -> installer -> setup wizard -> app ready; migrations applied; zero manual steps.
+- Windows 10 VM: same.
+- Existing local database: reruns reuse it and skip applied migrations.
+- Interrupted first run / unwritable data directory / corrupt file: clear setup error; rerun completes after the cause is fixed.
+- Uninstall: retains data by default; both retain and delete paths verified.
+- Backup/restore: `backup-db.sh` produces a valid restore file while the app is running.
 
 ## Multi-tenant / cloud path
 
-The external mode is first-class from day one:
-
-1. Run the app against a managed PostgreSQL with `DATABASE_URL`.
-2. Keep the same migrations and profile sync; add tenant scoping in the schema/application when
-   the product moves to shared B2B hosting.
-3. For accountants hosting multiple clients, keep the local cluster as the tenant boundary and
-   expose the authenticated API; do not expose PostgreSQL directly. When the client base moves to
-   cloud, switch to external mode and run the same bootstrap/migrations against the managed DB.
-
-## Acceptance test matrix
-
-- Clean Windows 11 VM: no PostgreSQL, no Node, no `.env` → installer → wizard defaults → app ready;
-  53 profiles; zero manual steps.
-- Windows 10 VM: same.
-- Existing PostgreSQL on 5432: detected; default embedded cluster still works; “use existing”
-  connection test works.
-- Interrupted first run / port conflict / corrupt data directory: clear recovery path.
-- Uninstall: retain or delete local data; both verified.
-- External/cloud mode: migrations and sync run against the managed database; app starts.
+The current build is local-only. A hosted multi-tenant service needs a server-side database client, tenant scoping, and a deployment boundary; that is not implemented by this SQLite desktop release. The API's relational schema is the starting point for that migration; do not expose the local SQLite file or its port to the network.

@@ -9,21 +9,8 @@ permissions:
 jobs:
   backend-and-data:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: submit_international_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     env:
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/submit_international_test
+      DATABASE_PATH: ${{ runner.temp }}/submit-smoke.sqlite
       NODE_ENV: test
     steps:
       - uses: actions/checkout@v4
@@ -46,13 +33,10 @@ jobs:
           const domains=['businessFormation','tax','payrollAndSocialSecurity','employmentAndOhs','dataProtectionAndCyber','amlAndBeneficialOwnership','accountingAuditAndRecords','sectorCustomsEnvironment','enforcementAndPenalties'];
           assert.deepEqual(batches.map(b=>b.countries.length),[5,5,5,5,5,5,5,5,5,5,3]);assert.equal(countries.length,53);assert.equal(new Set(codes).size,53);
           for(const c of countries){for(const d of domains)assert.ok(c[d]&&typeof c[d]==='object',`${c.code} missing ${d}`);assert.ok(c.subnationalModel);const hasSource=(v)=>Array.isArray(v)?v.some(hasSource):v&&typeof v==="object"?(Object.entries(v).some(([k,x])=>(k==="sourceUrls"||k==="sourceRegister")&&Array.isArray(x)&&x.length>0)||Object.values(v).some(hasSource)):false;assert.ok(hasSource(c),`${c.code} has no cited source metadata`);}
-          const cat=fs.readFileSync('submit-international-backend/src/data/africa-catalogue.js','utf8');const all=Array.from(cat.matchAll(/"code": "([A-Z]{2})"/g),m=>m[1]);assert.equal(all.length,54);assert.equal(new Set(all).size,54);for(const c of codes)assert.ok(all.includes(c));assert.ok(all.includes('ZA'));
+          const cat=fs.readFileSync('submit-international-backend/src/data/africa-catalogue.js','utf8');const all=Array.from(cat.matchAll(/\"code\": \"([A-Z]{2})\"/g),m=>m[1]);assert.equal(all.length,54);assert.equal(new Set(all).size,54);for(const c of codes)assert.ok(all.includes(c));assert.ok(all.includes('ZA'));
           console.log('Validated 53 country profiles and complete 54-country catalogue.');
           NODE
       - name: Database-backed runtime smoke test
-        env:
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432/submit_international_test
-          NODE_ENV: test
         run: |
           npm run migrate --prefix submit-international-backend
           node submit-international-backend/scripts/smoke-runtime.js
