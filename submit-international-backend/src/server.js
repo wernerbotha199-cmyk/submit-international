@@ -14,7 +14,7 @@ async function startServer() {
 
   const server = app.listen(PORT, HOST, () => {
     console.log(`SubMIT International API listening at http://${HOST}:${PORT}`);
-    console.log('Authentication and company records require a configured PostgreSQL database.');
+    console.log('Authentication and company records use the local SQLite database.');
   });
 
   const shutdown = () => server.close(() => process.exit(0));

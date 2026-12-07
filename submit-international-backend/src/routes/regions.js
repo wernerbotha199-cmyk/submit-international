@@ -91,8 +91,8 @@ router.get('/countries/:code/compliance', async (req, res, next) => {
     return res.json({ success: true, data: {
       catalogue,
       profile: entry.profile,
-      source: process.env.AFRICA_COMPLIANCE_PROFILE_STORAGE === 'postgres'
-        ? 'postgres-reference-profile'
+      source: process.env.AFRICA_COMPLIANCE_PROFILE_STORAGE === 'sqlite'
+        ? 'sqlite-reference-profile'
         : `research-batch-${entry.batchId}`,
       researchAsOf: entry.researchAsOf,
       sourceHash: entry.sourceHash,
@@ -117,7 +117,7 @@ router.get('/runtime/:code', async (req, res, next) => {
       catalogue,
       profile,
       source: profile
-        ? process.env.AFRICA_COMPLIANCE_PROFILE_STORAGE === 'postgres' ? 'postgres-reference-profile' : 'research-profile'
+        ? process.env.AFRICA_COMPLIANCE_PROFILE_STORAGE === 'sqlite' ? 'sqlite-reference-profile' : 'research-profile'
         : 'catalogue-only',
       researchAsOf: entry?.researchAsOf || null,
       publicationStatus: profile?.coverageStatus || profile?.researchStatus || catalogue.legalContentStatus,

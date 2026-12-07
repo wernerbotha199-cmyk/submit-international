@@ -72,8 +72,8 @@ SubMIT™ International SA is a compliance management platform purpose-built for
                     ┌───────────────────────┬┴───────────────────────┐
                     │                       │                         │
           ┌─────────▼──────┐   ┌───────────▼────────┐   ┌───────────▼──────┐
-          │  PostgreSQL 15  │   │   AI Providers     │   │  External APIs   │
-          │   (Port 5432)   │   │  Emma-i/OpenAI/    │   │  SARS/SMTP/WA    │
+          │  SQLite (local) │   │   AI Providers     │   │  External APIs   │
+          │   (file + WAL)  │   │  Emma-i/OpenAI/    │   │  SARS/SMTP/WA    │
           │   8 Tables      │   │  Claude/Gemini     │   │                  │
           └────────────────┘   └────────────────────┘   └──────────────────┘
 ```
@@ -88,8 +88,8 @@ SubMIT™ International SA is a compliance management platform purpose-built for
 | HTTP Client | Axios | 1.6.x |
 | Backend Framework | Express.js | 4.18.x |
 | Runtime | Node.js | 20.x LTS |
-| Database | PostgreSQL | 15.x |
-| DB Driver | pg-promise | 11.5.x |
+| Database | SQLite (embedded) | 3.x |
+| DB Driver | better-sqlite3 | 12.x |
 | Authentication | jsonwebtoken + bcryptjs | 9.x / 2.4.x |
 | File Upload | multer | 1.4.x |
 | Logging | Winston | 3.11.x |
@@ -124,7 +124,7 @@ SubMIT™ International SA is a compliance management platform purpose-built for
 #### For Manual Deployment
 - Node.js 20.x LTS
 - npm 10.x
-- PostgreSQL 15.x
+- SQLite (bundled with the desktop app; no server required)
 - nginx 1.25+
 - PM2 5.x (global install)
 - Git 2.40+
@@ -132,7 +132,7 @@ SubMIT™ International SA is a compliance management platform purpose-built for
 #### For Development
 - Node.js 20.x LTS
 - npm 10.x
-- PostgreSQL 15.x (local or Docker)
+- SQLite (created and migrated automatically by the backend)
 - Git 2.40+
 - A code editor (VS Code recommended)
 
@@ -157,7 +157,7 @@ SA-iLabs™ SubMIT™ International/
 │   │   ├── app.js                   # Express application setup
 │   │   ├── server.js                # Entry point (starts HTTP server)
 │   │   ├── config/
-│   │   │   ├── database.js          # PostgreSQL connection pool
+│   │   │   ├── database.js          # SQLite database (auto-migrated)
 │   │   │   └── logger.js            # Winston structured logging
 │   │   ├── controllers/
 │   │   │   ├── authController.js    # Login/register logic
@@ -281,31 +281,9 @@ brew install node@20
 **Windows:**
 Download and install from https://nodejs.org/en/download (LTS 20.x)
 
-### Step 3: Install PostgreSQL
+### Step 3: Local SQLite Database
 
-**Ubuntu/Debian:**
-```bash
-sudo apt install postgresql postgresql-contrib
-sudo systemctl start postgresql
-sudo systemctl enable postgresql
-
-# Create database and user
-sudo -u postgres psql -c "CREATE USER submitadmin WITH PASSWORD 'devpassword';"
-sudo -u postgres psql -c "CREATE DATABASE submit_international_db OWNER submitadmin;"
-sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE submit_international_db TO submitadmin;"
-```
-
-**macOS:**
-```bash
-brew install postgresql@15
-brew services start postgresql@15
-createuser submitadmin -P   # Enter password when prompted
-createdb submit_international_db -O submitadmin
-```
-
-**Windows:**
-Download installer from https://www.postgresql.org/download/windows/
-Use pgAdmin or command line to create database `submit_international_db`.
+No PostgreSQL installation is required. The backend creates and migrates `submit-international-backend/data/submit.sqlite` automatically on first start. The packaged desktop app creates the same kind of SQLite file in the Electron user-data directory instead. The database file and its `-wal`/`-shm` sidecars must be writable by the backend user.
 
 ### Step 4: Configure Backend Environment
 
@@ -316,11 +294,7 @@ cd submit-international-backend
 cat > .env << 'EOF'
 NODE_ENV=development
 PORT=5000
-DATABASE_HOST=localhost
-DATABASE_PORT=5432
-DATABASE_NAME=submit_international_db
-DATABASE_USER=submitadmin
-DATABASE_PASSWORD=<your-postgres-password>
+DATABASE_PATH=./data/submit.sqlite
 JWT_SECRET=<generate-a-unique-random-secret-with-openssl-rand-hex-32>
 JWT_EXPIRY=24h
 FRONTEND_URL=http://localhost:5173
@@ -350,7 +324,7 @@ npm run migrate
 npm run dev
 ```
 
-The SQL migrations create the core runtime tables, research-profile tables, users, and onboarding/company fields. Migrations are not run automatically during startup.
+The SQL migrations create the core runtime tables, research-profile tables, users, and onboarding/company fields. The backend creates and migrates the SQLite database on first start; `npm run migrate` applies any pending migrations and is safe to rerun.
 
 **Terminal 2 — Frontend:**
 ```bash
@@ -370,7 +344,7 @@ You should see:
 1. Open http://localhost:5173 in your browser
 2. Click "Register" to create an account
 3. Fill in details and submit
-4. Complete or skip optional company onboarding details. Confirm the account and company are persisted in PostgreSQL before relying on the workspace.
+4. Complete or skip optional company onboarding details. Confirm the account and company are persisted in SQLite before relying on the workspace.
 
 **API Health Check:**
 ```bash
@@ -414,14 +388,13 @@ nano .env
 
 **Critical settings to change:**
 ```env
-DATABASE_PASSWORD=<generate-a-strong-64-char-password>
+DATABASE_PATH=/app/data/submit.sqlite
 JWT_SECRET=<generate-a-different-strong-64-char-string>
 FRONTEND_URL=https://your-domain.co.za
 ```
 
 Generate secure secrets:
 ```bash
-openssl rand -hex 32  # Use output for DATABASE_PASSWORD
 openssl rand -hex 32  # Use output for JWT_SECRET
 ```
 
@@ -438,7 +411,6 @@ docker compose ps
 Expected output:
 ```
 NAME                    STATUS          PORTS
-submit-international-database        Up (healthy)    5432/tcp
 submit-international-backend         Up              0.0.0.0:5000->5000/tcp
 submit-international-frontend        Up              0.0.0.0:80->80/tcp
 ```
@@ -473,9 +445,6 @@ Use this method when Docker is not available.
 curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
-# PostgreSQL 15
-sudo apt install postgresql-15 postgresql-contrib-15
-
 # nginx
 sudo apt install nginx
 
@@ -499,15 +468,16 @@ cd /opt/submit-international
 unzip /path/to/SA-iLabs™-SubMIT International.zip .
 ```
 
-### Step 4: Configure PostgreSQL
+### Step 4: Configure the SQLite Database
+
+No database server is required. Create a writable data directory and point the backend at the SQLite file:
 
 ```bash
-sudo -u postgres psql << 'SQL'
-CREATE USER submitadmin_prod WITH PASSWORD 'your-strong-db-password';
-CREATE DATABASE submit_international_production OWNER submitadmin_prod;
-GRANT ALL PRIVILEGES ON DATABASE submit_international_production TO submitadmin_prod;
-SQL
+sudo mkdir -p /var/lib/submit
+sudo chown submitadmin:submitadmin /var/lib/submit
 ```
+
+Set `DATABASE_PATH=/var/lib/submit/submit.sqlite` in `.env`. The backend creates the file and applies the numbered migrations on first start.
 
 ### Step 5: Install Dependencies and Configure
 
@@ -587,7 +557,7 @@ pm2 startup  # Follow the instructions it outputs
 
 ### SQL Migrations
 
-The application does not create schema or seed accounts automatically. Run `npm run migrate --prefix submit-international-backend` against the configured PostgreSQL database before using registration. The migration runner:
+The backend creates the SQLite database and applies the numbered migrations automatically on first start. `npm run migrate --prefix submit-international-backend` applies any pending migrations and is idempotent; no psql or database server is required. The migration runner:
 
 1. Creates a `schema_migrations` table (if it does not exist) to track applied files
 2. Scans `submit-international-backend/migrations/` for numbered SQL files
@@ -653,12 +623,7 @@ LOG_LEVEL=info               # error | warn | info | debug
 # ============================================
 # DATABASE
 # ============================================
-DATABASE_URL=                 # Or set the DATABASE_* connection values below
-DATABASE_HOST=localhost       # Or 'database' in Docker
-DATABASE_PORT=5432
-DATABASE_NAME=submit_international_db
-DATABASE_USER=submitadmin
-DATABASE_PASSWORD=           # REQUIRED: Strong password
+DATABASE_PATH=./data/submit.sqlite   # Relative to the backend working directory
 
 # ============================================
 # SECURITY
@@ -710,7 +675,7 @@ MAX_FILE_SIZE=52428800       # 50MB in bytes
 - **Never commit `.env` files to git** — they are in `.gitignore`
 - **JWT_SECRET** must be unique per environment and at least 64 characters
 - Generate it with `openssl rand -hex 32`; never use a checked-in example value.
-- **DATABASE_PASSWORD** should be generated with `openssl rand -hex 32`
+- **DATABASE_PATH** must point to a writable file; keep the file and its `-wal`/`-shm` sidecars backed up.
 - All API keys (AI, SARS, SMTP, WhatsApp) are optional — the app runs with mock data without them
 
 ---
@@ -1229,27 +1194,28 @@ Set these DNS records at your registrar:
 ./scripts/backup-db.sh
 
 # Backups are stored in ./backups/ with 30-day retention
-# Format: submit_international_backup_YYYYMMDD_HHMMSS.sql.gz
+# Format: submit_YYYYMMDD_HHMMSS.sqlite.gz
 ```
+
+The script uses SQLite's `VACUUM INTO` online backup API, so the live database is copied safely while the app is running.
 
 ### Manual Backup
 
-```bash
-# Docker
-docker compose exec database pg_dump -U postgres submit_international_db | gzip > backup.sql.gz
+Stop the app, then copy the database and its WAL sidecars:
 
-# Non-Docker
-pg_dump -U submitadmin submit_international_db | gzip > backup.sql.gz
+```bash
+cp submit.sqlite submit.sqlite.bak
+cp submit.sqlite-wal submit.sqlite-wal.bak 2>/dev/null || true
+cp submit.sqlite-shm submit.sqlite-shm.bak 2>/dev/null || true
 ```
 
 ### Restore from Backup
 
-```bash
-# Docker
-gunzip -c backup.sql.gz | docker compose exec -T database psql -U postgres submit_international_db
+Stop the app, remove the live database and its sidecars, then restore:
 
-# Non-Docker
-gunzip -c backup.sql.gz | psql -U submitadmin submit_international_db
+```bash
+gunzip -c backups/submit_YYYYMMDD_HHMMSS.sqlite.gz > submit.sqlite
+rm -f submit.sqlite-wal submit.sqlite-shm
 ```
 
 ### Backup Schedule (Recommended)
@@ -1278,7 +1244,7 @@ crontab -e
 | Backend (Docker) | `docker compose logs backend` | JSON (structured) |
 | Backend (PM2) | `~/.pm2/logs/submit-international-backend-*.log` | JSON |
 | Frontend (nginx) | `/var/log/nginx/access.log` | Combined |
-| PostgreSQL | `docker compose logs database` | PostgreSQL default |
+| SQLite data | `./backups/` / app user-data | SQLite file / backup archive |
 
 ### Log Levels
 
@@ -1308,7 +1274,7 @@ curl -sf http://localhost:5000/health | jq '.database'
 | UptimeRobot | External uptime monitoring (free tier) |
 | Grafana + Prometheus | Metrics and dashboards |
 | Loki | Log aggregation |
-| PgHero | PostgreSQL performance |
+| SQLite diagnostics | App logs and `EXPLAIN QUERY PLAN` for slow queries |
 
 ---
 
@@ -1316,15 +1282,14 @@ curl -sf http://localhost:5000/health | jq '.database'
 
 ### Common Issues
 
-#### "Database connection refused"
+#### "Database unavailable" or "unable to open database file"
 ```bash
-# Check PostgreSQL is running
-docker compose ps database
-# OR
-sudo systemctl status postgresql
+# Check the backend process and database path
+docker compose ps backend
+ls -l /app/data/submit.sqlite*
 
-# Check connection string
-echo $DATABASE_HOST $DATABASE_PORT $DATABASE_NAME
+# Check the configured path
+docker compose exec backend printenv DATABASE_PATH
 ```
 
 #### "JWT token invalid/expired"
@@ -1338,11 +1303,11 @@ echo $DATABASE_HOST $DATABASE_PORT $DATABASE_NAME
 
 #### "Migrations failed"
 ```bash
-# Check migration table status
-docker compose exec database psql -U postgres submit_international_db -c "SELECT * FROM _migrations;"
+# Check the migration log
+docker compose logs backend --tail=100
 
-# Run migrations manually
-docker compose exec backend node -e "import('./src/server.js')"
+# Run the migration CLI inside the backend container
+docker compose exec backend npm run migrate
 ```
 
 #### "Port already in use"
@@ -1388,12 +1353,7 @@ Key file counts by directory:
 |----------|----------|---------|-------------|
 | NODE_ENV | Yes | development | Runtime environment |
 | PORT | No | 5000 | Backend port |
-| DATABASE_URL | Alternative | — | PostgreSQL connection URL |
-| DATABASE_HOST | Yes | localhost | PostgreSQL host |
-| DATABASE_PORT | No | 5432 | PostgreSQL port |
-| DATABASE_NAME | Yes | submit_international_db | Database name |
-| DATABASE_USER | Yes | postgres | Database user |
-| DATABASE_PASSWORD | Yes | — | Database password |
+| DATABASE_PATH | No | ./data/submit.sqlite | SQLite database file (relative to the backend working directory) |
 | JWT_SECRET | Yes | — | Token signing key (64+ chars) |
 | JWT_EXPIRY | No | 24h | Token lifespan |
 | FRONTEND_URL | Yes | http://localhost:5173 | Frontend URL for CORS |

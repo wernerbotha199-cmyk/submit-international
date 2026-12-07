@@ -14,7 +14,7 @@
 - Updated the backend's static frontend build path after the folder rename.
 - Removed the committed `.env.production` file from the distribution. It was environment-specific and must never be used as a shared secrets template.
 - Removed the old hard-coded workstation launch scripts and the fixed PostgreSQL password. Added a first-run Windows PowerShell installer and local launcher wrappers.
-- Added a Windows setup path using `winget`, `npm ci` and the existing committed lockfiles. The installer creates a random JWT secret and local PostgreSQL configuration, builds the frontend, and creates a desktop shortcut.
+- Added a Windows setup path using `winget`, `npm ci` and the existing committed lockfiles. The installer creates a random JWT secret and a local SQLite database, builds the frontend, and creates a desktop shortcut.
 - Tightened the Express CORS callback so arbitrary origins are no longer accepted by default.
 - Preserved the historical agreement/annexure generator files unchanged in a separate preservation bundle; they are not part of the app runtime or installer.
 
@@ -29,7 +29,7 @@
 
 - `npm ci` could not complete in this build environment because the package registry download timed out; an offline retry confirmed a required tarball was not cached. Therefore dependencies are **not certified installed** here.
 - Frontend Vite production build and backend/frontend automated test suites have not yet run.
-- Windows winget/PostgreSQL installation, database startup/migrations, desktop shortcut creation and one-click launch have not yet been executed on a Windows PC.
+- Windows winget/SQLite bootstrap, database startup/migrations, desktop shortcut creation and one-click launch have not yet been executed on a Windows PC.
 - Full functional testing of registration, RBAC, compliance workflows, document handling, email/WhatsApp/SARS integrations and AI provider switching remains outstanding.
 - Ollama first-class local provider integration and Electron packaging are later milestones, not included as completed functionality.
 
@@ -42,7 +42,7 @@
 
 1. Run the installer on a clean Windows 10/11 test PC and capture exact results.
 2. Run `npm ci`, frontend build, backend tests and frontend tests; fix all failures.
-3. Verify PostgreSQL migrations, registration/login, role enforcement and core CRUD workflows.
+3. Verify SQLite migrations, registration/login, role enforcement and core CRUD workflows.
 4. Verify AI providers, secure credential storage, offline/local AI capability and integration boundaries.
 5. Complete a security review, backup/restore test and compliance-content provenance review.
 6. Only after those gates, package a signed Windows `.exe` installer (for example with Inno Setup) and proceed to Electron.

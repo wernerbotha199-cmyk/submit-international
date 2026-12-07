@@ -98,7 +98,7 @@ async function provisionDatabase() {
     dbReady = true;
     $('dbStatus').textContent = 'Local database is ready.';
     $('dbHelp').textContent = 'SubMIT is connected and the compliance schema is applied.';
-    $('dbLog').textContent += `\nReady: ${result.mode} on port ${result.port}.`;
+    $('dbLog').textContent += `\nReady: local SQLite database at ${result.databasePath}.`;
     $('dbButton').textContent = 'Recheck database';
     return true;
   } catch (error) {
@@ -126,12 +126,10 @@ $('launch').addEventListener('click', async () => {
       if (!ready) throw new Error('Database setup failed.');
     }
     await window.submitSetup.launchApp();
-    backendReady = true;
-    $('launchStatus').textContent = 'The local service is ready.';
-    $('readyPanel').hidden = false;
-    $('launch').textContent = 'Service started';
-    $('openApp').focus();
-  } catch (error) {
+        backendReady = true;
+        $('launchStatus').textContent = 'Opening the application…';
+        window.location.href = 'http://127.0.0.1:5100/';
+      } catch (error) {
     $('launchStatus').textContent = `Could not start SubMIT: ${error.message}`;
     $('launch').disabled = false;
   }
@@ -153,4 +151,9 @@ window.submitSetup.onProvisionProgress((event) => {
   }
 });
 
-showStep(0);
+// First run: provision the bundled database before the user sees the launch screen,
+// then hand them a single Start action. The installer launches this app for them.
+showStep(2);
+provisionDatabase().then((ready) => {
+  if (ready) showStep(4);
+});

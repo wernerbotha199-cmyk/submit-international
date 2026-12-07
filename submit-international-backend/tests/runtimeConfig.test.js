@@ -4,7 +4,6 @@ import { getJwtSecret } from '../src/config/jwt.js';
 
 const validConfig = {
   JWT_SECRET: '0123456789abcdef'.repeat(4),
-  DATABASE_URL: 'postgres://localhost/submit',
 };
 
 describe('production configuration', () => {
@@ -21,15 +20,14 @@ describe('production configuration', () => {
       .toThrow(/JWT_SECRET.*64 characters/i);
   });
 
-  it('fails clearly when PostgreSQL configuration is missing', () => {
-    expect(() => validateProductionConfig({ JWT_SECRET: validConfig.JWT_SECRET }))
-      .toThrow(/DATABASE_URL or configure DATABASE_HOST/i);
-  });
+  it('does not require a database URL because SubMIT uses a local SQLite file', () => {
+      expect(() => validateProductionConfig({ JWT_SECRET: validConfig.JWT_SECRET })).not.toThrow();
+    });
 
-  it('refuses startup when the configured database cannot be reached', async () => {
-    await expect(assertProductionReady(validConfig, jest.fn().mockResolvedValue(false)))
-      .rejects.toThrow(/PostgreSQL is unavailable/i);
-  });
+    it('refuses startup when the local database cannot be reached', async () => {
+      await expect(assertProductionReady(validConfig, jest.fn().mockResolvedValue(false)))
+        .rejects.toThrow(/local SQLite database is unavailable/i);
+    });
 
   it('accepts a configured database and secret', async () => {
     await expect(assertProductionReady(validConfig, jest.fn().mockResolvedValue(true))).resolves.toBeUndefined();

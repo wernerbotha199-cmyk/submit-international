@@ -1,5 +1,5 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
-const { ensureProvisioned } = require('./bootstrapper.cjs');
+const { ensureDatabase } = require('./bootstrapper.cjs');
 const { spawn, execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const path = require('node:path');
@@ -106,13 +106,13 @@ async function startBackend() {
           }
         }
 
-        const runtime = await ensureProvisioned({
-          onProgress: (event) => {
-            if (win && !win.isDestroyed()) win.webContents.send('setup:provision-progress', event);
-          },
-        });
+        const runtime = await ensureDatabase({
+                  onProgress: (event) => {
+                    if (win && !win.isDestroyed()) win.webContents.send('setup:provision-progress', event);
+                  },
+                });
 
-        const entry = backendEntry();
+                const entry = backendEntry();
         const fs = require('node:fs');
         if (!fs.existsSync(entry)) {
           throw new Error(`Backend entry point was not packaged correctly: ${entry}`);
@@ -138,8 +138,8 @@ async function startBackend() {
             NODE_ENV: app.isPackaged ? 'production' : 'development',
             LOG_DIR: path.join(app.getPath('userData'), 'logs'),
             FRONTEND_DIST_DIR: frontendDist,
-            DATABASE_URL: runtime.databaseUrl,
-            JWT_SECRET: runtime.jwtSecret,
+            DATABASE_PATH: runtime.databasePath,
+                        JWT_SECRET: runtime.jwtSecret,
           },
         });
     backendProcess = child;
@@ -208,12 +208,12 @@ ipcMain.handle('setup:cancel-pull', async () => {
 ipcMain.handle('setup:launch-app', startBackend);
 ipcMain.handle('setup:provision-database', async () => {
   try {
-    const runtime = await ensureProvisioned({
+    const runtime = await ensureDatabase({
       onProgress: (event) => {
         if (win && !win.isDestroyed()) win.webContents.send('setup:provision-progress', event);
       },
     });
-    return { ok: true, mode: runtime.mode, port: runtime.port };
+    return { ok: true, mode: runtime.mode, databasePath: runtime.databasePath };
   } catch (error) {
     return { ok: false, error: error.message };
   }

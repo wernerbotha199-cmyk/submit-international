@@ -4,7 +4,7 @@ export const errorHandler = (err, req, res, next) => {
     .includes(err.code);
   const knownApplicationError = err instanceof AppError;
   const message = databaseUnavailable
-    ? 'PostgreSQL is unavailable or not initialized. Configure the database and run the backend migrations.'
+    ? 'The SQLite database is unavailable or not initialized. Check DATABASE_PATH and run the backend migrations.'
     : status >= 500 && !knownApplicationError
       ? 'An unexpected server error occurred'
       : err.message || 'Internal Server Error';

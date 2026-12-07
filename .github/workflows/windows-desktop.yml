@@ -30,6 +30,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: submit-international-windows-x64
-          path: release/*.exe
+          path: release2/*.exe
           if-no-files-found: error
           retention-days: 14

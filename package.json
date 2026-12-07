@@ -10,11 +10,11 @@
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "node scripts/dev.cjs",
-    "dev:desktop": "electron .",
-    "build:frontend": "node scripts/build-frontend-desktop.cjs",
-    "install:backend": "npm install --omit=dev --prefix submit-international-backend",
-    "dist:win": "npm run fetch:postgres && npm run install:backend && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
-    "fetch:postgres": "node scripts/fetch-postgres.cjs",
+    "dev:desktop": "npm run prepare:electron && electron .",
+        "build:frontend": "node scripts/build-frontend-desktop.cjs",
+        "dist:win": "npm run prepare:electron && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
+        "prepare:electron": "npm run install:backend && npx --no-install electron-rebuild --version 33.4.11 --arch x64 --force --module-dir submit-international-backend --which-module better-sqlite3",
+        "install:backend": "npm install --omit=dev --prefix submit-international-backend",
     "install:frontend": "npm install --prefix submit-international-frontend"
   },
   "devDependencies": {
@@ -26,8 +26,8 @@
     "productName": "SubMIT International",
     "asar": true,
     "directories": {
-      "output": "release"
-    },
+          "output": "release2"
+        },
     "files": [
       "electron/**/*",
       "submit-international-frontend/dist/**/*"
@@ -51,7 +51,8 @@
       "createDesktopShortcut": false,
       "createStartMenuShortcut": true,
       "include": "build/installer.nsh",
-      "deleteAppDataOnUninstall": false
+            "runAfterFinish": true,
+            "deleteAppDataOnUninstall": false
     },
     "asarUnpack": [
       "submit-international-frontend/dist/**/*"
@@ -69,24 +70,19 @@
         ]
       },
       {
-        "from": "resources/postgresql/pgsql",
-        "to": "postgresql/pgsql",
-        "filter": [
-          "**/*"
-        ]
-      },
-      {
-        "from": "submit-international-frontend/dist",
-        "to": "submit-international-frontend/dist",
-        "filter": [
-          "**/*"
-        ]
-      }
+              "from": "submit-international-frontend/dist",
+              "to": "submit-international-frontend/dist",
+              "filter": [
+                "**/*"
+              ]
+            }
     ]
   },
   "allowScripts": {
-    "electron@33.4.11": true
-  },
+        "better-sqlite3": true,
+        "better-sqlite3@12.11.1": true,
+        "electron@33.4.11": true
+      },
   "dependencies": {
     "update": "^0.7.4",
     "updates": "^20.1.0"

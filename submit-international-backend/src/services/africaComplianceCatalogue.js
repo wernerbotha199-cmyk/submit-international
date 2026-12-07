@@ -53,7 +53,7 @@ export async function getComplianceBatch(batchId) {
 
 export async function getCountryProfile(code) {
   const normalizedCode = String(code || '').toUpperCase();
-  if (process.env.AFRICA_COMPLIANCE_PROFILE_STORAGE === 'postgres') {
+  if (process.env.AFRICA_COMPLIANCE_PROFILE_STORAGE === 'sqlite') {
     const row = await db.oneOrNone(`SELECT batch_id AS "batchId",research_as_of AS "researchAsOf",
       coverage_status AS "batchReleaseStatus",profile,source_hash AS "sourceHash",updated_at AS "updatedAt"
       FROM jurisdiction_compliance_profiles WHERE country_code=$1`, [normalizedCode]);
