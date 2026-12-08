@@ -1,0 +1,397 @@
+{
+  "code": "MZ",
+  "name": "Mozambique",
+  "region": "East Africa / Southern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Portuguese",
+    "Makhuwa",
+    "Sena",
+    "Shangana"
+  ],
+  "currency": "MZN",
+  "subnationalModel": {
+    "units": "11 provinces and the City of Maputo; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Portuguese",
+      "Makhuwa",
+      "Sena",
+      "Shangana"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 32% and the 10% agriculture/livestock/aquaculture/urban-transport rate.",
+    "Verify the VAT 16% standard / 5% health/education rate and the 2.5 million MZN registration threshold, including the 2026 import-exemption removals and reverse-charge rules.",
+    "Confirm the 20% dividend withholding and the 2026 capital-gains 32% autonomous taxation."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Conservatória do Registo Comercial / Legal Entities Registry (CREL)"
+      ],
+      "framework": [
+        "2022 Commercial Code (Lda / sociedade por quotas)"
+      ],
+      "requirements": [
+        "Register the Lda with the Commercial Registry/CREL, deposit share capital at a Mozambican bank, publish the statutes in the Official Gazette, then obtain the NUIT tax number from the Autoridade Tributária."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/mozambique/",
+        "https://invest.sadc.int/how-invest/mozambique"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Autoridade Tributária (AT)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "32% flat CIT on worldwide income; 10% for agriculture, livestock, aquaculture and urban transport; 2026 reform reduced exceptions; capital gains 32% autonomous from 2026."
+        }
+      },
+      "sourceUrls": [
+        "https://remotepeople.com/countries/mozambique/company-registration/",
+        "https://www.forvismazars.com/mz/en/content/download/1288134/file/20260303_FORVISMAZARS%20-TAX_GUIDE_26_EN.pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Autoridade Tributária (AT); INSS"
+      ],
+      "requirements": [
+        "Register with the AT for withholding and with the Instituto Nacional de Segurança Social (INSS) for social-security contributions; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/mozambique/company-registration/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/mozambique/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "MZ-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the Lda with the Commercial Registry/CREL and obtain the NUIT",
+      "authority": "Conservatória do Registo Comercial / Legal Entities Registry (CREL); Autoridade Tributária (AT)",
+      "applicability": "Every person incorporating a company or carrying on business in Mozambique.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the Lda with the Commercial Registry/CREL, deposit share capital at a Mozambican bank, publish the statutes in the Official Gazette, obtain the NUIT tax number from the Autoridade Tributária, then register for VAT with the AT.",
+      "formOrPortal": "CREL/Commercial Registry; AT (NUIT and VAT registration)",
+      "deadline": "Usually 2-4 weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "2022 Commercial Code (Lda / sociedade por quotas)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/mozambique/",
+          "citation": "Company Formation Wiki Mozambique 2026: Lda, CREL, 32% CIT, 16% VAT, 2-4 weeks."
+        },
+        {
+          "url": "https://invest.sadc.int/how-invest/mozambique",
+          "citation": "SADC Mozambique: CREL/one-stop-shop registration, Official Gazette publication, NUIT tax registration and number."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the process is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "MZ-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Autoridade Tributária (AT)",
+      "applicability": "All companies subject to IRPC.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual IRPC return reconciling the full-year tax position at the flat 32% rate, and the VAT returns, within the statutory periods.",
+      "formOrPortal": "AT portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Corporate Income Tax Code; VAT Code",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mozambique/company-registration/",
+          "citation": "RemotePeople Mozambique 2026: 32% IRPC, 16% VAT, NUIT registration with the AT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadlines and return forms.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "MZ-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Autoridade Tributária (AT)",
+      "applicability": "Resident and non-resident entities with Mozambican-source profits or a permanent establishment.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 32% flat CIT on worldwide income (10% for agriculture, livestock, aquaculture and urban transport) and the 2026 reform's reduced exceptions; apply the 32% autonomous capital-gains rate from 2026 and the 20% dividend withholding to non-residents.",
+      "formOrPortal": "AT portal or office",
+      "deadline": "With the annual return and any provisional payments per the AT schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Corporate Income Tax Code; Law No. 12/2025 of 29 December 2025",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mozambique/company-registration/",
+          "citation": "RemotePeople Mozambique 2026: 32% IRPC, 10% agriculture/livestock/aquaculture/urban transport, 20% dividend WHT."
+        },
+        {
+          "url": "https://companyformationwiki.com/company-formation/mozambique/",
+          "citation": "Company Formation Wiki Mozambique 2026: 32% CIT (10% agriculture), 16% VAT, 20% dividend WHT."
+        },
+        {
+          "url": "https://www.forvismazars.com/mz/en/content/download/1288134/file/20260303_FORVISMAZARS%20-TAX_GUIDE_26_EN.pdf",
+          "citation": "Forvis Mazars Mozambique 2026: 32% CIT, capital gains 32% autonomous from 2026 under Law 12/2025."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026-2027 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "MZ-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Autoridade Tributária (AT)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the MZN 2.5 million turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT and apply the 16% standard rate (5% for private health, education, vocational training and tutoring); the simplified and exemption regimes ended on 1 January 2026, several import exemptions were removed and a reverse-charge mechanism now requires Mozambican customers to self-account for VAT on services from non-residents without a local tax representative.",
+      "formOrPortal": "AT portal or office",
+      "deadline": "Registration before or upon crossing MZN 2.5 million; periodic returns per the AT schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "VAT Code (as amended effective 1 January 2026)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mozambique/company-registration/",
+          "citation": "RemotePeople Mozambique 2026: 16% VAT, 5% health/education rate, 2026 VAT Code amendments, import-exemption removals and reverse charge."
+        },
+        {
+          "url": "https://invest.sadc.int/how-invest/mozambique",
+          "citation": "SADC Mozambique: 16% standard, 5% reduced, 2.5 million MZN registration threshold."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/mozambique/",
+          "citation": "Prifinance Mozambique: 16% / 5% reduced VAT, 2026 reforms."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026-2027 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "MZ-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Autoridade Tributária (AT)",
+      "applicability": "Employers with Mozambican-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the AT, and file the required annual return.",
+      "formOrPortal": "AT portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Personal Income Tax Code",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mozambique/company-registration/",
+          "citation": "RemotePeople Mozambique 2026: AT withholding context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current personal income tax bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "MZ-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the INSS and make social-security contributions",
+      "authority": "Instituto Nacional de Segurança Social (INSS)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the INSS once staff are hired and pay the statutory employer and employee social-security contributions.",
+      "formOrPortal": "INSS or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mozambique/company-registration/",
+          "citation": "RemotePeople Mozambique 2026: INSS registration once staff are hired (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "MZ-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/mozambique/",
+          "citation": "Company Formation Wiki Mozambique 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "MZ-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/mozambique/",
+          "citation": "Company Formation Wiki Mozambique 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "MZ-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/mozambique/",
+          "citation": "Company Formation Wiki Mozambique 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "MZ-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mozambique/company-registration/",
+          "citation": "RemotePeople Mozambique 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "code": "GQ",
+  "name": "Equatorial Guinea",
+  "region": "Middle Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Spanish",
+    "French",
+    "Portuguese"
+  ],
+  "currency": "XAF",
+  "subnationalModel": {
+    "units": "8 provinces and insular regions; national law governs incorporation and tax, while provincial authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; provincial authorities administer local licences and levies.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "island",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and levies vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Spanish",
+      "French",
+      "Portuguese"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% and 1.5% turnover minimum under the 2024 Tax Law (Law 1/2024).",
+    "Verify the VAT 15% standard rate, the 5% reduced rate and the zero-rated list.",
+    "Confirm the social-security contribution split and the applicable labour-code provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "RCCM",
+        "INVEST-EG (Investment Promotion Agency, created 2025)"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)"
+      ],
+      "requirements": [
+        "Register the SA/SAS/SARL with the RCCM and obtain the registration number.",
+        "Register with INVEST-EG for investment incentives and with the tax authorities for identification."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ministry of Finance / tax administration"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% CIT (reduced from 35% under Law 1/2024, effective 2025); 1.5% of quarterly turnover minimum, creditable advance."
+        }
+      },
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+        "https://www.state.gov/reports/2026-investment-climate-statements/equatorial-guinea"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social security fund (to be confirmed)"
+      ],
+      "requirements": [
+        "Register with the social security fund and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "GQ-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the RCCM and obtain tax and investment identification",
+      "authority": "RCCM; INVEST-EG (Investment Promotion Agency)",
+      "applicability": "Every person incorporating a company or carrying on business in Equatorial Guinea.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the SA/SAS/SARL with the RCCM, obtain the registration number, register with INVEST-EG for investment incentives, and register with the tax authorities for identification.",
+      "formOrPortal": "RCCM; INVEST-EG; tax office",
+      "deadline": "Registration typically 1-3 months.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: OHADA forms, RCCM registration, INVEST-EG (created 2025)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and whether INVEST-EG has replaced prior incentives bodies.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "GQ-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Ministry of Finance / tax administration",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the calendar fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements by 30 April of the following year.",
+      "formOrPortal": "Tax administration online or office",
+      "deadline": "30 April following the calendar year-end.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Tax Law No. 1/2024 (2025 Tax Code)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/equatorial-guinea-company-registration/accounting-and-legal/",
+          "citation": "Healy Consultants Equatorial Guinea 2026: calendar year, return by 30 April."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact return form and payment schedule.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "GQ-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax and the turnover minimum",
+      "authority": "Ministry of Finance / tax administration",
+      "applicability": "Resident and non-resident companies with Equatorial Guinean-source profits.",
+      "trigger": "Each fiscal year; two annual minimum-tax payments.",
+      "requiredAction": "Apply the 25% CIT (reduced from 35% under Law 1/2024) and the 1.5% of quarterly turnover minimum, a creditable advance against CIT; make two annual payments with a simplified option for smaller taxpayers.",
+      "formOrPortal": "Tax administration online or office",
+      "deadline": "Two annual minimum-tax payments; return by 30 April.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Tax Law No. 1/2024 (effective 2025)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/equatorial-guinea",
+          "citation": "US State Department 2026: Law 1/2024 reduces CIT 35 to 25%, adjusts brackets, two minimum-tax payments."
+        },
+        {
+          "url": "https://documents1.worldbank.org/curated/en/099110226133018790/pdf/P512960-28d629a6-e6d1-4082-a028-96444ca40529.pdf",
+          "citation": "World Bank Equatorial Guinea Economic Update 2026: 2024 Tax Law, CIT 25%, 1.5% quarterly turnover floor."
+        },
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: CIT 25%, 1.5% minimum creditable advance."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current payment schedule and whether the 2026 finance law changed the incentives.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "GQ-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Ministry of Finance / tax administration",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable supply or importation; registration above the threshold.",
+      "requiredAction": "Register for VAT, apply the 15% standard rate (5% reduced, zero-rated list) and account for each period; scope extended to e-commerce.",
+      "formOrPortal": "Tax administration online or office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the tax schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Tax Law No. 1/2024; VAT provisions",
+      "sourceCitations": [
+        {
+          "url": "https://documents1.worldbank.org/curated/en/099110226133018790/pdf/P512960-28d629a6-e6d1-4082-a028-96444ca40529.pdf",
+          "citation": "World Bank 2026: VAT 15% standard, reduced lowered from 6 to 5%, scope extended to e-commerce."
+        },
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: VAT 15%, 5% reduced, zero-rated list."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the registration threshold and filing frequency.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "GQ-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Ministry of Finance / tax administration",
+      "applicability": "Employers with Equatorial Guinean-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive PIT scale (adjusted under Law 1/2024), withhold from wages and remit to the tax administration, and file the required annual return.",
+      "formOrPortal": "Tax administration online or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Tax Law No. 1/2024",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/equatorial-guinea",
+          "citation": "US State Department 2026: Law 1/2024 adjusts personal-income-tax brackets."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current PIT brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "GQ-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social security fund and make contributions",
+      "authority": "Social security fund (to be confirmed)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social security fund and pay the statutory employer and employee contributions.",
+      "formOrPortal": "Social security fund or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: social-security registration as part of set-up."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "GQ-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "GQ-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "GQ-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: permits and licensing environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "GQ-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-equatorial-guinea-ohada/",
+          "citation": "UGGC Africa Equatorial Guinea 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "code": "SL",
+  "name": "Sierra Leone",
+  "region": "West Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "English",
+    "Krio",
+    "Mende",
+    "Temne"
+  ],
+  "currency": "SLE",
+  "subnationalModel": {
+    "units": "5 provinces and the Western Area; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "English",
+      "Krio",
+      "Mende",
+      "Temne"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% from 1 January 2026 (25% previously) and the 15% manufacturing rate outside the Western Area.",
+    "Verify the MAT of 2% of turnover with the first-3-years / first-2-years exemptions, and the GST 15% with the SLE 500,000 threshold and the 1 January 2026 digital-services registration rule.",
+    "Confirm the 10-year agricultural CIT and dividend-WHT exemption and the 5% CIT exemption on export-sales business income."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "National Investment Board (NIB) — Investment and Export Promotion Directorate / Corporate Affairs Directorate (CAD) one-stop shop"
+      ],
+      "framework": [
+        "NIB Act; Companies Act"
+      ],
+      "requirements": [
+        "Register through the NIB's one-stop shop, which facilitates registration with the National Revenue Authority, the Freetown City Council and NASSIT; registration takes 7-10 working days once documents are submitted."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=54"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "National Revenue Authority (NRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% CIT from 1 January 2026 (25% previously); 15% for manufacturing whose management and functional activities are outside the Western Area; MAT 2% of turnover, exempt in the first 3 years after incorporation and first 2 years after liquidation."
+        }
+      },
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=54",
+        "https://www.state.gov/wp-content/uploads/2026/09/701264_2026-Sierra-Leone-Investment-Climate-Statement.pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "National Revenue Authority (NRA); National and Social Security Insurance Trust (NASSIT)"
+      ],
+      "requirements": [
+        "Register with the NRA for a TIN and withholding, and with NASSIT for social-security contributions; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=54",
+        "https://www.healyconsultants.com/sierra-leone-company-registration/accounting-legal/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Act; Occupational Safety and Health legislation"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; comply with OSH duties."
+      ],
+      "sourceUrls": [
+        "https://www.healyconsultants.com/sierra-leone-company-registration/accounting-legal/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "SL-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register through the NIB one-stop shop with the NRA, Freetown City Council and NASSIT",
+      "authority": "National Investment Board (NIB) — Investment and Export Promotion Directorate / Corporate Affairs Directorate (CAD)",
+      "applicability": "Every person incorporating a company or carrying on business in Sierra Leone.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register through the NIB's one-stop shop, which facilitates registration with the National Revenue Authority, the Freetown City Council and NASSIT; receive a Tax Identification Number, a NASSIT number and a business licence, and pay the annual Freetown licence fee.",
+      "formOrPortal": "NIB one-stop shop; NRA; Freetown City Council; NASSIT",
+      "deadline": "7-10 working days once all documents are submitted.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "NIB Act; Companies Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=54",
+          "citation": "EnAfrica Sierra Leone: NIB CAD one-stop shop registering with NRA, Freetown City Council and NASSIT; TIN, NASSIT number, business licence, annual Freetown licence fee; 7-10 working days."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the NIB process is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "SL-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "National Revenue Authority (NRA)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual CIT return and financial statements within four months following the end of the fiscal year.",
+      "formOrPortal": "NRA portal or office",
+      "deadline": "Within four months following the end of the fiscal year.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Taxes Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/sierra-leone-company-registration/accounting-legal/",
+          "citation": "Healy Sierra Leone 2026: 30% CIT, register with NRA, obtain TIN, file annual returns within 4 months of fiscal year end, GST 15% monthly."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "SL-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "National Revenue Authority (NRA)",
+      "applicability": "Resident companies and non-resident companies with Sierra Leone-source profits (residence-based system).",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT from 1 January 2026 (25% previously) and the 15% rate for manufacturing companies whose management and functional activities are set up outside the Western Area; pay the Minimum Alternate Tax of 2% of turnover, which does not apply in the first three years after incorporation or the first two years after liquidation. Apply the 10-year CIT and dividend-WHT exemption for certain agricultural activities (rice and tree crops) meeting the specified requirements, and the CIT exemption of up to 5% of business income from export sales.",
+      "formOrPortal": "NRA portal or office",
+      "deadline": "With the annual return and any provisional payments per the NRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Taxes Act, as amended by the Finance Act 2026",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=54",
+          "citation": "EnAfrica Sierra Leone: 30% CIT from 1 Jan 2026 (25% before), 15% manufacturing outside Western Area, MAT 2% turnover with 3-year/2-year exemptions, 10-year agri CIT and dividend-WHT exemption, 5% export-sales CIT exemption."
+        },
+        {
+          "url": "https://www.state.gov/wp-content/uploads/2026/09/701264_2026-Sierra-Leone-Investment-Climate-Statement.pdf",
+          "citation": "2026 Sierra Leone Investment Climate Statement: Finance Act 2026 raised CIT from 25% to 30%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and the 2026 Finance Act scope.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "SL-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for GST",
+      "authority": "National Revenue Authority (NRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the SLE 500,000 annual/expected turnover threshold; each taxable supply.",
+      "requiredAction": "Register for GST and apply the 15% standard rate to supplies and imports. Persons below the threshold may register voluntarily. From 1 January 2026, persons making a taxable supply of digital services to consumers in Sierra Leone must register for GST irrespective of physical presence. File monthly returns.",
+      "formOrPortal": "NRA portal or office",
+      "deadline": "Registration before or upon crossing SLE 500,000; monthly returns.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Goods and Services Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=54",
+          "citation": "EnAfrica Sierra Leone: GST 15%, SLE 500,000 threshold, voluntary registration below, digital-services registration from 1 Jan 2026 regardless of physical presence."
+        },
+        {
+          "url": "https://www.healyconsultants.com/sierra-leone-company-registration/accounting-legal/",
+          "citation": "Healy Sierra Leone 2026: GST 15%, monthly returns for trading companies."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "SL-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "National Revenue Authority (NRA)",
+      "applicability": "Employers with Sierra Leone-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the NRA, and file the required annual return.",
+      "formOrPortal": "NRA portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Taxes Act (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/sierra-leone-company-registration/accounting-legal/",
+          "citation": "Healy Sierra Leone 2026: 30% CIT, NRA TIN, 4-month filing, 15% GST (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current PIT bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "SL-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with NASSIT and make social-security contributions",
+      "authority": "National and Social Security Insurance Trust (NASSIT)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with NASSIT and pay the statutory employer and employee contributions.",
+      "formOrPortal": "NASSIT or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "National Social Security Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=54",
+          "citation": "EnAfrica Sierra Leone: NIB one-stop shop facilitates NASSIT registration; NASSIT number issued (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "SL-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Act.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/sierra-leone-company-registration/accounting-legal/",
+          "citation": "Healy Sierra Leone 2026: 30% CIT, NRA TIN, 4-month filing, 15% GST (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Act and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "SL-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Occupational Safety and Health authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the OSH legislation.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the OSH duties, maintain safety arrangements and report occupational accidents to the competent authorities.",
+      "formOrPortal": "OSH authority; labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Occupational Safety and Health legislation (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/sierra-leone-company-registration/accounting-legal/",
+          "citation": "Healy Sierra Leone 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current OSH regulations and accident-reporting requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "SL-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Freetown City Council; local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity; pay the annual Freetown licence fee.",
+      "formOrPortal": "Freetown City Council; local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=54",
+          "citation": "EnAfrica Sierra Leone: Freetown City Council registration and annual licence fee (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "SL-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=54",
+          "citation": "EnAfrica Sierra Leone: exchange control under the Bank of Sierra Leone; NIB Act guarantees free transfer of earnings, profits, capital and loan repayments (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "code": "ST",
+  "name": "São Tomé and Príncipe",
+  "region": "Central Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Portuguese"
+  ],
+  "currency": "STN",
+  "subnationalModel": {
+    "units": "7 provinces and 2 autonomous districts; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Portuguese"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% and the VAT 15% (June 2023) and any 2026 changes.",
+    "Confirm the domestic withholding rates on dividends, interest and royalties to non-residents (unconfirmed from a current source).",
+    "Confirm the annual filing calendar with the Direcção dos Impostos and the One-Stop Shop."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "One-Stop Shop for Companies (Guiché Único para Empresas)"
+      ],
+      "framework": [
+        "Company law (sociedade por quotas / Lda)"
+      ],
+      "requirements": [
+        "Form a sociedade por quotas (Lda) at the One-Stop Shop for Companies, a process that often takes a few days."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/sao-tome-and-principe/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direcção dos Impostos (Tax Directorate)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% CIT; VAT 15% (introduced June 2023)."
+        }
+      },
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/sao-tome-and-principe/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "note": "Payroll withholding and social-security contributions not yet researched."
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "note": "Labour and OSH framework not yet researched."
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "ST-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Form the Lda at the One-Stop Shop for Companies",
+      "authority": "One-Stop Shop for Companies (Guiché Único para Empresas)",
+      "applicability": "Every person incorporating a company or carrying on business in São Tomé and Príncipe.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Form a sociedade por quotas (Lda, private limited company) at the One-Stop Shop for Companies; minimum capital is a low statutory minimum and one manager is required, with no local director required.",
+      "formOrPortal": "Guiché Único para Empresas",
+      "deadline": "Often within a few days.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Company law (sociedade por quotas)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: Lda, Guiché Único para Empresas, low minimum capital, 1 manager, no local director, days."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and whether registration is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "ST-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File annual financial statements and tax returns with the Tax Directorate",
+      "authority": "Direcção dos Impostos (Tax Directorate); One-Stop Shop for Companies",
+      "applicability": "All companies.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File annual financial statements and tax returns with the Direcção dos Impostos and keep the company's details up to date with the One-Stop Shop for Companies.",
+      "formOrPortal": "Direcção dos Impostos; One-Stop Shop for Companies",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Company law; tax law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: annual financial statements and tax returns to the Tax Directorate, details updated at the One-Stop Shop."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return forms.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "ST-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Direcção dos Impostos (Tax Directorate)",
+      "applicability": "Companies with São Tomé- and Príncipe-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% CIT on taxable profits.",
+      "formOrPortal": "Direcção dos Impostos portal or office",
+      "deadline": "With the annual return and any provisional payments per the tax schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Corporate income tax law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: CIT 25%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "ST-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT",
+      "authority": "Direcção dos Impostos (Tax Directorate)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable supply or importation.",
+      "requiredAction": "Apply the 15% VAT, introduced in June 2023.",
+      "formOrPortal": "Direcção dos Impostos portal or office",
+      "deadline": "Per the statutory VAT registration and return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value added tax law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: VAT 15%, introduced June 2023."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the VAT registration threshold, filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "ST-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direcção dos Impostos (Tax Directorate)",
+      "applicability": "Employers with São Tomé- and Príncipe-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the Tax Directorate, and file the required annual return.",
+      "formOrPortal": "Direcção dos Impostos portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Personal income tax law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: payroll/withholding context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal income tax bands and the annual return deadline have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "ST-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social-security body and make contributions",
+      "authority": "Social-security body (to be confirmed)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social-security body and pay the statutory employer and employee contributions.",
+      "formOrPortal": "Social-security body or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: ongoing compliance context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "ST-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "ST-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "ST-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "ST-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/sao-tome-and-principe/",
+          "citation": "Company Formation Wiki São Tomé and Príncipe 2026: no comprehensive DTTs in force for most countries; agreements mainly cover exchange of information (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

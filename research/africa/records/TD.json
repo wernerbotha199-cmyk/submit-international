@@ -1,0 +1,404 @@
+{
+  "code": "TD",
+  "name": "Chad",
+  "region": "Middle Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Arabic",
+    "French"
+  ],
+  "currency": "XAF",
+  "subnationalModel": {
+    "units": "23 provinces and 130+ departments; national law governs incorporation and tax, while local authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and levies.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "department",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and levies vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Arabic",
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 35% and 1.5% minimum-tax mechanics against the Finance Law in force.",
+    "Verify the CNPS contribution split and the XAF 500,000 cap.",
+    "Confirm the current minimum wage and severance scale after any Labour Code amendment."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "ANIE (National Investment and Export Agency) one-stop shop",
+        "RCCM"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)",
+        "Chad commercial code"
+      ],
+      "requirements": [
+        "Register the SARL/SAS/SA with the RCCM through the ANIE one-stop shop (72-hour target).",
+        "Obtain the NIF and pay the registration duty on the statutes."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-chad-ohada/",
+        "https://companyformationwiki.com/company-formation/chad/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "35% standard; 1.5% minimum tax on turnover, paid monthly and due even in loss years."
+        }
+      },
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-chad-ohada/",
+        "https://www.a-tla.org/country/chad"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "CNPS (Caisse Nationale de Prévoyance Sociale)"
+      ],
+      "requirements": [
+        "Register with CNSS within 8 days of hire; pay employer 16.5% (5% pension, 7.5% family/maternity, 4% occupational risks) capped at XAF 500,000, plus 7.5% payroll tax and 1.2% FONAP levy."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/chad/employer-of-record/",
+        "https://www.globalexpansion.com/countrypedia/chad"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code, Law No. 038/PR/96 of 11 December 1996",
+        "2002 General Collective Agreement"
+      ],
+      "requirements": [
+        "Apply the 39-hour week (8 hours/day) and 24-hour weekly rest; 2 working days' leave per month (24 days/year); overtime capped at 94 hours/year; severance 25-35% per year after 2+ years."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/chad/employer-of-record/",
+        "https://www.playroll.com/global-hiring-guides/chad"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "TD-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the RCCM through the ANIE one-stop shop and obtain the NIF",
+      "authority": "ANIE (National Investment and Export Agency) one-stop shop; RCCM; Direction Générale des Impôts (DGI)",
+      "applicability": "Every person incorporating a commercial company or carrying on business in Chad.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the SARL/SAS/SA with the RCCM through the ANIE one-stop shop (72-hour target), obtain the NIF, and pay the registration duty on the statutes to the tax office.",
+      "formOrPortal": "ANIE one-stop shop; RCCM; DGI",
+      "deadline": "Registration is targeted within about 72 hours; fees per the ANIE schedule.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014); Chad commercial and investment law",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-chad-ohada/",
+          "citation": "UGGC Africa Chad investment factsheet 2026: ANIE one-stop shop, RCCM registration, 72-hour target."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/chad/",
+          "citation": "Prifinance Chad 2026: ANIE registration, bank capital certificate, registration duty."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the 72-hour target remains achievable for all entity forms.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "TD-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the calendar fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements by 31 March of the following year, and pay tax due including the monthly minimum tax.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "31 March following the calendar year-end; minimum tax monthly.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of Chad",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/chad-company-registration/accounting-legal/",
+          "citation": "Healy Consultants Chad 2026: calendar year and 31 March filing deadline."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact return form, payment schedule and any e-filing requirement.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "TD-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax and the turnover minimum tax",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Resident and non-resident companies with Chad-source profits.",
+      "trigger": "Each fiscal year; minimum tax paid monthly.",
+      "requiredAction": "Apply the 35% CIT rate to taxable profit and the 1.5% minimum tax on turnover, paid monthly and due even in loss years; apply the applicable regime (lump-sum, simplified or standard) by turnover.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "Minimum tax monthly; balance with the annual return by 31 March.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of Chad",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-chad-ohada/",
+          "citation": "UGGC Africa Chad 2026: CIT 35%, 1.5% minimum tax monthly."
+        },
+        {
+          "url": "https://www.a-tla.org/country/chad",
+          "citation": "African Tax Legislation Atlas: Chad CIT 35%, standard VAT 18%."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/chad/",
+          "citation": "Prifinance Chad 2026: 35% CIT and 1.5% turnover minimum, even in loss years."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current regime thresholds and whether the 2026 Finance Law changed the minimum-tax rate.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "TD-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable supply or importation; registration where required.",
+      "requiredAction": "Register for VAT where required, apply the 18% standard rate (9% on listed local products, 0% on exports) and account for each period.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "Periodic returns per the DGI schedule; registration before or upon crossing the threshold.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.a-tla.org/country/chad",
+          "citation": "African Tax Legislation Atlas: Chad standard VAT 18%."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/chad/",
+          "citation": "Prifinance Chad 2026: VAT 18%, 9% local products, 0% exports."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the VAT registration threshold and filing frequency by turnover band.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "TD-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax (IRPP) through payroll",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Employers with Chad-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive IRPP scale, withhold from wages and remit to the DGI, and file the required annual return.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.a-tla.org/country/chad",
+          "citation": "African Tax Legislation Atlas: Chad headline personal income tax rate 30%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current IRPP brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "TD-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with CNPS and make pension, family, occupational-risk, payroll-tax and FONAP contributions",
+      "authority": "Caisse Nationale de Prévoyance Sociale (CNPS); DGI",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring (within 8 days) or registration; each contribution period.",
+      "requiredAction": "Register with CNPS within 8 days of hire and pay employer contributions of 16.5% (5% pension, 7.5% family/maternity, 4% occupational risks) capped at XAF 500,000, plus the 7.5% payroll tax on total salaries and the 1.2% FONAP apprenticeship levy; employees pay 3.5% pension on the same cap.",
+      "formOrPortal": "CNSS online services or office; DGI for payroll tax and FONAP",
+      "deadline": "Within 8 days of hire; monthly contributions per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social Insurance Code administered by CNPS; General Tax Code (payroll tax); FONAP statute",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/chad/employer-of-record/",
+          "citation": "RemotePeople Chad EOR 2026: CNPS 16.5% employer / 3.5% employee, 7.5% payroll tax, 1.2% FONAP, 8-day registration."
+        },
+        {
+          "url": "https://www.globalexpansion.com/countrypedia/chad",
+          "citation": "Global Expansion Chad 2026: CNPS and payroll-tax rates and caps."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current CNPS split and whether the 7.5% payroll tax and 1.2% FONAP rates remain unchanged.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "TD-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave, severance and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the 39-hour week and 8-hour day, the 24-hour weekly rest, 2 working days' leave per month (24 days/year), the 94-hour annual overtime cap, and severance of 25-35% of one month's salary per year of service after 2+ years; observe the XAF 60,000 minimum wage.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination and for the minimum-wage review.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code, Law No. 038/PR/96 of 11 December 1996; 2002 General Collective Agreement",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/chad/employer-of-record/",
+          "citation": "RemotePeople Chad 2026: 39-hour week, 24 days leave, 94-hour overtime cap, severance."
+        },
+        {
+          "url": "https://www.playroll.com/global-hiring-guides/chad",
+          "citation": "Playroll Chad 2026: 39-hour week, severance 25-35% per year after 2 years, SMIG 60,000."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current notice periods and severance scale, and whether the 1996 Code has been amended.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "TD-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures, provide required occupational health arrangements, investigate and report occupational accidents, and comply with inspections.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification immediately and periodic reporting per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code 1996; occupational safety and health regulations",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/chad/employer-of-record/",
+          "citation": "RemotePeople Chad 2026: employment framework and CNPS obligations."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the dedicated OSH regulations and the current accident-reporting form and time limits.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "TD-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/chad-company-registration/accounting-legal/",
+          "citation": "Healy Consultants Chad 2026: registration and entity requirements."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "TD-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-chad-ohada/",
+          "citation": "UGGC Africa Chad 2026: investment and regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

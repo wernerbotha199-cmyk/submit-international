@@ -1,0 +1,381 @@
+{
+  "code": "MG",
+  "name": "Madagascar",
+  "region": "East Africa / Indian Ocean",
+  "officialWorkingLanguageForLegalSources": [
+    "Malagasy",
+    "French"
+  ],
+  "currency": "MGA",
+  "subnationalModel": {
+    "units": "22 regions; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Malagasy",
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 20% and the synthetic regime 5% of 70% of turnover.",
+    "Verify the VAT 20% registration threshold (Ar 400 million turnover) and the 10% butane-gas rate.",
+    "Confirm the IRSA bands and the social-security split."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "EDBM (One-Stop Shop for Investment and Business Development)"
+      ],
+      "framework": [
+        "Code des investissements; company law"
+      ],
+      "requirements": [
+        "Register the company with EDBM, obtain the business identification card, tax registration and commercial registration number, and secure a physical local address with a signed lease before registering."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/madagascar/company-registration/",
+        "https://www.state.gov/wp-content/uploads/2026/09/701264_2026-Madagascar-Investment-Climate-Statement.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "20% on profits above Ar 400,000,000 turnover (real regime); 5% of 70% of turnover synthetic regime below that; minimum 1% of turnover plus Ar 500,000/1,000,000."
+        }
+      },
+      "sourceUrls": [
+        "https://remotepeople.com/countries/madagascar/company-registration/",
+        "https://askmetax.ai/guides/madagascar/tax-overview"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (IRSA); social-security fund"
+      ],
+      "requirements": [
+        "Withhold and pay IRSA on salaries (0% up to Ar 350,000/month, 25% above Ar 4,000,000) and make social-security contributions."
+      ],
+      "sourceUrls": [
+        "https://askmetax.ai/guides/madagascar/tax-overview"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/madagascar/company-registration/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "MG-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with EDBM and obtain the business identification card, TIN and commercial registration",
+      "authority": "EDBM (One-Stop Shop for Investment and Business Development); Direction Générale des Impôts (DGI)",
+      "applicability": "Every person incorporating a company or carrying on business in Madagascar.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with EDBM and obtain the business identification card, tax registration confirmation and commercial registration number, after securing a physical local address with a signed lease.",
+      "formOrPortal": "EDBM online portal, email or office in Antananarivo",
+      "deadline": "About 48 hours once documents are complete.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Code des investissements; company law",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/madagascar/company-registration/",
+          "citation": "RemotePeople Madagascar 2026: EDBM one-stop registration, 48 hours, signed lease required."
+        },
+        {
+          "url": "https://www.state.gov/wp-content/uploads/2026/09/701264_2026-Madagascar-Investment-Climate-Statement.pdf",
+          "citation": "2026 Madagascar Investment Climate Statement: EDBM business cards, 48 hours, lease required."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether registration is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "MG-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "All companies subject to IR.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Code des impôts (articles 01.01.14 et seq.)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/madagascar/tax-overview",
+          "citation": "Ask Me Tax Madagascar 2026: Code des impôts 20%, VAT 20%, DGI."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "MG-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Companies with Madagascan-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 20% IR on profits above Ar 400,000,000 turnover (real regime); below that the 5% of 70% of turnover synthetic regime; minimum 1% of turnover plus Ar 500,000/1,000,000; 20% IRCM on investment income with a 50% dividend abatement; 10% withholding on non-resident services.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "With the annual return and any provisional payments per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Code des impôts (articles 01.01.14 et seq.)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/madagascar/tax-overview",
+          "citation": "Ask Me Tax Madagascar 2026: 20% IR, synthetic 5% of 70%, minimum 1% plus Ar 500,000/1,000,000, IRSA bands."
+        },
+        {
+          "url": "https://remotepeople.com/countries/madagascar/company-registration/",
+          "citation": "RemotePeople Madagascar 2026: 20% CIT, synthetic regime, minimum tax 1% plus Ar 500,000/1,000,000."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "MG-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the Ar 400,000,000 turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 20% standard rate (10% butane gas, 0% exports) and account for each period; the 5% mobile-money transaction tax applies to transfers.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Registration before or upon crossing Ar 400 million; periodic returns per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Code des impôts (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/madagascar/tax-overview",
+          "citation": "Ask Me Tax Madagascar 2026: VAT 20%, 10% butane gas, 0% exports, registration from Ar 400 million, 5% mobile-money tax."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "MG-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee IRSA through payroll",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Employers with Madagascan-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the IRSA scale (0% up to Ar 350,000/month, 25% above Ar 4,000,000), withhold from wages and remit to the DGI, and file the required annual return.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Code des impôts (IRSA provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/madagascar/tax-overview",
+          "citation": "Ask Me Tax Madagascar 2026: IRSA 0% to Ar 350,000, 25% above Ar 4,000,000."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current IRSA bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "MG-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social-security fund and make contributions",
+      "authority": "Social-security fund (CNaSS)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the CNaSS and pay the statutory employer and employee social-security contributions.",
+      "formOrPortal": "CNaSS or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social-security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/madagascar/tax-overview",
+          "citation": "Ask Me Tax Madagascar 2026: social-security context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "MG-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/madagascar/company-registration/",
+          "citation": "RemotePeople Madagascar 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "MG-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/madagascar/company-registration/",
+          "citation": "RemotePeople Madagascar 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "MG-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/madagascar/company-registration/",
+          "citation": "RemotePeople Madagascar 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "MG-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/madagascar/company-registration/",
+          "citation": "RemotePeople Madagascar 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

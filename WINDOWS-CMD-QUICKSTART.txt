@@ -1,0 +1,22 @@
+SubMIT International Build 001.1 - Windows CMD Quick Start
+
+IMPORTANT: Extract this ZIP to a standalone path such as C:\SubMIT-International.
+Do not extract it underneath an existing project/workspace folder such as C:\Work\Compl-Ai,
+because npm/Vite can discover parent package.json/jsconfig.json files and load their
+encoding/configuration instead of this application's files.
+
+1. Install Node.js 20 LTS or later.
+2. Install PostgreSQL 15 and ensure its Windows service is running.
+3. Extract this ZIP to C:\SubMIT-International.
+4. Double-click INSTALL-SUBMIT-INTERNATIONAL.cmd.
+5. Edit submit-international-backend\.env and set the actual PostgreSQL password
+   and a strong JWT_SECRET. Do not use the example password/secret in production.
+6. Double-click START-SUBMIT-INTERNATIONAL.cmd.
+
+The installer installs backend and frontend dependencies separately, creates local
+.env files from examples if absent, and builds the frontend. It does not install
+PostgreSQL itself or automatically execute database migrations. Those steps must be
+completed/configured separately before the application can be considered operational.
+
+PowerShell is not used by either CMD entry point. In PowerShell, use npm.cmd rather
+than npm if the execution policy blocks npm.ps1.

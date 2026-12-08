@@ -1,0 +1,387 @@
+{
+  "code": "MA",
+  "name": "Morocco",
+  "region": "North Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Arabic",
+    "Amazigh",
+    "French"
+  ],
+  "currency": "MAD",
+  "subnationalModel": {
+    "units": "12 regions; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Arabic",
+      "Amazigh",
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 20% / 35% (40% banks/insurers) and the 2026 surtax bands 1.5%/2.5%/3.5%/5%.",
+    "Verify the VAT 20% standard / 10% reduced and the 0.25% minimum contribution on turnover.",
+    "Confirm the dividend withholding 11.25% (10% from 2027) and the social solidarity contribution 1.5-5%."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Centre Régional d'Investissement (CRI); OMPIC; commercial court"
+      ],
+      "framework": [
+        "Code des investissements; commercial code"
+      ],
+      "requirements": [
+        "Reserve the company name with OMPIC, register with the commercial court and enrol with the DGI, coordinated through the CRI one-stop shop (typically 10-15 business days)."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/morocco/company-registration/",
+        "https://lbs-international-link.com/en/insights/how-to-set-up-a-company-in-morocco"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "20% on net profit below MAD 100,000,000; 35% above; 40% for banks, insurers and credit institutions; 2026 surtax 1.5%/2.5%/3.5%/5% on income bands; minimum contribution 0.25% of turnover."
+        }
+      },
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf",
+        "https://uggcafrica.com/wp-content/uploads/2026/09/UGGC_Africa_Country_Factsheet_Morocco_2026_PDF-design.pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI); CNSS; AMO"
+      ],
+      "requirements": [
+        "Register with the DGI for withholding tax and with the CNSS/AMO for social-security contributions; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://lbs-international-link.com/en/insights/how-to-set-up-a-company-in-morocco"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "MA-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Reserve the name with OMPIC, register with the commercial court and enrol with the DGI via the CRI",
+      "authority": "Centre Régional d'Investissement (CRI); OMPIC; commercial court; Direction Générale des Impôts (DGI)",
+      "applicability": "Every person incorporating a company or carrying on business in Morocco.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Reserve the company name with OMPIC, register with the commercial court and enrol with the DGI, coordinated through the CRI one-stop shop (typically 10-15 business days).",
+      "formOrPortal": "CRI one-stop shop; OMPIC; commercial court; DGI",
+      "deadline": "Typically 10-15 business days.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Code des investissements; commercial code",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/morocco/company-registration/",
+          "citation": "RemotePeople Morocco 2026: CRI one-stop shop, OMPIC name reservation, commercial court, DGI enrolment, 10-15 business days."
+        },
+        {
+          "url": "https://lbs-international-link.com/en/insights/how-to-set-up-a-company-in-morocco",
+          "citation": "Link Business School Morocco 2026: CRI, OMPIC, registration duties on cash contributions exempt since 2018."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the CRI process is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "MA-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "All companies subject to corporate tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Code général des impôts)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf",
+          "citation": "Deloitte Morocco Highlights 2026: CIT 20%/35%, 40% financial institutions, VAT 20%/10%, registration within 30 days."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "MA-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Companies with Moroccan-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 20% CIT (35% at or above MAD 100,000,000; 40% for credit institutions, Bank Al-Maghrib, the CDG and insurance/reinsurance), the 2026 surtax of 1.5%/2.5%/3.5%/5% on income above MAD 1/5/10/40 million, the minimum contribution of 0.25% of turnover (0.15% for certain regulated products) and the 1.5-5% social solidarity contribution; CFD/IAZ companies remain at 20%.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "With the annual return and any provisional payments per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Code général des impôts)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf",
+          "citation": "Deloitte Morocco Highlights 2026: 20%/35%, 40% financial institutions, 2026 surtax, 0.25% minimum, 1% real-estate tax."
+        },
+        {
+          "url": "https://uggcafrica.com/wp-content/uploads/2026/09/UGGC_Africa_Country_Factsheet_Morocco_2026_PDF-design.pdf",
+          "citation": "UGGC Morocco 2026: 20%/35% threshold effect, 40% credit institutions, 0.25% minimum, VAT 20%/10%."
+        },
+        {
+          "url": "https://lbs-international-link.com/en/insights/how-to-set-up-a-company-in-morocco",
+          "citation": "Link Business School Morocco 2026: 20%/35%, 40% banks/insurers, 11.25% dividend WHT (10% from 2027), 1.5-5% social solidarity, 0.25% minimum."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2027 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "MA-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Commencing operations (declaration of existence within 30 days); each taxable supply.",
+      "requiredAction": "Apply the 20% standard VAT and 10% reduced rate (exports zero-rated); make a declaration of existence within 30 days of starting operations and account for each period.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Declaration of existence within 30 days of operations; periodic returns per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf",
+          "citation": "Deloitte Morocco Highlights 2026: VAT 20% standard / 10% reduced, declaration of existence within 30 days."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "MA-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Employers with Moroccan-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale (0% to MAD 40,000, 10% to 60,000, 20% to 80,000, 30% to 100,000, 34% to 180,000, 37% above), withhold from wages and remit to the DGI, and file the required annual return.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://casainvest.ma/en/invest-casablanca-settat/taxation-system",
+          "citation": "Casablanca-Settat Invest: personal income tax bands 0-37%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current personal income tax bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "MA-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the CNSS/AMO and make social-security contributions",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS); Agence Mondiale de l'Office (AMO)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the CNSS/AMO and pay the statutory employer and employee social-security contributions.",
+      "formOrPortal": "CNSS/AMO or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf",
+          "citation": "Deloitte Morocco Highlights 2026: social-security context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering bodies have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "MA-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://lbs-international-link.com/en/insights/how-to-set-up-a-company-in-morocco",
+          "citation": "Link Business School Morocco 2026: company formation and tax context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "MA-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://lbs-international-link.com/en/insights/how-to-set-up-a-company-in-morocco",
+          "citation": "Link Business School Morocco 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "MA-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/morocco/company-registration/",
+          "citation": "RemotePeople Morocco 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "MA-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-moroccohighlights-2026.pdf",
+          "citation": "Deloitte Morocco Highlights 2026: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

@@ -1,0 +1,397 @@
+{
+  "code": "CF",
+  "name": "Central African Republic",
+  "region": "Middle Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "French",
+    "Sango"
+  ],
+  "currency": "XAF",
+  "subnationalModel": {
+    "units": "20 prefectures and autonomous sectors; national law governs incorporation and tax, while local authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and levies.",
+    "jurisdictionCaptureRequired": [
+      "prefecture",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and levies vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "French",
+      "Sango"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT rate and the agricultural 20% exemption against the GTC in force.",
+    "Verify the CNSS contribution split and the 600,000 XAF pension ceiling.",
+    "Confirm the current minimum-wage and annual-leave figures after any Labour Code amendment."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "One-stop shop for business formalities (GUFE) / RCCM",
+        "General Directorate of Taxes and Domains (DGDA)"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)",
+        "National commercial code"
+      ],
+      "requirements": [
+        "Register with the RCCM through the business-formalities one-stop shop (GUFE).",
+        "Obtain the RCCM registration number and register with the DGDA for tax identification."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/central-african-republic/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "General Directorate of Taxes and Domains (DGDA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% standard (20% for agricultural activities); minimum tax of 3% of turnover for taxpayers not subject to corporate/personal income tax."
+        }
+      },
+      "sourceUrls": [
+        "https://afriref.dev/cf/",
+        "https://uggcafrica.com/investing-in-central-african-republic-ohada/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Caisse Nationale de Sécurité Sociale (CNSS)"
+      ],
+      "requirements": [
+        "Register with CNSS and pay contributions: 19% employer (12% family/maternity, 3% occupational risks, 4% pensions) and 3% employee pension, with a 600,000 XAF monthly pension ceiling."
+      ],
+      "sourceUrls": [
+        "https://afriref.dev/cf/social-contributions",
+        "https://www.globalexpansion.com/countrypedia/central-african-republic"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code, Law No. 09-004 of 29 January 2009"
+      ],
+      "requirements": [
+        "Apply the 40-hour week and 8-hour day, overtime premiums (41-48: 125%; beyond 48: 150%; night: 150%; rest day: 150%; public holiday: 200%).",
+        "Grant the statutory annual leave and observe the 24-hour weekly rest."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/central-african-republic/employer-of-record/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "CF-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the RCCM through the one-stop shop and obtain tax identification",
+      "authority": "RCCM via the one-stop shop for business formalities (GUFE); General Directorate of Taxes and Domains (DGDA)",
+      "applicability": "Every person incorporating a commercial company or carrying on business in the CAR.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with the RCCM through the one-stop shop, obtain the RCCM registration number, and register with the DGDA for tax identification.",
+      "formOrPortal": "RCCM/GUFE one-stop shop; DGDA",
+      "deadline": "Registration is typically 1-4 weeks; exact period per the one-stop shop.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014); national commercial code",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/central-african-republic/",
+          "citation": "Company Formation Wiki CAR 2026: GUFE one-stop shop and RCCM registration."
+        },
+        {
+          "url": "https://www.healyconsultants.com/central-african-republic-company-registration/setup-llc/",
+          "citation": "Healy Consultants CAR 2026: entity forms, timing and tax-identification requirements."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and whether the one-stop shop has been replaced or renamed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "CF-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "General Directorate of Taxes and Domains (DGDA)",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGDA online or tax office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of the Central African Republic",
+      "sourceCitations": [
+        {
+          "url": "https://afriref.dev/cf/",
+          "citation": "Afriref CAR 2026: CIT 30%, VAT 19%, withholding 15% and social contributions."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline, return form and accounting-filing route.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "CF-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "General Directorate of Taxes and Domains (DGDA)",
+      "applicability": "Resident and non-resident companies with CAR-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT rate (20% for agricultural activities) and the 3% of turnover minimum tax for taxpayers not subject to corporate/personal income tax; apply the withholding taxes (approximately 15% on services, final).",
+      "formOrPortal": "DGDA online or tax office",
+      "deadline": "With the annual return and any provisional payments per the DGDA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of the Central African Republic (GTC)",
+      "sourceCitations": [
+        {
+          "url": "https://afriref.dev/cf/",
+          "citation": "Afriref CAR 2026: CIT 30% (20% agricultural), minimum tax, WHT 15%."
+        },
+        {
+          "url": "https://uggcafrica.com/investing-in-central-african-republic-ohada/",
+          "citation": "UGGC Africa CAR investment factsheet 2026: CIT 30%, 20% agricultural, minimum tax."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact minimum-tax rate applicable to companies subject to CIT and whether the 2026 Finance Law changed the agricultural rate.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "CF-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "General Directorate of Taxes and Domains (DGDA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the registration threshold; each taxable supply or importation.",
+      "requiredAction": "Register for VAT, apply the 19% standard rate, and account for each period; meet the XAF 30,000,000 turnover registration threshold.",
+      "formOrPortal": "DGDA online or tax office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the DGDA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://afriref.dev/cf/",
+          "citation": "Afriref CAR 2026: VAT 19% since 1 January 2019 and the XAF 30,000,000 threshold."
+        },
+        {
+          "url": "https://companyformationwiki.com/company-formation/central-african-republic/",
+          "citation": "Company Formation Wiki CAR 2026: VAT 19%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any reduced or zero rates for specific goods.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "CF-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax (IRPP) through payroll",
+      "authority": "General Directorate of Taxes and Domains (DGDA)",
+      "applicability": "Employers with CAR-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive IRPP scale (0-40% across five bands), withhold from wages and remit to the DGDA, and file the required annual return.",
+      "formOrPortal": "DGDA online or tax office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://afriref.dev/cf/",
+          "citation": "Afriref CAR 2026: IRPP 0-40% across five bands."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "CF-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with CNSS and make pension, family, occupational-risk and fund contributions",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with CNSS and pay employer contributions of 19% (12% family/maternity, 3% occupational risks, 4% pensions) plus the employee 3% pension share, with the 600,000 XAF monthly pension ceiling; remit by the 30th of the following civil month (monthly declaration for 20+ employees, otherwise quarterly).",
+      "formOrPortal": "CNSS online services or office; employer payroll",
+      "deadline": "Remit by the 30th of the following civil month; declare monthly (20+ employees) or quarterly.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social Security Code, Law No. 06.035 of 28 December 2006; Law No. 06.034 of 28 December 2006 (CNSS creation)",
+      "sourceCitations": [
+        {
+          "url": "https://afriref.dev/cf/social-contributions",
+          "citation": "Afriref CAR 2026: CNSS 19% employer / 3% employee, 600,000 XAF pension ceiling, 30th remittance."
+        },
+        {
+          "url": "https://www.globalexpansion.com/countrypedia/central-african-republic",
+          "citation": "Global Expansion CAR 2026: 21% total across five programs and 8-day accident reporting."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm whether the employer share is 19% or 21% after the 2026 changes and the exact declaration threshold.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "CF-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, overtime, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the 40-hour week and 8-hour day, overtime premiums (41-48: 125%; beyond 48: 150%; night: 150%; rest day: 150%; public holiday: 200%), grant the statutory annual leave (24 days), observe the 24-hour weekly rest and the 10-hour shift rest, and comply with termination rules; observe the XAF 29,000 minimum wage.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination and for the minimum-wage review.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code, Law No. 09-004 of 29 January 2009",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/central-african-republic/employer-of-record/",
+          "citation": "RemotePeople CAR EOR 2026: 40-hour week, overtime premiums, 24-day leave, SMIG 29,000."
+        },
+        {
+          "url": "https://africa-salary.com/en/employment-cost/central-african-republic",
+          "citation": "AfriSalary CAR 2026: 40-hour week, 24 days annual leave, Labour Code 09.004."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current notice periods and severance scale, and whether the 2009 Code has been amended.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "CF-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures, provide required occupational health arrangements, investigate and report occupational accidents (within 8 days) separately from the monthly cycle, and comply with inspections.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification within 8 days and periodic reporting per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code 2009; occupational safety and health regulations",
+      "sourceCitations": [
+        {
+          "url": "https://www.globalexpansion.com/countrypedia/central-african-republic",
+          "citation": "Global Expansion CAR 2026: 8-day accident reporting, exit clearance."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current OSH regulations, accident-reporting form and whether dedicated OSH law applies.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "CF-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/central-african-republic-company-registration/setup-llc/",
+          "citation": "Healy Consultants CAR 2026: regulated entities and registration requirements."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "CF-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://afriref.dev/cf/",
+          "citation": "Afriref CAR 2026: regulatory and tax framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

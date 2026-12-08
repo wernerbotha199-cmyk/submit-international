@@ -1,0 +1,385 @@
+{
+  "code": "CI",
+  "name": "Côte d'Ivoire",
+  "region": "West Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "French",
+    "Baoul",
+    "Dioula",
+    "Baule"
+  ],
+  "currency": "XOF",
+  "subnationalModel": {
+    "units": "14 regions; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "French",
+      "Baoul",
+      "Dioula",
+      "Baule"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% / 30% telecom-IT rate and the 0.5% minimum tax (floor XOF 2,000,000, cap XOF 15,000,000).",
+    "Verify the VAT 18% standard / 9% reduced rates and the registration duties on share capital (0.3% / 0.1%) and leases (2.5% / 10%).",
+    "Confirm the 20% non-resident withholding and the 10%/5% royalty treaty positions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Centre de Promotion des Investissements en Côte d'Ivoire (CEPICI) one-stop shop; Registre du Commerce et du Crédit Mobilier (RCCM)"
+      ],
+      "framework": [
+        "OHADA Uniform Acts on commercial companies (AUSCGIE); General Tax Code"
+      ],
+      "requirements": [
+        "Register through CEPICI, the one-stop shop, in the RCCM and obtain the Numéro d'Identification Unique (NIU), which replaces RCCM registration and several tax formalities and can now be completed online."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-cote-divoire-ohada/",
+        "https://practiceguides.chambers.com/practice-guides/investing-in-2026/cote-d-ivoire/trends-and-developments/O23453"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% standard; 30% for companies whose main activity is telecommunications, IT or communications; minimum tax 0.5% of turnover (floor XOF 2,000,000, cap XOF 15,000,000); VAT 18% standard / 9% reduced."
+        }
+      },
+      "sourceUrls": [
+        "https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605",
+        "https://uggcafrica.com/investing-in-cote-divoire-ohada/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI); social-security bodies (CNSS/CNRPS)"
+      ],
+      "requirements": [
+        "Register with the DGI for PAYE and with the CNSS/CNRPS for social-security contributions; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-cote-divoire-ohada/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/cote-d-ivoire/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "CI-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company through CEPICI in the RCCM and obtain the NIU",
+      "authority": "Centre de Promotion des Investissements en Côte d'Ivoire (CEPICI); Registre du Commerce et du Crédit Mobilier (RCCM)",
+      "applicability": "Every person incorporating a company or carrying on business in Côte d'Ivoire.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register through CEPICI, the one-stop shop, in the RCCM and obtain the Numéro d'Identification Unique (NIU), which replaces RCCM registration and several tax formalities and can now be completed online.",
+      "formOrPortal": "CEPICI one-stop shop; RCCM; online NIU process",
+      "deadline": "Often 1-3 working days.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA Uniform Acts on commercial companies; AUSCGIE",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-cote-divoire-ohada/",
+          "citation": "UGGC Côte d'Ivoire 2026: CEPICI one-stop shop, RCCM, NIU replacing RCCM."
+        },
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/investing-in-2026/cote-d-ivoire/trends-and-developments/O23453",
+          "citation": "Chambers 2026: NIU replaces RCCM; online completion; AUSCGIE."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and any remaining paper steps.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "CI-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Code général des impôts)",
+      "sourceCitations": [
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605",
+          "citation": "Chambers 2026: CIT 25%/30%, VAT 18%/9%, registration duties, non-resident WHT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "CI-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Companies with Ivorian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% CIT (30% for telecommunications, IT or communications) and the minimum tax of 0.5% of turnover (floor XOF 2,000,000, cap XOF 15,000,000); account for non-resident withholding at 20% (reduced by treaty; royalties roughly 10%/5% under treaty).",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "With the annual return and any provisional payments per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (article 64 and related provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605",
+          "citation": "Chambers 2026: 25% CIT, 30% telecom/IT, VAT 18%/9%, registration duties, 20% non-resident WHT."
+        },
+        {
+          "url": "https://uggcafrica.com/investing-in-cote-divoire-ohada/",
+          "citation": "UGGC Côte d'Ivoire 2026: 25%/30% CIT, 0.5% minimum tax, 18% VAT, 20% WHT, royalty treaty rates."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 Finance Law changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "CI-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable supply or importation.",
+      "requiredAction": "Apply the 18% standard VAT (9% reduced) to supplies of goods and services, imports and specific transactions; pay registration duties of 0.3% on share capital up to XOF 5 billion (0.1% above) and 2.5% of annual rent for fixed-term leases or 10% of capital value for indefinite-term leases.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "With the annual return or per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT and registration-duty provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605",
+          "citation": "Chambers 2026: VAT 18% standard / 9% reduced; registration duties 0.3%/0.1% on capital and 2.5%/10% on leases."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "CI-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Employers with Ivorian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the DGI, and file the required annual return.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605",
+          "citation": "Chambers 2026: 25% rate for individuals and legal entities (for the PIT scale context)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current PIT bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "CI-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social-security bodies and make contributions",
+      "authority": "CNSS / CNRPS",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the CNSS/CNRPS and pay the statutory employer and employee social-security contributions.",
+      "formOrPortal": "CNSS/CNRPS or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social-security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-cote-divoire-ohada/",
+          "citation": "UGGC Côte d'Ivoire 2026: social-security and payroll context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering bodies have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "CI-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/cote-d-ivoire/",
+          "citation": "Company Formation Wiki Côte d'Ivoire 2026: SARL/OHADA, 25% CIT, 18% VAT, 1-3 working days (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "CI-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/cote-d-ivoire/",
+          "citation": "Company Formation Wiki Côte d'Ivoire 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "CI-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/cote-d-ivoire/",
+          "citation": "Company Formation Wiki Côte d'Ivoire 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "CI-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/corporate-tax-2026/cte-divoire/trends-and-developments/O24605",
+          "citation": "Chambers 2026: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

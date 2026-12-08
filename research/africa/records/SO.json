@@ -1,0 +1,393 @@
+{
+  "code": "SO",
+  "name": "Somalia",
+  "region": "Horn of Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Somali",
+    "Arabic",
+    "Italian",
+    "English"
+  ],
+  "currency": "SOS",
+  "subnationalModel": {
+    "units": "Federal Member States and the Banadir (Mogadishu) federal area; federal law governs incorporation and tax, while member states and local authorities administer local licences and fees.",
+    "legalEffect": "Federal law governs incorporation and tax; member states and local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "memberState",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Member-state and local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Somali",
+      "Arabic",
+      "Italian",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the CIT tiers (USD150 under USD10,000; 1.5% USD10,000-50,000; 15% above USD50,000) and the 18% non-resident flat rate against the Income Tax Act 2025.",
+    "Verify the 5% federal sales tax and the PIT bands (0% to USD1,200; 6% to 6,000; 12% to 18,000; 18% above), noting that some sources report 30% CIT and 0% VAT.",
+    "Confirm the WHT schedule (dividends 5%, interest 10%, royalties 15%) and that there are no social-security contributions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ministry of Commerce and Industry (Federal Government of Somalia)"
+      ],
+      "framework": [
+        "Companies Act 2019"
+      ],
+      "requirements": [
+        "Incorporate a private limited company under the Companies Act 2019 with the Ministry of Commerce and Industry; one director is required and no local director is required."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/somalia/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Inland Revenue Department (IRD), Ministry of Finance"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "CIT: USD150 where sales are under USD10,000; 1.5% where sales are USD10,000-50,000; 15% where sales exceed USD50,000 (large and medium taxpayers); 18% flat for non-residents. Federal sales tax 5%."
+        }
+      },
+      "sourceUrls": [
+        "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+        "https://arrive.now/taxes/somalia/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Inland Revenue Department (IRD)"
+      ],
+      "requirements": [
+        "Register on Form TR1 and withhold PAYE monthly, paying it over by the 15th of the following month; Somalia has no employee or employer social-security contributions."
+      ],
+      "sourceUrls": [
+        "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+        "https://arrive.now/taxes/somalia/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour law (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/somalia/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "SO-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Incorporate a private limited company with the Ministry of Commerce and Industry",
+      "authority": "Ministry of Commerce and Industry (Federal Government of Somalia)",
+      "applicability": "Every person incorporating a company or carrying on business in Somalia.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Incorporate a private limited company under the Companies Act 2019 with the Ministry of Commerce and Industry; one director is required and no local director is required.",
+      "formOrPortal": "Ministry of Commerce and Industry",
+      "deadline": "Often 1-2 months.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act 2019",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/somalia/",
+          "citation": "Company Formation Wiki Somalia 2026: Companies Act 2019, Ministry of Commerce and Industry, 1 director, no local director, 1-2 months."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "SO-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Inland Revenue Department (IRD), Ministry of Finance",
+      "applicability": "All registered businesses and corporations.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end, having registered on Form TR1.",
+      "formOrPortal": "IRD portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act 2025",
+      "sourceCitations": [
+        {
+          "url": "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+          "citation": "Somalia Income Tax Manual 2025: ITA 2025 articles 10, 11, 97, 98; ITR 2025 articles 9, 97; Form TR1 registration; CIT tiers; non-resident 18%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "SO-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Inland Revenue Department (IRD), Ministry of Finance",
+      "applicability": "Resident corporations and non-resident companies with Somali-source income.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the CIT tiers of USD150 where sales are under USD10,000, 1.5% where sales are USD10,000-50,000 and 15% where sales exceed USD50,000 (large and medium taxpayers), on taxable profit rather than total sales; apply the 18% flat rate to non-residents. A conflicting source reports 30%; resolve against the ITA 2025.",
+      "formOrPortal": "IRD portal or office",
+      "deadline": "With the annual return and any provisional payments per the IRD schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act 2025 (articles 3, 60, 61, 97, 98)",
+      "sourceCitations": [
+        {
+          "url": "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+          "citation": "Somalia Income Tax Manual 2025: CIT USD150 under USD10,000, 1.5% at USD10,000-50,000, 15% above USD50,000, 18% non-resident; ITA 2025 arts. 3, 60, 61."
+        },
+        {
+          "url": "https://arrive.now/taxes/somalia/",
+          "citation": "Arrive.now Somalia 2026: 15% CIT above USD50,000, 1.5% at USD10,000-50,000, USD150 below USD10,000, 18% non-resident; 5% sales tax; PIT 0/6/12/18; WHT 5/10/15; no social security."
+        },
+        {
+          "url": "https://withouttaxes.com/world/somalia/",
+          "citation": "WithoutTaxes Somalia 2026: conflicting 30% company tax / 0% VAT claim (flagged as unresolved)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "CONFLICT: 15% CIT above USD50,000 (ITA manual + Arrive.now) versus 30% (aggregator); 5% sales tax versus 0% VAT. Preserve both until the IRD confirms the ITA 2025 operative rates.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "SO-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for sales tax / VAT",
+      "authority": "Inland Revenue Department (IRD), Ministry of Finance",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable supply or importation.",
+      "requiredAction": "Apply the 5% federal sales tax to taxable supplies and imports. Note that some sources report 0% VAT; preserve the conflict until the IRD confirms whether the 5% federal sales tax is the operative indirect tax.",
+      "formOrPortal": "IRD portal or office",
+      "deadline": "Per the statutory registration and return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act 2025 (sales tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/somalia/",
+          "citation": "Arrive.now Somalia 2026: 5% federal sales tax; no social security; property tax in some municipalities."
+        },
+        {
+          "url": "https://withouttaxes.com/world/somalia/",
+          "citation": "WithoutTaxes Somalia 2026: conflicting 0% VAT claim (flagged as unresolved)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "CONFLICT: 5% federal sales tax (Income Tax Act 2025 + Arrive.now) versus 0% VAT (aggregator).",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "SO-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Inland Revenue Department (IRD), Ministry of Finance",
+      "applicability": "Employers with Somali-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive PIT scale (0% up to USD1,200; 6% to USD6,000; 12% to USD18,000; 18% above), withhold monthly from wages and pay it over by the 15th of the following month. Non-residents pay a flat 18%; residents under 18 pay a flat 20%.",
+      "formOrPortal": "IRD portal or office",
+      "deadline": "Monthly with payroll; PAYE paid by the 15th of the following month.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act 2025 (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/somalia/",
+          "citation": "Arrive.now Somalia 2026: PIT 0/6/12/18%, non-resident flat 18%, under-18 flat 20%, PAYE monthly by the 15th."
+        },
+        {
+          "url": "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+          "citation": "Somalia Income Tax Manual 2025: ITA 2025 registration and payroll context."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "SO-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "No social-security contributions are required",
+      "authority": "None (no social-security scheme)",
+      "applicability": "Not applicable — Somalia levies no employee or employer social-security contributions.",
+      "trigger": "Not applicable.",
+      "requiredAction": "No social-security registration or contribution is required; employers should nonetheless confirm any member-state or municipal requirement.",
+      "formOrPortal": "Not applicable",
+      "deadline": "Not applicable.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "None identified",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/somalia/",
+          "citation": "Arrive.now Somalia 2026: social security employee none; employer none."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm that no member-state or municipal social-security scheme applies.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "SO-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with applicable labour law on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by applicable labour law.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable federal or member-state labour law.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/somalia/",
+          "citation": "Company Formation Wiki Somalia 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable labour law and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "SO-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Labour/OSH authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by OSH law.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "OSH legislation (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/somalia/",
+          "citation": "Company Formation Wiki Somalia 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "SO-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Member-state and local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Member-state/local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Member-state and local laws; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/somalia/",
+          "citation": "Company Formation Wiki Somalia 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "SO-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+          "citation": "Somalia Income Tax Manual 2025: registration and tax context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

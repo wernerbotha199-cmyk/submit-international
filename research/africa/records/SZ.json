@@ -1,0 +1,391 @@
+{
+  "code": "SZ",
+  "name": "Eswatini",
+  "region": "Southern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Swati",
+    "English"
+  ],
+  "currency": "SZL",
+  "subnationalModel": {
+    "units": "Four regions (Hhohho, Manzini, Lubombo, Shiselweni) and tinkhundla; national law governs incorporation and tax, while local authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and levies vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Swati",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% (post-1 July 2024) and the Development Approval Order 10% / SEZ 20-year-then-5% incentives.",
+    "Verify the VAT 15% standard rate and the registration threshold after any 2026 amendment.",
+    "Confirm the social-security contribution split and the applicable labour-order provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Registrar of Companies (Ministry of Commerce, Industry and Trade)"
+      ],
+      "framework": [
+        "Companies Act",
+        "Investment Law"
+      ],
+      "requirements": [
+        "Register the private/public company or NGO with the Registrar of Companies and pay registration fees based on nominal capital.",
+        "Obtain the registration certificate enabling legal capacity; then register for tax and VAT with the Eswatini Revenue Service (ERS)."
+      ],
+      "sourceUrls": [
+        "https://invest.sadc.int/how-invest/eswatini",
+        "https://companyformationwiki.com/company-formation/eswatini/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Eswatini Revenue Service (ERS)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% for years starting after 1 July 2024 (previously 27.5%); 10% for approved Development Approval Order projects for up to 10 years; SEZ 20-year exemption then 5%."
+        }
+      },
+      "sourceUrls": [
+        "https://www.openaccountants.com/skills/sz-tax-overview",
+        "https://www.state.gov/reports/2026-investment-climate-statements/eswatini"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "National Provident Fund (NPF) / social security"
+      ],
+      "requirements": [
+        "Register with the provident fund/social security and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://www.openaccountants.com/skills/sz-tax-overview"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour and Social Security Order (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/eswatini"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "SZ-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the Registrar of Companies and obtain tax/VAT registration",
+      "authority": "Registrar of Companies (Ministry of Commerce, Industry and Trade); Eswatini Revenue Service (ERS)",
+      "applicability": "Every person incorporating a private/public company or NGO in Eswatini.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the entity with the Registrar of Companies, pay registration fees based on nominal capital (E645-E1,845 depending on band), obtain the registration certificate, and register for tax and VAT with the ERS.",
+      "formOrPortal": "Registrar of Companies; ERS",
+      "deadline": "Typically 1-3 weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act; Investment Law",
+      "sourceCitations": [
+        {
+          "url": "https://invest.sadc.int/how-invest/eswatini",
+          "citation": "SADC Investment Portal Eswatini: Registrar of Companies, fee bands by nominal capital, ERS registration."
+        },
+        {
+          "url": "https://companyformationwiki.com/company-formation/eswatini/",
+          "citation": "Company Formation Wiki Eswatini 2026: Registrar of Companies and ERS registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fee bands and whether the Registrar has digitised filing.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "SZ-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Eswatini Revenue Service (ERS)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "ERS online portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act; Companies Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/sz-tax-overview",
+          "citation": "OpenAccountants Eswatini 2026: 25% company rate, ERS filing references."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "SZ-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Eswatini Revenue Service (ERS)",
+      "applicability": "Resident and non-resident companies with Eswatini-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% CIT for years starting after 1 July 2024 (previously 27.5%); apply the 10% Development Approval Order rate for up to 10 years or the SEZ 20-year exemption followed by 5% where eligible.",
+      "formOrPortal": "ERS online portal or office",
+      "deadline": "With the annual return and any provisional payments per the ERS schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act; Development Approval Order; investment incentives",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/sz-tax-overview",
+          "citation": "OpenAccountants Eswatini 2026: 25% company rate for years starting after 1 July 2024."
+        },
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/eswatini",
+          "citation": "US State Department 2026: 10% DAO rate for up to 10 years; SEZ 20-year exemption then 5%."
+        },
+        {
+          "url": "https://invest.sadc.int/how-invest/eswatini",
+          "citation": "SADC Investment Portal Eswatini: DAO and SEZ incentives."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rate and whether the 2026 finance law changed the incentives.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "SZ-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Eswatini Revenue Service (ERS)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the VAT registration threshold; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 15% standard rate and account for each period; monthly payments.",
+      "formOrPortal": "ERS online portal or office",
+      "deadline": "Registration before or upon crossing the threshold; monthly returns.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "VAT Order / VAT Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/sz-tax-overview",
+          "citation": "OpenAccountants Eswatini 2026: 15% standard VAT, VAT Rate Amendment Regulation 2018."
+        },
+        {
+          "url": "https://invest.sadc.int/how-invest/eswatini",
+          "citation": "SADC Investment Portal Eswatini: 15% VAT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the registration threshold and filing frequency.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "SZ-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Eswatini Revenue Service (ERS)",
+      "applicability": "Employers with Eswatini-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale (top rate 33% above E200,000), withhold from wages and remit to the ERS, and file the required annual return.",
+      "formOrPortal": "ERS online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/sz-tax-overview",
+          "citation": "OpenAccountants Eswatini 2026: top personal rate 33% above E200,000."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current PIT brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "SZ-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the provident fund/social security and make contributions",
+      "authority": "National Provident Fund (NPF) / social security",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the provident fund/social security and pay the statutory employer and employee contributions.",
+      "formOrPortal": "NPF/social security office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour and Social Security Order (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/sz-tax-overview",
+          "citation": "OpenAccountants Eswatini 2026: social-security framework references (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "SZ-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour and Social Security Order on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the labour law.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable labour order.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour and Social Security Order (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/eswatini",
+          "citation": "US State Department 2026: labour and employment incentives (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable labour law and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "SZ-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the labour law.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour law and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/eswatini",
+          "citation": "US State Department 2026: regulatory environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "SZ-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://invest.sadc.int/how-invest/eswatini",
+          "citation": "SADC Investment Portal Eswatini: registration and licensing context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "SZ-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/eswatini",
+          "citation": "US State Department 2026: regulatory and AML/CFT environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

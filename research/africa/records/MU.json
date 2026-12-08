@@ -1,0 +1,393 @@
+{
+  "code": "MU",
+  "name": "Mauritius",
+  "region": "Indian Ocean / Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Mauritian Creole",
+    "Bhojpuri",
+    "French",
+    "English"
+  ],
+  "currency": "MUR",
+  "subnationalModel": {
+    "units": "9 districts and dependency islands; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "district",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Mauritian Creole",
+      "Bhojpuri",
+      "French",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 15% / 3% export and the 80% foreign-source exemption (effective ~3%).",
+    "Verify the VAT 15% and the MUR 3 million registration threshold (tightened from 1 October 2025).",
+    "Confirm the 2026 PAYE bands (0-500,000 0%; 500,001-1,000,000 10%; to 12,000,000 20%; above 35%) and the digital-services VAT rules."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Registrar of Companies (Corporate and Business Registration Department, CBRD) via CBRIS"
+      ],
+      "framework": [
+        "Companies Act; Business Registration Act"
+      ],
+      "requirements": [
+        "Reserve and incorporate through the CBRIS online portal, a process that can take a day or two once documents are ready; annual registration fee is payable by 20 January."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/mauritius/company-registration/",
+        "https://edbmauritius.org/wp-content/uploads/2025/02/Cost-of-Doing-Busines.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Mauritius Revenue Authority (MRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "15% standard; 3% on export of goods; 80% partial exemption on qualifying foreign-source income (effective ~3%); Global Business Companies 15%."
+        }
+      },
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf",
+        "https://mu.andersen.com/wp-content/uploads/2026/11/Andersen_TaxCard_2026-7_V3b_PP_Single.pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Mauritius Revenue Authority (MRA); SSIF/NSSF; CSE"
+      ],
+      "requirements": [
+        "Register with the MRA for PAYE and with the social-security and CSE bodies for contributions; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Rights Act; Occupational Safety and Health Act"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; comply with OSH duties."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/mauritius/company-registration/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "MU-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Incorporate through CBRIS and obtain the company registration",
+      "authority": "Registrar of Companies (Corporate and Business Registration Department, CBRD) via CBRIS",
+      "applicability": "Every person incorporating a company or carrying on business in Mauritius.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Reserve and incorporate through the CBRIS online portal; a private company can typically be reserved and incorporated within a day or two once documents are ready. Pay the annual registration fee by 20 January.",
+      "formOrPortal": "CBRIS online portal; Registrar of Companies",
+      "deadline": "Often a day or two once documents are ready.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act; Business Registration Act",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mauritius/company-registration/",
+          "citation": "RemotePeople Mauritius 2026: CBRIS portal, incorporation in a day or two, 15% CIT, 80% exemption."
+        },
+        {
+          "url": "https://edbmauritius.org/wp-content/uploads/2025/02/Cost-of-Doing-Busines.pdf",
+          "citation": "Mauritius EDB: incorporation and annual registration fees; annual fee due by 20 January."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the CBRIS process is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "MU-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "applicability": "All companies subject to income tax.",
+      "trigger": "End of the financial year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end, and pay the annual registration fee by 20 January.",
+      "formOrPortal": "MRA portal or office",
+      "deadline": "Per the statutory annual-return calendar; registration fee by 20 January.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act; Companies Act",
+      "sourceCitations": [
+        {
+          "url": "https://edbmauritius.org/wp-content/uploads/2025/02/Cost-of-Doing-Busines.pdf",
+          "citation": "Mauritius EDB: 15% CIT, 3% export rate, GBC 15%, annual registration fee by 20 January."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "MU-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "applicability": "Resident and non-resident companies with Mauritian-source profits.",
+      "trigger": "Each financial year; provisional payments where required.",
+      "requiredAction": "Apply the 15% CIT (3% on chargeable income attributable to export of goods; 80% partial exemption on qualifying foreign-source income bringing the effective rate to about 3%; Global Business Companies at 15%).",
+      "formOrPortal": "MRA portal or office",
+      "deadline": "With the annual return and any provisional payments per the MRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf",
+          "citation": "Deloitte Mauritius Highlights 2026: 15% CIT, 3% export rate, 80% foreign-source exemption, 2% CSR and 2% CCR levy."
+        },
+        {
+          "url": "https://mu.andersen.com/wp-content/uploads/2026/11/Andersen_TaxCard_2026-7_V3b_PP_Single.pdf",
+          "citation": "Andersen Tax Card Mauritius 2026: 15% headline, 3% specific, 2% CSR, 2% CCR levy."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 Finance Act changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "MU-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the MUR 3 million turnover threshold (from 1 October 2025); each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 15% standard rate (0% zero-rated for certain supplies) and account for each period; foreign digital/electronic-service suppliers are within scope subject to the MUR 3 million and B2B rules.",
+      "formOrPortal": "MRA portal or office",
+      "deadline": "Registration before or upon crossing MUR 3 million; periodic returns per the MRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf",
+          "citation": "Deloitte Mauritius Highlights 2026: VAT 15% standard / 0% reduced, MUR 3 million threshold."
+        },
+        {
+          "url": "https://mu.andersen.com/wp-content/uploads/2026/11/Andersen_TaxCard_2026-7_V3b_PP_Single.pdf",
+          "citation": "Andersen Tax Card Mauritius 2026: VAT 15%, compulsory registration above MUR 3M."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "MU-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "applicability": "Employers with Mauritian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive PAYE scale (0% to MUR 500,000, 10% to 1,000,000, 20% to 12,000,000, 35% above), withhold from wages and remit to the MRA, and file the required annual return.",
+      "formOrPortal": "MRA portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-zone1/mu/en/docs/services/tax/2026/mu-tax-finance-act-alert-2026-final-revised.pdf",
+          "citation": "Deloitte Mauritius Finance Act 2026 alert: 0/10/20/35% PAYE bands from 1 July 2026; digital-services VAT."
+        },
+        {
+          "url": "https://mu.andersen.com/wp-content/uploads/2026/11/Andersen_TaxCard_2026-7_V3b_PP_Single.pdf",
+          "citation": "Andersen Tax Card Mauritius 2026: 0/10/20/35% personal tax bands."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "MU-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social-security and pension bodies and make contributions",
+      "authority": "Social Security Holding Company (SSHC) / NSSF; CSE",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social-security/pension bodies and the CSE and pay the statutory employer and employee contributions.",
+      "formOrPortal": "SSHC/NSSF or office; CSE; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social Security Act; Pension Act; CSE statute",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf",
+          "citation": "Deloitte Mauritius Highlights 2026: social-security and CSE context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering bodies have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "MU-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Rights Act and OSHA on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate; Occupational Safety and Health authority",
+      "applicability": "Every employer and employee covered by the Labour Rights Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Rights Act, 2008, and comply with the Occupational Safety and Health Act duties.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Rights Act, 2008; Occupational Safety and Health Act",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mauritius/company-registration/",
+          "citation": "RemotePeople Mauritius 2026: 15% CIT, 15% VAT, MUR 3 million threshold (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current Labour Rights Act and OSHA provisions and any 2026 amendments.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "MU-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Occupational Safety and Health authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the OSHA.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the OSHA duties, maintain safety arrangements and report occupational accidents to the competent authorities.",
+      "formOrPortal": "OSHA authority; labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Occupational Safety and Health Act",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mauritius/company-registration/",
+          "citation": "RemotePeople Mauritius 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current OSHA regulations and accident-reporting requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "MU-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/mauritius/company-registration/",
+          "citation": "RemotePeople Mauritius 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "MU-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-mauritiushighlights-2026.pdf",
+          "citation": "Deloitte Mauritius Highlights 2026: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

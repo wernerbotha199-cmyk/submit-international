@@ -1,0 +1,401 @@
+{
+  "code": "BI",
+  "name": "Burundi",
+  "region": "Eastern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Kirundi",
+    "French",
+    "English"
+  ],
+  "currency": "BIF",
+  "subnationalModel": {
+    "units": "18 provinces and communes; the presidency and central ministries set national rules.",
+    "legalEffect": "National law applies; communes administer local trade licences and land-use permits.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "commune",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local by-laws and permit schedules vary by commune and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Kirundi",
+      "French",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm current CIT minimum-tax mechanics and free-zone eligibility against the 2026 Finance Law.",
+    "Verify the 2026/2027 budget-law changes to the foreign-labour levy (4% by 31 March).",
+    "Confirm the current INSS ceilings and the CNAM/FNEF split."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Agency for Promotion and Investment (ADB)",
+        "Office Burundais des Recettes (OBR)"
+      ],
+      "framework": [
+        "Law No. 1/09 of 11 May 2011 on commercial companies",
+        "Investment Code, Law No. 1/19 of 17 June 2021"
+      ],
+      "requirements": [
+        "Reserve the company name and file formation documents with the ADB one-stop shop (EasyBusiness.bi portal, physical submission).",
+        "Obtain the Trade Register Certificate and Tax Identification Number (TIN).",
+        "Register with the municipal authority for a trade licence and with CNSS."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/burundi"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Office Burundais des Recettes (OBR)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% standard; 1% of turnover minimum tax where taxable profits are below turnover divided by 30; free-zone investors 0% for 10 years then 15%."
+        }
+      },
+      "sourceUrls": [
+        "https://www.eac.int/financial/eac-tax-matrices/income-tax-corporates"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Institut National de Sécurité Sociale (INSS)",
+        "CNAM"
+      ],
+      "requirements": [
+        "Register with INSS and CNAM; pay pension (6% employer / 4% employee, capped at BIF 450,000) and occupational-risk cover (3% employer, capped at BIF 80,000).",
+        "Employee also bears CNAM 3% health and a 1% pension supplement."
+      ],
+      "sourceUrls": [
+        "https://www.globalexpansion.com/countrypedia/burundi"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code, Law No. 1/11 of 24 November 2020",
+        "Social Protection Code of 12 May 2020"
+      ],
+      "requirements": [
+        "Apply the 45-hour week (8 hours/day), overtime caps of 15 hours/week and 150 hours/year, and 135%/160% overtime premiums.",
+        "Grant 20 working days' annual leave per year of service; observe the 24-hour weekly rest."
+      ],
+      "sourceUrls": [
+        "https://www.teamed.global/country-hiring-guides/burundi/hiring-guide"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "BI-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the ADB one-stop shop and obtain the Trade Register Certificate and TIN",
+      "authority": "Agency for Promotion and Investment (ADB); Office Burundais des Recettes (OBR)",
+      "applicability": "Every person incorporating a commercial company or carrying on business in Burundi.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Reserve the company name, file formation documents at the ADB one-stop shop (EasyBusiness.bi, physical submission), obtain the Trade Register Certificate and TIN, then obtain the municipal trade licence and CNSS registration.",
+      "formOrPortal": "ADB EasyBusiness.bi portal; municipal authority; OBR; CNSS",
+      "deadline": "Registration is targeted within about one working day; documents and fees per ADB schedule.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Law No. 1/09 of 11 May 2011 on commercial companies; Investment Code Law No. 1/19 of 17 June 2021",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/burundi",
+          "citation": "US State Department 2026 Investment Climate Statement: Burundi (ADB one-stop shop; BIF 200,000; documents; one working day)."
+        },
+        {
+          "url": "https://www.eac.int/documents?controller=download&task=download.file&file=7398b68f-1315-40bc-8ff2-b457acdffc75&name=Burundi.pdf.pdf",
+          "citation": "EAC Burundi Investment Profile: registration steps and costs."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the 2021 Investment Code changed the registration sequence or fees.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "BI-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate income tax return and financial statements",
+      "authority": "Office Burundais des Recettes (OBR)",
+      "applicability": "All companies and taxpayers subject to corporate income tax.",
+      "trigger": "End of the calendar tax year.",
+      "requiredAction": "Prepare and file the annual corporate income tax return and financial statements by 30 April of the following year, and pay tax due.",
+      "formOrPortal": "OBR online or tax office",
+      "deadline": "30 April following the calendar year-end.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Law No. 1/02 of 24 January 2013 on direct taxes on income",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/burundi-company-registration/accounting-legal/",
+          "citation": "Healy Consultants Burundi 2026: calendar tax year and 30 April filing deadline."
+        },
+        {
+          "url": "https://www.eac.int/financial/eac-tax-matrices/income-tax-corporates",
+          "citation": "EAC tax matrix: Burundi corporate income tax."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current return form, due-date for payments and any e-filing requirement.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "BI-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate and minimum tax",
+      "authority": "Office Burundais des Recettes (OBR)",
+      "applicability": "Resident and non-resident companies with Burundian-source profits; free-zone investors.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% standard rate to taxable profit, or the 1% of turnover minimum tax where taxable profit is below turnover divided by 30; apply free-zone rates (0% for 10 years, then 15%) where eligible; apply employment-based reductions (2% for 50-200 employees, 5% above 200).",
+      "formOrPortal": "OBR online or tax office",
+      "deadline": "With the annual return by 30 April; provisional payments per OBR schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Law No. 1/02 of 24 January 2013 on direct taxes on income; Investment Code 2021",
+      "sourceCitations": [
+        {
+          "url": "https://www.eac.int/financial/eac-tax-matrices/income-tax-corporates",
+          "citation": "EAC tax matrix: 30% standard, 1% minimum tax on turnover, free-zone 0%/15%, employment reductions."
+        },
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/burundi",
+          "citation": "US State Department 2026: 5-25% first five years then 30%; 2%/5% employment reductions."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the exact minimum-tax formula and whether the 2026 Finance Law changed the free-zone or employment incentives.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "BI-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for turnover tax, VAT and import security duties",
+      "authority": "Office Burundais des Recettes (OBR)",
+      "applicability": "Carriers of taxable turnover, importers and persons subject to VAT.",
+      "trigger": "Crossing registration thresholds; each taxable transaction or importation.",
+      "requiredAction": "Register for turnover tax/VAT, apply the applicable rates (including the 1.15% security tax on imports) and account for each period.",
+      "formOrPortal": "OBR online or tax office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per OBR schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Burundi General Tax Code and implementing fiscal regulations",
+      "sourceCitations": [
+        {
+          "url": "https://www.eac.int/financial/eac-tax-matrices/income-tax-corporates",
+          "citation": "EAC tax matrix: security tax on imports 1.15% and turnover-tax rates for free-zone traders."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current VAT rate and registration threshold, and the turnover-tax rate for non-free-zone traders.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "BI-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee income tax (IRPP) through payroll",
+      "authority": "Office Burundais des Recettes (OBR)",
+      "applicability": "Employers with Burundian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the OBR, and file the required annual return.",
+      "formOrPortal": "OBR online or tax office",
+      "deadline": "Monthly with payroll; annual personal return by the statutory date.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income-tax law as amended by Law No. 1/14 of 24 December 2020",
+      "sourceCitations": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/burundi/hiring-guide",
+          "citation": "Teamed Burundi hiring guide 2026: Labour Code, income-tax law and budget-law references."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current IRPP brackets, rates and filing deadlines.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "BI-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with INSS and make pension, health and occupational-risk contributions",
+      "authority": "Institut National de Sécurité Sociale (INSS); CNAM",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with INSS and CNAM, pay pension 6% employer / 4% employee capped at BIF 450,000, occupational-risk cover 3% employer capped at BIF 80,000, and the employee CNAM 3% health contribution and 1% pension supplement.",
+      "formOrPortal": "INSS online services or office; employer payroll",
+      "deadline": "Monthly per the statutory contribution calendar, generally by the statutory cut-off.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Law No. 1/011 of 29 November 2002; Social Protection Code of 12 May 2020",
+      "sourceCitations": [
+        {
+          "url": "https://www.globalexpansion.com/countrypedia/burundi",
+          "citation": "Global Expansion Burundi 2026: INSS pension and occupational-risk rates and ceilings."
+        },
+        {
+          "url": "https://remotepeople.com/countries/burundi/employer-of-record/",
+          "citation": "RemotePeople Burundi EOR 2026: 13% employer / 8% employee nominal split."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current ceilings and whether the arduous-work differential (4.6%) applies to the target activity.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "BI-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, overtime, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code, including foreign workers.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the 45-hour week and 8-hour day, overtime caps and 135%/160% premiums, grant 20 working days' annual leave, observe the 24-hour weekly rest, and comply with termination and final-pay rules; pay the 4% foreign-labour levy by 31 March where applicable.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination and for the foreign-labour levy.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code, Law No. 1/11 of 24 November 2020",
+      "sourceCitations": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/burundi/hiring-guide",
+          "citation": "Teamed Burundi 2026: 45-hour week, 20 working days leave, overtime rules, 4% foreign-labour levy by 31 March."
+        },
+        {
+          "url": "https://remotepeople.com/countries/burundi/employer-of-record/",
+          "citation": "RemotePeople Burundi: 135%/160% overtime and 150 hours/year cap."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current notice periods and severance scale, and whether the 4% levy applies to the target workforce mix.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "BI-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code and Social Protection Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the statutory hygiene and safety measures, provide required occupational health arrangements, investigate and report occupational accidents to the competent authorities, and comply with inspections.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification immediately and periodic reporting per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code 2020; Social Protection Code 2020",
+      "sourceCitations": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/burundi/hiring-guide",
+          "citation": "Teamed Burundi 2026 employment guide (Labour Code 2020 references)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current accident-reporting form, time limits and whether dedicated OSH regulations apply.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "BI-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain municipal trade licences and location-specific permits",
+      "authority": "Municipal authority; environmental ministry",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the municipal trade licence and any land-use, environmental or construction permit required for the premises and activity.",
+      "formOrPortal": "Municipal authority; Ministry of Environment; construction authority",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; Environmental Code; Land Code; town-planning code",
+      "sourceCitations": [
+        {
+          "url": "https://www.eac.int/documents?controller=download&task=download.file&file=7398b68f-1315-40bc-8ff2-b457acdffc75&name=Burundi.pdf.pdf",
+          "citation": "EAC Burundi Investment Profile: business licence, environmental assessment, land-use and building-permit steps."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "BI-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/burundi",
+          "citation": "US State Department 2026 Investment Climate Statement: regulatory and AML/CFT environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

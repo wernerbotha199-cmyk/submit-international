@@ -1,0 +1,392 @@
+{
+  "code": "SN",
+  "name": "Senegal",
+  "region": "West Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Wolof",
+    "Pulaar",
+    "Serer",
+    "Diola",
+    "French"
+  ],
+  "currency": "XOF",
+  "subnationalModel": {
+    "units": "14 regions; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Wolof",
+      "Pulaar",
+      "Serer",
+      "Diola",
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% and the 15% FEC/SEZ rate, with the 0.5% minimum lump sum capped at XOF 5,000,000.",
+    "Verify the VAT 18% standard / 10% tourist-accommodation rate and the requirement for non-resident VAT payers to appoint a resident representative.",
+    "Confirm the WHT schedule (20% services/royalties, 10% dividends, 8% bank interest) and the 30% branch tax plus 10% branch profits tax."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Agence de Promotion de l'Investissement (APIX) one-stop shop; Registre du Commerce et du Crédit Mobilier (RCCM)"
+      ],
+      "framework": [
+        "OHADA Uniform Acts on commercial companies (AUSCGIE)"
+      ],
+      "requirements": [
+        "Register through APIX, the investment one-stop shop, in the RCCM; the SA minimum capital is XOF 10,000,000 and the SARL minimum is set by the by-laws."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/senegal/",
+        "https://uggcafrica.com/wp-content/uploads/2026/06/UGGC_Africa_Country_Factsheet_Senegal_2026_PDF-design.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts et Domaines (DGID)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% CIT (15% for free-export companies and SEZ status); minimum lump-sum tax 0.5% of turnover capped at XOF 5,000,000; branch tax 30% plus 10% branch profits tax in certain circumstances; VAT 18% / 10%."
+        }
+      },
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+        "https://uggcafrica.com/wp-content/uploads/2026/06/UGGC_Africa_Country_Factsheet_Senegal_2026_PDF-design.pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts et Domaines (DGID); social-security bodies"
+      ],
+      "requirements": [
+        "Register with the DGID for withholding and with the social-security bodies for contributions; all employees, including expatriates, must pay income tax on salary."
+      ],
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+        "https://www.state.gov/wp-content/uploads/2026/09/701264_2026-Senegal-Investment-Climate-Statement.pdf"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/senegal/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "SN-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register through APIX in the RCCM",
+      "authority": "Agence de Promotion de l'Investissement (APIX); Registre du Commerce et du Crédit Mobilier (RCCM)",
+      "applicability": "Every person incorporating a company or carrying on business in Senegal.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register through APIX, the investment one-stop shop, in the RCCM; the SA minimum capital is XOF 10,000,000 and the SARL minimum is set by the by-laws.",
+      "formOrPortal": "APIX one-stop shop; RCCM",
+      "deadline": "Often within a few days.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA Uniform Acts on commercial companies (AUSCGIE)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/senegal/",
+          "citation": "Company Formation Wiki Senegal 2026: APIX one-stop shop, RCCM, SA XOF 10,000,000, SARL by-laws, 30% CIT, 18% VAT."
+        },
+        {
+          "url": "https://uggcafrica.com/wp-content/uploads/2026/06/UGGC_Africa_Country_Factsheet_Senegal_2026_PDF-design.pdf",
+          "citation": "UGGC Senegal 2026: APIX one-stop shop, SA XOF 10,000,000, SARL by-laws."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "SN-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts et Domaines (DGID)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual CIT return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGID portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Code général des impôts)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+          "citation": "Deloitte Senegal Highlights 2026: CIT 30%, 15% FEC/SEZ, 30% branch tax plus 10% branch profits tax, VAT 18%/10%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "SN-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Direction Générale des Impôts et Domaines (DGID)",
+      "applicability": "Companies with Senegalese-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT (15% for free-export companies and SEZ status) and the minimum lump-sum tax of 0.5% of turnover capped at XOF 5,000,000; apply the 30% branch tax plus 10% branch profits tax in certain circumstances; account for 20% withholding on services/royalties, 10% on dividends and 8% on bank interest.",
+      "formOrPortal": "DGID portal or office",
+      "deadline": "With the annual return and any provisional payments per the DGID schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Code général des impôts)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+          "citation": "Deloitte Senegal Highlights 2026: 30% CIT, 15% FEC/SEZ, 30% branch tax plus 10% branch profits tax, VAT 18%/10%."
+        },
+        {
+          "url": "https://uggcafrica.com/wp-content/uploads/2026/06/UGGC_Africa_Country_Factsheet_Senegal_2026_PDF-design.pdf",
+          "citation": "UGGC Senegal 2026: 30% CIT, 0.5% minimum lump sum capped at XOF 5,000,000, 15% FEC/SEZ."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 Finance Act changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "SN-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT",
+      "authority": "Direction Générale des Impôts et Domaines (DGID)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Commencement of business; each taxable supply.",
+      "requiredAction": "All corporate businesses must register for VAT and apply the 18% standard rate (10% for certain tourist-accommodation services). Non-resident VAT payers must appoint a solvent resident representative approved by the tax authorities, jointly liable for VAT and other obligations; non-resident digital VAT payers may register online.",
+      "formOrPortal": "DGID portal or office",
+      "deadline": "Registration on commencing business; periodic returns per the DGID schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+          "citation": "Deloitte Senegal Highlights 2026: VAT 18% standard / 10% reduced, mandatory corporate registration, resident representative for non-residents."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "SN-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direction Générale des Impôts et Domaines (DGID)",
+      "applicability": "Employers with Senegalese-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the personal income tax scale, withhold from wages and remit to the DGID; all employees, including expatriates, must pay income tax on salary. File the required annual return.",
+      "formOrPortal": "DGID portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/wp-content/uploads/2026/09/701264_2026-Senegal-Investment-Climate-Statement.pdf",
+          "citation": "2026 Senegal Investment Climate Statement: all employees, including expatriates, pay 6% income tax on salary."
+        },
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+          "citation": "Deloitte Senegal Highlights 2026: payroll withholding and social-security context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current PIT bands and whether the 6% figure is the operative 2026 rate or a separate levy.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "SN-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social-security bodies and make contributions",
+      "authority": "Social-security bodies (CNSS and related)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social-security bodies and pay the statutory employer and employee contributions.",
+      "formOrPortal": "Social-security bodies or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+          "citation": "Deloitte Senegal Highlights 2026: social-security and payroll context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering bodies have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "SN-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/senegal/",
+          "citation": "Company Formation Wiki Senegal 2026: 30% CIT, 18% VAT, APIX/RCCM (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "SN-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/senegal/",
+          "citation": "Company Formation Wiki Senegal 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "SN-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/senegal/",
+          "citation": "Company Formation Wiki Senegal 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "SN-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-senegalhighlights-2026.pdf",
+          "citation": "Deloitte Senegal Highlights 2026: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

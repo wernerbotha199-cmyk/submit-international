@@ -1,0 +1,393 @@
+{
+  "code": "NG",
+  "name": "Nigeria",
+  "region": "West Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "English",
+    "Hausa",
+    "Yoruba",
+    "Igbo"
+  ],
+  "currency": "NGN",
+  "subnationalModel": {
+    "units": "36 states and the Federal Capital Territory; national law governs incorporation and tax, while states administer local taxes and levies.",
+    "legalEffect": "National law applies; states levy state taxes and levies on top of federal taxes.",
+    "jurisdictionCaptureRequired": [
+      "state",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "State and local taxes, levies and permits vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "English",
+      "Hausa",
+      "Yoruba",
+      "Igbo"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% / 0% small-company threshold (NGN100m turnover and NGN250m fixed assets).",
+    "Verify the VAT 7.5% with the 2026-2030 phase-up (10% in 2026, 12.5% in 2027, 15% in 2030) and the 4% Development Levy.",
+    "Confirm the NIPC Business Registration Certificate annual renewal and the NGN150,000 / NGN50,000 fees."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Corporate Affairs Commission (CAC); Nigerian Investment Promotion Commission (NIPC)"
+      ],
+      "framework": [
+        "Companies and Allied Matters Act (CAMA); Nigeria Tax Act 2025"
+      ],
+      "requirements": [
+        "Incorporate with the CAC, then register with the NIPC for a Business Registration Certificate (now renewable annually rather than held indefinitely)."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/nigeria/company-registration/",
+        "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Nigeria Revenue Service (NRS) / Federal Inland Revenue Service (FIRS)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% CIT for large/medium companies; 0% for small companies (turnover <= NGN100m and fixed assets <= NGN250m); 4% Development Levy; VAT 7.5% with a 2026-2030 phase-up to 15%."
+        }
+      },
+      "sourceUrls": [
+        "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf",
+        "https://www.nrs.gov.ng/taxpayer-services/nigeria-tax-reform-bill"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Nigeria Revenue Service (NRS); Employees' Compensation Fund (ECF); Pension Reform Act bodies"
+      ],
+      "requirements": [
+        "Register with the NRS for PAYE and with the Pension Reform Act/ECF bodies for contributions; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://www.nrs.gov.ng/taxpayer-services/nigeria-tax-reform-bill"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Act; Employee Compensation Act; Occupational Safety and Health regulations"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; register for the Employees' Compensation Fund and comply with OSH duties."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/nigeria/company-registration/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "NG-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Incorporate with the CAC and register with the NIPC",
+      "authority": "Corporate Affairs Commission (CAC); Nigerian Investment Promotion Commission (NIPC)",
+      "applicability": "Every person incorporating a company or carrying on business in Nigeria.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Incorporate with the CAC, then register with the NIPC for a Business Registration Certificate, which since 1 January 2025 must be renewed annually rather than held indefinitely.",
+      "formOrPortal": "CAC; NIPC",
+      "deadline": "Varies; typically days to weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies and Allied Matters Act (CAMA); Nigeria Tax Act 2025",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/nigeria/company-registration/",
+          "citation": "RemotePeople Nigeria 2026: CAC incorporation, NIPC Business Registration Certificate annual renewal, NGN150,000 fee and NGN50,000 renewal, 30% CIT / 0% small company, VAT 7.5%, 4% Development Levy."
+        },
+        {
+          "url": "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf",
+          "citation": "NIPC 2026: CAC corporate registration evidence, Nigeria Tax Act 2025, CIT/VAT/WHT schedule."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the NIPC certificate is fully renewable online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "NG-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Nigeria Revenue Service (NRS) / Federal Inland Revenue Service (FIRS)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the accounting period.",
+      "requiredAction": "File the annual CIT return and financial statements within the statutory period after year-end, with digital tax filings and e-invoicing.",
+      "formOrPortal": "NRS/FIRS portal",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Companies Income Tax Act; Nigeria Tax Act 2025",
+      "sourceCitations": [
+        {
+          "url": "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf",
+          "citation": "NIPC 2026: NTA 2025 CIT 30% / 0% small company, 4% Development Levy, 15% minimum ETR, WHT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "NG-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Nigeria Revenue Service (NRS) / Federal Inland Revenue Service (FIRS)",
+      "applicability": "Resident and non-resident companies with Nigerian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT (0% for small companies with turnover <= NGN100m and fixed assets <= NGN250m, excluding professional service providers), the 4% Development Levy (not for small or non-resident companies), the 15% minimum effective tax rate for MNE groups (global turnover >= EUR750m or local >= NGN50b), the 30% CGT, and the 15% onshore / 30% deep-offshore hydrocarbon tax; the phased CIT reduction to 25% by 2027 and VAT phase-up to 15% by 2030 should be modelled separately.",
+      "formOrPortal": "NRS/FIRS portal",
+      "deadline": "With the annual return and any provisional payments per the NRS schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Companies Income Tax Act; Nigeria Tax Act 2025",
+      "sourceCitations": [
+        {
+          "url": "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf",
+          "citation": "NIPC 2026: CIT 30% / 0% small, 4% Development Levy, 15% ETR, CGT 30%, HCT 15%/30%, WHT goods 2%, PPT phased out."
+        },
+        {
+          "url": "https://www.nrs.gov.ng/taxpayer-services/nigeria-tax-reform-bill",
+          "citation": "Nigeria Revenue Service 2026: CIT 0% small / 30% large, PIT up to 25%, VAT phase-up 7.5%->10% (2026)->12.5% (2027)->15% (2030), 4% Development Levy, FIRS->NRS."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and the effective phase-in dates.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "NG-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Nigeria Revenue Service (NRS) / Federal Inland Revenue Service (FIRS)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the VAT registration threshold; each taxable supply.",
+      "requiredAction": "Register for VAT and apply the 7.5% standard rate (0% zero-rated essentials and exports), with the phased increase to 10% (2026), 12.5% (2027) and 15% (2030); small businesses with turnover <= NGN100m and fixed assets <= NGN250m, other than professional service providers, are exempt from charging and filing VAT.",
+      "formOrPortal": "NRS/FIRS portal",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the NRS schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act; Nigeria Tax Act 2025",
+      "sourceCitations": [
+        {
+          "url": "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf",
+          "citation": "NIPC 2026: VAT 7.5% / 0% zero-rated, WHT goods 2%, expanded input recovery."
+        },
+        {
+          "url": "https://www.nrs.gov.ng/taxpayer-services/nigeria-tax-reform-bill",
+          "citation": "Nigeria Revenue Service 2026: VAT 7.5% full input recovery, phased increase, mandatory e-invoicing/fiscalisation."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current VAT rate and the phase-in dates.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "NG-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Nigeria Revenue Service (NRS) / Federal Inland Revenue Service (FIRS)",
+      "applicability": "Employers with Nigerian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale (0-25%, with income up to NGN800,000 exempt), withhold from wages and remit to the NRS, and file the required annual return.",
+      "formOrPortal": "NRS/FIRS portal",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Personal Income Tax Act; Nigeria Tax Act 2025",
+      "sourceCitations": [
+        {
+          "url": "https://www.nrs.gov.ng/taxpayer-services/nigeria-tax-reform-bill",
+          "citation": "Nigeria Revenue Service 2026: PIT progressive up to 25%, NGN800,000 exempt, CRA removed."
+        },
+        {
+          "url": "https://nipc.gov.ng/assets/publications/nigeria-investment-incentives-and-statutory-reliefs-2026/nigeria-investment-incentives-and-&-statutory-reliefs-2026.pdf",
+          "citation": "NIPC 2026: PIT 0-25% progressive, NGN800,000 exempt, WHT on dividends/interest/royalties/rents."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current PIT bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "NG-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the pension and compensation bodies and make contributions",
+      "authority": "Employees' Compensation Fund (ECF); Pension Reform Act bodies",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the ECF and the Pension Reform Act bodies and pay the statutory employer and employee contributions.",
+      "formOrPortal": "ECF/pension bodies or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Pension Reform Act; Employees' Compensation Act",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/nigeria/company-registration/",
+          "citation": "RemotePeople Nigeria 2026: PAYE/social-security context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering bodies have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "NG-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Act and Employee Compensation Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate; Employees' Compensation Fund",
+      "applicability": "Every employer and employee covered by the Labour Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Act, register with the Employees' Compensation Fund and comply with OSH duties.",
+      "formOrPortal": "Employer records; labour inspectorate; ECF",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act; Employee Compensation Act",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/nigeria/company-registration/",
+          "citation": "RemotePeople Nigeria 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Act and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "NG-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Occupational Safety and Health authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the OSH regulations.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the OSH duties, maintain safety arrangements and report occupational accidents to the competent authorities.",
+      "formOrPortal": "OSHA authority; labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Occupational Safety and Health regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/nigeria/company-registration/",
+          "citation": "RemotePeople Nigeria 2026: OSH framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current OSH regulations and accident-reporting requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "NG-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "State and local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "State and local laws; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/nigeria/company-registration/",
+          "citation": "RemotePeople Nigeria 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "NG-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/nigeria/company-registration/",
+          "citation": "RemotePeople Nigeria 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}
