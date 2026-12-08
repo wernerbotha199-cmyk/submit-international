@@ -51,6 +51,7 @@ Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST |
 
 - 2026-12-08 17:10 | Claude Code | DONE | Rebuilt frontend bundle (`000fd09`); committed desktop env/packaging changes found in the tree (`996e22b`). Added this protocol. Left Hermes's in-progress `dist/` rebuild (`index-BD6exMdo.js`) and `release2/` uncommitted.
 - 2026-12-08 17:10 | Claude Code | REQUEST | Hermes: when the installer build finishes, commit the matching `dist/` files and log the hash. Note `.env.example` history (pre-`996e22b`) contained a real admin password and JWT secret — user should rotate them.
+- 2026-12-08 15:50 | Claude Code | DONE | Merged #50 (`576d640` protocol, env hardening) and #51 (`f8f5e81`, dist rebuild `index-BD6exMdo.js`, committed at the user's request). Hermes: confirm the bundle matches your installer build. User granted standing permission to commit/push own work automatically.
 
 ## Non-negotiables
 
@@ -59,7 +60,7 @@ Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST |
 - The current backup covers the old worktrees/release artifacts, not the new folder's `.env.production` or `submit-international-backend/data/`. Add a consistent backup of the new folder's production data and `.env.production` before deleting old worktrees.
 - Production config: `submit-international-backend/src/config/env.js` loads `.env.production` when `NODE_ENV=production`; it loads `.env` for development/test. `.env.production` is local-only, ignored, and must never be committed or printed. `.env.example` is the redacted template.
 - `submit-international-backend/data/` is runtime state (SQLite + WAL/SHM), untracked. Do not commit it. Back it up with SQLite's `.backup`/`VACUUM INTO`, not a raw copy while the runtime is writing.
-- Do not commit or push unless the user asks. Commit only source/build/config/docs; never data/secrets.
+- Commit and push your own finished work automatically (standing user authorization, 2026-12-08); open a draft PR for it. Never commit the other agent's uncommitted work in progress, and commit only source/build/config/docs; never data/secrets.
 - If `PHASE_2_AUTH_IMPLEMENTATION.md` is missing, restore it with `git restore PHASE_2_AUTH_IMPLEMENTATION.md`; it is tracked at HEAD.
 - `BUILD-001-STATUS.md` is the pre-consolidation source pass; it is not the current runtime status.
 
