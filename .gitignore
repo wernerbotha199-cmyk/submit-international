@@ -11,3 +11,5 @@ release/
 resources/
 release2/
 *.sqlite
+
+submit-international-backend/data/

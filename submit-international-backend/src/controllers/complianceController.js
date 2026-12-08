@@ -128,6 +128,19 @@ export const resolveAll = async (req, res, next) => {
   }
 };
 
+export const getCalendar = async (req, res, next) => {
+  try {
+    const companyId = req.user.companyId || req.user.company_id;
+    if (!companyId) throw new AppError('No company assigned to user', 400);
+    const valid = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
+    const from = valid(req.query.from) ? req.query.from : new Date().toISOString().slice(0, 10);
+    const to = valid(req.query.to) ? req.query.to : new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
+    res.json({ from, to, items: await complianceService.getCalendar(companyId, from, to) });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const uploadDocument = async (req, res, next) => {
   try {
     const { id } = req.params; // compliance status ID

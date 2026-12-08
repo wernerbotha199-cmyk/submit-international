@@ -1,0 +1,45 @@
+{
+  "country": "NG",
+  "note": "Sources are secondary (law-firm summary of the 2025 tax reform). Primary-source confirmation against the Nigeria Tax Act / Tax Administration Act 2025 is required before any reviewer sign-off.",
+  "rules": [
+    {
+      "code": "NG-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE remittance (monthly)",
+      "authority": "State Internal Revenue Service (resident employees); NRS/FIRS for FCT, armed forces and non-residents",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.mondaq.com/nigeria/tax-authorities/1691640/know-your-taxes-the-tax-reforms-and-your-statutory-filing-obligations-a-simplified-guide", "citation": "Secondary: remit by the 10th day of the month following salary payment" }],
+      "openItems": ["Confirm against primary legislation and the correct state authority."]
+    },
+    {
+      "code": "NG-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return (monthly)",
+      "authority": "Nigeria Revenue Service (formerly FIRS) / SIRS",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 21, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.mondaq.com/nigeria/tax-authorities/1691640/know-your-taxes-the-tax-reforms-and-your-statutory-filing-obligations-a-simplified-guide", "citation": "Secondary: VAT returns due the 21st of each month; nil returns required" }],
+      "openItems": ["Confirm against primary legislation."]
+    },
+    {
+      "code": "NG-CIT-RETURN",
+      "module": "tax",
+      "title": "Company income tax annual return",
+      "authority": "Nigeria Revenue Service (formerly FIRS)",
+      "portal": null,
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 6 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.mondaq.com/nigeria/tax-authorities/1691640/know-your-taxes-the-tax-reforms-and-your-statutory-filing-obligations-a-simplified-guide", "citation": "Secondary: within 6 months after each financial year end" }],
+      "openItems": ["First-return rule (earlier of 18 months from incorporation or 6 months after first period end) not modelled.", "Confirm against primary legislation."]
+    }
+  ]
+}
