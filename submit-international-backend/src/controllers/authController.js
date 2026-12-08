@@ -4,6 +4,7 @@ import db from '../config/database.js';
 import { getJwtSecret } from '../config/jwt.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { africanJurisdictions, languageCatalogue } from '../data/africa-catalogue.js';
+import { ensureCompanyObligations } from '../services/complianceService.js';
 
 const supportedLocales = new Set([
   ...languageCatalogue.map((item) => item.tag),
@@ -239,7 +240,20 @@ export const completeOnboarding = async (req, res, next) => {
       );
     });
 
-    res.json({ success: true, token: issueToken(user, getJwtSecret()), data: accountPayload(user) });
+        let obligationsSeeded = 0;
+        try {
+          const seeded = await ensureCompanyObligations(user.company_id, user.preferred_country_code || 'ZA', user.id);
+          obligationsSeeded = seeded.seeded;
+        } catch (error) {
+          console.error(`Compliance obligation seeding failed for ${user.company_id}:`, error.message);
+        }
+
+        res.json({
+          success: true,
+          token: issueToken(user, getJwtSecret()),
+          data: accountPayload(user),
+          obligationsSeeded,
+        });
   } catch (error) {
     next(error);
   }

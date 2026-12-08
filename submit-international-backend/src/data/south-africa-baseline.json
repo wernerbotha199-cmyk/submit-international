@@ -1,0 +1,330 @@
+{
+  "code": "ZA",
+  "name": "South Africa",
+  "region": "Southern Africa",
+  "coverageStatus": "live-baseline",
+  "legalContentStatus": "live-baseline",
+  "runtimeStatus": "live",
+  "sourcePolicy": "official-primary-sources-required",
+  "lastVerifiedAt": null,
+  "provenance": {
+    "verifiedAt": null,
+    "reviewer": null
+  },
+  "sourceRegister": [
+    {
+      "title": "CIPC company registration",
+      "url": "https://www.cipc.co.za/",
+      "citation": "CIPC official company registration services"
+    },
+    {
+      "title": "SARS taxes and duties",
+      "url": "https://www.sars.gov.za/",
+      "citation": "SARS official tax guidance and eFiling"
+    },
+    {
+      "title": "UIF submissions",
+      "url": "https://www.ufiling.co.za/",
+      "citation": "UIF official employer and employee submissions"
+    },
+    {
+      "title": "Compensation Fund",
+      "url": "https://www.compensationfund.co.za/",
+      "citation": "Compensation Fund official occupational injury and disease claims"
+    },
+    {
+      "title": "Information Regulator",
+      "url": "https://www.inforegulator.org.za/",
+      "citation": "Information Regulator official POPIA guidance"
+    },
+    {
+      "title": "Department of Employment and Labour",
+      "url": "https://www.labour.gov.za/",
+      "citation": "Department of Employment and Labour official labour guidance"
+    }
+  ],
+  "verificationIssues": [
+    "Confirm current forms, fees, processing times and statutory thresholds before filing."
+  ],
+  "obligations": [
+    {
+      "id": "ZA-BUSINESS-REGISTRATION",
+      "category": "businessFormation",
+      "title": "Register a private company with CIPC",
+      "authority": "Companies and Intellectual Property Commission (CIPC)",
+      "applicability": "Persons establishing a private company in South Africa.",
+      "trigger": "Incorporation or conversion of a business entity.",
+      "requiredAction": "Prepare and lodge the incorporation documents, obtain a company registration number and complete the related tax registrations.",
+      "formOrPortal": "CIPC e-Services",
+      "deadline": null,
+      "deadlineStatus": "Deadline depends on the transaction; confirm current CIPC processing times.",
+      "legalInstrument": "Companies Act 71 of 2008 and CIPC regulations.",
+      "sourceCitations": [
+        {
+          "url": "https://www.cipc.co.za/",
+          "citation": "CIPC official company registration guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current forms, fees and processing times.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-TAX-REGISTRATION",
+      "category": "tax",
+      "title": "Register for income tax and obtain a tax number",
+      "authority": "South African Revenue Service (SARS)",
+      "applicability": "Every company and certain other taxpayers required to file or pay South African tax.",
+      "trigger": "Registration for a taxable entity or a change in tax status.",
+      "requiredAction": "Register with SARS, obtain a tax number and keep the registration details current.",
+      "formOrPortal": "SARS eFiling",
+      "deadline": null,
+      "deadlineStatus": "Registration is generally required before the first return or payment; confirm the current trigger.",
+      "legalInstrument": "Income Tax Act 58 of 1962 and the Tax Administration Act 28 of 2011.",
+      "sourceCitations": [
+        {
+          "url": "https://www.sars.gov.za/",
+          "citation": "SARS official tax registration guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current registration thresholds and forms.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-VAT-RETURNS",
+      "category": "tax",
+      "title": "VAT registration and periodic VAT returns",
+      "authority": "South African Revenue Service (SARS)",
+      "applicability": "A taxable supplier whose turnover exceeds the registration threshold or who voluntarily registers.",
+      "trigger": "Exceeding the VAT registration threshold or voluntarily registering.",
+      "requiredAction": "Register for VAT, issue valid tax invoices and submit VAT returns and payments on the applicable cycle.",
+      "formOrPortal": "SARS eFiling",
+      "deadline": null,
+      "deadlineStatus": "VAT return dates depend on the taxpayer's filing cycle; confirm the current deadline.",
+      "legalInstrument": "Value-Added Tax Act 89 of 1991 and the Tax Administration Act 28 of 2011.",
+      "sourceCitations": [
+        {
+          "url": "https://www.sars.gov.za/",
+          "citation": "SARS official VAT guidance and eFiling"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current threshold, filing frequency and invoice requirements.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-CITR",
+      "category": "tax",
+      "title": "Corporate income tax return and payment",
+      "authority": "South African Revenue Service (SARS)",
+      "applicability": "Companies and other taxpayers subject to corporate income tax.",
+      "trigger": "The applicable annual or provisional tax period.",
+      "requiredAction": "Prepare and lodge the CIT return and pay the applicable tax on time.",
+      "formOrPortal": "SARS eFiling",
+      "deadline": null,
+      "deadlineStatus": "CIT and provisional tax dates depend on the taxpayer's period and year-end; confirm the current deadline.",
+      "legalInstrument": "Income Tax Act 58 of 1962 and the Tax Administration Act 28 of 2011.",
+      "sourceCitations": [
+        {
+          "url": "https://www.sars.gov.za/",
+          "citation": "SARS official CIT and provisional tax guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current due dates and payment method.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-PAYE",
+      "category": "payrollAndSocialSecurity",
+      "title": "PAYE and employee tax withholding and submissions",
+      "authority": "South African Revenue Service (SARS)",
+      "applicability": "An employer that has one or more employees and is registered for PAYE.",
+      "trigger": "Each payroll period and the applicable provisional/annual tax period.",
+      "requiredAction": "Withhold PAYE, remit it to SARS, submit the employer's payroll returns and keep the employee tax records current.",
+      "formOrPortal": "SARS eFiling",
+      "deadline": null,
+      "deadlineStatus": "PAYE submission and payment dates depend on the employer's payroll cycle; confirm the current deadline.",
+      "legalInstrument": "Income Tax Act 58 of 1962 and the Tax Administration Act 28 of 2011.",
+      "sourceCitations": [
+        {
+          "url": "https://www.sars.gov.za/",
+          "citation": "SARS official PAYE and payroll guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current submission cycle and payment method.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-UIF",
+      "category": "payrollAndSocialSecurity",
+      "title": "UIF registration, deductions and monthly submissions",
+      "authority": "Unemployment Insurance Fund (UIF)",
+      "applicability": "An employer covered by the Unemployment Insurance Act.",
+      "trigger": "Registration, each payroll period and the applicable monthly submission.",
+      "requiredAction": "Register with the UIF, deduct the employer and employee contributions and submit the monthly UIF return.",
+      "formOrPortal": "UIF uFiling",
+      "deadline": null,
+      "deadlineStatus": "Monthly UIF submissions are generally due by the 14th of the following month; confirm the current rule.",
+      "legalInstrument": "Unemployment Insurance Act 4 of 2002 and the Unemployment Insurance Contribution Act 4 of 2002.",
+      "sourceCitations": [
+        {
+          "url": "https://www.ufiling.co.za/",
+          "citation": "UIF official employer submission guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current contribution rates and submission window.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-SDL",
+      "category": "payrollAndSocialSecurity",
+      "title": "Skills Development Levy",
+      "authority": "South African Revenue Service (SARS) on behalf of the Skills Development Fund",
+      "applicability": "Employers above the applicable turnover threshold.",
+      "trigger": "Each payroll period and the applicable annual return.",
+      "requiredAction": "Calculate and remit the Skills Development Levy with the relevant SARS submission and maintain the payroll records.",
+      "formOrPortal": "SARS eFiling",
+      "deadline": null,
+      "deadlineStatus": "SDL is generally remitted with the relevant PAYE or provisional tax submission; confirm the current rule.",
+      "legalInstrument": "Skills Development Act 97 of 1998 and the relevant SARS procedures.",
+      "sourceCitations": [
+        {
+          "url": "https://www.sars.gov.za/",
+          "citation": "SARS official SDL guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current threshold and remittance point.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-EMPLOYMENT",
+      "category": "employmentAndOhs",
+      "title": "Employment contracts and labour law compliance",
+      "authority": "Department of Employment and Labour",
+      "applicability": "Employers and employees in South Africa, subject to the applicable sector and contract rules.",
+      "trigger": "Hiring, changing an employment relationship or the applicable labour-law event.",
+      "requiredAction": "Provide the required written employment particulars, comply with the Labour Relations Act, Basic Conditions of Employment Act and related legislation, and maintain employment records.",
+      "formOrPortal": "Department of Employment and Labour",
+      "deadline": null,
+      "deadlineStatus": "Written particulars and record-keeping obligations arise at or before the start of employment and continue; confirm the current rules.",
+      "legalInstrument": "Labour Relations Act 66 of 1995, Basic Conditions of Employment Act 75 of 1997 and related legislation.",
+      "sourceCitations": [
+        {
+          "url": "https://www.labour.gov.za/",
+          "citation": "Department of Employment and Labour official labour guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current written particulars and sector-specific rules.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-OHS",
+      "category": "employmentAndOhs",
+      "title": "Occupational health and safety",
+      "authority": "Department of Employment and Labour / Compensation Fund",
+      "applicability": "Employers with employees and workplace activities in South Africa.",
+      "trigger": "Establishing or changing a workplace and the applicable continuous OHS duties.",
+      "requiredAction": "Comply with the Occupational Health and Safety Act, appoint the required representatives, provide the required training and controls, and report occupational injuries and diseases.",
+      "formOrPortal": "Compensation Fund / Department of Employment and Labour",
+      "deadline": null,
+      "deadlineStatus": "Reporting and record-keeping duties are continuous; confirm the current reporting deadlines.",
+      "legalInstrument": "Occupational Health and Safety Act 85 of 1993 and the Compensation for Occupational Injuries and Diseases Act 130 of 1993.",
+      "sourceCitations": [
+        {
+          "url": "https://www.labour.gov.za/",
+          "citation": "Department of Employment and Labour official OHS guidance"
+        },
+        {
+          "url": "https://www.compensationfund.co.za/",
+          "citation": "Compensation Fund official COIDA guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current reporting thresholds and COIDA requirements.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-POPIA",
+      "category": "dataProtectionAndCyber",
+      "title": "POPIA processing, registration and breach notification",
+      "authority": "Information Regulator",
+      "applicability": "Responsible parties that process personal information in or from South Africa.",
+      "trigger": "Processing personal information, a change in processing, or a reportable data breach.",
+      "requiredAction": "Comply with the Protection of Personal Information Act, register where required, implement safeguards and notify the Regulator and affected parties where a breach is reportable.",
+      "formOrPortal": "Information Regulator",
+      "deadline": null,
+      "deadlineStatus": "Breach notification deadlines are short and event-driven; confirm the current notification window.",
+      "legalInstrument": "Protection of Personal Information Act 4 of 2013 and the Information Regulator's guidance.",
+      "sourceCitations": [
+        {
+          "url": "https://www.inforegulator.org.za/",
+          "citation": "Information Regulator official POPIA guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current registration and breach-notification requirements.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    },
+    {
+      "id": "ZA-ACCOUNTING",
+      "category": "accountingAuditAndRecords",
+      "title": "Accounting records, annual financial statements and audit",
+      "authority": "South African Revenue Service and the relevant statutory auditor/accounting body",
+      "applicability": "Companies and other entities required to keep accounting records and prepare financial statements.",
+      "trigger": "The financial year-end and the applicable accounting/audit requirements.",
+      "requiredAction": "Keep accounting records, prepare the annual financial statements, submit the required returns and obtain an audit where the entity is audit-worthy.",
+      "formOrPortal": "SARS eFiling / statutory auditor",
+      "deadline": null,
+      "deadlineStatus": "Filing and audit deadlines depend on the entity type and financial year-end; confirm the current deadlines.",
+      "legalInstrument": "Companies Act 71 of 2008, Taxation Administration Act 28 of 2011 and the relevant accounting/audit legislation.",
+      "sourceCitations": [
+        {
+          "url": "https://www.sars.gov.za/",
+          "citation": "SARS official annual return and record-keeping guidance"
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current audit thresholds and filing deadlines.",
+      "publicationStatus": "live-baseline",
+      "automationEligible": false
+    }
+  ]
+}

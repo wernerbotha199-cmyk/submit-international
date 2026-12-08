@@ -29,13 +29,8 @@ export const getComplianceByModule = async (req, res, next) => {
     const { module } = req.params;
     const companyId = req.user.companyId || req.user.company_id;
 
-    const validModules = [
-      'cipc', 'sars', 'labour', 'ohs', 'popia',
-      'bbbee', 'fica', 'municipal', 'industry', 'tax_engine',
-    ];
-
-    if (!validModules.includes(module)) {
-      throw new AppError(`Invalid compliance module: ${module}`, 400);
+    if (!module) {
+      throw new AppError('Compliance module is required', 400);
     }
 
     if (!companyId) {
@@ -122,6 +117,17 @@ export const updateComplianceStatus = async (req, res, next) => {
   }
 };
 
+export const resolveAll = async (req, res, next) => {
+  try {
+    const companyId = req.user.companyId || req.user.company_id;
+    if (!companyId) throw new AppError('No company assigned to user', 400);
+    const dashboard = await complianceService.recalculateScore(companyId);
+    res.json({ success: true, data: dashboard });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const uploadDocument = async (req, res, next) => {
   try {
     const { id } = req.params; // compliance status ID
@@ -170,27 +176,28 @@ export const generateReport = async (req, res, next) => {
     }
 
     // Get full compliance overview for report
-    const modules = ['cipc', 'sars', 'labour', 'ohs', 'popia', 'bbbee', 'fica', 'municipal', 'industry', 'tax_engine'];
-    const moduleData = {};
+        const moduleKeys = [
+          'businessFormation', 'tax', 'payrollAndSocialSecurity',
+          'employmentAndOhs', 'dataProtectionAndCyber', 'accountingAuditAndRecords',
+        ];
+        const dashboard = await complianceService.getDashboardMetrics(companyId);
+        const moduleData = {};
+        for (const module of new Set([...moduleKeys, ...Object.keys(dashboard.moduleHealth || {})])) {
+          moduleData[module] = await complianceService.getModuleRequirements(companyId, module);
+        }
 
-    for (const module of modules) {
-      moduleData[module] = await complianceService.getModuleRequirements(companyId, module);
-    }
-
-    const dashboard = await complianceService.getDashboardMetrics(companyId);
-
-    const report = {
-      companyId,
-      generatedAt: new Date().toISOString(),
-      overallScore: dashboard.complianceScore,
-      summary: {
-        total: dashboard.total,
-        completed: dashboard.allUpToDate,
-        pending: dashboard.pendingFilings,
-        overdue: dashboard.overdue,
-      },
-      modules: moduleData,
-    };
+        const report = {
+          companyId,
+          generatedAt: new Date().toISOString(),
+          overallScore: dashboard.complianceScore,
+          summary: {
+            total: dashboard.total,
+            completed: dashboard.allUpToDate,
+            pending: dashboard.pendingFilings,
+            overdue: dashboard.overdue,
+          },
+          modules: moduleData,
+        };
 
     // Audit log
     await auditService.log({

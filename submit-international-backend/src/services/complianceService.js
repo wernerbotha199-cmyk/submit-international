@@ -1,5 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import db from '../config/database.js';
+import { getCountryProfile } from './africaComplianceCatalogue.js';
+import { getSouthAfricaObligations } from './southAfricaBaseline.js';
 
 const COMPLETED_STATUSES = new Set(['completed', 'complete', 'closed', 'done']);
 const MODULE_ALIASES = {
@@ -238,6 +240,82 @@ async function updateTask(task, data, userId) {
   return toTaskDto(updated, await db.oneOrNone('SELECT * FROM compliance_obligations WHERE id = $1', [task.obligation_id]));
 }
 
+function formatObligation(obligation) {
+  const lines = [];
+  if (obligation.authority) lines.push(`Authority: ${obligation.authority}`);
+  if (obligation.applicability) lines.push(`Applicability: ${obligation.applicability}`);
+  if (obligation.trigger) lines.push(`Trigger: ${obligation.trigger}`);
+  if (obligation.requiredAction) lines.push(`Required action: ${obligation.requiredAction}`);
+  if (obligation.formOrPortal) lines.push(`Form/portal: ${obligation.formOrPortal}`);
+  if (obligation.deadline) lines.push(`Deadline: ${obligation.deadline}`);
+  if (obligation.deadlineStatus) lines.push(`Deadline status: ${obligation.deadlineStatus}`);
+  if (obligation.legalInstrument) lines.push(`Legal instrument: ${obligation.legalInstrument}`);
+  if (obligation.unresolvedQuestions) lines.push(`Open items: ${obligation.unresolvedQuestions}`);
+  if (obligation.effectiveFrom) lines.push(`Effective from: ${obligation.effectiveFrom}`);
+  if (obligation.effectiveTo) lines.push(`Effective to: ${obligation.effectiveTo}`);
+  return lines.join('\n\n');
+}
+
+function obligationSourceReferences(obligation) {
+  const citations = obligation.sourceCitations || obligation.source_references || [];
+  if (Array.isArray(citations)) return JSON.stringify(citations);
+  if (typeof citations === 'string') {
+    try { return JSON.parse(citations) && JSON.stringify(JSON.parse(citations)); }
+    catch { return JSON.stringify([{ url: citations, citation: 'Official source' }]); }
+  }
+  return JSON.stringify(citations);
+}
+
+export async function ensureCompanyObligations(companyId, countryCode, userId) {
+  const existing = await db.oneOrNone(
+    'SELECT COUNT(*)::int AS count FROM compliance_obligations WHERE company_id = $1',
+    [companyId]
+  );
+  if (existing && Number(existing.count || 0) > 0) return { seeded: 0 };
+
+  const code = String(countryCode || '').toUpperCase();
+  let obligations = [];
+  if (code === 'ZA') {
+    obligations = getSouthAfricaObligations();
+  } else {
+    const entry = await getCountryProfile(code);
+    obligations = entry?.profile?.obligations || [];
+  }
+  if (!obligations.length) return { seeded: 0 };
+
+  const now = new Date().toISOString().slice(0, 10);
+  for (const obligation of obligations) {
+    const effectiveFrom = obligation.effectiveFrom || now;
+    await db.none(
+      `INSERT INTO compliance_obligations
+        (id, company_id, country_code, module_key, obligation_code, title, description,
+         cadence, effective_from, effective_to, source_references, verification_status,
+         is_active, created_by_user_id, created_at, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,'ad-hoc',$8,$9,$10,$11,1,$12,$13,$13)`,
+      [
+        randomUUID(),
+        companyId,
+        code,
+        obligation.category || 'other',
+        obligation.id,
+        obligation.title,
+        formatObligation(obligation),
+        effectiveFrom,
+        obligation.effectiveTo || null,
+        obligationSourceReferences(obligation),
+        obligation.publicationStatus === 'production-verified'
+          ? 'production-verified'
+          : obligation.publicationStatus === 'legally-reviewed'
+            ? 'legally-reviewed'
+            : 'research',
+        userId || null,
+        now,
+      ]
+    );
+  }
+  return { seeded: obligations.length };
+}
+
 export async function getDashboardMetrics(companyId) {
   const company = await getCompany(companyId);
   if (!company) return { ...FALLBACK_DASHBOARD };
@@ -256,7 +334,14 @@ export async function getDashboardMetrics(companyId) {
     (task) => !isCompleted(task) && task.due_date && task.due_date >= todayISO() && task.due_date <= endOfMonthISO()
   ).length;
   const score = Math.round((completed / tasks.length) * 100);
-  const rawModuleHealth = {};
+    const history = db.all(
+      'SELECT score, captured_at FROM compliance_score_history WHERE company_id = $1 ORDER BY captured_at DESC, id DESC LIMIT 12',
+      [companyId]
+    );
+    const scoreTrend = history.length
+      ? history.slice().reverse().map((row) => ({ month: String(row.captured_at).slice(0, 7), score: row.score }))
+      : [{ month: new Date().toISOString().slice(0, 7), score }];
+    const rawModuleHealth = {};
 
   for (const obligation of obligations) {
     const moduleTasks = tasks.filter((task) => task.obligation_id === obligation.id);
@@ -291,8 +376,8 @@ export async function getDashboardMetrics(companyId) {
     upToDateTrend: 0,
     overdue,
     total: tasks.length,
-    scoreTrend: [],
-    moduleHealth,
+        scoreTrend,
+        moduleHealth,
     upcomingDeadlines,
     overdueItems,
     maturityLevel: score >= 80 ? 4 : score >= 50 ? 3 : score >= 20 ? 2 : 1,
@@ -393,7 +478,14 @@ export async function updateStatus(id, data, userId) {
 }
 
 export async function recalculateScore(companyId) {
-  return getDashboardMetrics(companyId);
+  const metrics = await getDashboardMetrics(companyId);
+  if (metrics.total) {
+    await db.none(
+      'INSERT INTO compliance_score_history (company_id, score, captured_at) VALUES ($1, $2, $3)',
+      [companyId, metrics.complianceScore, new Date().toISOString()]
+    );
+  }
+  return metrics;
 }
 
 export default {
@@ -402,4 +494,5 @@ export default {
   getRequirementDetail,
   updateStatus,
   recalculateScore,
+  ensureCompanyObligations,
 };

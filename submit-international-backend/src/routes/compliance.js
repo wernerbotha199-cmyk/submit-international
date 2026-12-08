@@ -1,12 +1,17 @@
 import { Router } from 'express';
 import { requireAuth, requireOnboardingComplete } from '../middleware/auth.js';
-import { unavailable } from '../middleware/unavailable.js';
+import * as controller from '../controllers/complianceController.js';
 
 const router = Router();
 
-// No legacy compliance data service is currently configured. Fail explicitly
-// instead of returning empty/demo values that could be mistaken for real status.
 router.use(requireAuth, requireOnboardingComplete);
-router.use(unavailable('The compliance workspace'));
+
+router.get('/dashboard', controller.getDashboard);
+router.get('/report/generate', controller.generateReport);
+router.get('/requirement/:id', controller.getRequirement);
+router.post('/resolve-all', controller.resolveAll);
+router.put('/:id', controller.updateComplianceStatus);
+router.post('/:id/documents', controller.uploadDocument);
+router.get('/:module', controller.getComplianceByModule);
 
 export default router;
