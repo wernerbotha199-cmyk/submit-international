@@ -1,5 +1,4 @@
-import dotenv from 'dotenv';
-dotenv.config();
+import './config/env.js';
 import app from './app.js';
 import { testConnection } from './config/database.js';
 import { assertProductionReady } from './config/runtimeConfig.js';

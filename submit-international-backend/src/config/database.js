@@ -2,9 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Database from 'better-sqlite3';
-import dotenv from 'dotenv';
-
-dotenv.config();
+import './env.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const migrationsDirectory = path.resolve(__dirname, '../../migrations');
