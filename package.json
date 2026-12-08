@@ -2,7 +2,7 @@
   "name": "submit-international-desktop",
   "version": "3.1.0",
   "private": true,
-  "description": "SubMIT International Windows desktop application",
+  "description": "SubMIT International - local compliance engine for Windows",
   "repository": {
     "type": "git",
     "url": "https://github.com/wernerbotha199-cmyk/submit-international.git"
@@ -11,23 +11,25 @@
   "scripts": {
     "dev": "node scripts/dev.cjs",
     "dev:desktop": "npm run prepare:electron && electron .",
-        "build:frontend": "node scripts/build-frontend-desktop.cjs",
-        "dist:win": "npm run prepare:electron && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
-        "prepare:electron": "npm run install:backend && npx --no-install electron-rebuild --version 33.4.11 --arch x64 --force --module-dir submit-international-backend --which-module better-sqlite3",
-        "install:backend": "npm install --omit=dev --prefix submit-international-backend",
+    "build:frontend": "node scripts/build-frontend-desktop.cjs",
+    "dist:win": "npm run prepare:electron && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
+    "prepare:electron": "npm run install:backend && npx --no-install electron-rebuild --version 33.4.11 --arch x64 --force --module-dir submit-international-backend --which-module better-sqlite3",
+    "install:backend": "npm install --omit=dev --prefix submit-international-backend",
     "install:frontend": "npm install --prefix submit-international-frontend"
   },
   "devDependencies": {
-    "electron": "^33.2.1",
-    "electron-builder": "^25.1.8"
+    "@electron/rebuild": "3.7.2",
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8"
   },
   "build": {
     "appId": "com.sailabs.submitinternational",
     "productName": "SubMIT International",
     "asar": true,
     "directories": {
-          "output": "release2"
-        },
+      "output": "release2",
+      "buildResources": "build"
+    },
     "files": [
       "electron/**/*",
       "submit-international-frontend/dist/**/*"
@@ -43,7 +45,9 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "SubMIT International"
     },
     "nsis": {
       "oneClick": false,
@@ -51,8 +55,18 @@
       "createDesktopShortcut": false,
       "createStartMenuShortcut": true,
       "include": "build/installer.nsh",
-            "runAfterFinish": true,
-            "deleteAppDataOnUninstall": false
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "perMachine": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "shortcutName": "SubMIT International",
+      "uninstallDisplayName": "SubMIT International",
+      "artifactName": "SubMIT-International-Setup-${version}.${ext}"
     },
     "asarUnpack": [
       "submit-international-frontend/dist/**/*"
@@ -70,21 +84,19 @@
         ]
       },
       {
-              "from": "submit-international-frontend/dist",
-              "to": "submit-international-frontend/dist",
-              "filter": [
-                "**/*"
-              ]
-            }
-    ]
+        "from": "submit-international-frontend/dist",
+        "to": "submit-international-frontend/dist",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "copyright": "Copyright © 2026 SA-iLabs"
   },
   "allowScripts": {
-        "better-sqlite3": true,
-        "better-sqlite3@12.11.1": true,
-        "electron@33.4.11": true
-      },
-  "dependencies": {
-    "update": "^0.7.4",
-    "updates": "^20.1.0"
-  }
+    "better-sqlite3": true,
+    "better-sqlite3@12.11.1": true,
+    "electron@33.4.11": true
+  },
+  "author": "SA-iLabs"
 }

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'unsafe-inline';">
+  <title>SubMIT International</title>
+  <style>
+    html,body{height:100%;margin:0}
+    body{display:grid;place-items:center;background:#182f58;color:#fff;font-family:"Segoe UI",system-ui,sans-serif}
+    .box{text-align:center}
+    img{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 30px #0006}
+    h1{font-size:22px;font-weight:600;margin:20px 0 6px}
+    p{color:#b8c6dc;margin:0}
+    .bar{width:220px;height:4px;margin:22px auto 0;border-radius:2px;background:#ffffff22;overflow:hidden}
+    .bar::after{content:"";display:block;width:40%;height:100%;background:#309050;animation:slide 1.2s ease-in-out infinite}
+    @keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+  </style>
+</head>
+<body>
+  <div class="box" role="status">
+    <img src="assets/icon.png" alt="">
+    <h1>SubMIT International</h1>
+    <p>Starting your local compliance workspace…</p>
+    <div class="bar"></div>
+  </div>
+</body>
+</html>
