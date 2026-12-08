@@ -1,6 +1,6 @@
 {
   "name": "submit-international-desktop",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "private": true,
   "description": "SubMIT International - local compliance engine for Windows",
   "repository": {
@@ -26,6 +26,7 @@
     "appId": "com.sailabs.submitinternational",
     "productName": "SubMIT International",
     "asar": true,
+    "compression": "maximum",
     "directories": {
       "output": "release2",
       "buildResources": "build"
@@ -66,7 +67,7 @@
       "installerHeader": "build/installerHeader.bmp",
       "shortcutName": "SubMIT International",
       "uninstallDisplayName": "SubMIT International",
-      "artifactName": "SubMIT-International-Setup-${version}.${ext}"
+      "artifactName": "SubMIT-Africa-v3.1-Alpha.${ext}"
     },
     "asarUnpack": [
       "submit-international-frontend/dist/**/*"
