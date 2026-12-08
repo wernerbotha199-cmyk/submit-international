@@ -199,6 +199,12 @@ export const updatePreferences = async (req, res, next) => {
     const countryCode = String(req.body?.countryCode || '').toUpperCase();
     const locale = String(req.body?.locale || '');
     validatePreferences(countryCode, locale);
+    const current = await db.oneOrNone(
+      'SELECT id, company_id, preferred_country_code FROM users WHERE id = $1',
+      [req.user.userId]
+    );
+    if (!current) throw new AppError('User not found', 404);
+
     const user = await db.one(
       `UPDATE users SET preferred_country_code = $1, preferred_locale = $2
        WHERE id = $3
@@ -206,6 +212,13 @@ export const updatePreferences = async (req, res, next) => {
          preferred_country_code, preferred_locale, onboarding_complete`,
       [countryCode, locale, req.user.userId]
     );
+
+    if (current.preferred_country_code !== countryCode && current.company_id) {
+      await db.none('DELETE FROM compliance_tasks WHERE company_id = $1', [current.company_id]);
+      await db.none('DELETE FROM compliance_obligations WHERE company_id = $1', [current.company_id]);
+      await ensureCompanyObligations(current.company_id, countryCode, req.user.userId);
+    }
+
     res.json({ success: true, data: accountPayload(user) });
   } catch (error) {
     next(error);

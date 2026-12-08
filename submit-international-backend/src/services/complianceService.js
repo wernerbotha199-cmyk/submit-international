@@ -266,6 +266,81 @@ function obligationSourceReferences(obligation) {
   return JSON.stringify(citations);
 }
 
+function stringList(value) {
+  if (Array.isArray(value)) {
+    return value
+      .map((item) => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item === 'object') return JSON.stringify(item);
+        return String(item);
+      })
+      .filter(Boolean);
+  }
+  if (typeof value === 'string') return value ? [value] : [];
+  return [];
+}
+
+function firstValue(value) {
+  if (typeof value === 'string' && value.trim()) return value.trim();
+  if (Array.isArray(value)) return firstValue(value[0]);
+  if (value && typeof value === 'object') return firstValue(value.title || value.name || value.authority || '');
+  return '';
+}
+
+const DOMAIN_META = {
+  businessFormation: 'Business formation',
+  tax: 'Tax and finance',
+  payrollAndSocialSecurity: 'Payroll and social security',
+  employmentAndOhs: 'Employment and OHS',
+  dataProtectionAndCyber: 'Data protection and cyber',
+  amlAndBeneficialOwnership: 'AML and beneficial ownership',
+  accountingAuditAndRecords: 'Accounting, audit and records',
+  sectorCustomsEnvironment: 'Sector, customs and environment',
+  enforcementAndPenalties: 'Enforcement and penalties',
+};
+
+function profileObligations(entry, countryCode) {
+  const profile = entry?.profile;
+  if (!profile) return [];
+  const today = new Date().toISOString().slice(0, 10);
+  const obligations = [];
+  for (const [moduleKey, label] of Object.entries(DOMAIN_META)) {
+    const domain = profile[moduleKey];
+    if (!domain || typeof domain !== 'object') continue;
+    const items = stringList(domain.requirements).length
+      ? stringList(domain.requirements)
+      : stringList(domain.obligations);
+    if (!items.length) continue;
+    const authority = firstValue(domain.authority) || firstValue(domain.authorities) || '';
+    const legalInstrument = firstValue(domain.primaryLaw)
+      || stringList(domain.framework).join('; ')
+      || stringList(domain.mechanisms).join('; ')
+      || '';
+    const citations = stringList(domain.sourceUrls).map((url) => ({ url, citation: url }));
+    const status = domain.status || profile.coverageStatus || 'research';
+    items.slice(0, 20).forEach((text, index) => {
+      obligations.push({
+        category: moduleKey,
+        id: `${countryCode}-${moduleKey}-${index + 1}`,
+        title: text.length > 240 ? `${text.slice(0, 237)}...` : text,
+        description: formatObligation({
+          authority,
+          applicability: `Applies to businesses in ${profile.name || countryCode}.`,
+          requiredAction: text,
+          legalInstrument,
+          deadline: 'Confirm the current filing calendar with the responsible authority before acting.',
+        }),
+        effectiveFrom: today,
+        effectiveTo: null,
+        sourceCitations: citations,
+        publicationStatus: 'research',
+        status,
+      });
+    });
+  }
+  return obligations;
+}
+
 export async function ensureCompanyObligations(companyId, countryCode, userId) {
   const existing = await db.oneOrNone(
     'SELECT COUNT(*)::int AS count FROM compliance_obligations WHERE company_id = $1',
@@ -279,7 +354,9 @@ export async function ensureCompanyObligations(companyId, countryCode, userId) {
     obligations = getSouthAfricaObligations();
   } else {
     const entry = await getCountryProfile(code);
-    obligations = entry?.profile?.obligations || [];
+    obligations = entry?.profile?.obligations?.length
+      ? entry.profile.obligations
+      : profileObligations(entry, code);
   }
   if (!obligations.length) return { seeded: 0 };
 
