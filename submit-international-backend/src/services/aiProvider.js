@@ -1,12 +1,16 @@
-// Emma-i inference through OpenRouter (https://openrouter.ai). Default model is the
-// "Free Models Router" (openrouter/free), which routes each request to an available
-// zero-cost model. The API key is entered by an admin in Settings → AI Assistant and
+// Emma-i inference through OpenRouter (https://openrouter.ai). Default model is a named
+// zero-cost model; when it is unavailable the request falls back through the other free
+// models (never the openrouter/free router). The API key is entered by an admin in Settings → AI Assistant and
 // stored AES-256-GCM encrypted; OPENROUTER_API_KEY in the environment is a fallback.
 import crypto from 'node:crypto';
 import db from '../config/database.js';
 
 export const OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1';
-export const DEFAULT_MODEL = 'openrouter/free';
+export const DEFAULT_MODEL = 'google/gemma-4-31b-it:free';
+// Older installs stored the free router as the model; treat it as the default free model.
+const LEGACY_MODELS = new Set(['openrouter/free', 'openrouter/auto']);
+const effectiveModel = (model) => (!model || LEGACY_MODELS.has(model) ? DEFAULT_MODEL : model);
+const isFreeModel = (model) => /:free$/.test(model);
 const APP_URL = 'https://github.com/wernerbotha199-cmyk/submit-international';
 const APP_TITLE = 'SubMIT International';
 
@@ -53,7 +57,7 @@ export async function getAiSettings() {
   const envKey = process.env.OPENROUTER_API_KEY || null;
   return {
     provider: 'openrouter',
-    model: row.model || DEFAULT_MODEL,
+    model: effectiveModel(row.model),
     temperature: row.temperature ?? 0.2,
     maxTokens: row.max_tokens ?? 1200,
     configured: Boolean(storedKey || envKey),
@@ -68,15 +72,15 @@ const MODEL_ID = /^[a-z0-9~][a-z0-9._~/-]{1,120}(:[a-z0-9-]+)?$/i;
 export async function updateAiSettings({ apiKey, clearApiKey, model, temperature, maxTokens }, userId) {
   const row = await readRow();
   const next = {
-    model: row.model || DEFAULT_MODEL,
+    model: effectiveModel(row.model),
     temperature: row.temperature ?? 0.2,
     maxTokens: row.max_tokens ?? 1200,
     encrypted: row.api_key_encrypted || null,
     hint: row.api_key_hint || null,
   };
   if (model !== undefined) {
-    const value = String(model || '').trim() || DEFAULT_MODEL;
-    if (!MODEL_ID.test(value)) throw Object.assign(new Error('Model must be an OpenRouter model id, e.g. openrouter/free.'), { status: 400 });
+    const value = effectiveModel(String(model || '').trim());
+    if (!MODEL_ID.test(value)) throw Object.assign(new Error(`Model must be an OpenRouter model id, e.g. ${DEFAULT_MODEL}.`), { status: 400 });
     next.model = value;
   }
   if (temperature !== undefined) {
@@ -108,7 +112,7 @@ async function resolveConfig() {
   const row = await readRow();
   return {
     apiKey: decryptSecret(row.api_key_encrypted) || process.env.OPENROUTER_API_KEY || null,
-    model: row.model || DEFAULT_MODEL,
+    model: effectiveModel(row.model),
     temperature: row.temperature ?? 0.2,
     maxTokens: row.max_tokens ?? 1200,
   };
@@ -130,7 +134,28 @@ function notConfigured() {
 // messages: [{ role: 'user'|'assistant', content }]. Returns { text, model }.
 export async function generate(messages, { system = SYSTEM_PROMPT, override = {} } = {}) {
   const config = { ...(await resolveConfig()), ...override };
+  config.model = effectiveModel(config.model);
   if (!config.apiKey) throw notConfigured();
+  if (!isFreeModel(config.model) || override.model) return callModel(config, messages, system);
+  // Free models come and go and are often busy: try the chosen one, then the other free models.
+  let candidates = [config.model];
+  let firstError = null;
+  for (let i = 0; i < candidates.length && i < 6; i += 1) {
+    try {
+      return await callModel({ ...config, model: candidates[i] }, messages, system);
+    } catch (error) {
+      if (!error.retryable) throw error;
+      firstError = firstError || error;
+      if (i === 0) {
+        const free = await listFreeModels().catch(() => []);
+        candidates = [config.model, ...free.map((m) => m.id).filter((id) => isFreeModel(id) && id !== config.model)];
+      }
+    }
+  }
+  throw firstError;
+}
+
+async function callModel(config, messages, system) {
   let response;
   try {
     response = await fetch(`${OPENROUTER_BASE_URL}/chat/completions`, {
@@ -161,14 +186,15 @@ export async function generate(messages, { system = SYSTEM_PROMPT, override = {}
       throw Object.assign(new Error('OpenRouter blocked every free model because your OpenRouter account requires Zero Data Retention. '
         + 'Free models are only offered by providers that may log prompts. To fix it: open https://openrouter.ai/settings/privacy, '
         + 'turn OFF "ZDR Endpoints Only" and turn ON "Enable free endpoints that may publish prompts" (and allow providers that may train on inputs), '
-        + 'save, then retry. Alternatively add OpenRouter credit and choose a paid model that supports ZDR in Settings → AI Assistant.'), { status: 424, code: 'AI_PRIVACY_BLOCKED' });
+        + 'save, then retry. Alternatively add OpenRouter credit and choose a paid model that supports ZDR in Settings → AI Assistant.'), { status: 424, code: 'AI_PRIVACY_BLOCKED', retryable: true });
     }
     const hint = response.status === 401 ? ' The API key was rejected; update it in Settings → Emma-i AI assistant.'
       : response.status === 429 ? ' The free model is busy; wait a moment and retry.' : '';
-    throw Object.assign(new Error(`OpenRouter error: ${detail}${hint}`), { status });
+    const retryable = [404, 408, 429, 500, 502, 503].includes(response.status) || /no endpoints|unavailable|overloaded/i.test(detail);
+    throw Object.assign(new Error(`OpenRouter error: ${detail}${hint}`), { status, retryable });
   }
   const text = payload?.choices?.[0]?.message?.content || '';
-  if (!text.trim()) throw Object.assign(new Error('OpenRouter returned an empty response; please retry.'), { status: 502 });
+  if (!text.trim()) throw Object.assign(new Error('OpenRouter returned an empty response; please retry.'), { status: 502, retryable: true });
   return { text: text.trim(), model: payload.model || config.model };
 }
 
@@ -200,6 +226,7 @@ export async function listFreeModels() {
   if (!response.ok) throw Object.assign(new Error(`Could not load the OpenRouter model list (HTTP ${response.status}).`), { status: 502 });
   const { data = [] } = await response.json();
   const free = data
+    .filter((m) => !LEGACY_MODELS.has(m.id) && (m.architecture?.output_modalities || ['text']).includes('text'))
     .filter((m) => m.id === DEFAULT_MODEL || (Number(m.pricing?.prompt) === 0 && Number(m.pricing?.completion) === 0))
     .map((m) => ({ id: m.id, name: m.name || m.id, contextLength: m.context_length || null }))
     .sort((a, b) => (a.id === DEFAULT_MODEL ? -1 : b.id === DEFAULT_MODEL ? 1 : a.name.localeCompare(b.name)));

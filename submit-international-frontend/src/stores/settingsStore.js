@@ -3,10 +3,10 @@ import api from '../services/api';
 
 const message = (err) => err.response?.data?.message || err.response?.data?.error || err.message;
 
-// Emma-i runs on OpenRouter (default: the free "openrouter/free" router).
+// Emma-i runs on OpenRouter (default: a named free model, with automatic free-model fallback).
 export const useSettingsStore = create((set) => ({
   ai: null,            // { model, temperature, maxTokens, configured, keySource, keyHint, updatedAt }
-  defaultModel: 'openrouter/free',
+  defaultModel: 'google/gemma-4-31b-it:free',
   models: [],
   modelsError: null,
   loading: false,
@@ -19,7 +19,7 @@ export const useSettingsStore = create((set) => ({
     set({ loading: true, error: null });
     try {
       const { data } = await api.get('/ai-settings');
-      set({ ai: data.settings, defaultModel: data.defaultModel || 'openrouter/free', loading: false });
+      set({ ai: data.settings, defaultModel: data.defaultModel || 'google/gemma-4-31b-it:free', loading: false });
     } catch (err) {
       set({ error: message(err), loading: false });
     }

@@ -187,7 +187,7 @@ function AiSection() {
             {customModel ? (
               <div className="st-inline">
                 <input id="st-model" className="st-input st-input--mono" value={model} disabled={!isAdmin}
-                  placeholder="openrouter/free" onChange={(e) => { setModel(e.target.value); setSaved(false); }} />
+                  placeholder="google/gemma-4-31b-it:free" onChange={(e) => { setModel(e.target.value); setSaved(false); }} />
                 {models.length > 0 && (
                   <button type="button" className="st-btn st-btn--ghost" onClick={() => { setCustomModel(false); setModel(defaultModel); }}>List</button>
                 )}
