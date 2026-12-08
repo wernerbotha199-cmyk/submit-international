@@ -2,15 +2,18 @@ import { Router } from 'express';
 import { generate, generateText, aiStatus, safeText, SYSTEM_PROMPT } from '../services/aiProvider.js';
 import { buildJurisdictionContext } from '../services/africaComplianceCatalogue.js';
 import { requireAuth, requireOnboardingComplete } from '../middleware/auth.js';
+import { languageInstruction } from '../services/languages.js';
 
 const PROVIDER = 'openrouter';
 const router = Router();
 router.use(requireAuth, requireOnboardingComplete);
 
 async function jurisdictionContext(req, message = '') {
-  const code = String(req.body?.countryCode || 'ZA').toUpperCase();
-  const locale = safeText(req.body?.locale, 'en-ZA');
-  return buildJurisdictionContext(code, locale, message);
+  const code = String(req.body?.countryCode || req.user?.preferredCountryCode || 'ZA').toUpperCase();
+  const locale = safeText(req.body?.locale, req.user?.preferredLocale || 'en-ZA');
+  return `${await buildJurisdictionContext(code, locale, message)}
+
+${languageInstruction(locale)}`;
 }
 
 router.get('/health', async (req, res) => {

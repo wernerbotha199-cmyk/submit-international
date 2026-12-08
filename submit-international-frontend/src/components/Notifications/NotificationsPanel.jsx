@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useComplianceStore } from '../../stores/complianceStore';
+import { useRealtime } from '../../hooks/useRealtime';
 import './NotificationsPanel.css';
 
 export default function NotificationsPanel({ onClose }) {
@@ -8,6 +9,7 @@ export default function NotificationsPanel({ onClose }) {
   useEffect(() => {
     fetchNotifications();
   }, []);
+  useRealtime(['notifications', 'compliance', 'tasks'], () => fetchNotifications());
 
   const handleMarkRead = (id) => {
     markNotificationRead(id);

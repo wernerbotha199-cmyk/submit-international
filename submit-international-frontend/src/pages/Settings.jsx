@@ -7,6 +7,7 @@ import api from '../services/api';
 import './Settings.css';
 
 const OPENROUTER_KEYS_URL = 'https://openrouter.ai/settings/keys';
+const OPENROUTER_PRIVACY_URL = 'https://openrouter.ai/settings/privacy';
 
 function openExternal(url) {
   if (window.submitSetup?.openOpenRouterKeys && url === OPENROUTER_KEYS_URL) {
@@ -241,7 +242,10 @@ function AiSection() {
 
           {testResult && (testResult.ok
             ? <Notice tone="success">Connected to {testResult.model} in {(testResult.latencyMs / 1000).toFixed(1)} s.</Notice>
-            : <Notice tone="error">{testResult.message}</Notice>)}
+            : <Notice tone="error">{testResult.message}
+              {/ZDR|privacy|Zero Data Retention/i.test(testResult.message || '') && (
+                <> <button type="button" className="st-btn st-btn--ghost" onClick={() => openExternal(OPENROUTER_PRIVACY_URL)}>Open OpenRouter privacy settings</button></>
+              )}</Notice>)}
           {saved && <Notice tone="success">AI settings saved.</Notice>}
         </>
       )}

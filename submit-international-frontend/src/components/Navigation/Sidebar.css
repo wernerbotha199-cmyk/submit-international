@@ -31,3 +31,9 @@
   .sidebar.closed { transform:translateX(-100%); }
   .close-btn { display:block; }
 }
+.realtime-status { display:flex; align-items:center; gap:7px; font-weight:600; color:#b6c4d6; }
+.realtime-dot { width:8px; height:8px; border-radius:50%; background:#8a99ab; box-shadow:0 0 0 3px rgba(138,153,171,.18); }
+.realtime-live .realtime-dot { background:#3fb468; box-shadow:0 0 0 3px rgba(63,180,104,.22); animation:realtimePulse 2.4s ease-in-out infinite; }
+.realtime-connecting .realtime-dot, .realtime-reconnecting .realtime-dot { background:#e0a43a; }
+@keyframes realtimePulse { 0%,100% { box-shadow:0 0 0 3px rgba(63,180,104,.22); } 50% { box-shadow:0 0 0 6px rgba(63,180,104,.06); } }
+@media (prefers-reduced-motion: reduce) { .realtime-live .realtime-dot { animation:none; } }

@@ -117,7 +117,7 @@ export default function EmmaChat() {
             )}
           </div>
 
-          <div className="chat-messages">
+          <div className="chat-messages" data-i18n-skip>
             {allMessages.map((msg, i) => (
               <div key={i} className={`chat-message ${msg.role}`}>
                 {msg.role === 'assistant' && <div className="msg-avatar">{'\u{1F916}'}</div>}

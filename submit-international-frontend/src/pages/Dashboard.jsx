@@ -4,6 +4,7 @@ import { useComplianceStore } from '../stores/complianceStore';
 import { useAuthStore } from '../stores/authStore';
 import { useAIInsightsStore } from '../stores/aiInsightsStore';
 import api from '../services/api';
+import { useRealtime } from '../hooks/useRealtime';
 import { CORE_MODULE_KEYS, MODULE_CONFIG } from './Compliance/moduleConfig';
 import complianceHero from '../assets/compliance-hero.svg';
 import {
@@ -77,6 +78,8 @@ export default function Dashboard() {
 
   // Fetch the live operational dashboard for the active jurisdiction, not only South Africa.
     useEffect(() => { fetchDashboardData(); }, [fetchDashboardData]);
+    // Live refresh when compliance data changes anywhere in the company.
+    useRealtime(['compliance', 'tasks', 'documents', 'notifications', 'regions', 'company', 'onboarding'], () => fetchDashboardData());
     useEffect(() => { fetchInsights(); }, [fetchInsights, user?.preferredLocale]);
 
   useEffect(() => {

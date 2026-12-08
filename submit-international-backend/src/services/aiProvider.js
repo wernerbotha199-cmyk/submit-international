@@ -154,6 +154,15 @@ export async function generate(messages, { system = SYSTEM_PROMPT, override = {}
     if (response.status === 429 && /per-day/i.test(detail)) {
       throw Object.assign(new Error('Emma-i has used today\'s free OpenRouter allowance (50 requests/day). It resets daily; adding $10 of OpenRouter credit raises it to 1,000 free requests/day.'), { status, code: 'AI_DAILY_LIMIT' });
     }
+    // Account-level privacy settings (Zero Data Retention / "no training") exclude every free
+    // endpoint, because free providers may log prompts. A request cannot relax an account
+    // policy, so tell the administrator exactly which OpenRouter setting to change.
+    if (/guardrail|data policy|ZDR|zero data retention|No endpoints found matching your data policy/i.test(detail)) {
+      throw Object.assign(new Error('OpenRouter blocked every free model because your OpenRouter account requires Zero Data Retention. '
+        + 'Free models are only offered by providers that may log prompts. To fix it: open https://openrouter.ai/settings/privacy, '
+        + 'turn OFF "ZDR Endpoints Only" and turn ON "Enable free endpoints that may publish prompts" (and allow providers that may train on inputs), '
+        + 'save, then retry. Alternatively add OpenRouter credit and choose a paid model that supports ZDR in Settings → AI Assistant.'), { status: 424, code: 'AI_PRIVACY_BLOCKED' });
+    }
     const hint = response.status === 401 ? ' The API key was rejected; update it in Settings → Emma-i AI assistant.'
       : response.status === 429 ? ' The free model is busy; wait a moment and retry.' : '';
     throw Object.assign(new Error(`OpenRouter error: ${detail}${hint}`), { status });
