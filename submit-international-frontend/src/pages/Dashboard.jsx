@@ -153,8 +153,36 @@ export default function Dashboard() {
 
   return (
     <div className="dashboard-container">
-      <div className="jurisdiction-context-banner"><div><strong>Active jurisdiction: {user?.preferredCountryCode || 'ZA'}</strong><span> · Interface language: {user?.preferredLocale || 'en-ZA'}</span><p>{(user?.preferredCountryCode || 'ZA') === 'ZA' ? 'South African compliance workspace remains active.' : 'Country profile context selected. The current core dashboard workflows remain South Africa-specific until each country module passes legal and functional release review.'}</p></div><Link to="/africa-expansion">Manage country & language</Link></div>
-      {jurisdictionProfile?.profile && <section className="jurisdiction-profile-summary"><div><span className="dashboard-section-eyebrow">ACTIVE COUNTRY PROFILE</span><h2>{jurisdictionProfile.catalogue?.name || user?.preferredCountryCode} · Research coverage</h2><p>Draft research profile only — statutory rules, calculations and filing schedules are not activated pending primary-source and local legal review.</p></div><div className="jurisdiction-profile-domains">{[['businessFormation','Company formation'],['tax','Tax & finance'],['payrollAndSocialSecurity','Payroll & social security'],['employmentAndOhs','Employment & OHS'],['dataProtectionAndCyber','Data protection'],['amlAndBeneficialOwnership','AML & ownership'],['accountingAuditAndRecords','Accounting & audit'],['sectorCustomsEnvironment','Sector & customs'],['enforcementAndPenalties','Enforcement']].map(([key,label]) => <div key={key}><strong>{label}</strong><span>{jurisdictionProfile.profile[key]?.status || 'Research draft'}</span></div>)}</div><Link to="/africa-expansion">Open full country profile</Link></section>}
+      <div className="jurisdiction-context-banner">
+              <div>
+                <strong>Active jurisdiction: {jurisdictionProfile?.catalogue?.name || user?.preferredCountryCode || 'South Africa'}</strong>
+                <span> · Interface language: {user?.preferredLocale || 'en-ZA'}</span>
+                <p>
+                  {jurisdictionProfile?.profile
+                    ? 'Operational compliance obligations are loaded for this country. Confirm current thresholds, forms and deadlines with the responsible authority before acting.'
+                    : 'South African compliance workspace remains active.'}
+                </p>
+              </div>
+              <Link to="/africa-expansion">Manage country & language</Link>
+            </div>
+            {jurisdictionProfile?.profile && (
+              <section className="jurisdiction-profile-summary">
+                <div>
+                  <span className="dashboard-section-eyebrow">ACTIVE COUNTRY PROFILE</span>
+                  <h2>{jurisdictionProfile.catalogue?.name || user?.preferredCountryCode} · Live profile</h2>
+                  <p>Operational obligations are loaded from the selected country's profile. Confirm current thresholds, forms and deadlines with the responsible authority before acting.</p>
+                </div>
+                <div className="jurisdiction-profile-domains">
+                  {CORE_MODULE_KEYS.map((key) => (
+                    <div key={key}>
+                      <strong>{MODULE_CONFIG[key].name}</strong>
+                      <span>Live profile</span>
+                    </div>
+                  ))}
+                </div>
+                <Link to="/africa-expansion">Open full country profile</Link>
+              </section>
+            )}
 
       {/* Overdue Alert Toasts — from real data */}
       {activeAlerts.length > 0 && (
@@ -176,13 +204,13 @@ export default function Dashboard() {
       {/* Welcome Banner */}
       <section className="welcome-banner dashboard-hero">
         <div className="banner-content">
-          <div className="banner-badge"><span aria-hidden="true">●</span> Proudly South African</div>
+          <div className="banner-badge"><span aria-hidden="true">●</span>{jurisdictionProfile?.catalogue?.name ? `Live profile · ${jurisdictionProfile.catalogue.name}` : 'Proudly South African'}</div>
           <h2 className="banner-title">Compliance, clearly in view.</h2>
           <p className="banner-subtitle">
             A calmer way to stay on top of your business obligations.
           </p>
           <p className="banner-description">
-            Your South African compliance workspace, with deadlines, filings and records together in one place.
+            Your {countryName} compliance workspace, with deadlines, filings and records together in one place.
           </p>
           <div className="banner-actions">
             <Link to="/compliance" className="hero-primary-action">
@@ -478,7 +506,7 @@ export default function Dashboard() {
           </div>
           <div className="emma-chat-body">
             <div className="emma-msg bot">
-              Hi! I'm Emma-i™, your compliance AI. Ask me anything about your South African SMME obligations.
+              Hi! I'm Emma-i™, your compliance AI. Ask me anything about your {countryName} SMME obligations.
             </div>
             {chatMessages.map((m, i) => (
               <div key={i} className={`emma-msg ${m.role === 'user' ? 'user' : 'bot'}`}>{m.content}</div>

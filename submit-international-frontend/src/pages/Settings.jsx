@@ -37,18 +37,15 @@ export default function Settings() {
   const user = useAuthStore((state) => state.user);
   const updateUserPreferences = useAuthStore((state) => state.updatePreferences);
   const [jurisdictionCountries, setJurisdictionCountries] = useState([]);
-  const [jurisdictionLanguages, setJurisdictionLanguages] = useState([]);
-  const [preferredCountry, setPreferredCountry] = useState(user?.preferredCountryCode || 'ZA');
+    const [preferredCountry, setPreferredCountry] = useState(user?.preferredCountryCode || 'ZA');
   const [preferredLocale, setPreferredLocale] = useState(user?.preferredLocale || 'en-ZA');
   const [jurisdictionSaving, setJurisdictionSaving] = useState(false);
   const [jurisdictionSaved, setJurisdictionSaved] = useState(false);
   const [jurisdictionError, setJurisdictionError] = useState('');
   useEffect(() => {
-    api.get('/regions/countries').then(({ data }) => setJurisdictionCountries(data.data || [])).catch(() => setJurisdictionCountries([{ code: 'ZA', name: 'South Africa' }]));
-    api.get('/regions/languages').then(({ data }) => setJurisdictionLanguages(data.data || [])).catch(() => setJurisdictionLanguages([]));
-  }, []);
-  useEffect(() => { setPreferredCountry(user?.preferredCountryCode || 'ZA'); setPreferredLocale(user?.preferredLocale || 'en-ZA'); }, [user?.preferredCountryCode, user?.preferredLocale]);
-  const extraLanguageOptions = jurisdictionLanguages.filter((item) => !localeOptions.some((option) => option.tag.split('-')[0] === item.tag)).map((item) => ({ tag: item.tag, name: item.name, translated: false }));
+      api.get('/regions/countries').then(({ data }) => setJurisdictionCountries(data.data || [])).catch(() => setJurisdictionCountries([{ code: 'ZA', name: 'South Africa' }]));
+    }, []);
+    useEffect(() => { setPreferredCountry(user?.preferredCountryCode || 'ZA'); setPreferredLocale(user?.preferredLocale || 'en-ZA'); }, [user?.preferredCountryCode, user?.preferredLocale]);
 
   const [defaultProvider, setDefaultProvider] = useState('ollama-local');
   const [defaultModel, setDefaultModel]       = useState('qwen2.5:1.5b');
@@ -159,11 +156,11 @@ export default function Settings() {
           </select>
         </div>
         <div className="settings-row">
-          <div className="settings-label">Preferred interface language<small>Unsupported translations display English fallback</small></div>
-          <select className="settings-select" value={preferredLocale} onChange={(event) => { setPreferredLocale(event.target.value); setJurisdictionSaved(false); }}>
-            {[...localeOptions, ...extraLanguageOptions].map((locale) => <option key={locale.tag} value={locale.tag}>{locale.name}{locale.translated ? '' : ' — English fallback'}</option>)}
-          </select>
-        </div>
+                  <div className="settings-label">Preferred interface language<small>The 11 supported interface languages are offered; legal content remains in its source language or approved translation</small></div>
+                  <select className="settings-select" value={preferredLocale} onChange={(event) => { setPreferredLocale(event.target.value); setJurisdictionSaved(false); }}>
+                    {localeOptions.map((locale) => <option key={locale.tag} value={locale.tag}>{locale.name}</option>)}
+                  </select>
+                </div>
         <button type="button" className="settings-save-btn" disabled={jurisdictionSaving} onClick={async () => {
           setJurisdictionSaving(true); setJurisdictionError(''); setJurisdictionSaved(false);
           try { await updateUserPreferences(preferredCountry, preferredLocale); setJurisdictionSaved(true); }

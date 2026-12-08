@@ -4,7 +4,10 @@ export const CORE_MODULE_KEYS = [
   'payrollAndSocialSecurity',
   'employmentAndOhs',
   'dataProtectionAndCyber',
+  'amlAndBeneficialOwnership',
   'accountingAuditAndRecords',
+  'sectorCustomsEnvironment',
+  'enforcementAndPenalties',
 ];
 
 export const MODULE_CONFIG = {

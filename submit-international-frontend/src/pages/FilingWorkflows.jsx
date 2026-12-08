@@ -177,7 +177,7 @@ export default function FilingWorkflows() {
     <div className="page-container">
       <div className="page-header page-header--trade">
         <h1><Icon name="fileCheck" size={24} /> Filing Workflows</h1>
-        <p>Step-by-step guided checklists for all South African compliance filings</p>
+        <p>Step-by-step guided checklists for the compliance filings in your selected jurisdiction</p>
       </div>
 
       {/* AI Filing Guidance Panel */}

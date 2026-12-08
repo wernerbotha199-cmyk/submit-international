@@ -2,21 +2,9 @@ import { useEffect } from 'react';
 import { PieChart, Pie, Cell, ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from 'recharts';
 import { useAIInsightsStore } from '../stores/aiInsightsStore';
 import { useComplianceStore } from '../stores/complianceStore';
+import { MODULE_CONFIG } from './Compliance/moduleConfig';
 import Icon from '../components/Icon';
 import './PageStyles.css';
-
-// Statutory penalty descriptions per module — these are fixed SA regulations, not user-specific figures.
-const MODULE_META = {
-  sars:      { label: 'SARS',      penaltyDesc: 'Late interest + 10% admin penalty' },
-  cipc:      { label: 'CIPC',      penaltyDesc: 'R250 – R2,000 per month late' },
-  labour:    { label: 'Labour',    penaltyDesc: 'R10,000 – R50,000 (COIDA)' },
-  bbbee:     { label: 'B-BBEE',    penaltyDesc: 'No direct fine (tender exclusion)' },
-  popia:     { label: 'POPIA',     penaltyDesc: 'Up to R10M or 10 years imprisonment' },
-  fica:      { label: 'FICA',      penaltyDesc: 'R10M or 15 years imprisonment' },
-  municipal: { label: 'Municipal', penaltyDesc: 'Business closure / licence revocation' },
-  ohs:       { label: 'OHS',       penaltyDesc: 'Up to R50,000 per contravention' },
-  industry:  { label: 'Industry',  penaltyDesc: 'Permit suspension / revocation' },
-};
 
 const RISK_COLORS = { high: '#e74c3c', medium: '#f39c12', low: '#2ecc71' };
 
@@ -49,8 +37,8 @@ export default function RiskAnalytics() {
     .filter(([, score]) => score != null)
     .map(([key, score]) => {
       const risk = Math.round(100 - score);
-      const meta = MODULE_META[key] || { label: key.toUpperCase(), penaltyDesc: '—' };
-      return { key, label: meta.label, risk, penaltyDesc: meta.penaltyDesc, status: riskStatus(risk) };
+      const meta = MODULE_CONFIG[key] || { name: key.replace(/([A-Z])/g, ' $1') };
+            return { key, label: meta.name, risk, penaltyDesc: 'See the country profile for current exposure.', status: riskStatus(risk) };
     })
     .sort((a, b) => b.risk - a.risk);
 

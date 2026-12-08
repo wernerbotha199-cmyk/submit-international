@@ -5,6 +5,7 @@ import {
   getAllCountryProfileEntries,
   getCountryProfile,
 } from '../src/services/africaComplianceCatalogue.js';
+import { profileObligations } from '../src/services/complianceService.js';
 import { buildResearchHandoff } from '../scripts/build-africa-research-report.js';
 
 const firstFiveCountryCodes = ['DZ', 'AO', 'BJ', 'BW', 'BF'];
@@ -155,6 +156,20 @@ describe('Africa compliance research catalogue', () => {
     ));
     expect(untouched[column.research_status]).toBe('not-started');
     expect(untouched.slice(column.official_source_urls)).toEqual(Array(17).fill(''));
+  });
+
+  it('derives operational obligations from every non-South-African profile', async () => {
+    const entries = await getAllCountryProfileEntries();
+    for (const { profile } of entries) {
+      const obligations = profileObligations({ profile }, profile.code);
+      expect(obligations.length).toBeGreaterThan(0);
+      for (const item of obligations) {
+        expect(item.category).toBeTruthy();
+        expect(item.title.trim().length).toBeGreaterThan(0);
+        expect(item.description).toContain('Applies to businesses');
+        expect(item.effectiveFrom).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
+    }
   });
 
   it('keeps South Africa on its existing module baseline', async () => {

@@ -61,7 +61,7 @@ export default function IndustryIntel() {
     <div className="page-container">
       <div className="page-header page-header--industry">
         <h1><Icon name="building" size={24} /> Industry Intelligence</h1>
-        <p>Sector-specific regulatory updates and compliance insights for South African businesses</p>
+        <p>Sector-specific regulatory updates and compliance insights for businesses in your selected jurisdiction</p>
       </div>
 
       <div className="intel-alerts">
