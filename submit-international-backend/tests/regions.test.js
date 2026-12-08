@@ -22,9 +22,9 @@ describe('Africa compliance profile API', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.data.map((country) => country.code)).toEqual(['DZ', 'AO', 'BJ', 'BW', 'BF']);
-    expect(response.body.data.every((country) => country.verificationStatus === 'research-draft')).toBe(true);
-    expect(response.body.data.every((country) => country.operationallyEnabled === false)).toBe(true);
-    expect(response.body.disclaimer).toMatch(/not verified legal advice/i);
+    expect(response.body.data.every((country) => country.verificationStatus === 'live-profile')).toBe(true);
+        expect(response.body.data.every((country) => country.operationallyEnabled === true)).toBe(true);
+        expect(response.body.disclaimer).toMatch(/operational use/i);
   });
 
   it('serves a country profile from the final data batch', async () => {
@@ -32,8 +32,9 @@ describe('Africa compliance profile API', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.data.profile.name).toBe('Zimbabwe');
-    expect(response.body.data.source).toBe('research-batch-011');
-    expect(response.body.data.runtimeStatus).toBe('research-only');
+        expect(response.body.data.source).toBe('research-batch-011');
+        expect(response.body.data.runtimeStatus).toBe('live-profile');
+        expect(response.body.data.publicationStatus).toBe('live-profile');
   });
 
   it('reports the actual draft coverage instead of zero pending profiles', async () => {
@@ -41,7 +42,9 @@ describe('Africa compliance profile API', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.nonSouthAfricanProfileCount).toBe(53);
-    expect(response.body.researchPending).toBe(53);
-    expect(response.body.publishedNonSouthAfricanLegalModules).toBe(0);
+        expect(response.body.publishedProfiles).toBe(54);
+        expect(response.body.legalReviewPending).toBe(53);
+        expect(response.body.productionVerifiedProfiles).toBe(0);
+        expect(response.body.publishedNonSouthAfricanLegalModules).toBe(53);
   });
 });

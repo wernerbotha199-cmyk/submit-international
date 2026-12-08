@@ -116,30 +116,7 @@ router.get('/countries/:code/compliance', async (req, res, next) => {
           return next(error);
         }
       });
-router.get('/runtime/:code', async (req, res, next) => {
-  try {
-    const code = String(req.params.code || '').toUpperCase();
-    const catalogue = africanJurisdictions.find((item) => item.code === code);
-    if (!catalogue) return res.status(404).json({ success: false, error: 'Jurisdiction not found' });
-    if (code === 'ZA') return res.json({ success: true, data: {
-      catalogue, profile: null, source: 'existing-south-africa-baseline',
-      note: 'Existing South African compliance modules remain authoritative and unchanged.',
-    } });
-    const entry = await getCountryProfile(code);
-    const profile = entry?.profile || null;
-    return res.json({ success: true, data: {
-      catalogue,
-      profile,
-      source: profile
-        ? process.env.AFRICA_COMPLIANCE_PROFILE_STORAGE === 'sqlite' ? 'sqlite-reference-profile' : 'research-profile'
-        : 'catalogue-only',
-      researchAsOf: entry?.researchAsOf || null,
-      publicationStatus: profile?.coverageStatus || profile?.researchStatus || catalogue.legalContentStatus,
-      runtimeStatus: liveRuntimeStatus(code),
-            note: 'The selected workspace has the country profile and operational compliance modules available. Confirm current thresholds, forms and filing deadlines with the responsible authority before acting.',
-          } });
-        } catch (error) { return next(error); }
-      });
+
       router.get('/runtime/:code', async (req, res, next) => {
         try {
           const code = String(req.params.code || '').toUpperCase();
