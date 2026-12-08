@@ -1,0 +1,19 @@
+{
+  "country": "ZA",
+  "note": "Only deadlines I could state without conflict are listed. UIF is deliberately omitted: the baseline says the 14th while the UIF Act position needs confirmation.",
+  "rules": [
+    {
+      "code": "ZA-EMP201-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "EMP201 monthly employer declaration (PAYE, SDL, UIF)",
+      "authority": "South African Revenue Service (SARS)",
+      "portal": "SARS eFiling",
+      "rule": { "type": "monthly", "dayOfMonth": 7, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.sars.gov.za/", "citation": "SARS: EMP201 due by the 7th of the following month" }],
+      "openItems": ["Confirm against current SARS guidance, including weekend and public-holiday treatment (not modelled)."]
+    }
+  ]
+}

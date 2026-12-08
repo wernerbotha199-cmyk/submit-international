@@ -1,0 +1,58 @@
+{
+  "country": "KE",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "KE-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE return and payment (monthly)",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "portal": "iTax",
+      "rule": { "type": "monthly", "dayOfMonth": 9, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.kra.go.ke/images/publications/PAYE-Brochure-2026.pdf", "citation": "KRA PAYE Brochure 2026: remit and file on or before the 9th day of the following month" }],
+      "openItems": ["Confirm weekend/public-holiday treatment of the 9th with KRA."]
+    },
+    {
+      "code": "KE-AHL-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Affordable Housing Levy (monthly)",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "portal": "iTax",
+      "rule": { "type": "monthly", "dayOfMonth": 9, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.kra.go.ke/images/publications/PAYE-Brochure-2026.pdf", "citation": "KRA PAYE Brochure 2026: Affordable Housing Levy due on or before the 9th of the following month" }],
+      "openItems": []
+    },
+    {
+      "code": "KE-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Corporate income tax instalments",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "portal": "iTax",
+      "rule": { "type": "instalments", "months": [4, 6, 9, 12], "dayOfMonth": 20 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.kra.go.ke/news-center/blog/1257-understanding-corporation-tax", "citation": "KRA: instalments due by the 20th of the 4th, 6th, 9th and 12th month of the accounting period" }],
+      "openItems": ["Instalment rules for new companies and companies with low tax liability not captured."]
+    },
+    {
+      "code": "KE-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual return",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "portal": "iTax",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 6 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.kra.go.ke/news-center/blog/1257-understanding-corporation-tax", "citation": "KRA: return within six months after the end of the accounting period" }],
+      "openItems": ["Balance-of-tax payment is separately due by the end of the 4th month after year end; add once confirmed against the Income Tax Act."]
+    }
+  ]
+}

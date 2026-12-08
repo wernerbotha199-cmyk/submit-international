@@ -12,6 +12,7 @@ const upload = multer({
 router.use(requireAuth, requireOnboardingComplete);
 
 router.get('/dashboard', controller.getDashboard);
+router.get('/calendar', controller.getCalendar);
 router.get('/report/generate', controller.generateReport);
 router.get('/requirement/:id', controller.getRequirement);
 router.post('/resolve-all', controller.resolveAll);

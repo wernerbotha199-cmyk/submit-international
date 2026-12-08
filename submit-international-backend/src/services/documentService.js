@@ -1,12 +1,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import db from '../config/database.js';
 
-const defaultDocumentDirectory = path.join(process.cwd(), 'data', 'documents');
-
+// Documents live beside the database (the Electron user-data folder in the desktop app) so that
+// they survive reinstalls and are backed up with it.
 function documentDirectory() {
-  return process.env.DOCUMENT_STORAGE_DIR || defaultDocumentDirectory;
+  if (process.env.DOCUMENT_STORAGE_DIR) return process.env.DOCUMENT_STORAGE_DIR;
+  const base = process.env.DATABASE_PATH ? path.dirname(path.resolve(process.env.DATABASE_PATH)) : path.join(process.cwd(), 'data');
+  return path.join(base, 'documents');
 }
 
 function safeName(value) {
@@ -20,7 +22,8 @@ export async function storeDocument(file, metadata = {}) {
 
   const directory = documentDirectory();
   await fs.mkdir(directory, { recursive: true });
-  const storedName = `${Date.now()}-${safeName(file.originalname || file.filename || 'document')}`;
+  const sha256 = createHash('sha256').update(data).digest('hex');
+  const storedName = `${Date.now()}-${randomUUID().slice(0, 8)}-${safeName(file.originalname || file.filename || 'document')}`;
   await fs.writeFile(path.join(directory, storedName), data);
 
   const document = {
@@ -41,8 +44,8 @@ export async function storeDocument(file, metadata = {}) {
   await db.none(
     `INSERT INTO documents
       (id, company_id, requirement_id, category, description, filename, original_name,
-       mime_type, size, uploaded_by_user_id, created_at, updated_at)
-     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)`,
+       mime_type, size, uploaded_by_user_id, created_at, updated_at, sha256)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13)`,
     [
       document.id,
       document.company_id,
@@ -56,6 +59,7 @@ export async function storeDocument(file, metadata = {}) {
       document.uploaded_by_user_id,
       document.created_at,
       document.updated_at,
+      sha256,
     ]
   );
 
@@ -68,6 +72,7 @@ export async function storeDocument(file, metadata = {}) {
     category: document.category,
     description: document.description,
     created_at: document.created_at,
+    sha256,
   };
 }
 
@@ -85,4 +90,20 @@ export async function getDocument(id, companyId) {
   );
 }
 
-export default { storeDocument, listDocuments, getDocument };
+export async function openDocument(id, companyId) {
+  const document = await getDocument(id, companyId);
+  if (!document) return null;
+  const absolutePath = path.join(documentDirectory(), path.basename(document.filename));
+  try { await fs.access(absolutePath); } catch { return null; }
+  return { document, absolutePath };
+}
+
+export async function deleteDocument(id, companyId) {
+  const document = await getDocument(id, companyId);
+  if (!document) return false;
+  await fs.rm(path.join(documentDirectory(), path.basename(document.filename)), { force: true });
+  await db.run('DELETE FROM documents WHERE id = $1 AND company_id = $2', [id, companyId]);
+  return true;
+}
+
+export default { storeDocument, listDocuments, getDocument, openDocument, deleteDocument };

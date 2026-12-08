@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import db from '../config/database.js';
 import { getCountryProfile } from './africaComplianceCatalogue.js';
 import { getSouthAfricaObligations } from './southAfricaBaseline.js';
+import { loadCountryRules, occurrencesBetween } from './deadlineRules.js';
 
 const COMPLETED_STATUSES = new Set(['completed', 'complete', 'closed', 'done']);
 const MODULE_ALIASES = {
@@ -104,9 +105,63 @@ async function getTasks(companyId) {
   );
 }
 
-async function ensureTasks(companyId) {
+const RULE_HORIZON_DAYS = 400;
+
+// Seed rule-backed obligations for the company's country (idempotent, by obligation code).
+async function ensureRuleObligations(company) {
+  const rules = loadCountryRules(company.country_code);
+  const now = new Date().toISOString();
+  for (const entry of rules) {
+    const exists = await db.oneOrNone(
+      'SELECT id FROM compliance_obligations WHERE company_id = $1 AND obligation_code = $2',
+      [company.id, entry.code]
+    );
+    if (exists) continue;
+    const description = [
+      entry.authority && `Authority: ${entry.authority}`,
+      entry.portal && `Form/portal: ${entry.portal}`,
+      entry.openItems?.length && `Open items: ${entry.openItems.join(' ')}`,
+    ].filter(Boolean).join('\n\n');
+    await db.none(
+      `INSERT INTO compliance_obligations
+        (id, company_id, country_code, module_key, obligation_code, title, description, cadence,
+         effective_from, source_references, verification_status, is_active, deadline_rule, created_at, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,1,$12,$13,$13)`,
+      [
+        randomUUID(), company.id, company.country_code, entry.module, entry.code, entry.title, description,
+        entry.rule.type === 'monthly' ? 'monthly' : entry.rule.type === 'instalments' ? 'quarterly' : 'annual',
+        '1970-01-01', JSON.stringify(entry.sources || []), entry.verificationStatus, JSON.stringify(entry.rule), now,
+      ]
+    );
+  }
+}
+
+// Create one task per upcoming due date for every rule-backed obligation (dedupe by period_key).
+async function ensureRuleTasks(company, obligations) {
+  const from = todayISO();
+  const to = daysAheadISO(RULE_HORIZON_DAYS);
+  const now = new Date().toISOString();
+  for (const obligation of obligations) {
+    const rule = parseJson(obligation.deadline_rule);
+    if (!rule || typeof rule !== 'object') continue;
+    const dates = occurrencesBetween(rule, from, to, { fiscalYearEndMonth: company.fiscal_year_end_month || 12 });
+    for (const { dueDate, periodKey } of dates) {
+      await db.run(
+        `INSERT OR IGNORE INTO compliance_tasks
+          (id, company_id, obligation_id, title, description, due_date, status, priority, evidence, period_key, created_at, updated_at)
+         VALUES ($1,$2,$3,$4,$5,$6,'open','normal','',$7,$8,$8)`,
+        [randomUUID(), company.id, obligation.id, `${obligation.title} (${periodKey})`, obligation.description || '', dueDate, periodKey, now]
+      );
+    }
+  }
+}
+
+export async function ensureTasks(companyId) {
+  const company = await getCompany(companyId);
+  if (company) await ensureRuleObligations(company);
   const obligations = await getObligations(companyId);
   if (!obligations.length) return;
+  if (company) await ensureRuleTasks(company, obligations);
 
   const existing = await db.all(
     'SELECT DISTINCT obligation_id FROM compliance_tasks WHERE company_id = $1 AND obligation_id IS NOT NULL',
@@ -116,12 +171,12 @@ async function ensureTasks(companyId) {
   const now = new Date().toISOString();
 
   for (const obligation of obligations) {
-    if (seen.has(obligation.id)) continue;
+    if (seen.has(obligation.id) || obligation.deadline_rule) continue;
     const dueDate = obligation.effective_from || obligation.effective_to || todayISO();
     await db.run(
       `INSERT INTO compliance_tasks
         (id, company_id, obligation_id, title, description, due_date, status, priority, evidence, created_by_user_id, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, 'pending', 'medium', '', $7, $8, $8)`,
+       VALUES ($1, $2, $3, $4, $5, $6, 'open', 'normal', '', $7, $8, $8)`,
       [
         randomUUID(),
         companyId,
@@ -221,7 +276,16 @@ async function getRequirementRow(id, companyId) {
   return null;
 }
 
+const TASK_STATUSES = new Set(['open', 'in_progress', 'blocked', 'completed', 'waived']);
+function coerceStatus(status) {
+  const value = String(status || '').toLowerCase().replace('-', '_');
+  if (value === 'pending') return 'open';
+  if (['complete', 'closed', 'done'].includes(value)) return 'completed';
+  return TASK_STATUSES.has(value) ? value : 'open';
+}
+
 async function updateTask(task, data, userId) {
+  data = { ...data, status: coerceStatus(data.status) };
   const now = new Date().toISOString();
   const sets = ['status = $1', 'updated_at = $2'];
   const params = [data.status, now];
@@ -538,7 +602,7 @@ export async function updateStatus(id, data, userId) {
         row.obligation.title,
         row.obligation.description || '',
         row.obligation.effective_from || row.obligation.effective_to || todayISO(),
-        data.status,
+        coerceStatus(data.status),
         userId,
         now,
       ]
@@ -565,7 +629,27 @@ export async function recalculateScore(companyId) {
   return metrics;
 }
 
+export async function getCalendar(companyId, fromISO, toISO) {
+  await ensureTasks(companyId);
+  const obligations = await getObligations(companyId);
+  const byId = new Map(obligations.map((o) => [o.id, o]));
+  const tasks = (await getTasks(companyId)).filter(
+    (t) => t.due_date && t.due_date >= fromISO && t.due_date <= toISO
+  );
+  return tasks.map((task) => {
+    const obligation = byId.get(task.obligation_id) || null;
+    return {
+      ...toTaskDto(task, obligation),
+      periodKey: task.period_key || null,
+      ruleBacked: Boolean(obligation?.deadline_rule),
+      verificationStatus: obligation?.verification_status || 'unverified',
+      sourceReferences: obligation ? parseJson(obligation.source_references) : [],
+    };
+  });
+}
+
 export default {
+  getCalendar,
   getDashboardMetrics,
   getModuleRequirements,
   getRequirementDetail,
