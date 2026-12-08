@@ -1,0 +1,391 @@
+{
+  "code": "ER",
+  "name": "Eritrea",
+  "region": "Eastern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Tigrinya",
+    "Arabic",
+    "English"
+  ],
+  "currency": "ERN",
+  "subnationalModel": {
+    "units": "Nine regions (zobas) and sub-zobas; national law governs incorporation and tax, while local administration issues local licences and approvals.",
+    "legalEffect": "National law applies uniformly; local administration issues local licences and approvals.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and approvals vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Tigrinya",
+      "Arabic",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT (30% + 4% municipal = 34%) and the petroleum/mining rates against the IRD framework in force.",
+    "Verify the sales-tax rates (5%/10%/12%) and confirm whether a VAT system has replaced sales tax.",
+    "Confirm the social-security contribution split and the applicable labour-code provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ministry of Trade and Industry (Business Licensing Office)",
+        "Eritrea Investment Centre (EIC)"
+      ],
+      "framework": [
+        "Transitional Commercial Code (1991)",
+        "Investment Proclamation (1994)",
+        "Foreign-Financed Special Investment Proclamation (2007)"
+      ],
+      "requirements": [
+        "Register with the Commercial Registry; obtain a business licence from the Business Licensing Office (BLO) of the Ministry of Trade and Industry, subject to tax clearance and premises inspection.",
+        "Obtain local municipal approval and notify the Ministry of Labour and Social Welfare of commencement; register with the Inland Revenue Department (IRD) for a taxpayer identification number and tax clearance certificate."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=26",
+        "https://companyformationwiki.com/company-formation/eritrea/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Inland Revenue Department (IRD), Ministry of Finance"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% corporate income tax plus 4% municipal tax (34% effective); petroleum 35%; mining 38%."
+        }
+      },
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=26",
+        "https://www.openaccountants.com/skills/er-tax-overview"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ministry of Labour and Social Welfare; social security authority (to be confirmed)"
+      ],
+      "requirements": [
+        "Register with the social security authority and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=26"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=26"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "ER-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register with the Commercial Registry and obtain the BLO business licence and tax clearance",
+      "authority": "Ministry of Trade and Industry (Business Licensing Office); Commercial Registry; Inland Revenue Department (IRD)",
+      "applicability": "Every person incorporating a company or carrying on business in Eritrea.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register with the Commercial Registry, obtain a business licence from the BLO of the Ministry of Trade and Industry (with tax clearance and premises inspection), obtain local municipal approval, notify the Ministry of Labour and Social Welfare of commencement, and register with the IRD for a taxpayer identification number and tax clearance certificate.",
+      "formOrPortal": "Commercial Registry; BLO; local municipality; IRD; Ministry of Labour",
+      "deadline": "Registration can take approximately 12 weeks once all required documents are submitted.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Transitional Commercial Code (1991); Investment Proclamation (1994)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=26",
+          "citation": "EnAfrica Eritrea doing-business profile: Commercial Registry ~12 weeks; BLO licensing; IRD tax clearance; municipal and labour notifications."
+        },
+        {
+          "url": "https://companyformationwiki.com/company-formation/eritrea/",
+          "citation": "Company Formation Wiki Eritrea 2026: Ministry of Trade and Industry registration and IRD tax registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current processing times and whether the EIC/BLO process has been digitised.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "ER-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Inland Revenue Department (IRD), Ministry of Finance",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "IRD online or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Proclamation 116/2001 on income tax",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/er-tax-overview",
+          "citation": "OpenAccountants Eritrea 2026: Proclamation 116/2001, 30% company rate, sales-tax framework."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "ER-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Inland Revenue Department (IRD)",
+      "applicability": "Resident and non-resident companies with Eritrean-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT plus 4% municipal tax (34% effective; 35% petroleum, 38% mining); apply the source-based rules and any presumptive regime for small businesses.",
+      "formOrPortal": "IRD online or office",
+      "deadline": "With the annual return and any provisional payments per the IRD schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Proclamation 116/2001, article 4; Investment Proclamation (1994)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=26",
+          "citation": "EnAfrica Eritrea: 30% CIT + 4% municipal = 34% effective; petroleum 35%; mining 38%; source-based system."
+        },
+        {
+          "url": "https://www.openaccountants.com/skills/er-tax-overview",
+          "citation": "OpenAccountants Eritrea 2026: 30% company rate (Proclamation 116/2001 art. 4)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm whether sales tax has been replaced by VAT and the current municipal-tax basis.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "ER-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for sales tax and other indirect taxes",
+      "authority": "Inland Revenue Department (IRD)",
+      "applicability": "Local producers, importers and local service providers.",
+      "trigger": "Each taxable supply or importation.",
+      "requiredAction": "Apply the sales-tax framework (5% Schedule A goods, 12% other goods unless exempt; 5% Schedule B services, 10% Schedule C services and other services unless exempt) and account for each period.",
+      "formOrPortal": "IRD online or office",
+      "deadline": "Periodic returns per the IRD schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Sales and Excise Tax Proclamation (Proclamation 117/2001)",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/er-tax-overview",
+          "citation": "OpenAccountants Eritrea 2026: Sales and Excise Tax Proclamation 117/2001; 5%/10%/12% rates."
+        },
+        {
+          "url": "https://taxatlas.io/country/eritrea",
+          "citation": "Tax Atlas Eritrea 2026: sales tax 4% goods / 10% services; no formal VAT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm whether a VAT system has replaced sales tax and the current rate card.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "ER-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Inland Revenue Department (IRD)",
+      "applicability": "Employers with Eritrean-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale (top rate 30% over ERN 3,500/month per the proclamation), withhold from wages and remit to the IRD, and file the required annual return.",
+      "formOrPortal": "IRD online or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Proclamation 116/2001, article 2",
+      "sourceCitations": [
+        {
+          "url": "https://www.openaccountants.com/skills/er-tax-overview",
+          "citation": "OpenAccountants Eritrea 2026: top personal rate 30% over ERN 3,500/month."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current personal-income-tax brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "ER-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social security authority and make contributions",
+      "authority": "Social security authority (to be confirmed); Ministry of Labour and Social Welfare",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social security authority and pay the statutory employer and employee contributions for the applicable branches.",
+      "formOrPortal": "Social security authority or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=26",
+          "citation": "EnAfrica Eritrea: Ministry of Labour and Social Welfare notification at commencement."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "ER-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour and Social Welfare; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=26",
+          "citation": "EnAfrica Eritrea: Ministry of Labour and Social Welfare registration/notification."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "ER-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour and Social Welfare; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=26",
+          "citation": "EnAfrica Eritrea: labour ministry notification requirements (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "ER-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local administration; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local administration; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=26",
+          "citation": "EnAfrica Eritrea: local municipal approval and licensing requirements (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "ER-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=26",
+          "citation": "EnAfrica Eritrea: regulatory and investment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

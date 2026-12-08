@@ -1,0 +1,390 @@
+{
+  "code": "KM",
+  "name": "Comoros",
+  "region": "Eastern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Arabic",
+    "French",
+    "Shikomori"
+  ],
+  "currency": "KMF",
+  "subnationalModel": {
+    "units": "Three islands (Grande Comore, Anjouan, Mohéli) with regional assemblies; national law governs incorporation and tax.",
+    "legalEffect": "National law applies; island authorities may administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "island",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary by island and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Arabic",
+      "French",
+      "Shikomori"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT rate (35% vs 50% high-turnover) and the minimum-tax mechanics against the CGI in force.",
+    "Verify the social-security contribution split and the applicable labour-code provisions.",
+    "Confirm whether the ANPI one-stop shop still operates on a physical-only basis."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "National Investment Promotion Agency (ANPI)",
+        "General Administration of Taxes and Domains (AGID)"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)",
+        "Comorian commercial code"
+      ],
+      "requirements": [
+        "Register the SARL/SAS/SA with the RCCM through the ANPI one-stop shop in Moroni (physical documents in French; 72-hour target once the file is complete).",
+        "Obtain the RCCM registration number and register with AGID for tax identification."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/comoros",
+        "https://prifinance.com/en/african-companies/comoros/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "General Administration of Taxes and Domains (AGID)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "35% standard (50% where turnover exceeds KMF 500 million); 1.5% of turnover minimum tax, or 3% of Comorian turnover where books are kept abroad."
+        }
+      },
+      "sourceUrls": [
+        "https://prifinance.com/en/african-companies/comoros/",
+        "https://www.lloydsbanktrade.com/en/market-potential/comoros/investing"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social security fund (to be confirmed)"
+      ],
+      "requirements": [
+        "Register with the social security fund and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/comoros"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/comoros"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "KM-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the RCCM through the ANPI one-stop shop and obtain tax identification",
+      "authority": "National Investment Promotion Agency (ANPI); General Administration of Taxes and Domains (AGID)",
+      "applicability": "Every person incorporating a commercial company or carrying on business in the Comoros.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the SARL/SAS/SA with the RCCM through the ANPI one-stop shop in Moroni (physical documents in French; 72-hour target once complete), obtain the RCCM registration number, and register with AGID for tax identification.",
+      "formOrPortal": "ANPI one-stop shop, Moroni; RCCM; AGID",
+      "deadline": "72-hour target once the file is complete; no national online registration system.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014); Comorian commercial and investment law",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/comoros",
+          "citation": "US State Department 2026: ANPI one-stop shop, physical-only registration in French in Moroni."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/comoros/",
+          "citation": "Prifinance Comoros 2026: ANPI 72-hour registration, KMF 100,000 capital, KMF 68,500 fees."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the ANPI process has been digitised for any island.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "KM-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "General Administration of Taxes and Domains (AGID)",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the calendar fiscal year.",
+      "requiredAction": "File the annual corporate tax return by 30 April and pay the balance by 31 March, including quarterly instalments (30 June, 30 September, 31 December).",
+      "formOrPortal": "AGID online or tax office",
+      "deadline": "Return by 30 April; balance by 31 March; instalments on 30 June, 30 September, 31 December.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Comorian General Tax Code (CGI 2023)",
+      "sourceCitations": [
+        {
+          "url": "https://prifinance.com/en/african-companies/comoros/",
+          "citation": "Prifinance Comoros 2026: instalments 30 June/30 September/31 December, balance 31 March, return 30 April."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current return form and payment schedule.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "KM-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax and the turnover minimum tax",
+      "authority": "General Administration of Taxes and Domains (AGID)",
+      "applicability": "Resident and non-resident companies with Comorian-source profits.",
+      "trigger": "Each fiscal year; quarterly instalments.",
+      "requiredAction": "Apply the 35% CIT rate (50% where turnover exceeds KMF 500 million) and the 1.5% of turnover minimum tax (3% of Comorian turnover where books are kept abroad); apply the investment-code incentives and tax holidays where eligible.",
+      "formOrPortal": "AGID online or tax office",
+      "deadline": "Quarterly instalments; balance by 31 March; return by 30 April.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Comorian General Tax Code (CGI 2023); Investment Code",
+      "sourceCitations": [
+        {
+          "url": "https://prifinance.com/en/african-companies/comoros/",
+          "citation": "Prifinance Comoros 2026: 35% CIT (50% high turnover), 1.5% minimum, 3% foreign-books floor."
+        },
+        {
+          "url": "https://www.lloydsbanktrade.com/en/market-potential/comoros/investing",
+          "citation": "Lloyd's Bank of Trade Comoros: 35% CIT, 50% above KMF 500m, tax holidays up to 7 years."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the exact high-turnover threshold and whether the 2026 Finance Law changed the incentives.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "KM-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for consumption tax and other indirect taxes",
+      "authority": "General Administration of Taxes and Domains (AGID)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable transaction or importation.",
+      "requiredAction": "Apply the consumption tax (taxe à la consommation) in place of VAT, at the applicable rates by category, and account for each period.",
+      "formOrPortal": "AGID online or tax office",
+      "deadline": "Periodic returns per the AGID schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Comorian General Tax Code (consumption-tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.lloydsbanktrade.com/en/market-potential/comoros/investing",
+          "citation": "Lloyd's Bank of Trade Comoros: consumption tax 10% standard with category-specific rates (3%, 5%, 7.5%, 25%) and zero-rated basics."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/comoros/",
+          "citation": "Prifinance Comoros 2026: consumption tax instead of VAT; return by 30 April."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current rate card and the registration threshold.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "KM-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax (IRPP) through payroll",
+      "authority": "General Administration of Taxes and Domains (AGID)",
+      "applicability": "Employers with Comorian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive IRPP scale (0-30% across the stated bands), withhold from wages and remit to AGID, and file the required annual return.",
+      "formOrPortal": "AGID online or tax office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Comorian General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.lloydsbanktrade.com/en/market-potential/comoros/investing",
+          "citation": "Lloyd's Bank of Trade Comoros: IRPP 0-30% across six bands."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "KM-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social security fund and make statutory contributions",
+      "authority": "Social security fund (to be confirmed)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social security fund and make the statutory employer and employee contributions for the applicable branches.",
+      "formOrPortal": "Social security fund or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/comoros",
+          "citation": "US State Department 2026: social-security registration as part of company set-up."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "KM-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Comorian Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/comoros",
+          "citation": "US State Department 2026: labour and business-registration environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "KM-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/comoros",
+          "citation": "US State Department 2026: regulatory environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "KM-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Island/municipal authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Island/municipal authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/comoros",
+          "citation": "US State Department 2026: business licensing and regulatory environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "KM-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/comoros",
+          "citation": "US State Department 2026: regulatory and AML/CFT environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "code": "SC",
+  "name": "Seychelles",
+  "region": "Indian Ocean / Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Seychellois Creole",
+    "English",
+    "French"
+  ],
+  "currency": "SCR",
+  "subnationalModel": {
+    "units": "26 districts; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "district",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Seychellois Creole",
+      "English",
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the business tax 15% / 25% (first SCR 1,000,000 / above) and the 25%/33% special-sector rates, treating the conflicting 25%/33% general-rate claim as unresolved.",
+    "Verify the VAT 15%, the SCR 2,000,000 compulsory threshold and the SCR 100,000 voluntary threshold from 1 January 2025.",
+    "Confirm the 15% WHT on Seychelles-source dividends, interest and royalties (bank interest 0-5%) and the absence of CGT and stamp duty on non-real-estate share transfers."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Registrar General (domestic companies); Financial Services Authority (IBCs)"
+      ],
+      "framework": [
+        "Companies Act 1972; International Business Companies Act 2016"
+      ],
+      "requirements": [
+        "Incorporate a domestic company with the Registrar General or an International Business Company with the Financial Services Authority; an IBC requires a registered agent in Seychelles, with no statutory minimum capital and one director."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/seychelles/",
+        "https://easygoingsolution.com/countries/seychelles"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Seychelles Revenue Commission (SRC)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "Business Tax 15% on the first SCR 1,000,000 and 25% above; 25%/33% for banks, insurers, telecommunications and alcohol/tobacco manufacturers; 1.5% presumptive tax under SCR 1,000,000 turnover; territorial system; no capital gains tax."
+        }
+      },
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/seychelles/",
+        "https://arrive.now/taxes/seychelles/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Seychelles Revenue Commission (SRC); Seychelles Pension Fund"
+      ],
+      "requirements": [
+        "Withhold and pay personal income tax through payroll and register with the Seychelles Pension Fund at 5% employee / 5% employer."
+      ],
+      "sourceUrls": [
+        "https://arrive.now/taxes/seychelles/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Employment Act; Occupational Safety and Health legislation"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; comply with OSH duties."
+      ],
+      "sourceUrls": [
+        "https://arrive.now/taxes/seychelles/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "SC-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Incorporate a domestic company with the Registrar General or an IBC with the Financial Services Authority",
+      "authority": "Registrar General (domestic companies); Financial Services Authority (IBCs)",
+      "applicability": "Every person incorporating a company or carrying on business in Seychelles.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Incorporate a domestic company under the Companies Act 1972 with the Registrar General or an International Business Company under the International Business Companies Act 2016 with the Financial Services Authority; an IBC requires a registered agent in Seychelles, has no statutory minimum capital and needs one director.",
+      "formOrPortal": "Registrar General; Financial Services Authority",
+      "deadline": "Often 1-2 days for an IBC; longer for a domestic company.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act 1972; International Business Companies Act 2016",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/seychelles/",
+          "citation": "Company Formation Wiki Seychelles 2026: Companies Act 1972 / IBC Act 2016, Registrar General / FSA, registered agent, no minimum capital, 1 director, 1-2 days."
+        },
+        {
+          "url": "https://easygoingsolution.com/countries/seychelles",
+          "citation": "EasyGoingSolutions Seychelles 2026: IBC under the International Business Companies Act 2016, remote incorporation in days."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether IBC incorporation is fully remote/online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "SC-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual business tax return and financial statements",
+      "authority": "Seychelles Revenue Commission (SRC)",
+      "applicability": "All businesses subject to business tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual business tax return by 31 March under section 26 of the Business Tax Act, whether or not tax is due, together with the financial statements.",
+      "formOrPortal": "SRC portal or office",
+      "deadline": "31 March each year (business tax return).",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Business Tax Act, section 26",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/seychelles/",
+          "citation": "Arrive.now Seychelles 2026: business tax return by 31 March under s.26, whether or not tax is due; 15%/25% bands; 1.5% presumptive; VAT 15%, SCR 2m compulsory / SCR 100,000 voluntary."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current return form and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "SC-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay business tax at the applicable rate",
+      "authority": "Seychelles Revenue Commission (SRC)",
+      "applicability": "Resident and non-resident entities with Seychelles-source income (territorial system).",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply business tax of 15% on the first SCR 1,000,000 and 25% above (25%/33% for banks, insurers, telecommunications and alcohol/tobacco manufacturers); the 1.5% presumptive tax applies to non-VAT-registered businesses with turnover under SCR 1,000,000; foreign-source income is generally outside the net; there is no capital gains tax. A conflicting source claims 25%/33% for the general bands, so the general bands must be resolved by the SRC.",
+      "formOrPortal": "SRC portal or office",
+      "deadline": "With the annual return and any provisional payments per the SRC schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Business Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/seychelles/",
+          "citation": "Company Formation Wiki Seychelles 2026: 15% first SCR 1m / 25% above; 25%/33% for banks, insurers, telecom, alcohol and tobacco; no CGT; 1.5% presumptive."
+        },
+        {
+          "url": "https://easygoingsolution.com/countries/seychelles",
+          "citation": "EasyGoingSolutions Seychelles 2026: 15% first SCR 1m / 25% above; 25%/33% special sectors."
+        },
+        {
+          "url": "https://arrive.now/taxes/seychelles/",
+          "citation": "Arrive.now Seychelles 2026: 15%/25% bands, 1.5% presumptive, 31 March s.26 return."
+        },
+        {
+          "url": "https://taxhavenlist.com/countries/seychelles/",
+          "citation": "TaxHavenList Seychelles 2026: conflicting 25% first SCR 1m / 33% above general bands (flagged as unresolved)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "CONFLICT: general business-tax bands are reported as 15%/25% by three sources and 25%/33% by one; preserve the conflict until the SRC confirms. Special-sector rates (25%/33%) are consistently reported.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "SC-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT",
+      "authority": "Seychelles Revenue Commission (SRC)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the SCR 2,000,000 turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT and apply the 15% standard rate; exports and Schedule 2 items are zero-rated, and health, education and financial services are exempt. Registration is compulsory from SCR 2,000,000 of taxable supplies and voluntary from SCR 100,000 (voluntary basis applied from 1 January 2025).",
+      "formOrPortal": "SRC portal or office",
+      "deadline": "Registration before or upon crossing SCR 2,000,000; periodic returns per the SRC schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/seychelles/",
+          "citation": "Company Formation Wiki Seychelles 2026: VAT 15%."
+        },
+        {
+          "url": "https://arrive.now/taxes/seychelles/",
+          "citation": "Arrive.now Seychelles 2026: VAT 15%, exports/Schedule 2 zero-rated, health/education/financial exempt, SCR 2m compulsory / SCR 100,000 voluntary from 1 Jan 2025."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "SC-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Seychelles Revenue Commission (SRC)",
+      "applicability": "Employers with Seychelles-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale (0%/15%/20%/30%, with the top rate above SCR 83,333 a month and a citizens' free band of about SCR 8,555.50 a month), withhold from wages and remit to the SRC. Non-citizens generally pay 15% from the first rupee unless from a treaty country and present 183 days; employers pay 15% on non-monetary benefits.",
+      "formOrPortal": "SRC portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/seychelles/",
+          "citation": "Arrive.now Seychelles 2026: PIT 0/15/20/30%, top above SCR 83,333/month, citizens' free band SCR 8,555.50, non-citizen 15% from first rupee unless treaty + 183 days, 15% on non-monetary benefits."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "SC-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the Seychelles Pension Fund and make contributions",
+      "authority": "Seychelles Pension Fund",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the Seychelles Pension Fund and pay 5% employee and 5% employer contributions.",
+      "formOrPortal": "Pension Fund or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/seychelles/",
+          "citation": "Arrive.now Seychelles 2026: Seychelles Pension Fund 5% employee / 5% employer."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current contribution rates, ceilings and the administering body.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "SC-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Employment Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Employment; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Employment Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Employment Act.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Employment Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/seychelles/",
+          "citation": "Arrive.now Seychelles 2026: employment and social-security context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Employment Act and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "SC-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Occupational Safety and Health authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the OSH legislation.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the OSH duties, maintain safety arrangements and report occupational accidents to the competent authorities.",
+      "formOrPortal": "OSH authority; labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Occupational Safety and Health legislation (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/seychelles/",
+          "citation": "Arrive.now Seychelles 2026: OSH context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current OSH regulations and accident-reporting requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "SC-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/seychelles/",
+          "citation": "Company Formation Wiki Seychelles 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "SC-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/seychelles/",
+          "citation": "Company Formation Wiki Seychelles 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

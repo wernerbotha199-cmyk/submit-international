@@ -1,0 +1,398 @@
+{
+  "code": "LS",
+  "name": "Lesotho",
+  "region": "Southern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Sesotho",
+    "English"
+  ],
+  "currency": "LSL",
+  "subnationalModel": {
+    "units": "10 districts; national law governs incorporation and tax, while local councils administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local councils administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "district",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Sesotho",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% and the 10% manufacturing/commercial-farming rate against the Income Tax Act 1993.",
+    "Verify the VAT 15% standard / 10% electricity rates and the LSL 2 million registration threshold.",
+    "Confirm the absence of a general social-security system and the workmen's compensation obligations."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Registrar of Companies (One Stop Business Facilitation Centre, OBFC)"
+      ],
+      "framework": [
+        "Companies Act (to be confirmed)"
+      ],
+      "requirements": [
+        "Register the company with the Registrar of Companies through the OBFC and obtain the registration certificate.",
+        "Obtain a general operating licence from MITICM, a health certificate, a business identification card (valid 3 years local / 1 year foreign), and register with the Revenue Services Lesotho (RSL) for a TIN."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=33",
+        "https://companyformationwiki.com/company-formation/lesotho/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Revenue Services Lesotho (RSL)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% standard CIT; 10% for manufacturing and commercial farming; losses carried forward indefinitely; 3:1 thin-cap ratio."
+        }
+      },
+      "sourceUrls": [
+        "https://www.rsl.org.ls/tax-rates",
+        "https://www.ensafrica.com/doing-business/download?termId=33"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Revenue Services Lesotho (RSL); Workmen's Compensation Fund"
+      ],
+      "requirements": [
+        "Register with the RSL for PAYE and fringe benefits tax; maintain workmen's compensation insurance under the Workmen's Compensation Act, 1977. Lesotho has no general social-security system."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=33"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Act, 2024 (in force 2 April 2024); Workmen's Compensation Act, 1977"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; maintain workmen's compensation insurance and OSH arrangements."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=33"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "LS-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the Registrar of Companies via the OBFC and obtain the operating licence and TIN",
+      "authority": "Registrar of Companies (One Stop Business Facilitation Centre, OBFC); MITICM; Revenue Services Lesotho (RSL)",
+      "applicability": "Every person incorporating a company or carrying on business in Lesotho.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with the Registrar of Companies through the OBFC, obtain a general operating licence from MITICM, a health certificate and a business identification card, and register with the RSL for a TIN.",
+      "formOrPortal": "OBFC/Registrar of Companies; MITICM; RSL",
+      "deadline": "Approximately 3-4 weeks once documents are submitted.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act; Business Licensing Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: OBFC registration, MITICM operating licence, health certificate, business ID, RSL TIN."
+        },
+        {
+          "url": "https://companyformationwiki.com/company-formation/lesotho/",
+          "citation": "Company Formation Wiki Lesotho 2026: Registrar of Companies via OBFC, 25%/10% CIT, 15% VAT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the OBFC process is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "LS-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Revenue Services Lesotho (RSL)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "RSL online portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act 1993 (Act No. 9 of 1993)",
+      "sourceCitations": [
+        {
+          "url": "https://www.rsl.org.ls/tax-rates",
+          "citation": "RSL tax rates: 25% CIT, 10% manufacturing/commercial farming."
+        },
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: RSL registration and TIN."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "LS-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Revenue Services Lesotho (RSL)",
+      "applicability": "Resident and non-resident companies with Lesotho-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% CIT (10% for manufacturing and commercial farming); losses carry forward indefinitely; thin-capitalisation ratio is 3:1.",
+      "formOrPortal": "RSL online portal or office",
+      "deadline": "With the annual return and any provisional payments per the RSL schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act 1993 (Act No. 9 of 1993), Third Schedule",
+      "sourceCitations": [
+        {
+          "url": "https://www.rsl.org.ls/tax-rates",
+          "citation": "RSL tax rates: 25% CIT, 10% manufacturing/commercial farming."
+        },
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: 25% CIT, 10% manufacturing/commercial farming, 3:1 thin cap, loss carryforward."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rate and any 2026 amendments.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "LS-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Revenue Services Lesotho (RSL)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the LSL 2 million turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 15% standard rate (10% electricity, 0% exports/basic commodities) and account for each period; reverse-charge imported services.",
+      "formOrPortal": "RSL online portal or office",
+      "deadline": "Registration before or upon crossing LSL 2 million; monthly returns by the 20th.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act 2001 (Act No. 9 of 2001)",
+      "sourceCitations": [
+        {
+          "url": "https://www.rsl.org.ls/tax-rates",
+          "citation": "RSL tax rates: VAT 15% standard, 10% electricity, 0% exports."
+        },
+        {
+          "url": "https://taxglass.net/countries/lesotho",
+          "citation": "TaxGlass Lesotho 2026: 15% VAT, LSL 2 million threshold, monthly by the 20th."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "LS-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee PAYE through payroll",
+      "authority": "Revenue Services Lesotho (RSL)",
+      "applicability": "Employers with Lesotho-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive PAYE scale (20-30% from 1 April 2026), withhold from wages and remit to the RSL, and file the required annual return.",
+      "formOrPortal": "RSL online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act 1993 (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://taxglass.net/countries/lesotho",
+          "citation": "TaxGlass Lesotho 2026: PAYE 20% up to LSL 77,760, 30% above."
+        },
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: 2026 employee rates and 40% fringe benefits tax."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current PAYE bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "LS-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Maintain workmen's compensation insurance and retirement arrangements",
+      "authority": "Workmen's Compensation Fund; complying superannuation funds",
+      "applicability": "Employers with employees in Lesotho.",
+      "trigger": "On employing staff; continuous.",
+      "requiredAction": "Maintain workmen's compensation insurance under the Workmen's Compensation Act, 1977, and may contribute to complying superannuation funds for retirement benefits. Lesotho has no general social-security system and no payroll tax.",
+      "formOrPortal": "Insurer; Workmen's Compensation Fund; employer records",
+      "deadline": "Continuous; insurance maintained while operating.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Workmen's Compensation Act, 1977; Labour Act, 2024",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: no social-security system, no payroll tax, workmen's compensation mandatory, superannuation funds optional."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current workmen's compensation premium and any 2024 Labour Act social-security changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "LS-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Act, 2024 (in force 2 April 2024).",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act, 2024",
+      "sourceCitations": [
+        {
+          "url": "https://afriref.dev/ls/",
+          "citation": "Afriref Lesotho 2026: sectoral minimum wages (Legal Notice 62 of 2025), Labour Act 2024."
+        },
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: workmen's compensation and labour framework."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current Labour Act provisions and any 2026 amendments.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "LS-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Act.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures, maintain workmen's compensation cover, and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act, 2024; Workmen's Compensation Act, 1977",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: workmen's compensation and occupational-injury insurance (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "LS-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local councils; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local council; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: MITICM operating licence and industry-specific licences (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "LS-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=33",
+          "citation": "EnAfrica Lesotho: AML/CFT and exchange-control context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

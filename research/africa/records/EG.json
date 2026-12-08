@@ -1,0 +1,388 @@
+{
+  "code": "EG",
+  "name": "Egypt",
+  "region": "Northern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Arabic",
+    "English"
+  ],
+  "currency": "EGP",
+  "subnationalModel": {
+    "units": "27 governorates; national law governs incorporation and tax, while governorates and local authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; governorates administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "governorate",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Arabic",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 22.5% and the sector rates (oil/gas 40.55%, Suez/central bank 40%) against the Finance Law in force.",
+    "Verify the VAT 14% standard rate and the EGP 500,000 registration threshold after the 23 June 2026 reform.",
+    "Confirm the social-insurance 18.75%/11% split and the applicable labour-law provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "General Authority for Investment and Free Zones (GAFI)",
+        "Egyptian Tax Authority (ETA)"
+      ],
+      "framework": [
+        "Commercial Law",
+        "Investment Law"
+      ],
+      "requirements": [
+        "Register the company with GAFI (or the relevant commercial-registry authority) and obtain the commercial-registration number.",
+        "Register with the ETA for the unified tax registration number (certificate within five business days of complete documents)."
+      ],
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+        "https://companyformationwiki.com/company-formation/egypt/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Egyptian Tax Authority (ETA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "22.5% standard CIT; 40.55% oil and gas; 40% Suez Canal/central bank; 22.5% branch tax plus 10% branch remittance tax."
+        }
+      },
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+        "https://uggcafrica.com/investing-in-egypt/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social Insurance Authority (SIA)"
+      ],
+      "requirements": [
+        "Register with the Social Insurance Authority and pay 18.75% employer and 11% employee social-security contributions."
+      ],
+      "sourceUrls": [
+        "https://tradingeconomics.com/egypt/corporate-tax-rate"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Law (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/egypt/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "EG-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with GAFI and obtain the unified tax registration number",
+      "authority": "General Authority for Investment and Free Zones (GAFI); Egyptian Tax Authority (ETA)",
+      "applicability": "Every person incorporating a company or carrying on business in Egypt.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with GAFI (or the relevant commercial-registry authority) and obtain the commercial-registration number, then register with the ETA for the unified tax registration number (certificate within five business days of complete documents).",
+      "formOrPortal": "GAFI; ETA online portal or office",
+      "deadline": "Tax registration certificate within five business days of complete documents.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Commercial Law; Investment Law",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+          "citation": "Deloitte Egypt Tax Highlights 2026: ETA unified registration, five-business-day certificate."
+        },
+        {
+          "url": "https://companyformationwiki.com/company-formation/egypt/",
+          "citation": "Company Formation Wiki Egypt 2026: GAFI registration and ETA tax/VAT registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether GAFI or the commercial registry is the correct first step for the target activity.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "EG-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Egyptian Tax Authority (ETA)",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "ETA online portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Law; Commercial Code",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+          "citation": "Deloitte Egypt Tax Highlights 2026: ETA compliance and filing framework."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "EG-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Egyptian Tax Authority (ETA)",
+      "applicability": "Resident and non-resident companies with Egyptian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 22.5% standard CIT (40.55% oil and gas, 40% Suez Canal/central bank, 22.5% branch tax plus 10% branch remittance tax); apply the applicable rate and any incentives.",
+      "formOrPortal": "ETA online portal or office",
+      "deadline": "With the annual return and any provisional payments per the ETA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Law; Investment Law incentives",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+          "citation": "Deloitte Egypt Tax Highlights 2026: 22.5% standard, 40.55% oil/gas, 40% Suez/central bank, branch tax 22.5% + 10% remittance."
+        },
+        {
+          "url": "https://uggcafrica.com/investing-in-egypt/",
+          "citation": "UGGC Africa Egypt 2026: CIT rates and sector specifics."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current sector rates and whether the 2026 Finance Law changed the incentives.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "EG-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Egyptian Tax Authority (ETA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the EGP 500,000 annual turnover threshold; each taxable supply or importation.",
+      "requiredAction": "Register for VAT, apply the 14% standard rate (5% on production machinery and equipment, 0% on exports, 5% on medical equipment after the 23 June 2026 reform) and account for each period.",
+      "formOrPortal": "ETA online portal or office",
+      "deadline": "Registration before or upon crossing EGP 500,000; periodic returns per the ETA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "VAT Law No. 67/2016; 23 June 2026 VAT reform",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+          "citation": "Deloitte Egypt Tax Highlights 2026: 14% standard, 0%/10% reduced, EGP 500,000 threshold."
+        },
+        {
+          "url": "https://uggcafrica.com/investing-in-egypt/",
+          "citation": "UGGC Africa Egypt 2026: VAT 14%, 5% machinery, 0% exports, 23 June 2026 medical-equipment cut to 5%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes to the reduced rates.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "EG-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Egyptian Tax Authority (ETA)",
+      "applicability": "Employers with Egyptian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the ETA, and file the required annual return.",
+      "formOrPortal": "ETA online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Law (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://tradingeconomics.com/egypt/corporate-tax-rate",
+          "citation": "Trading Economics Egypt: personal income tax 27.5% (highest band)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current IRPL brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "EG-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the Social Insurance Authority and make contributions",
+      "authority": "Social Insurance Authority (SIA)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the Social Insurance Authority and pay 18.75% employer and 11% employee social-security contributions.",
+      "formOrPortal": "SIA online or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social Insurance Law",
+      "sourceCitations": [
+        {
+          "url": "https://tradingeconomics.com/egypt/corporate-tax-rate",
+          "citation": "Trading Economics Egypt: social-security 18.75% employer / 11% employee (29.75% total)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current rates and ceilings and the filing schedule.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "EG-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Law on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Law.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Law.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/egypt/",
+          "citation": "Company Formation Wiki Egypt 2026: incorporation and registration steps (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Law and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "EG-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Law.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Law and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/egypt/",
+          "citation": "Company Formation Wiki Egypt 2026: incorporation and registration steps (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "EG-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/egypt/",
+          "citation": "Company Formation Wiki Egypt 2026: incorporation and licensing steps (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "EG-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-egypthighlights-2026.pdf",
+          "citation": "Deloitte Egypt Tax Highlights 2026: tax and compliance framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

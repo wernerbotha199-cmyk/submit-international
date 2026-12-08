@@ -1,0 +1,395 @@
+{
+  "code": "ET",
+  "name": "Ethiopia",
+  "region": "Eastern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Amharic",
+    "Oromo",
+    "English"
+  ],
+  "currency": "ETB",
+  "subnationalModel": {
+    "units": "Region-based federal structure (regional states and chartered cities); national law governs incorporation and tax, while regional authorities issue licences and fees.",
+    "legalEffect": "Federal law applies; regional states administer business registration, licensing and local fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "city",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Regional licensing and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Amharic",
+      "Oromo",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% and the 2025 quarterly advanced-payment (25% of prior-year tax) rules.",
+    "Verify the VAT 15% standard rate and the ETB 2 million compulsory registration threshold.",
+    "Confirm the social-security contribution split and the applicable labour-proclamation provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ministry of Trade and Regional Integration (MOTRI)",
+        "Ethiopian Investment Commission (EIC)"
+      ],
+      "framework": [
+        "Commercial Code",
+        "Investment Proclamation"
+      ],
+      "requirements": [
+        "Register the company through MOTRI's Amharic eTrade platform (online business registration and licensing).",
+        "Obtain the TIN from the Ethiopian Revenue and Customs Authority (ERCA) and register for tax."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia",
+        "https://ifs.org.uk/publications/survey-ethiopian-tax-system-2025-26"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ethiopian Revenue and Customs Authority (ERCA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% standard CIT on bodies (companies, partnerships, public enterprises); 2025 amendments introduced quarterly advanced payments of 25% of the prior year's assessed tax."
+        }
+      },
+      "sourceUrls": [
+        "https://ifs.org.uk/system/files/2026-10/IFS%20Report%20A%20survey%20of%20the%20Ethiopian%20tax%20system%20(2025-26)_0.pdf",
+        "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social Security Authority (SSA)"
+      ],
+      "requirements": [
+        "Register with the Social Security Authority and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://ifs.org.uk/publications/survey-ethiopian-tax-system-2025-26"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Proclamation (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "ET-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company through MOTRI's eTrade platform and obtain the TIN",
+      "authority": "Ministry of Trade and Regional Integration (MOTRI); Ethiopian Revenue and Customs Authority (ERCA)",
+      "applicability": "Every person incorporating a company or carrying on business in Ethiopia.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company through MOTRI's Amharic eTrade platform for business registration and licensing, obtain the TIN from ERCA, and register for tax.",
+      "formOrPortal": "MOTRI eTrade platform; ERCA office/online",
+      "deadline": "Registration timelines per MOTRI (typically 1-2 months).",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Commercial Code; Investment Proclamation",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia",
+          "citation": "US State Department 2026: MOTRI eTrade platform, amended commercial registration law, no physical address required."
+        },
+        {
+          "url": "https://ifs.org.uk/publications/survey-ethiopian-tax-system-2025-26",
+          "citation": "IFS 2025-26 survey: ERCA registration and TIN."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and whether the eTrade platform covers all entity forms.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "ET-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Ethiopian Revenue and Customs Authority (ERCA)",
+      "applicability": "All companies subject to business income tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements by June of the year following the end of the tax year, and pay tax due including any advanced payments.",
+      "formOrPortal": "ERCA online portal or office",
+      "deadline": "Annual return by June following the tax year-end; quarterly advanced payments during the year.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Federal Tax Administration Proclamation No. 983/2016",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/ethiopia-company-registration/accounting-legal/",
+          "citation": "Healy Consultants Ethiopia 2026: 30% CIT, TIN, annual return by June."
+        },
+        {
+          "url": "https://ifs.org.uk/publications/survey-ethiopian-tax-system-2025-26",
+          "citation": "IFS 2025-26 survey: Proclamation 983/2016 and filing framework."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact return form and the interaction with quarterly advanced payments.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "ET-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay business income tax at the applicable rate",
+      "authority": "Ethiopian Revenue and Customs Authority (ERCA)",
+      "applicability": "Resident and non-resident bodies with Ethiopian-source income.",
+      "trigger": "Each fiscal year; quarterly advanced payments.",
+      "requiredAction": "Apply the 30% business income tax rate to bodies (companies, partnerships, public enterprises), make quarterly advanced payments equal to 25% of the prior year's assessed tax, and credit them against the final annual liability.",
+      "formOrPortal": "ERCA online portal or office",
+      "deadline": "Quarterly advanced payments during the year; final return by June following year-end.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Federal Tax Administration Proclamation No. 983/2016; 2025 amendments",
+      "sourceCitations": [
+        {
+          "url": "https://ifs.org.uk/system/files/2026-10/IFS%20Report%20A%20survey%20of%20the%20Ethiopian%20tax%20system%20(2025-26)_0.pdf",
+          "citation": "IFS 2025-26 survey: 30% rate for bodies; 2025 quarterly advanced-payment amendment."
+        },
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia",
+          "citation": "US State Department 2026: 2025 amendments requiring quarterly advanced payments of 25%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 changes under Council of Ministers Regulation No. 586/2026.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "ET-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Ethiopian Revenue and Customs Authority (ERCA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the ETB 2 million compulsory registration threshold; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 15% standard rate (no reduced rates), and account for each period; voluntary registration is available above ETB 1 million expected turnover.",
+      "formOrPortal": "ERCA online portal or office",
+      "deadline": "Registration before or upon crossing the ETB 2 million threshold; monthly returns.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "VAT Proclamation; 2025 rate/scope amendments",
+      "sourceCitations": [
+        {
+          "url": "https://ifs.org.uk/system/files/2026-10/IFS%20Report%20A%20survey%20of%20the%20Ethiopian%20tax%20system%20(2025-26)_0.pdf",
+          "citation": "IFS 2025-26 survey: 15% standard VAT, ETB 2 million compulsory threshold, ETB 1 million voluntary."
+        },
+        {
+          "url": "https://www.healyconsultants.com/ethiopia-company-registration/accounting-legal/",
+          "citation": "Healy Consultants Ethiopia 2026: 15% VAT, monthly returns."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the 2025-2026 VAT scope and rate amendments and the filing frequency.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "ET-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Ethiopian Revenue and Customs Authority (ERCA)",
+      "applicability": "Employers with Ethiopian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax schedule, withhold from wages and remit to ERCA, and file the required annual return.",
+      "formOrPortal": "ERCA online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Proclamation (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://ifs.org.uk/system/files/2026-10/IFS%20Report%20A%20survey%20of%20the%20Ethiopian%20tax%20system%20(2025-26)_0.pdf",
+          "citation": "IFS 2025-26 survey: employment income tax schedule and rental-income equivalence."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current personal-income-tax brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "ET-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the Social Security Authority and make contributions",
+      "authority": "Social Security Authority (SSA)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the Social Security Authority and pay the statutory employer and employee contributions.",
+      "formOrPortal": "SSA online or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security proclamation (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://ifs.org.uk/publications/survey-ethiopian-tax-system-2025-26",
+          "citation": "IFS 2025-26 survey: social-security registration context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "ET-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Proclamation on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour and Social Affairs; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Proclamation.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Proclamation.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Proclamation (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia",
+          "citation": "US State Department 2026: labour and business-registration environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Proclamation and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "ET-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour and Social Affairs; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Proclamation.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Proclamation and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia",
+          "citation": "US State Department 2026: regulatory environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "ET-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Regional authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Regional authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Regional business-licence regimes; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia",
+          "citation": "US State Department 2026: regional licensing and registration environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "ET-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/ethiopia",
+          "citation": "US State Department 2026: regulatory and AML/CFT environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

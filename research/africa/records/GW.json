@@ -1,0 +1,385 @@
+{
+  "code": "GW",
+  "name": "Guinea-Bissau",
+  "region": "Western Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Portuguese"
+  ],
+  "currency": "XOF",
+  "subnationalModel": {
+    "units": "8 regions and autonomous sectors; national law governs incorporation and tax, while regional authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; regional authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Portuguese"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% and 1% minimum-turnover rule under the DGCI consolidated code.",
+    "Verify the VAT 19% standard / 10% reduced / 5% simplified / 0% exports regime and the XOF 10m/40m thresholds.",
+    "Confirm the INSS 14%/8% split and the applicable labour-code provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Business Formalisation Centre (CFE)",
+        "RCCM"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)"
+      ],
+      "requirements": [
+        "Register the SA/SAS/SARL with the Business Formalisation Centre (CFE), which files with the RCCM; minimum capital XOF 1,000,000 for an SARL and XOF 10,000,000 for an SA.",
+        "Obtain the registration certificate and register with the tax authorities (DGCI) for the NIF."
+      ],
+      "sourceUrls": [
+        "https://en.fidulink.com/creation-societe-guinee-bissau-en-ligne-information-succursale-filiale-societe-guinee-bissau/",
+        "https://remotepeople.com/countries/guinea-bissau/company-registration/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direcção-Geral de Contribuições e Impostos (DGCI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% industrial contribution/CIT; minimum 1% of annual turnover; VAT 19% standard (10% reduced, 5% simplified, 0% exports)."
+        }
+      },
+      "sourceUrls": [
+        "https://en.fidulink.com/creation-societe-guinee-bissau-en-ligne-information-succursale-filiale-societe-guinee-bissau/",
+        "https://remotepeople.com/countries/guinea-bissau/company-registration/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Instituto Nacional de Segurança Social (INSS)"
+      ],
+      "requirements": [
+        "Register with INSS and pay 14% employer and 8% employee social-security contributions."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/guinea-bissau/company-registration/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/guinea-bissau/company-registration/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "GW-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the Business Formalisation Centre and obtain the NIF",
+      "authority": "Business Formalisation Centre (CFE); RCCM; Direcção-Geral de Contribuições e Impostos (DGCI)",
+      "applicability": "Every person incorporating a company or carrying on business in Guinea-Bissau.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the SA/SAS/SARL with the CFE, which files with the RCCM (minimum capital XOF 1,000,000 for an SARL, XOF 10,000,000 for an SA), obtain the registration certificate, and register with the DGCI for the NIF.",
+      "formOrPortal": "CFE; RCCM; DGCI",
+      "deadline": "Typically 1-3 weeks; formation cost halved in April 2025 to XOF 180,000.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014)",
+      "sourceCitations": [
+        {
+          "url": "https://en.fidulink.com/creation-societe-guinee-bissau-en-ligne-information-succursale-filiale-societe-guinee-bissau/",
+          "citation": "Fidulink Guinea-Bissau 2026: CFE/RCCM registration, minimum capital, 2025 cost reduction."
+        },
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: OHADA forms, CFE filing, DGCI NIF."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the CFE process has been digitised.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "GW-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direcção-Geral de Contribuições e Impostos (DGCI)",
+      "applicability": "All companies subject to the industrial contribution/CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGCI online or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Consolidated tax code (DGCI)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: DGCI registration and NIF."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "GW-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay the industrial contribution/CIT and the minimum turnover tax",
+      "authority": "Direcção-Geral de Contribuições e Impostos (DGCI)",
+      "applicability": "Resident and non-resident companies with Guinea-Bissau-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% industrial contribution/CIT on taxable profit and the 1% minimum tax on annual turnover, applying advance payments and the final calculation rules.",
+      "formOrPortal": "DGCI online or office",
+      "deadline": "With the annual return and any provisional payments per the DGCI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Consolidated tax code (DGCI); Law No. 4/2022 (VAT)",
+      "sourceCitations": [
+        {
+          "url": "https://en.fidulink.com/creation-societe-guinee-bissau-en-ligne-information-succursale-filiale-societe-guinee-bissau/",
+          "citation": "Fidulink Guinea-Bissau 2026: 25% industrial contribution, 1% minimum, 19% VAT."
+        },
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: 25% CIT, minimum tax on turnover, advances."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 finance-law changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "GW-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direcção-Geral de Contribuições e Impostos (DGCI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the XOF 10 million threshold (simplified up to 40 million); each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 19% standard rate (10% reduced, 5% simplified, 0% on exports) and account for each period.",
+      "formOrPortal": "DGCI online or office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the DGCI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Law No. 4/2022 (VAT reform, effective 1 January 2025)",
+      "sourceCitations": [
+        {
+          "url": "https://en.fidulink.com/creation-societe-guinee-bissau-en-ligne-information-succursale-filiale-societe-guinee-bissau/",
+          "citation": "Fidulink Guinea-Bissau 2026: VAT 19% normal, 10% reduced, 5% simplified, 0% exports, XOF 10m/40m thresholds."
+        },
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: IVA 19% standard, 10% reduced, 5% simplified, 0% exports."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "GW-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direcção-Geral de Contribuições e Impostos (DGCI)",
+      "applicability": "Employers with Guinea-Bissau-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the DGCI, and file the required annual return.",
+      "formOrPortal": "DGCI online or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Consolidated tax code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: PAYE withholding context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current PIT brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "GW-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with INSS and make social-security contributions",
+      "authority": "Instituto Nacional de Segurança Social (INSS)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with INSS and pay 14% employer and 8% employee social-security contributions.",
+      "formOrPortal": "INSS online or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: INSS 14% employer / 8% employee."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current rates and ceilings and the filing schedule.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "GW-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "GW-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "GW-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Regional authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Regional authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "GW-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/guinea-bissau/company-registration/",
+          "citation": "RemotePeople Guinea-Bissau 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "code": "MR",
+  "name": "Mauritania",
+  "region": "West Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Arabic",
+    "Hassaniya",
+    "French"
+  ],
+  "currency": "MRU",
+  "subnationalModel": {
+    "units": "15 wilayas; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "wilaya",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Arabic",
+      "Hassaniya",
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% / 2% of revenue floor and the MRU 100,000 minimum levy.",
+    "Verify the VAT 16% standard, 20% petroleum, 18% telephony and 0% exports, with the MRU 3,000,000 registration threshold.",
+    "Confirm the 15% royalties/services and 10% dividends/interest withholding and the 2026 TOF 16% / TTE 0.1% taxes."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Agence de Promotion de l'Investissement en Mauritanie (APIM) one-stop shop"
+      ],
+      "framework": [
+        "Law 2015-032; commercial register"
+      ],
+      "requirements": [
+        "Register through APIM, the one-stop shop, with the commercial register; the SA minimum capital is MRU 500,000 (MRU 2,000,000 for a public offering) with at least 3 directors, and the SARL has no statutory minimum."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-mauritania/",
+        "https://companyformationwiki.com/company-formation/mauritania/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% of net taxable profit or 2% of taxable revenue if higher; minimum levy MRU 100,000; VAT 16% standard / 20% petroleum / 18% telephony / 0% exports."
+        }
+      },
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-mauritania/",
+        "https://taxglass.net/countries/mauritania"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI); social-security body"
+      ],
+      "requirements": [
+        "Register with the DGI for withholding and with the social-security body for contributions."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-mauritania/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/mauritania/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "MR-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register through APIM with the commercial register",
+      "authority": "Agence de Promotion de l'Investissement en Mauritanie (APIM); commercial register",
+      "applicability": "Every person incorporating a company or carrying on business in Mauritania.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register through APIM, the one-stop shop, with the commercial register; the SA minimum capital is MRU 500,000 (MRU 2,000,000 for a public offering) with at least 3 directors, and the SARL has no statutory minimum.",
+      "formOrPortal": "APIM one-stop shop; commercial register",
+      "deadline": "Usually 1-3 weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Law 2015-032, article 394; commercial register",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-mauritania/",
+          "citation": "UGGC Mauritania 2026: APIM one-stop shop; SA MRU 500,000/2,000,000 with 3 directors; SARL no minimum; Law 2015-032 art. 394."
+        },
+        {
+          "url": "https://companyformationwiki.com/company-formation/mauritania/",
+          "citation": "Company Formation Wiki Mauritania 2026: APIM one-stop shop, commercial register, 1-3 weeks."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "MR-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Code général des impôts)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-mauritania/",
+          "citation": "UGGC Mauritania 2026: CIT 25%, 2% of revenue floor, MRU 100,000 minimum, VAT 16%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "MR-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Companies with Mauritanian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% CIT (2% of taxable revenue where higher) with a minimum levy of MRU 100,000; account for the 15% withholding on royalties/services and the 10% withholding on dividends and interest; capital gains at 25% (2% where applicable) if not reinvested within 3 years.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "With the annual return and any provisional payments per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (article 51)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-mauritania/",
+          "citation": "UGGC Mauritania 2026: 25% CIT or 2% of revenue, MRU 100,000 minimum, 15% royalties/services, 10% dividends/interest."
+        },
+        {
+          "url": "https://taxglass.net/countries/mauritania",
+          "citation": "TaxGlass Mauritania 2026: 25% CIT, 2% revenue floor, MRU 100,000 minimum."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "MR-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the MRU 3,000,000 turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT and apply the 16% standard rate (20% petroleum products, 18% telephony, 0% exports); importers are liable regardless of turnover. Account for the 2026 financial transactions tax (16%, 20% on e-wallet transfer/withdrawal fees) and the electronic transactions tax (0.1%, exempt below MRU 5,000, capped at MRU 200 per transaction).",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Registration before or upon crossing MRU 3,000,000; periodic returns per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (articles 51, 211); 2026 Finance Law",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-mauritania/",
+          "citation": "UGGC Mauritania 2026: VAT 16%, 20% petroleum, 18% telephony, 0% exports, MRU 3,000,000 threshold, importers liable; TOF 16%/20%, TTE 0.1% with MRU 5,000 exemption and MRU 200 cap."
+        },
+        {
+          "url": "https://taxglass.net/countries/mauritania",
+          "citation": "TaxGlass Mauritania 2026: VAT 16%, MRU 3,000,000 threshold."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "MR-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Employers with Mauritanian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the DGI, and file the required annual return.",
+      "formOrPortal": "DGI portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-mauritania/",
+          "citation": "UGGC Mauritania 2026: withholding and payroll context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current personal income tax bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "MR-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social-security body and make contributions",
+      "authority": "Social-security body",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social-security body and pay the statutory employer and employee contributions (noted at 15%, capped at MRU 7,000).",
+      "formOrPortal": "Social-security body or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.mauritiustrade.mu/en/market-intelligence/explore-markets/mauritania/business-environment",
+          "citation": "Mauritius Trade Easy Mauritania: social security 15% capped at MRU 7,000; business activity tax capped MRU 500,000; property tax 3-10% of rental value."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current contribution rates and the administering body.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "MR-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/mauritania/",
+          "citation": "Company Formation Wiki Mauritania 2026: SARL, 25% CIT, 16% VAT, 1-3 weeks (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "MR-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/mauritania/",
+          "citation": "Company Formation Wiki Mauritania 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "MR-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/mauritania/",
+          "citation": "Company Formation Wiki Mauritania 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "MR-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-mauritania/",
+          "citation": "UGGC Mauritania 2026: AML/CFT context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

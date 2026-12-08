@@ -1,0 +1,378 @@
+{
+  "code": "LY",
+  "name": "Libya",
+  "region": "Northern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Arabic"
+  ],
+  "currency": "LYD",
+  "subnationalModel": {
+    "units": "22 districts and municipalities; national law governs incorporation and tax, while local authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "district",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Arabic"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 20% and the commercial/industry rates (15%/10%) against the Income Tax Law No. 7 of 2010.",
+    "Verify that there is no VAT and confirm the 5% import service fee and abolished customs duties (except tobacco).",
+    "Confirm the social-security contribution split and the applicable labour-code provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ministry of Trade and Industry; local investment office"
+      ],
+      "framework": [
+        "Investment law (to be confirmed)"
+      ],
+      "requirements": [
+        "Register the company with the commercial registry and obtain the required local licences and approvals."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/pdf/company-formation-libya.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Tax Authority (Maslahat al-Daraib), Ministry of Finance"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "20% CIT on companies and foreign branches; commercial profits 15%; industry and crafts 10%; oil companies up to 65% under special regimes."
+        }
+      },
+      "sourceUrls": [
+        "https://askmetax.ai/guides/libya/tax-overview",
+        "https://taxsummaries.pwc.com/libya/corporate/other-taxes"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social security fund (to be confirmed)"
+      ],
+      "requirements": [
+        "Register with the social security fund and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://askmetax.ai/guides/libya/tax-overview"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Law (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://askmetax.ai/guides/libya/tax-overview"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "LY-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the commercial registry and obtain the required licences",
+      "authority": "Ministry of Trade and Industry; local investment office",
+      "applicability": "Every person incorporating a company or carrying on business in Libya.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with the commercial registry and obtain the required local licences and approvals.",
+      "formOrPortal": "Commercial registry; Ministry of Trade and Industry; local investment office",
+      "deadline": "Usually several months.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Libyan company and investment law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/pdf/company-formation-libya.pdf",
+          "citation": "Company Formation Wiki Libya 2026: registration with the Ministry of Trade and Industry; several-month timeline."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm current fees and the registry requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "LY-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Tax Authority (Maslahat al-Daraib), Ministry of Finance",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "Tax Authority office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Law No. 7 of 2010",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: Income Tax Law No. 7 of 2010, 20% CIT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "LY-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Tax Authority (Maslahat al-Daraib)",
+      "applicability": "Companies and foreign branches with Libyan-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 20% CIT to companies and foreign branches (15% commercial profits, 10% industry and crafts, up to 65% for oil companies under special regimes).",
+      "formOrPortal": "Tax Authority office",
+      "deadline": "With the annual return and any provisional payments per the tax schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Law No. 7 of 2010, articles 47, 48 and 70",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: 20% CIT, 15% commercial, 10% industry/crafts, oil up to 65%; Law No. 7 of 2010."
+        },
+        {
+          "url": "https://taxatlas.io/country/libya",
+          "citation": "Tax Atlas Libya 2026: 20% CIT, oil up to 65%, no VAT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 finance-law changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "LY-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Account for import service fees and any indirect taxes (no VAT)",
+      "authority": "Tax Authority (Maslahat al-Daraib); customs",
+      "applicability": "Importers and carriers of taxable supplies.",
+      "trigger": "Each importation.",
+      "requiredAction": "Apply the 5% service fee on most imports (subject to exemptions); note that customs duties were abolished in 2005 except for tobacco and that Libya has no VAT or general sales tax.",
+      "formOrPortal": "Customs; Tax Authority",
+      "deadline": "At importation.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Law No. 7 of 2010; customs rules",
+      "sourceCitations": [
+        {
+          "url": "https://taxsummaries.pwc.com/libya/corporate/other-taxes",
+          "citation": "PwC Libya (reviewed 30 November 2026): no VAT; customs abolished 2005 except tobacco; 5% import service fee."
+        },
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: no VAT, 5% import service fee."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current import service-fee exemptions and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "LY-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Tax Authority (Maslahat al-Daraib)",
+      "applicability": "Employers with Libyan-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale (5% on the first LYD 12,000, 10% above), withhold from wages and remit to the Tax Authority, and file the required annual return.",
+      "formOrPortal": "Tax Authority office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Law No. 7 of 2010, article 58",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: employment income 5% up to LYD 12,000, 10% above; exemptions."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current PIT brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "LY-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social security fund and make contributions",
+      "authority": "Social security fund (to be confirmed)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social security fund and pay the statutory employer and employee contributions.",
+      "formOrPortal": "Social security fund or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: social-security context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "LY-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Law on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Law.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Law.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: employment-tax context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Law and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "LY-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Law.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Law and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "LY-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/pdf/company-formation-libya.pdf",
+          "citation": "Company Formation Wiki Libya 2026: registration and licensing steps (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "LY-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://askmetax.ai/guides/libya/tax-overview",
+          "citation": "Ask Me Tax Libya 2026: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

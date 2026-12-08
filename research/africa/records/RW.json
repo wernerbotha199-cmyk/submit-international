@@ -1,0 +1,389 @@
+{
+  "code": "RW",
+  "name": "Rwanda",
+  "region": "East Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Kinyarwanda",
+    "English",
+    "French",
+    "Swahili"
+  ],
+  "currency": "RWF",
+  "subnationalModel": {
+    "units": "5 provinces; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Kinyarwanda",
+      "English",
+      "French",
+      "Swahili"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 28% (from 2024; 30% before) and the 5-year loss carryforward.",
+    "Verify the VAT 18% and the RWF 20 million / RWF 5 million per quarter registration threshold.",
+    "Confirm the 15% WHT on dividends/interest/royalties, the 5% import WHT and the 3% employer social-security contribution."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Rwanda Development Board (RDB)"
+      ],
+      "framework": [
+        "Company law; Investment Code"
+      ],
+      "requirements": [
+        "Incorporate through the Rwanda Development Board (RDB), often within one working day online, then register for corporate tax and VAT with the Rwanda Revenue Authority (RRA)."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/rwanda/",
+        "https://www.rra.gov.rw/en/taxes-fees/domestic-taxes/income-tax/corporate-income-tax-cit"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Rwanda Revenue Authority (RRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "28% CIT (30% up to 2023); losses carry forward 5 years; 15% WHT on dividends/interest/royalties; 5% import WHT; 30% CGT on commercial real estate; VAT 18% with RWF 20 million / RWF 5 million per quarter threshold."
+        }
+      },
+      "sourceUrls": [
+        "https://www.rra.gov.rw/en/taxes-fees/domestic-taxes/income-tax/corporate-income-tax-cit",
+        "https://taxsummaries.pwc.com/rwanda/corporate/other-taxes"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Rwanda Revenue Authority (RRA); Rwanda Social Security Board (RSSB)"
+      ],
+      "requirements": [
+        "Register with the RRA for PAYE and with the Rwanda Social Security Board for the 3% employer social-security contribution; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Law; Occupational Safety and Health law"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; comply with OSH duties."
+      ],
+      "sourceUrls": [
+        "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "RW-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Incorporate through the RDB and register with the RRA",
+      "authority": "Rwanda Development Board (RDB); Rwanda Revenue Authority (RRA)",
+      "applicability": "Every person incorporating a company or carrying on business in Rwanda.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Incorporate through the RDB, often within one working day online, then register for corporate tax and VAT with the Rwanda Revenue Authority.",
+      "formOrPortal": "RDB; RRA",
+      "deadline": "Often within one working day online.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Company law; Investment Code",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/rwanda/",
+          "citation": "Company Formation Wiki Rwanda 2026: RDB, one working day online, 28% CIT, 18% VAT, 15% dividend WHT."
+        },
+        {
+          "url": "https://www.rra.gov.rw/en/taxes-fees/domestic-taxes/income-tax/corporate-income-tax-cit",
+          "citation": "RRA: CIT 28% from 2024 (30% before), 5-year loss carryforward, 0% for microfinance for 5 years."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether RDB registration is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "RW-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual CIT return and financial statements within three months after the end of the fiscal year.",
+      "formOrPortal": "RRA portal or office",
+      "deadline": "Within three months after the end of the fiscal year.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/",
+          "citation": "Healy Rwanda 2026: CIT 30%, 18% VAT, 15% WHT on dividends/interest/royalties, 3% employer social security, 5% import WHT, 5% export discount."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "RW-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "applicability": "Companies with Rwandan-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 28% CIT (30% up to 2023) with a 5-year loss carryforward and no carry-back; account for the 15% WHT on dividends (and 15% on interest/royalties), the 30% CGT on commercial real estate, the 5% import WHT and the 5% export discount for exporters above US$5 million in benefits.",
+      "formOrPortal": "RRA portal or office",
+      "deadline": "With the annual return and any provisional payments per the RRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.rra.gov.rw/en/taxes-fees/domestic-taxes/income-tax/corporate-income-tax-cit",
+          "citation": "RRA: 28% CIT from 2024, 30% before, 5-year loss carryforward, 0% microfinance for 5 years."
+        },
+        {
+          "url": "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/",
+          "citation": "Healy Rwanda 2026: 30% CIT (legacy), 15% WHT dividends/interest/royalties, 30% CGT commercial real estate, 5% import WHT, 5% export discount, 5-year loss carryforward."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 Finance Act changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "RW-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the RWF 20 million annual / RWF 5 million quarterly turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT and apply the 18% standard rate; account for the 5% import WHT on commercial goods and services.",
+      "formOrPortal": "RRA portal or office",
+      "deadline": "Registration before or upon crossing RWF 20 million / 5 million per quarter; periodic returns per the RRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://taxsummaries.pwc.com/rwanda/corporate/other-taxes",
+          "citation": "PwC Rwanda 2026: VAT 18%, RWF 20 million annual / RWF 5 million quarterly threshold."
+        },
+        {
+          "url": "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/",
+          "citation": "Healy Rwanda 2026: 18% VAT, 5% import WHT, 5% export discount."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "RW-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "applicability": "Employers with Rwandan-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the RRA, and file the required annual return.",
+      "formOrPortal": "RRA portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/",
+          "citation": "Healy Rwanda 2026: 30% CIT, 18% VAT, 15% WHT, 3% employer social security, 5% import WHT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current personal income tax bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "RW-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the Rwanda Social Security Board and make contributions",
+      "authority": "Rwanda Social Security Board (RSSB)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the RSSB and pay the statutory employer and employee contributions (noted at 3% employer on gross salary).",
+      "formOrPortal": "RSSB or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social Security Statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/",
+          "citation": "Healy Rwanda 2026: 3% employer social-security contribution on gross salary."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current contribution rates, ceilings and the administering body.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "RW-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Law on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Law.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Law.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/",
+          "citation": "Healy Rwanda 2026: 3% employer social security, 15% WHT, 5% import WHT (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Law and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "RW-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Occupational Safety and Health authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the OSH law.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the OSH duties, maintain safety arrangements and report occupational accidents to the competent authorities.",
+      "formOrPortal": "OSHA authority; labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Occupational Safety and Health law (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/rwanda-company-registration/accounting-legal/",
+          "citation": "Healy Rwanda 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current OSH regulations and accident-reporting requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "RW-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/rwanda/",
+          "citation": "Company Formation Wiki Rwanda 2026: RDB registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "RW-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.rra.gov.rw/en/taxes-fees/domestic-taxes/income-tax/corporate-income-tax-cit",
+          "citation": "RRA: CIT and investment-incentive context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

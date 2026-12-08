@@ -1,0 +1,385 @@
+{
+  "code": "GA",
+  "name": "Gabon",
+  "region": "Middle Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "French"
+  ],
+  "currency": "XAF",
+  "subnationalModel": {
+    "units": "9 provinces; national law governs incorporation and tax, while provincial authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; provincial authorities administer local licences and levies.",
+    "jurisdictionCaptureRequired": [
+      "province",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and levies vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% (35% oil/mining) and the 1% minimum lump-sum tax against the Finance Act.",
+    "Verify the VAT 18% standard rate, the 10%/5% reduced rates and the XAF 60 million registration threshold.",
+    "Confirm the social-security contribution split and the applicable labour-code provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "RCCM",
+        "ANPI-Gabon (one-stop shop)"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)"
+      ],
+      "requirements": [
+        "Register the SA/SAS/SARL with the RCCM through the ANPI-Gabon one-stop shop (online GNI portal, 72-hour target).",
+        "Obtain the RCCM registration number and the single registration sheet (FUE); register for tax and social security."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-gabon-ohada/",
+        "https://prifinance.com/en/african-companies/gabon/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% standard; 35% oil and mining; 1% of turnover minimum lump-sum tax (floor XAF 500,000), new companies exempt."
+        }
+      },
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-gabon-ohada/",
+        "https://gaboneco.ga/en/procedures/fiche/impot-societes-tva-obligations/pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social security fund (CNSS)"
+      ],
+      "requirements": [
+        "Register with the social security fund and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-gabon-ohada/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-gabon-ohada/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "GA-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the RCCM through ANPI-Gabon and obtain the single registration sheet",
+      "authority": "RCCM; ANPI-Gabon (one-stop shop); DGI; social security",
+      "applicability": "Every person incorporating a company or carrying on business in Gabon.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the SA/SAS/SARL with the RCCM through ANPI-Gabon's online GNI portal (72-hour target), obtain the RCCM registration number and the single registration sheet (FUE), and register for tax and social security.",
+      "formOrPortal": "ANPI-Gabon GNI portal; RCCM; DGI; social security",
+      "deadline": "72-hour target once the file is complete.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "citation": "UGGC Africa Gabon 2026: OHADA forms, RCCM/ANPI one-stop registration."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/gabon/",
+          "citation": "Prifinance Gabon 2026: ANPI-Gabon GNI portal, 72-hour processing, FUE single registration sheet."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the 72-hour target remains achievable for all forms.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "GA-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DGI online or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of Gabon",
+      "sourceCitations": [
+        {
+          "url": "https://gaboneco.ga/en/procedures/fiche/impot-societes-tva-obligations/pdf",
+          "citation": "Gaboneco: CIT 30% (35% oil/mining), 1% minimum lump-sum, VAT 18% and monthly filing."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "GA-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax and the minimum lump-sum tax",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Resident and non-resident companies with Gabonese-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT (35% oil and mining) and the 1% of turnover minimum lump-sum tax (floor XAF 500,000), with new companies exempt; apply the applicable regime by sector.",
+      "formOrPortal": "DGI online or office",
+      "deadline": "With the annual return and any provisional payments per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of Gabon; 2025/2026 Finance Acts",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "citation": "UGGC Africa Gabon 2026: CIT 30%/35% oil-mining, 1% minimum lump-sum (floor XAF 500,000), new-company exemption."
+        },
+        {
+          "url": "https://gaboneco.ga/en/procedures/fiche/impot-societes-tva-obligations/pdf",
+          "citation": "Gaboneco: CIT and minimum-tax rules."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current sector rates and whether the 2025/2026 Finance Act changed the minimum-tax rules.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "GA-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the XAF 60 million turnover threshold; each taxable supply or importation.",
+      "requiredAction": "Register for VAT, apply the 18% standard rate (10% and 5% reduced rates, 0% on exports) and account for each period.",
+      "formOrPortal": "DGI online or office",
+      "deadline": "Registration before or upon crossing XAF 60 million; monthly returns by the 20th.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://gaboneco.ga/en/procedures/fiche/impot-societes-tva-obligations/pdf",
+          "citation": "Gaboneco: VAT 18% standard, 10%/5% reduced, 0% exports, XAF 60 million threshold, monthly by the 20th."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/gabon/",
+          "citation": "Prifinance Gabon 2026: VAT 18% from XAF 60 million."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes to the reduced rates.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "GA-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Employers with Gabonese-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive IRPP scale, withhold from wages and remit to the DGI, and file the required annual return.",
+      "formOrPortal": "DGI online or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://gaboneco.ga/en/procedures/fiche/impot-societes-tva-obligations/pdf",
+          "citation": "Gaboneco: personal-income-tax and payroll obligations (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current IRPP brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "GA-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social security fund and make contributions",
+      "authority": "Social security fund (CNSS)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social security fund and pay the statutory employer and employee contributions.",
+      "formOrPortal": "Social security fund or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "citation": "UGGC Africa Gabon 2026: social-security registration as part of set-up."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "GA-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "citation": "UGGC Africa Gabon 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "GA-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "citation": "UGGC Africa Gabon 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "GA-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "citation": "UGGC Africa Gabon 2026: permits and licensing environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "GA-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-gabon-ohada/",
+          "citation": "UGGC Africa Gabon 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

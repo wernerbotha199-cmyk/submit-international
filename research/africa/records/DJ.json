@@ -1,0 +1,386 @@
+{
+  "code": "DJ",
+  "name": "Djibouti",
+  "region": "Middle Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Arabic",
+    "French",
+    "Somali"
+  ],
+  "currency": "DJF",
+  "subnationalModel": {
+    "units": "Five regions and Djibouti City; national law governs incorporation and tax, while local authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and levies.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and levies vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Arabic",
+      "French",
+      "Somali"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% and 1% minimum-tax mechanics against the General Tax Code in force.",
+    "Verify the CNSS 15.7%/4% split and the applicable labour-code provisions.",
+    "Confirm whether the free-zone exemption (up to 50 years) applies to the target activity."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Guichet Unique",
+        "ODPIC (Office of Industrial and Commercial Property)"
+      ],
+      "framework": [
+        "Commercial Code",
+        "Investment Code"
+      ],
+      "requirements": [
+        "Register through the Guichet Unique (intellectual property, tax and social security agencies); typical process takes about three days.",
+        "Obtain the trade-register and tax identification numbers and register with CNSS."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/djibouti",
+        "https://www.pkf.com/media/rfepkchb/uk9999_dbi-djibouti-snapshot.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "General Tax Directorate"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% standard; 1% of turnover minimum tax where it exceeds the profits tax; free-zone entities exempt up to 50 years."
+        }
+      },
+      "sourceUrls": [
+        "https://arrive.now/taxes/djibouti/",
+        "https://www.state.gov/reports/2026-investment-climate-statements/djibouti"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "CNSS (National Social Security Fund)"
+      ],
+      "requirements": [
+        "Register with CNSS and pay 15.7% employer and 4% employee social security."
+      ],
+      "sourceUrls": [
+        "https://arrive.now/taxes/djibouti/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://www.pkf.com/media/rfepkchb/uk9999_dbi-djibouti-snapshot.pdf"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "DJ-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register through the Guichet Unique and obtain trade, tax and social-security identification",
+      "authority": "Guichet Unique; ODPIC (Office of Industrial and Commercial Property)",
+      "applicability": "Every person incorporating a company or carrying on business in Djibouti.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register through the Guichet Unique (intellectual property, tax and social security agencies), obtain the trade-register and tax identification numbers, and register with CNSS; the normal process takes about three days.",
+      "formOrPortal": "Guichet Unique; ODPIC; tax office; CNSS",
+      "deadline": "Typically about three days.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Commercial Code; Investment Code",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/djibouti",
+          "citation": "US State Department 2026: Guichet Unique, three-day registration, tax and social-security registration."
+        },
+        {
+          "url": "https://www.pkf.com/media/rfepkchb/uk9999_dbi-djibouti-snapshot.pdf",
+          "citation": "PKF Doing Business in Djibouti: seven essential formation steps and three-day set-up."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the Guichet Unique offers full online filing.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "DJ-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "General Tax Directorate",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "General Tax Directorate online or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of Djibouti",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/djibouti/",
+          "citation": "Arrive.now Djibouti 2026: 25% CIT, 10% VAT, 1% minimum tax."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "DJ-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax and the turnover minimum tax",
+      "authority": "General Tax Directorate",
+      "applicability": "Resident and non-resident companies with Djiboutian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% CIT rate and the 1% of turnover minimum tax where it exceeds the profits tax; apply free-zone or Investment Code exemptions where eligible (up to 50 years in free zones).",
+      "formOrPortal": "General Tax Directorate online or office",
+      "deadline": "With the annual return and any provisional payments per the tax schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of Djibouti; Investment Code",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/djibouti/",
+          "citation": "Arrive.now Djibouti 2026: 25% CIT, 1% minimum tax, 50,000,000 FD minimum-tax example."
+        },
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/djibouti",
+          "citation": "US State Department 2026: free-zone and Investment Code exemptions up to 50 years."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current minimum-tax mechanics and whether the 2026 finance law changed the incentives.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "DJ-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "General Tax Directorate",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable supply or importation; registration above the threshold.",
+      "requiredAction": "Register for VAT, apply the 10% standard rate, and account for each period.",
+      "formOrPortal": "General Tax Directorate online or office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the tax schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/djibouti/",
+          "citation": "Arrive.now Djibouti 2026: VAT 10%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the VAT registration threshold and filing frequency.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "DJ-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax (ITS) through payroll",
+      "authority": "General Tax Directorate",
+      "applicability": "Employers with Djiboutian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive salary tax (2-45% monthly), withhold from wages and remit to the tax directorate, and file the required annual return.",
+      "formOrPortal": "General Tax Directorate online or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/djibouti",
+          "citation": "Arrive.now Djibouti 2026: salary tax 2-45%, 45% band above FD 2,000,000."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "DJ-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with CNSS and make social-security contributions",
+      "authority": "CNSS (National Social Security Fund)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with CNSS and pay 15.7% employer and 4% employee social security.",
+      "formOrPortal": "CNSS online or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://arrive.now/taxes/djibouti/",
+          "citation": "Arrive.now Djibouti 2026: social security 15.7% employer / 4% employee."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current rates and ceilings and the administering body's filing rules.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "DJ-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.pkf.com/media/rfepkchb/uk9999_dbi-djibouti-snapshot.pdf",
+          "citation": "PKF Doing Business in Djibouti: set-up and registration steps (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "DJ-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.pkf.com/media/rfepkchb/uk9999_dbi-djibouti-snapshot.pdf",
+          "citation": "PKF Doing Business in Djibouti: set-up and registration steps (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "DJ-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/djibouti",
+          "citation": "US State Department 2026: licensing and regulatory environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "DJ-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/djibouti",
+          "citation": "US State Department 2026: regulatory and AML/CFT environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

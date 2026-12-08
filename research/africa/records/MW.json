@@ -1,0 +1,391 @@
+{
+  "code": "MW",
+  "name": "Malawi",
+  "region": "East Africa / Southern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Chewa",
+    "Tumbuka",
+    "Yao",
+    "English"
+  ],
+  "currency": "MWK",
+  "subnationalModel": {
+    "units": "28 districts; national law governs incorporation and tax, while local councils administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local councils administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "district",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Chewa",
+      "Tumbuka",
+      "Yao",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% and the 10% surtax above MWK 5 billion (and the new 40% top rate in the 2026 amendment).",
+    "Verify the VAT 17.5% standard rate, the MWK 50 million registration threshold and the April 2026 non-resident digital-services VAT.",
+    "Confirm the PAYE bands (0% to MWK 2.04 million, 30% to 16.8 million, 35%, 40%) and the MAT 0.5% rules."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Companies Registration and Intellectual Property Centre (CRIPC) / Registrar General"
+      ],
+      "framework": [
+        "Companies Act; Business Licensing Act (Cap. 46:01)"
+      ],
+      "requirements": [
+        "Register the company with CRIPC and the Registrar General (about five business days).",
+        "Obtain a general business licence from the Local City Council or District Council under the Business Licensing Act, a business premises licence for each location, and a Taxpayer Identification Number from the MRA."
+      ],
+      "sourceUrls": [
+        "https://www.state.gov/reports/2026-investment-climate-statements/malawi",
+        "https://www.ensafrica.com/doing-business/download?termId=37"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Malawi Revenue Authority (MRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% CIT up to MWK 5 billion, plus 10% on income above MWK 5 billion; MAT 0.5% of turnover for companies above MWK 5 billion after 3 years; minimum tax."
+        }
+      },
+      "sourceUrls": [
+        "https://www.mra.mw/admin/storage/download_files/1774423425_NEW%20TAX%20MEASURES%20UNDER%20AMENDED%20TAXATION%20AND%20VALUE%20ADDED%20TAX%20LAWS%20%20March%202026.pdf",
+        "https://www.ensafrica.com/doing-business/download?termId=37"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Malawi Revenue Authority (MRA)"
+      ],
+      "requirements": [
+        "Register with the MRA for PAYE and fringe benefits tax; withhold and remit PAYE monthly and remit FBT at 30% on specified benefits."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=37",
+        "https://www.mra.mw/newsexpanded/government-proposes-new-tax-measures"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Employment Act; Occupational Safety, Health and Welfare Act"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; register workplaces with the Occupational Safety, Health and Welfare Department and obtain a registration certificate after inspection."
+      ],
+      "sourceUrls": [
+        "https://www.ensafrica.com/doing-business/download?termId=37"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "MW-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with CRIPC and obtain the business licences and TIN",
+      "authority": "Companies Registration and Intellectual Property Centre (CRIPC) / Registrar General; Local City Council or District Council; Malawi Revenue Authority (MRA)",
+      "applicability": "Every person incorporating a company or carrying on business in Malawi.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with CRIPC and the Registrar General (about five business days), obtain a general business licence and a business premises licence from the Local City Council or District Council under the Business Licensing Act, and obtain an MRA Taxpayer Identification Number.",
+      "formOrPortal": "CRIPC; Local City Council or District Council; MRA",
+      "deadline": "About five business days for company registration once documents are complete.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act; Business Licensing Act (Cap. 46:01)",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/malawi",
+          "citation": "2026 Malawi Investment Climate Statement: MITC services, business registration assistance, Registrar General/MRA/ministry registration."
+        },
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: CRIPC registration in about five business days, general and premises licences, OSH registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether the CRIPC online process is fully operational.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "MW-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Malawi Revenue Authority (MRA)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "MRA online portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Taxation Act (Cap. 43:01)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: MRA registration, Taxpayer Identification Number, PAYE/FBT registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "MW-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Malawi Revenue Authority (MRA)",
+      "applicability": "Resident and non-resident companies with Malawian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT (40% on taxable income above MWK 5 billion under the 2026 amendment) and the Minimum Alternative Tax of 0.5% of turnover for companies above MWK 5 billion after three years, paying the higher of CIT or MAT.",
+      "formOrPortal": "MRA online portal or office",
+      "deadline": "With the annual return and any provisional payments per the MRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Taxation Act (Cap. 43:01), as amended by the Taxation (Amendment) and VAT (Amendment) (No. 2) Acts 2025",
+      "sourceCitations": [
+        {
+          "url": "https://www.mra.mw/admin/storage/download_files/1774423425_NEW%20TAX%20MEASURES%20UNDER%20AMENDED%20TAXATION%20AND%20VALUE%20ADDED%20TAX%20LAWS%20%20March%202026.pdf",
+          "citation": "MRA Public Notice March 2026: CIT 30% up to MWK 5 billion, 40% above; MAT 0.5% above MWK 5 billion; loss carryforward 6 years."
+        },
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: 30% CIT, 10% surtax above MWK 5 billion, investment-income and priority-industry rates."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and the effect of the 2026 amendment.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "MW-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Malawi Revenue Authority (MRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the MWK 50 million turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 17.5% standard rate (with 0% zero-rated supplies and selected exemptions) and account for each period; non-resident digital suppliers are liable from 1 April 2026.",
+      "formOrPortal": "MRA online portal or office",
+      "deadline": "Registration before or upon crossing MWK 50 million; periodic returns per the MRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act, as amended by the VAT (Amendment) (No. 2) Act 2025",
+      "sourceCitations": [
+        {
+          "url": "https://www.mra.mw/admin/storage/download_files/1774423425_NEW%20TAX%20MEASURES%20UNDER%20AMENDED%20TAXATION%20AND%20VALUE%20ADDED%20TAX%20LAWS%20%20March%202026.pdf",
+          "citation": "MRA Public Notice March 2026: VAT 17.5% from 30 December 2025."
+        },
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/malawi",
+          "citation": "2026 Malawi Investment Climate Statement: VAT threshold raised to MWK 50 million; non-resident digital-services VAT from 1 April 2026."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "MW-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee PAYE through payroll",
+      "authority": "Malawi Revenue Authority (MRA)",
+      "applicability": "Employers with Malawian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the PAYE scale (0% to MWK 2,040,000; 30% to 16.8 million; 35%; 40% above), withhold from wages and remit to the MRA, and file the required annual return.",
+      "formOrPortal": "MRA online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Taxation Act (personal income tax provisions), as amended",
+      "sourceCitations": [
+        {
+          "url": "https://www.mra.mw/admin/storage/download_files/1774423425_NEW%20TAX%20MEASURES%20UNDER%20AMENDED%20TAXATION%20AND%20VALUE%20ADDED%20TAX%20LAWS%20%20March%202026.pdf",
+          "citation": "MRA Public Notice March 2026: PAYE 0% to MWK 170,000/month, 30%, 35%, 40% top."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current PAYE bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "MW-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social-security fund and make contributions",
+      "authority": "Social security fund (to be confirmed); MRA for PAYE",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social-security body and pay the statutory employer and employee contributions.",
+      "formOrPortal": "Social-security body or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: PAYE and FBT registration; social-security context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "MW-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Employment Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Employment Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Employment Act.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Employment Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: one Malawian director, registered address, employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Employment Act and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "MW-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Register workplaces with the Occupational Safety, Health and Welfare Department and maintain safety",
+      "authority": "Occupational Safety, Health and Welfare Department, Ministry of Labour",
+      "applicability": "Every employer and workplace covered by the OSH Act.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Register the workplace with the Occupational Safety, Health and Welfare Department; obtain the registration certificate after inspection; apply safety and health measures and report occupational accidents.",
+      "formOrPortal": "OSH Department; employer records",
+      "deadline": "Before operating the workplace; inspection before certificate issue.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Occupational Safety, Health and Welfare Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: workplaces must be registered with the OSH Department; certificate after satisfactory inspection."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "The current OSH Act and its reporting requirements have not yet been fully confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "MW-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local City Council or District Council; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local council; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Business Licensing Act (Cap. 46:01); environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: general and premises licences under the Business Licensing Act (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "MW-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=37",
+          "citation": "EnAfrica Malawi: AML/CFT context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

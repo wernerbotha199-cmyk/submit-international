@@ -1,0 +1,389 @@
+{
+  "code": "NA",
+  "name": "Namibia",
+  "region": "Southern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "English",
+    "Oshiwambo",
+    "Otjiherero",
+    "Kavango"
+  ],
+  "currency": "NAD",
+  "subnationalModel": {
+    "units": "14 regions; national law governs incorporation and tax, while local authorities administer local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "English",
+      "Oshiwambo",
+      "Otjiherero",
+      "Kavango"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% and that the proposed 28% reduction is NOT enacted.",
+    "Verify the VAT 15% and the N$1 million (rolling 12 months) registration threshold.",
+    "Confirm the 10% dividend tax from 1 January 2026 and the 30% interest cap replacing 3:1 thin cap."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Business and Intellectual Property Authority (BIPA)"
+      ],
+      "framework": [
+        "Companies Act; Close Corporations Act"
+      ],
+      "requirements": [
+        "Incorporate with BIPA, then register with the Namibia Revenue Agency (NamRA) for income tax and, once the threshold is met, for VAT; register with the Social Security Commission when hiring."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/namibia/company-registration/",
+        "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026%20-%20September.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Namibia Revenue Agency (NamRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% standard CIT (28% proposed from FY2026 but not enacted); mining 37.5%, diamond mining 55%, petroleum 35%; branch 30%; 10% dividend tax from 1 January 2026; interest cap 30% of taxable income."
+        }
+      },
+      "sourceUrls": [
+        "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026%20-%20September.pdf",
+        "https://remotepeople.com/countries/namibia/company-registration/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Namibia Revenue Agency (NamRA); Social Security Commission (SSC)"
+      ],
+      "requirements": [
+        "Register with NamRA for PAYE and with the Social Security Commission for contributions; withhold and remit."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/namibia/company-registration/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Act; Occupational Safety and Health Act"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; comply with OSH duties."
+      ],
+      "sourceUrls": [
+        "https://remotepeople.com/countries/namibia/company-registration/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "NA-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Incorporate with BIPA and register with NamRA and the SSC",
+      "authority": "Business and Intellectual Property Authority (BIPA); Namibia Revenue Agency (NamRA); Social Security Commission (SSC)",
+      "applicability": "Every person incorporating a company or carrying on business in Namibia.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Incorporate with BIPA, then register with NamRA for income tax and, once the threshold is met, for VAT, and register with the Social Security Commission when hiring.",
+      "formOrPortal": "BIPA; NamRA; SSC",
+      "deadline": "Varies; typically weeks after incorporation.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act; Close Corporations Act",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/namibia/company-registration/",
+          "citation": "RemotePeople Namibia 2026: BIPA incorporation, NamRA tax registration, SSC on hiring, 30%/28% note, 10% dividend tax, 30% interest cap."
+        },
+        {
+          "url": "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026%20-%20September.pdf",
+          "citation": "PwC Namibia 2026: 30%/28% CIT, 15% VAT, N$1,000,000 threshold, mining/diamond/petroleum rates."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees and whether BIPA incorporation is fully online.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "NA-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the financial year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "NamRA portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (Chapter 1 of 1992)",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026%20-%20September.pdf",
+          "citation": "PwC Namibia 2026: CIT 30%/28%, branch 30%/28%, mining 37.5%, diamond 55%, petroleum 35%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "NA-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "applicability": "Companies and branches with Namibian-source profits.",
+      "trigger": "Each financial year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT (30% for branches), 37.5% for mining other than diamonds, 55% for diamond mining and 35% for petroleum; the proposed 28% rate for FY2026 is not enacted, so plan with 30%. Apply the 10% dividend tax from 1 January 2026 and the 30% interest deduction cap replacing the 3:1 thin-cap rule.",
+      "formOrPortal": "NamRA portal or office",
+      "deadline": "With the annual return and any provisional payments per the NamRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (Chapter 1 of 1992), as amended",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026%20-%20September.pdf",
+          "citation": "PwC Namibia 2026: 30%/28% CIT, 28% proposed but not enacted, mining 37.5%, diamond 55%, petroleum 35%."
+        },
+        {
+          "url": "https://remotepeople.com/countries/namibia/company-registration/",
+          "citation": "RemotePeople Namibia 2026: 30% current, 28% proposed but not enacted, 10% dividend tax from 1 Jan 2026, 30% interest cap."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm whether the 28% rate has since been enacted.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "NA-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the N$1,000,000 turnover threshold in any 12-month period; each taxable supply.",
+      "requiredAction": "Register for VAT and apply the 15% standard rate; direct exports and certain basic foods are zero-rated, with various exemptions.",
+      "formOrPortal": "NamRA portal or office",
+      "deadline": "Registration before or upon crossing N$1,000,000 in 12 months; periodic returns per the NamRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026%20-%20September.pdf",
+          "citation": "PwC Namibia 2026: VAT 15%, N$1,000,000 threshold, exports zero-rated."
+        },
+        {
+          "url": "https://tlpnam.com/2026/11/15/namibia-tax-guide-foreign-investors/",
+          "citation": "Theunissen Louw Namibia 2026: VAT 15%, N$1,000,000 threshold (rose from N$500,000 on 1 October 2024), N$200,000 voluntary registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "NA-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "applicability": "Employers with Namibian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to NamRA, and file the required annual return.",
+      "formOrPortal": "NamRA portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/na/en/assets/pdf/namibia-tax-reference-and-rate-card-2026%20-%20September.pdf",
+          "citation": "PwC Namibia 2026: personal income tax bands for years of assessment ending 2026/27."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current personal income tax bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "NA-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the Social Security Commission and make contributions",
+      "authority": "Social Security Commission (SSC)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the SSC and pay the statutory employer and employee social-security contributions.",
+      "formOrPortal": "SSC or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social Security Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/namibia/company-registration/",
+          "citation": "RemotePeople Namibia 2026: SSC registration when hiring (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "NA-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Act.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/namibia/company-registration/",
+          "citation": "RemotePeople Namibia 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Act and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "NA-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Occupational Safety and Health authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the OSHA.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the OSHA duties, maintain safety arrangements and report occupational accidents to the competent authorities.",
+      "formOrPortal": "OSHA authority; labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Occupational Safety and Health Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/namibia/company-registration/",
+          "citation": "RemotePeople Namibia 2026: OSH framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current OSHA regulations and accident-reporting requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "NA-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/namibia/company-registration/",
+          "citation": "RemotePeople Namibia 2026: registration framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "NA-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://remotepeople.com/countries/namibia/company-registration/",
+          "citation": "RemotePeople Namibia 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

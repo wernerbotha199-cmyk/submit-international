@@ -1,0 +1,376 @@
+{
+  "code": "GN",
+  "name": "Guinea",
+  "region": "Western Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "French"
+  ],
+  "currency": "GNF",
+  "subnationalModel": {
+    "units": "8 regions and prefectures; national law governs incorporation and tax, while regional/prefectural authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; regional and prefectural authorities administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "prefecture",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% and the 30%/35% sector rates under the General Tax Code (Law L/2021/032/AN).",
+    "Verify the VAT 18% standard rate and the GNF 500 million / 150 million registration thresholds.",
+    "Confirm the INSS 18%/5% split and the applicable labour-code provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "RCCM",
+        "APIP (Private Investment Promotion Agency) one-stop shop"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)"
+      ],
+      "requirements": [
+        "Register the SA/SAS/SARL with the RCCM through the APIP one-stop shop.",
+        "Obtain the RCCM registration number and register with the National Tax Directorate (DNI) for tax identification."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-guinea-ohada/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Nationale des Impôts (DNI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% standard; 30% mining permit holders; 35% telecoms, banks/insurance and petroleum import/distribution; 0.5% minimum lump-sum tax on prior-year turnover."
+        }
+      },
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-guinea-ohada/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Instituto Nacional de Segurança Social (INSS)"
+      ],
+      "requirements": [
+        "Register with INSS and make 18% employer and 5% employee social-security contributions."
+      ],
+      "sourceUrls": [
+        "https://tradingeconomics.com/guinea/corporate-tax-rate"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-guinea-ohada/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "GN-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the RCCM through APIP and obtain tax identification",
+      "authority": "RCCM; APIP (Private Investment Promotion Agency) one-stop shop; Direction Nationale des Impôts (DNI)",
+      "applicability": "Every person incorporating a company or carrying on business in Guinea.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the SA/SAS/SARL with the RCCM through the APIP one-stop shop, obtain the RCCM registration number, and register with the DNI for tax identification.",
+      "formOrPortal": "APIP one-stop shop; RCCM; DNI",
+      "deadline": "Typically 1-2 weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-guinea-ohada/",
+          "citation": "UGGC Africa Guinea 2026: OHADA forms, RCCM/APIP one-stop registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and whether the APIP process remains the single portal.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "GN-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Nationale des Impôts (DNI)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "DNI online or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Law L/2021/032/AN)",
+      "sourceCitations": [
+        {
+          "url": "https://livenworkafrica.com/blog/company-registration-in-guinea/how-to-register-a-company-in-guinea-a-step-by-step-guide/",
+          "citation": "Live and Work Africa: Guinea registration, NIF, VAT and PAYE obligations."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "GN-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax and the minimum lump-sum tax",
+      "authority": "Direction Nationale des Impôts (DNI)",
+      "applicability": "Resident and non-resident companies with Guinean-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% standard CIT (30% mining permit holders, 35% telecoms/banks/insurance/petroleum import-distribution) and the 0.5% minimum lump-sum tax on prior-year turnover (creditable against CIT), within the stated floor/ceiling bands.",
+      "formOrPortal": "DNI online or office",
+      "deadline": "With the annual return and any provisional payments per the DNI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (Law L/2021/032/AN), Articles 229 and 244",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-guinea-ohada/",
+          "citation": "UGGC Africa Guinea 2026: CIT 25/30/35%, 0.5% minimum lump-sum, Articles 229/244."
+        },
+        {
+          "url": "https://livenworkafrica.com/blog/company-registration-in-guinea/how-to-register-a-company-in-guinea-a-step-by-step-guide/",
+          "citation": "Live and Work Africa: 25% standard, 30% mining, 35% telecom/banking, 0.5% minimum."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current sector rates and any 2026 finance-law changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "GN-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Nationale des Impôts (DNI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the GNF 500 million turnover threshold (optional from 150 million); each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 18% standard rate, and account for each period.",
+      "formOrPortal": "DNI online or office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the DNI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-guinea-ohada/",
+          "citation": "UGGC Africa Guinea 2026: VAT 18%, GNF 500m mandatory / 150m optional."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "GN-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax through payroll",
+      "authority": "Direction Nationale des Impôts (DNI)",
+      "applicability": "Employers with Guinean-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive personal income tax scale, withhold from wages and remit to the DNI, and file the required annual return.",
+      "formOrPortal": "DNI online or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://tradingeconomics.com/guinea/corporate-tax-rate",
+          "citation": "Trading Economics Guinea: personal income tax 20%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current PIT brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "GN-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with INSS and make social-security contributions",
+      "authority": "Instituto Nacional de Segurança Social (INSS)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with INSS and pay 18% employer and 5% employee social-security contributions.",
+      "formOrPortal": "INSS online or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://tradingeconomics.com/guinea/corporate-tax-rate",
+          "citation": "Trading Economics Guinea: social security 18% employer / 5% employee (23% total)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current rates and ceilings and the filing schedule.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "GN-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-guinea-ohada/",
+          "citation": "UGGC Africa Guinea 2026: employment framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "GN-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-guinea-ohada/",
+          "citation": "UGGC Africa Guinea 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "GN-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Regional/prefectural authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Regional/prefectural authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-guinea-ohada/",
+          "citation": "UGGC Africa Guinea 2026: permits and licensing environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "GN-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-guinea-ohada/",
+          "citation": "UGGC Africa Guinea 2026: regulatory and FX framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

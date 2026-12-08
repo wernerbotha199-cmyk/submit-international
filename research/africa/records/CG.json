@@ -1,0 +1,381 @@
+{
+  "code": "CG",
+  "name": "Republic of the Congo (Congo-Brazzaville)",
+  "region": "Middle Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "French"
+  ],
+  "currency": "XAF",
+  "subnationalModel": {
+    "units": "12 departments and communes; national law governs incorporation and tax, while local authorities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; local authorities administer local licences and levies.",
+    "jurisdictionCaptureRequired": [
+      "department",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and levies vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "French"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT sector rates and the minimum-tax rules against the Finance Act in force.",
+    "Verify the VAT 18% + 5% surtax mechanics and the ordinary-registry turnover threshold.",
+    "Confirm the social-security contribution split and the applicable labour-code provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "RCCM",
+        "API-Congo (Investment Promotion Agency)"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies (AUSCGIE, revised 2014)",
+        "Investment Code (1992)"
+      ],
+      "requirements": [
+        "Register the SA/SAS/SARL with the RCCM through a one-stop registration process.",
+        "Obtain the RCCM registration number and register for tax and social security."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% standard (28% mining/real estate, 25% microfinance/private schools); minimum tax 1% of turnover (floor XAF 1,000,000), rising to 2% after two loss-making years."
+        }
+      },
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+        "https://www.a-tla.org/country/congo-brazzaville"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social security fund (CNSS)"
+      ],
+      "requirements": [
+        "Register with the social security fund and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "CG-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the RCCM and obtain tax and social-security identification",
+      "authority": "RCCM; API-Congo (Investment Promotion Agency)",
+      "applicability": "Every person incorporating a commercial company or carrying on business in the Republic of the Congo.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the SA/SAS/SARL with the RCCM through the one-stop registration process, obtain the RCCM registration number, and register for tax and social security.",
+      "formOrPortal": "RCCM one-stop shop; API-Congo; tax and social-security offices",
+      "deadline": "Registration timelines per the one-stop process; typically weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014); Investment Code (1992)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo-Brazzaville 2026: OHADA forms, RCCM one-stop registration, API-Congo."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and whether the one-stop process has been digitised.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "CG-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "All companies subject to corporate income tax.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements by 30 April following the fiscal year-end.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "30 April following the fiscal year-end.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of the Republic of the Congo",
+      "sourceCitations": [
+        {
+          "url": "https://www.healyconsultants.com/congo-company-registration/accounting-legal/",
+          "citation": "Healy Consultants Congo 2026: annual return by 30 April; VAT monthly by 15th."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact return form and accounting-filing route.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "CG-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax and the turnover minimum tax",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Resident and non-resident companies with Congo-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 30% CIT rate (28% mining/real estate, 25% microfinance/private schools) and the 1% minimum tax on turnover (floor XAF 1,000,000), rising to 2% after two loss-making years.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "With the annual return and any provisional payments per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code of the Republic of the Congo; 2025 Finance Act",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo 2026: CIT 30%, sector rates, 1% minimum tax (2% after two loss years)."
+        },
+        {
+          "url": "https://www.a-tla.org/country/congo-brazzaville",
+          "citation": "African Tax Legislation Atlas: Congo CIT 30%, PIT 40%, VAT 18.9%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current sector rates and whether the 2025/2026 Finance Act changed the minimum-tax rules.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "CG-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Each taxable supply or importation; registration above the turnover threshold.",
+      "requiredAction": "Register for VAT, apply the 18% standard rate plus the 5% surtax on the VAT (effective ~18.9%), the 5% reduced rate for listed goods/SEZs, and account for each period.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the DGI schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (VAT provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo 2026: VAT 18% + 5% surtax (~18.9%), 5% reduced rate, SEZ 5%."
+        },
+        {
+          "url": "https://www.a-tla.org/country/congo-brazzaville",
+          "citation": "African Tax Legislation Atlas: Congo standard VAT 18.9%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the ordinary-registry turnover threshold and filing frequency.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "CG-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax (IRPP) through payroll",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "applicability": "Employers with Congo-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive IRPP scale (up to 40%), withhold from wages and remit to the DGI, and file the required annual return.",
+      "formOrPortal": "DGI online or tax office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://www.a-tla.org/country/congo-brazzaville",
+          "citation": "African Tax Legislation Atlas: Congo personal income tax 40%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "CG-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social security fund and make statutory contributions",
+      "authority": "Social security fund (CNSS)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social security fund and pay the statutory employer and employee contributions for the applicable branches.",
+      "formOrPortal": "Social security fund or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo 2026: social-security registration as part of set-up."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "CG-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Code.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo 2026: employment and work-permit framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Code and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "CG-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "CG-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local authorities; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local authority; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo 2026: permits and licensing environment (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "CG-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://uggcafrica.com/investing-in-congo-brazzaville-ohada-2/",
+          "citation": "UGGC Africa Congo 2026: regulatory and FX/repatriation framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

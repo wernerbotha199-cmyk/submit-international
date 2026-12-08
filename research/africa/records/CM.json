@@ -1,0 +1,403 @@
+{
+  "code": "CM",
+  "name": "Cameroon",
+  "region": "Central Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "French",
+    "English"
+  ],
+  "currency": "XAF",
+  "subnationalModel": {
+    "units": "10 regions and 58 divisions/communes; decentralised regional and communal councils since 2008.",
+    "legalEffect": "National law applies uniformly; regional and communal authorities administer permits, levies and local by-laws.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local by-laws and permit schedules vary by commune and require location-specific primary-source verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "French",
+      "English"
+    ],
+    "translationStatus": "Legal sources are published in both French and English; no certified translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm whether the 2026 Finance Law changed the digital-services flat or minimum-tax provisions.",
+    "Confirm the implementing decree and ministerial orders for Law 2024/017 before advising on prior authorisation.",
+    "Reconcile severance eligibility (one year vs two years) between sources and confirm the current Code du Travail article.",
+    "Verify the current CIT instalment calendar and any 2026 changes to the DSF filing dates."
+  ],
+  "topics": {
+    "businessFormation": {
+      "authorities": [
+        "Guichet Unique de Création d'Entreprise (GUCE) / RCCM",
+        "Direction Générale des Impôts (DGI)"
+      ],
+      "framework": [
+        "OHADA Uniform Act on Commercial Companies and Economic Interest Groups (AUSCGIE), revised 2014",
+        "Law 94/014 on investment charters and related investment law"
+      ],
+      "requirements": [
+        "Choose a legal form (SA, SARL, SAS, SASU, EURL or sole proprietorship) and file formation documents at the GUCE/RCCM.",
+        "Obtain the RCCM registration number and a tax identification number (NIF) from the DGI.",
+        "Register the activity and obtain any sector-specific licences before trading."
+      ],
+      "sourceUrls": [
+        "https://taxsummaries.pwc.com/Republic-of-Cameroon/Corporate/Tax-administration",
+        "https://audit.deadlio.com/audit-requirements-by-country/cameroon/"
+      ],
+      "status": "research-in-progress"
+    },
+    "tax": {
+      "authority": "Direction Générale des Impôts (DGI)",
+      "corporateIncomeTax": {
+        "headlineRate": "30% standard; 25% where annual turnover does not exceed CFA 3 billion; 10% flat for non-resident digital companies with a significant economic presence; 3% of gross for digital sector companies with significant economic presence (minimum tax).",
+        "sourceUrls": [
+          "https://www.impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf"
+        ]
+      },
+      "vat": {
+        "rates": [
+          "17.5% general",
+          "10% reduced",
+          "0% zero"
+        ],
+        "registrationThreshold": "CFA 75 million annual taxable turnover or expected turnover (raised from CFA 50 million from 1 January 2026).",
+        "sourceUrls": [
+          "https://www.impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf"
+        ]
+      },
+      "sourceUrls": [
+        "https://taxsummaries.pwc.com/Republic-of-Cameroon/Corporate/Tax-administration"
+      ],
+      "status": "research-in-progress"
+    },
+    "payrollAndSocialSecurity": {
+      "authorities": [
+        "CNPS (Caisse Nationale de Prévoyance Sociale)",
+        "DGI (tax withholding)"
+      ],
+      "requirements": [
+        "Register with CNPS as employer and worker; make pension, family-benefit and work-accident contributions.",
+        "Withhold and pay employee income tax (IRPP) monthly through payroll.",
+        "Contribute to the Housing Fund (Crédit Foncier) and the National Employment Fund (FNE)."
+      ],
+      "sourceUrls": [
+        "https://www.teamed.global/country-hiring-guides/cameroon/tax-and-payroll",
+        "https://socium.link/en/ressources/articles/cotisations-cnps-cameroun"
+      ],
+      "status": "research-in-progress"
+    },
+    "employmentAndOhs": {
+      "framework": [
+        "Labour Code, Law No. 92/007 of 14 August 1992",
+        "Arrêté n°039/MTPS/IMT of 26 November 1984 on general hygiene and safety at workplaces"
+      ],
+      "requirements": [
+        "Apply the 40-hour (non-agricultural) or 48-hour/2,400-hour (agricultural) statutory week and overtime rules.",
+        "Grant paid annual leave at 1.5 working days per month of service (18 days after 12 months) and 14 weeks' maternity leave.",
+        "Comply with notice, severance and termination procedures; register workplace safety and report occupational accidents."
+      ],
+      "sourceUrls": [
+        "https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/31629/CMR-31629%20(EN).pdf",
+        "https://www.sailglobal.com/global-employment/2026-cameroon-employment-guide-en"
+      ],
+      "status": "research-in-progress"
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "Law No. 2024/017 of 23 December 2024 on personal data protection is in force; the implementing decree and ministerial orders were still pending at the latest check."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "CEMAC anti-money-laundering obligations and national AML/CFT rules apply; the named national intelligence and reporting body requires confirmation."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Revised SYSCOHADA (AUDCIF 2017) accounting framework applies; OHADA Regulation No. 01/2017/CM/OHADA requires ISAs from 1 January 2018."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs (DOUANE/CEMAC), environmental (MINEPDED) and sector-specific licensing rules require country-specific research."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty, audit and tax-enforcement exposure requires primary-source review; a CFA 50 million fine applies for a missing auditor's certification with the DSF."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "title": "Register the legal entity with the RCCM/GUCE and obtain a tax identification number",
+      "authority": "GUCE/RCCM and DGI",
+      "applicability": "Every person setting up a commercial company, economic interest group or sole proprietorship carrying on business in Cameroon.",
+      "trigger": "Before commencing business or registration for tax.",
+      "requiredAction": "Prepare and file constitution and formation documents at the GUCE/RCCM, obtain the RCCM registration number, register for tax with the DGI and obtain the NIF, then obtain any sector licence required for the activity.",
+      "formOrPortal": "GUCE/RCCM online or physical registration desk; DGI tax centre or portal",
+      "deadline": "Before commencing business; formation and tax registration are a single pre-operational sequence.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014); Cameroonian commercial and tax registration law",
+      "sourceCitations": [
+        {
+          "url": "https://audit.deadlio.com/audit-requirements-by-country/cameroon/",
+          "citation": "Deadlio statutory audit and filing guide for Cameroon, reviewed 16 November 2026."
+        },
+        {
+          "url": "https://taxsummaries.pwc.com/Republic-of-Cameroon/Corporate/Tax-administration",
+          "citation": "PwC Tax Summaries, Cameroon corporate tax administration (review date per page)."
+        }
+      ],
+      "effectiveFrom": "2014-01-01",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current GUCE filing fees, required documents and whether a notarial deed is required for each legal form.",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "title": "File the annual Dossier Fiscal (DSF) and approve/file financial statements",
+      "authority": "DGI and RCCM",
+      "applicability": "All companies and taxpaying entities required to file an annual return; audit thresholds apply for statutory audit and attestation.",
+      "trigger": "End of each fiscal year (calendar year for most entities) and approval of the AGM.",
+      "requiredAction": "Prepare statutory financial statements within 4 months of year end, hold the AGM within 6 months, file the DSF with the DGI by 15 March (large taxpayers), 15 April (medium/specialised) or 15 May (divisional) and file approved accounts at the RCCM within 1 month of approval; include the auditor's certification where audit is required and the tax review report where turnover is CFA 1 billion or more.",
+      "formOrPortal": "DGI online portal or tax centre; RCCM electronic or physical filing",
+      "deadline": "DSF: 15 March / 15 April / 15 May depending on taxpayer category; accounts at RCCM within 1 month of AGM approval.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "OHADA AUSCGIE (revised 2014); General Tax Code 2026; OHADA Regulation No. 01/2017/CM/OHADA",
+      "sourceCitations": [
+        {
+          "url": "https://audit.deadlio.com/audit-requirements-by-country/cameroon/",
+          "citation": "Deadlio statutory audit guide for Cameroon, reviewed 16 November 2026 (DSF dates, AGM and RCCM filing rules)."
+        },
+        {
+          "url": "https://www.impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf",
+          "citation": "Cameroon General Tax Code 2026, Official Edition, Section 18 (return filing deadlines)."
+        },
+        {
+          "url": "https://taxsummaries.pwc.com/Republic-of-Cameroon/Corporate/Tax-administration",
+          "citation": "PwC Tax Summaries, Cameroon tax administration (annual return deadlines)."
+        }
+      ],
+      "effectiveFrom": "2026-01-01",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the exact DSF category classification for each company size and whether the 2026 tax review report threshold changed.",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "DGI",
+      "applicability": "Resident companies, permanent establishments and non-resident companies with taxable Cameroonian profits.",
+      "trigger": "Each fiscal year; provisional payments and the annual return.",
+      "requiredAction": "Apply 30% to taxable profit, or 25% where turnover does not exceed CFA 3 billion; apply the 10% flat rate to non-resident digital companies with a significant economic presence and the 3% gross-income minimum for digital sector companies, and make any provisional payments required by the taxpayer category.",
+      "formOrPortal": "DGI online portal or tax centre",
+      "deadline": "With the annual DSF (15 March / 15 April / 15 May) and any provisional payment dates set by the DGI.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code 2026, Sections 17, 17a, 17c and related provisions",
+      "sourceCitations": [
+        {
+          "url": "https://www.impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf",
+          "citation": "Cameroon General Tax Code 2026, Sections 17, 17a and 17c (company tax rates and digital provisions)."
+        },
+        {
+          "url": "https://www.dgb.cm/wp-content/uploads/2025/11/Projet-loi-de-finances-2026_En.pdf",
+          "citation": "Cameroon Finance Bill 2026, digital-tax provisions (Sections 7a and 17c)."
+        }
+      ],
+      "effectiveFrom": "2026-01-01",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the provisional instalment schedule and whether the 2026 Finance Law altered the digital minimum-tax calculation.",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "title": "Register for and account for value added tax and excise duty",
+      "authority": "DGI",
+      "applicability": "Any person carrying on taxable supplies in Cameroon with turnover above the registration threshold, and importers.",
+      "trigger": "Crossing the annual taxable turnover threshold of CFA 75 million; each taxable supply or importation.",
+      "requiredAction": "Register for VAT, charge 17.5% (10% reduced, 0% zero) and the applicable excise rates, account for output VAT and reclaim input credits, and apply the reverse-charge mechanism for imported services where no fiscal representative is appointed.",
+      "formOrPortal": "DGI VAT registration and filing portal/tax centre",
+      "deadline": "Registration before or upon crossing the threshold; VAT returns on the statutory monthly/quarterly cycle.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code 2026, Section 142 and VAT provisions",
+      "sourceCitations": [
+        {
+          "url": "https://www.impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf",
+          "citation": "Cameroon General Tax Code 2026, Section 142 (VAT and excise rates)."
+        },
+        {
+          "url": "https://www.ensafrica.com/doing-business/download?termId=17",
+          "citation": "Investment/EnSaferica Cameroon doing-business summary: VAT 19.25% effective (17.5% plus local surcharge), CFA 75 million registration threshold."
+        }
+      ],
+      "effectiveFrom": "2026-01-01",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Reconcile the 17.5% statutory VAT with the 19.25% effective figure that includes a local surcharge, and confirm the current filing frequency by turnover band.",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "title": "Withhold and pay employee income tax (IRPP) through payroll",
+      "authority": "DGI",
+      "applicability": "Employers with Cameroonian-source employment income; employees and self-employed persons for their own returns.",
+      "trigger": "Each payroll period and the annual personal income tax return.",
+      "requiredAction": "Apply the progressive IRPP scale (10/15/25/35) plus the 10% communal surcharge, withhold from wages, remit to the DGI and issue the required annual return or recapitulative return by the applicable deadline.",
+      "formOrPortal": "DGI payroll withholding portal/tax centre",
+      "deadline": "Monthly with payroll; personal returns by 15 March (professionals) or 30 September / 31 October for employees and other individuals.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code 2026, personal income tax provisions (Sections 74 and 74a)",
+      "sourceCitations": [
+        {
+          "url": "https://www.impots.cm/sites/default/files/documents/CODE%20GENERAL%20DES%20IMPOTS%202026%20DGI%20VERSION%20ANGLAISE.pdf",
+          "citation": "Cameroon General Tax Code 2026, Sections 74 and 74a (personal income tax return deadlines)."
+        },
+        {
+          "url": "https://www.globalexpansion.com/countrypedia/cameroon",
+          "citation": "Global Expansion Cameroon hiring guide: IRPP 11-38.5% including the 10% communal surcharge."
+        }
+      ],
+      "effectiveFrom": "2026-01-01",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current IRPP scale and surcharge after any 2026 Finance Law adjustment.",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "title": "Register with CNPS and make statutory pension, family-benefit, work-accident and fund contributions",
+      "authority": "CNPS; DGI for fund levies",
+      "applicability": "Employers and workers engaged in employment or insurable self-employment in Cameroon.",
+      "trigger": "On hiring or registering; each contribution period.",
+      "requiredAction": "Register with CNPS, pay pension (4.2% employee and 4.2% employer on the capped base), family benefits (7% employer, or 5.65% agricultural / 3.7% private education), work-accident cover (1.75%, 2.5% or 5% by risk class), the Crédit Foncier housing levy (1% employer / 1% employee) and the National Employment Fund levy (1% employer).",
+      "formOrPortal": "CNPS online services or office; DGI for FNE and fund filings",
+      "deadline": "Monthly or per the CNPS contribution calendar, generally by the statutory cut-off each month.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "CNPS statutory contribution schedule; Labour Code (work-accident cover)",
+      "sourceCitations": [
+        {
+          "url": "https://socium.link/en/ressources/articles/cotisations-cnps-cameroun",
+          "citation": "CNPS Cameroon 2026 contribution rates by branch (CLEISS rates applied in 2026)."
+        },
+        {
+          "url": "https://www.gloroots.com/hire-employees/hire-employees-in-cameroon",
+          "citation": "Gloroots Cameroon employer contribution table (CNPS, Crédit Foncier, FNE)."
+        },
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/cameroon/tax-and-payroll",
+          "citation": "Teamed Cameroon payroll tax guide 2026."
+        }
+      ],
+      "effectiveFrom": "2026-01-01",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm whether the CFA 750,000 monthly ceiling applies to each CNPS branch and whether the FNE base has changed.",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "title": "Comply with the Labour Code on contracts, working time, leave, termination and severance",
+      "authority": "Ministry of Labour (MLIREC) and labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code, including fixed-term and part-time contracts.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Use written contracts and required approvals, apply the 40/48-hour week and overtime premiums, grant 1.5 days' leave per month (18 days after 12 months) and 14 weeks' maternity leave, observe notice periods and severance bands, and provide the certificate of employment and final pay.",
+      "formOrPortal": "Employer recordkeeping; labour inspectorate inspection",
+      "deadline": "Ongoing per contract and payroll; notice and severance at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code, Law No. 92/007 of 14 August 1992 and implementing regulations",
+      "sourceCitations": [
+        {
+          "url": "https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/31629/CMR-31629%20(EN).pdf",
+          "citation": "ILO NATLEX, Cameroon Labour Code Law No. 92/007 of 14 August 1992 (Sections 34, 80, 89)."
+        },
+        {
+          "url": "https://www.sailglobal.com/global-employment/2026-cameroon-employment-guide-en",
+          "citation": "SailGlobal 2026 Cameroon employment guide (SMIG, hours, leave, maternity)."
+        },
+        {
+          "url": "https://www.playroll.com/es/global-hiring-guides/cameroon",
+          "citation": "Playroll Cameroon EOR guide 2026 (notice periods and severance)."
+        }
+      ],
+      "effectiveFrom": "1992-08-14",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Reconcile whether severance eligibility begins at one or two years of service, and confirm the current SMIG amounts after revaluation.",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "title": "Maintain workplace health and safety, register safety checks and report occupational accidents",
+      "authority": "Ministry of Labour (MLIREC) and occupational health services",
+      "applicability": "Every employer and workplace covered by the Labour Code and the 1984 hygiene and safety arrêté.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply general hygiene and safety measures, provide or access occupational health services, register periodic maintenance and technical/safety verifications of machines and processes, investigate and report occupational accidents and diseases to the competent labour authorities, and comply with inspector inspections and minutes.",
+      "formOrPortal": "Labour inspectorate; occupational health service; employer safety records",
+      "deadline": "Continuous; accident notification immediately and periodic statistics at the statutory frequency.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code Title VI; Arrêté n°039/MTPS/IMT of 26 November 1984",
+      "sourceCitations": [
+        {
+          "url": "https://www.ilo.org/dyn/legosh/en/f?p=14100:1100:0::NO::P1100_ISO_CODE3,P1100_SUBCODE_CODE,P1100_YEAR:CMR,,2014",
+          "citation": "ILO LEGOSH, Cameroon OSH summary (1984 arrêté and inspection framework)."
+        },
+        {
+          "url": "https://www.ilo.org/media/142211/download",
+          "citation": "ILO standards on occupational safety and health, Cameroon note on registration of machine maintenance and safety verifications."
+        }
+      ],
+      "effectiveFrom": "1984-11-26",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current accident-notification form and time limits and whether the 1984 arrêté has been comprehensively replaced.",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "title": "Obtain local, environmental and sector-specific permits and licences",
+      "authority": "Communal/regional authorities; MINEPDED; sector regulators",
+      "applicability": "Businesses whose activity, premises, location or sector triggers a local permit, environmental authorisation or sector licence.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Identify the applicable local by-laws and permit schedule, apply for the premises/fire/sanitation permit where required, obtain environmental authorisation from MINEPDED for regulated activities, and obtain sector licences from the relevant regulator (e.g. COBAC, CIMA, telecoms regulator).",
+      "formOrPortal": "Communal/regional office; MINEPDED; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local by-laws; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://taxsummaries.pwc.com/Republic-of-Cameroon/Corporate/Tax-administration",
+          "citation": "PwC Tax Summaries, Cameroon (investment and registration context)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "primary-source-review-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map every permit and licence required for each of the target business activities and confirm current fees and processing times.",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Personal Data Protection Authority; CEMAC/central bank AML framework",
+      "applicability": "Controllers/processors of personal data in Cameroon and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Apply Law No. 2024/017 (lawful basis, prior authorisation where required, breach notification, data-subject rights, transfer authorisation) by the 23 June 2026 compliance date and maintain AML/CFT controls under the CEMAC framework.",
+      "formOrPortal": "Personal Data Protection Authority; central bank/AML reporting channel",
+      "deadline": "Data protection: 23 June 2026 compliance deadline; ongoing breach notification immediately.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Law No. 2024/017 of 23 December 2024 on the protection of personal data; CEMAC AML/CFT framework",
+      "sourceCitations": [
+        {
+          "url": "https://www.cybersecuritydatabase.org/en/documents/cm-loi-2024-017-protection-donnees-personnelles/",
+          "citation": "Cybersecurity Database, Law 2024/017 personal data protection (23 June 2026 compliance date; fines and penalties)."
+        },
+        {
+          "url": "https://www.dlapiperdataprotection.com/?c=CM",
+          "citation": "DLA Piper Data Protection Laws of the World, Cameroon (Law 2024/017, prior authorisation, implementing decree pending)."
+        }
+      ],
+      "effectiveFrom": "2024-12-23",
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the named AML/CFT reporting body and whether the implementing decree for Law 2024/017 has been adopted.",
+      "automationEligible": false
+    }
+  }
+}

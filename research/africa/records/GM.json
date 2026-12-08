@@ -1,0 +1,384 @@
+{
+  "code": "GM",
+  "name": "The Gambia",
+  "region": "Western Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "English"
+  ],
+  "currency": "GMD",
+  "subnationalModel": {
+    "units": "Five divisions and local government areas; national law governs incorporation and tax, while local government areas issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; local government areas administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "division",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 27% and the 1%/2% turnover floor against the GRA framework in force.",
+    "Verify the VAT 15% standard rate and the GMD 2,000,000 compulsory registration threshold.",
+    "Confirm the social-security contribution split and the applicable labour-law provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Companies Department, Ministry of Justice"
+      ],
+      "framework": [
+        "Companies Act, 2013"
+      ],
+      "requirements": [
+        "Register the private company limited by shares with the Companies Department of the Ministry of Justice and obtain the business registration and incorporation certificates.",
+        "Register with the Gambia Revenue Authority (GRA) for tax identification."
+      ],
+      "sourceUrls": [
+        "https://companyformationwiki.com/company-formation/gambia/",
+        "https://www.giepa.gm/invest-in-gambia/investors-guide"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Gambia Revenue Authority (GRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "27% CIT (higher of 27% of net profit or 1% of turnover on audited accounts, 2% unaudited); minimum turnover-based tax."
+        }
+      },
+      "sourceUrls": [
+        "https://www.giepa.gm/invest-in-gambia/investors-guide",
+        "https://prifinance.com/en/african-companies/gambia/"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social Security and Pension Fund (to be confirmed)"
+      ],
+      "requirements": [
+        "Register with the social security fund and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://www.giepa.gm/invest-in-gambia/investors-guide"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Act (to be confirmed)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://www.giepa.gm/invest-in-gambia/investors-guide"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "GM-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the Companies Department and obtain the incorporation certificate",
+      "authority": "Companies Department, Ministry of Justice",
+      "applicability": "Every person incorporating a company or carrying on business in The Gambia.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the private company limited by shares with the Companies Department of the Ministry of Justice, obtain the business registration and incorporation certificates, and register with the GRA for tax identification.",
+      "formOrPortal": "Companies Department, Ministry of Justice; GRA",
+      "deadline": "Often within a day (official); total process per the Department.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act, 2013",
+      "sourceCitations": [
+        {
+          "url": "https://companyformationwiki.com/company-formation/gambia/",
+          "citation": "Company Formation Wiki Gambia 2026: Companies Department registration, Companies Act 2013."
+        },
+        {
+          "url": "https://www.giepa.gm/invest-in-gambia/investors-guide",
+          "citation": "GIEPA Investors Guide: name reservation, business registration fee, incorporation."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and whether the online portal is fully operational.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "GM-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Gambia Revenue Authority (GRA)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end.",
+      "formOrPortal": "GRA online portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://prifinance.com/en/african-companies/gambia/",
+          "citation": "Prifinance Gambia 2026: 27% CIT, 1%/2% turnover floor."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "GM-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Gambia Revenue Authority (GRA)",
+      "applicability": "Resident and non-resident companies with Gambian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 27% CIT, being the higher of 27% of net profit or 1% of turnover on audited accounts (2% on unaudited accounts), and any minimum turnover-based tax.",
+      "formOrPortal": "GRA online portal or office",
+      "deadline": "With the annual return and any provisional payments per the GRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.giepa.gm/invest-in-gambia/investors-guide",
+          "citation": "GIEPA Investors Guide: 27% CIT or 1% audited / 2% unaudited turnover, whichever is higher."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/gambia/",
+          "citation": "Prifinance Gambia 2026: 27% with 1%/2% turnover floor."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 finance-law changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "GM-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Gambia Revenue Authority (GRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the GMD 2,000,000 turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 15% standard rate (zero-rate exports), and file monthly returns by the 15th of the following month.",
+      "formOrPortal": "GRA online portal or office",
+      "deadline": "Registration before or upon crossing GMD 2,000,000; monthly returns by the 15th.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "VAT Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://taxglass.net/countries/gambia",
+          "citation": "TaxGlass Gambia 2026: 15% VAT, GMD 2,000,000 compulsory / 1,000,000 voluntary, monthly by the 15th."
+        },
+        {
+          "url": "https://prifinance.com/en/african-companies/gambia/",
+          "citation": "Prifinance Gambia 2026: VAT 15% from GMD 2,000,000, exports zero-rated."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the registration threshold and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "GM-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee PAYE through payroll",
+      "authority": "Gambia Revenue Authority (GRA)",
+      "applicability": "Employers with Gambian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive PAYE scale (top rate 25%), withhold from wages and remit to the GRA, and file the required annual return.",
+      "formOrPortal": "GRA online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (personal income tax provisions)",
+      "sourceCitations": [
+        {
+          "url": "https://taxglass.net/countries/gambia",
+          "citation": "TaxGlass Gambia 2026: personal income tax top rate 25%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current PAYE brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "GM-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with the social security fund and make contributions",
+      "authority": "Social Security and Pension Fund (to be confirmed)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with the social security fund and pay the statutory employer and employee contributions.",
+      "formOrPortal": "Social security fund or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Social security statute (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.giepa.gm/invest-in-gambia/investors-guide",
+          "citation": "GIEPA Investors Guide: social-security registration context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "GM-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the applicable Labour Act.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.giepa.gm/invest-in-gambia/investors-guide",
+          "citation": "GIEPA Investors Guide: employment and labour context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Act and its key provisions have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "GM-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Act.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act and OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.giepa.gm/invest-in-gambia/investors-guide",
+          "citation": "GIEPA Investors Guide: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "GM-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "Local government areas; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Local government area; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.giepa.gm/invest-in-gambia/investors-guide",
+          "citation": "GIEPA Investors Guide: licensing and registration context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "GM-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.giepa.gm/invest-in-gambia/investors-guide",
+          "citation": "GIEPA Investors Guide: regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

@@ -1,0 +1,393 @@
+{
+  "code": "CV",
+  "name": "Cabo Verde",
+  "region": "Middle Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Portuguese"
+  ],
+  "currency": "CVE",
+  "subnationalModel": {
+    "units": "Several municipalities and local communes; national law governs incorporation and tax, while municipalities issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; municipalities administer local licences, waste and local charges.",
+    "jurisdictionCaptureRequired": [
+      "municipality",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Municipal licences and local charges vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Portuguese"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the 2026 CIT rate and whether the fire-brigade surtax remains 2%.",
+    "Verify the current SST 4% simplified-regime threshold and quarterly filing mechanics.",
+    "Confirm the INPS 16%/8.5% split and the 15th-of-the-month deadline after any Portaria Conjunta amendment."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Commercial Register (Registo Comercial)",
+        "National Directorate of State Revenues (DNRE)"
+      ],
+      "framework": [
+        "Commercial Register Code (Código Comercial)",
+        "Corporate Income Tax Code (CIRPC)"
+      ],
+      "requirements": [
+        "Reserve the company name and obtain a Certificate of Company Name Admissibility.",
+        "File the articles of association and supporting documents at the Commercial Register; registration creates legal personality and a registration number.",
+        "Register with the DNRE; file the registration declaration within 15 days of the commercial-registration submission."
+      ],
+      "sourceUrls": [
+        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "National Directorate of State Revenues (DNRE)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "20% general CIT (reduced from 21% in 2025) plus a 2% fire-brigade surtax, giving 20.4%; micro/small enterprises under the simplified regime pay 4% SST on gross turnover quarterly."
+        }
+      },
+      "sourceUrls": [
+        "https://practiceguides.chambers.com/practice-guides/doing-business-in-2026/cabo-verde/trends-and-developments",
+        "https://www.state.gov/reports/2026-investment-climate-statements/cabo-verde"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Instituto Nacional de Previdência Social (INPS)"
+      ],
+      "requirements": [
+        "Register with INPS and pay social security: 16.0% employer and 8.5% employee (24.5% combined) for the general employee regime, by the 15th of the following month.",
+        "File monthly salary sheets (folhas de ordenado) alongside payment."
+      ],
+      "sourceUrls": [
+        "https://www.teamed.global/country-hiring-guides/cape-verde/tax-and-payroll",
+        "https://practiceguides.chambers.com/practice-guides/doing-business-in-2026/cabo-verde/trends-and-developments"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Code (Decreto-Lei 5/2007), as amended in 2010, 2016 and 2023"
+      ],
+      "requirements": [
+        "Apply the statutory working time, rest and overtime rules.",
+        "Grant the statutory paid annual leave and observe the 24-hour weekly rest; comply with termination and final-pay rules."
+      ],
+      "sourceUrls": [
+        "https://www.teamed.global/country-hiring-guides/cape-verde"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "CV-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Incorporate the company at the Commercial Register and register with the DNRE",
+      "authority": "Commercial Register (Registo Comercial); National Directorate of State Revenues (DNRE)",
+      "applicability": "Every person incorporating a commercial company or carrying on business in Cabo Verde.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Reserve the company name and obtain a Certificate of Company Name Admissibility, file the articles of association and supporting documents at the Commercial Register to create legal personality and a registration number, then file the DNRE registration declaration within 15 days.",
+      "formOrPortal": "Commercial Register; DNRE; Empresa no Dia / Casa do Cidadão",
+      "deadline": "Name reservation first; DNRE registration within 15 days of the commercial-registration submission.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Commercial Register Code (Código Comercial); Corporate Income Tax Code (CIRPC)",
+      "sourceCitations": [
+        {
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf",
+          "citation": "OECD 2026 Cabo Verde tax transparency report: incorporation and registration steps, DNRE 15-day rule."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm current fees, the streamlined SQ/SA procedure eligibility and whether notarial certification is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "CV-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual tax and accounting information return and financial statements",
+      "authority": "National Directorate of State Revenues (DNRE)",
+      "applicability": "Resident taxpayers and companies subject to CIT.",
+      "trigger": "End of the fiscal year and approval of accounts.",
+      "requiredAction": "Submit the annual tax and accounting information return and file the approved financial statements within the statutory periods.",
+      "formOrPortal": "DNRE online portal or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Corporate Income Tax Code (CIRPC), including the annual-return provisions",
+      "sourceCitations": [
+        {
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf",
+          "citation": "OECD 2026 Cabo Verde report: CIRPC registration, periodic and annual returns (art. 99)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and the accounting-filing route with the Commercial Register.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "CV-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "National Directorate of State Revenues (DNRE)",
+      "applicability": "Resident companies and permanent establishments of non-resident companies.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 20% general CIT rate plus the 2% fire-brigade surtax (20.4% effective), or the 4% SST on gross turnover for micro/small enterprises under the simplified regime; apply new-resident and start-up incentives where eligible.",
+      "formOrPortal": "DNRE online portal or office",
+      "deadline": "With the annual return; provisional payments per the DNRE schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Corporate Income Tax Code (CIRPC); 2026 State Budget Law (Law No. 69/X/2025)",
+      "sourceCitations": [
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/doing-business-in-2026/cabo-verde/trends-and-developments",
+          "citation": "Chambers Global Practice Guide 2026: 20% CIT plus 2% surtax; 4% SST; new-resident regime."
+        },
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/cabo-verde",
+          "citation": "US State Department 2026: CIT reduced from 21% to 20% in 2025."
+        },
+        {
+          "url": "https://news.bloomberglaw.com/payroll/cabo-verde-gazettes-law-on-state-budget-for-2026",
+          "citation": "Bloomberg Law: 2026 budget law sets 20% IRPC for organised-accounting companies."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current SST threshold and whether the 2026 budget changed the new-resident or start-up incentives.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "CV-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "National Directorate of State Revenues (DNRE)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing registration thresholds; each taxable supply or importation.",
+      "requiredAction": "Register for VAT, apply the 15% general rate (0% on specified essential goods) and account for each period; account for excise duty, stamp duty and the wealth tax where applicable.",
+      "formOrPortal": "DNRE online portal or office",
+      "deadline": "Registration before or upon crossing the threshold; periodic returns per the DNRE schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "General Tax Code and VAT provisions",
+      "sourceCitations": [
+        {
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf",
+          "citation": "OECD 2026 Cabo Verde report: VAT 15% general and 0% on essential goods."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the VAT registration threshold and filing frequency by turnover band.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "CV-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee personal income tax (IRPS) through payroll",
+      "authority": "National Directorate of State Revenues (DNRE)",
+      "applicability": "Employers with Cabo Verdean-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive IRPS scale, withhold from wages and remit to the DNRE, and file the required annual return.",
+      "formOrPortal": "DNRE online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Personal Income Tax Code (IRPS) as republished in 2021",
+      "sourceCitations": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/cape-verde/tax-and-payroll",
+          "citation": "Teamed Cabo Verde 2026: IRPS and the 8.5% employee social-security deduction."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current IRPS brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "CV-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with INPS and make social-security contributions",
+      "authority": "Instituto Nacional de Previdência Social (INPS)",
+      "applicability": "Employers and workers in the general, domestic-service, self-employed or REMPE regimes.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with INPS and pay 16.0% employer / 8.5% employee (24.5% combined) for the general employee regime by the 15th of the following month; use the domestic-service (23%) or REMPE (8%) rates where applicable. Split the employer 16% as family 1.5%, sickness/maternity 4.0%, unemployment 2.5%, pensions 7.0%, administration 1.0%.",
+      "formOrPortal": "INPS online services or office; employer payroll and salary sheets",
+      "deadline": "By the 15th of the month following the pay month; salary sheets filed monthly.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (Decreto-Lei 5/2007); Portaria Conjunta n.º 28/2024",
+      "sourceCitations": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/cape-verde/tax-and-payroll",
+          "citation": "Teamed Cabo Verde 2026: INPS 16%/8.5% split, 15th-of-month deadline, Portaria Conjunta 28/2024."
+        },
+        {
+          "url": "https://practiceguides.chambers.com/practice-guides/doing-business-in-2026/cabo-verde/trends-and-developments",
+          "citation": "Chambers 2026: 8.5% employee and 16% employer social security."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm whether the 16%/8.5% rates and the benefit split remain current after the latest INPS resolution.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "CV-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Code on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour and Social Security; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Code.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, rest and overtime rules, grant the statutory paid annual leave and 24-hour weekly rest, and comply with termination, notice and final-pay rules; observe the national minimum wage (CVE 17,000, rising to 25,000 from 1 January 2027).",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination and for minimum-wage adjustments.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (Decreto-Lei 5/2007), as amended 2010, 2016 and 2023; Resolução n.º 4/2026 (minimum wage)",
+      "sourceCitations": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/cape-verde",
+          "citation": "Teamed Cabo Verde 2026: Labour Code 5/2007, minimum wage and employment rules."
+        },
+        {
+          "url": "https://news.bloomberglaw.com/payroll/cabo-verde-gazettes-law-on-state-budget-for-2026",
+          "citation": "Bloomberg Law: 2026 budget raises minimum wage to CVE 25,000 from 1 January 2027."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current working-time, leave and notice provisions after the 2023 Labour Code amendments.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "CV-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour and Social Security; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Code.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures, provide required occupational health arrangements, investigate and report occupational accidents, and comply with inspections.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification immediately and periodic reporting per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Code (Decreto-Lei 5/2007); occupational safety and health regulations",
+      "sourceCitations": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/cape-verde/tax-and-payroll",
+          "citation": "Teamed Cabo Verde 2026: Labour Code and INPS obligations (for the employment/OSH framework)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the dedicated OSH regulations and the current accident-reporting form and time limits.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "CV-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain municipal licences and location-specific permits",
+      "authority": "Municipality; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the municipal trade or activity licence and any environmental, construction or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "Municipality; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Code; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.state.gov/reports/2026-investment-climate-statements/cabo-verde",
+          "citation": "US State Department 2026: business registration across multiple entities and local requirements."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "CV-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/01/global-forum-on-transparency-and-exchange-of-information-for-tax-purposes-cabo-verde-2026-second-round-phase-1_9e568067/2bbd378b-en.pdf",
+          "citation": "OECD 2026 Cabo Verde report: transparency and AML/CFT framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

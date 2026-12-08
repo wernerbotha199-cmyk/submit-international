@@ -1,0 +1,398 @@
+{
+  "code": "KE",
+  "name": "Kenya",
+  "region": "Eastern Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "Swahili",
+    "English"
+  ],
+  "currency": "KES",
+  "subnationalModel": {
+    "units": "47 counties; national law governs incorporation and tax, while county governments levy local taxes and charges.",
+    "legalEffect": "National law applies; county governments levy county-level taxes and charges.",
+    "jurisdictionCaptureRequired": [
+      "county",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "County levies and local charges vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "Swahili",
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 30% (resident) / 37.5% (non-resident PE) and the SEZ/NIFCA/startup rates.",
+    "Verify the VAT 16% standard rate and the KES 5 million registration threshold.",
+    "Confirm the PAYE/NSSF/SHIF/AHL contribution rates and the applicable Employment Act/OSHA provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Registrar of Companies (Business Registration Service)",
+        "Kenya Revenue Authority (KRA)"
+      ],
+      "framework": [
+        "Companies Act, 2015"
+      ],
+      "requirements": [
+        "Register the company with the Business Registration Service/Registrar of Companies and obtain the certificate of incorporation.",
+        "Obtain a Taxpayer Identification Number (PIN) from the KRA and register for VAT where applicable."
+      ],
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-kenyahighlights-2026.pdf",
+        "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Kenya Revenue Authority (KRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "30% resident / 37.5% non-resident PE; 15% branch repatriation tax; SEZ 10% for 10 years then 15%; NIFCA startups 15% for 3 years then 20%."
+        }
+      },
+      "sourceUrls": [
+        "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-kenyahighlights-2026.pdf",
+        "https://www.rsm.global/kenya/sites/default/files/media/EA%20Booklets/RSMEA%20Kenya%20Tax%20Guide%202025-26%20-%202026.pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Kenya Revenue Authority (PAYE)",
+        "NSSF",
+        "SHIF",
+        "Affordable Housing Levy (AHL)"
+      ],
+      "requirements": [
+        "Register with the KRA for PAYE, NSSF and SHIF; make 6% NSSF each, 2.75% SHIF employee, and 1.5% AHL each."
+      ],
+      "sourceUrls": [
+        "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Employment Act, 2007; Occupational Safety and Health Act, 2007"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules; comply with the OSHA 2007 duties."
+      ],
+      "sourceUrls": [
+        "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "KE-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the Business Registration Service and obtain the PIN",
+      "authority": "Registrar of Companies (Business Registration Service); Kenya Revenue Authority (KRA)",
+      "applicability": "Every person incorporating a company or carrying on business in Kenya.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with the Business Registration Service/Registrar of Companies and obtain the certificate of incorporation, then obtain a Taxpayer Identification Number (PIN) from the KRA and register for VAT where applicable.",
+      "formOrPortal": "Business Registration Service; KRA online portal (iTax)",
+      "deadline": "Per the Registrar's process; typically days to a few weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act, 2015",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-kenyahighlights-2026.pdf",
+          "citation": "Deloitte Kenya Highlights 2026: KRA/PIN and VAT registration framework."
+        },
+        {
+          "url": "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/",
+          "citation": "Tuko 2026: 15 Kenyan taxes, KES 5m VAT threshold, PAYE/NSSF/SHIF/AHL."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and the online incorporation workflow.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "KE-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the accounting period.",
+      "requiredAction": "File the annual corporate tax return (IT2C) online via iTax on or before the sixth month after the end of the accounting period, and pay tax due.",
+      "formOrPortal": "KRA iTax portal",
+      "deadline": "On or before the sixth month after the accounting period end.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (Cap. 470); Finance Act",
+      "sourceCitations": [
+        {
+          "url": "https://kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/companies-partnerships-file-pay",
+          "citation": "KRA: 30% resident / 37.5% non-resident PE; IT2C filing by the sixth month."
+        },
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-kenyahighlights-2026.pdf",
+          "citation": "Deloitte Kenya Highlights 2026: CIT and branch rates."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current filing deadline and any 2026 finance-act changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "KE-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "applicability": "Resident and non-resident companies with Kenyan-source profits.",
+      "trigger": "Each fiscal year; provisional/instalment payments where required.",
+      "requiredAction": "Apply the 30% resident rate (37.5% non-resident PE; 15% branch repatriation tax) and the SEZ (10% for 10 years then 15%) or NIFCA startup (15% for 3 years then 20%) rates where eligible; make the Pillar Two 15% top-up for large groups.",
+      "formOrPortal": "KRA iTax portal",
+      "deadline": "With the annual return and any instalments per the KRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (Cap. 470); Finance Act; SEZ/NIFCA incentives",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-kenyahighlights-2026.pdf",
+          "citation": "Deloitte Kenya Highlights 2026: 30%/37.5%, 15% branch repatriation, SEZ and NIFCA rates."
+        },
+        {
+          "url": "https://www.rsm.global/kenya/sites/default/files/media/EA%20Booklets/RSMEA%20Kenya%20Tax%20Guide%202025-26%20-%202026.pdf",
+          "citation": "RSM Kenya Tax Guide 2025-26: CIT rates and SEZ/NIFCA regimes."
+        },
+        {
+          "url": "https://kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/companies-partnerships-file-pay",
+          "citation": "KRA: resident 30%, non-resident 37.5%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and any 2026 finance-act changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "KE-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the KES 5 million turnover threshold; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 16% standard rate (0% zero-rated), and account for each period; non-resident digital-service suppliers register regardless of turnover.",
+      "formOrPortal": "KRA iTax portal",
+      "deadline": "Registration before or upon crossing KES 5 million; periodic returns per the KRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "VAT Act, 2013; Finance Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.deloitte.com/content/dam/assets-shared/docs/services/tax/2026/dttl-tax-kenyahighlights-2026.pdf",
+          "citation": "Deloitte Kenya Highlights 2026: 16% standard VAT, KES 5m threshold, digital-services registration."
+        },
+        {
+          "url": "https://kra.go.ke/business/companies-partnerships/companies-partnerships-pin-taxes/companies-partnerships-file-pay",
+          "citation": "KRA: 16% general / 0% zero-rated VAT."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the filing frequency and any 2026 changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "KE-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee PAYE through payroll",
+      "authority": "Kenya Revenue Authority (KRA)",
+      "applicability": "Employers with Kenyan-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive PAYE scale (10-35%), withhold from wages and remit to the KRA, and file the required annual return.",
+      "formOrPortal": "KRA iTax portal",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act (Cap. 470); PAYE rules",
+      "sourceCitations": [
+        {
+          "url": "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/",
+          "citation": "Tuko 2026: PAYE 10-35% progressive bands."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current PAYE bands and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "KE-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with NSSF/SHIF and make social-security contributions",
+      "authority": "NSSF; Social Health Insurance Fund (SHIF); KRA (AHL)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with NSSF, SHIF and the Affordable Housing Levy scheme, and pay 6% NSSF each, 2.75% SHIF (employee) and 1.5% AHL (each).",
+      "formOrPortal": "NSSF/SHIF offices; KRA iTax",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "NSSF Act; Social Health Insurance Act; AHL statute",
+      "sourceCitations": [
+        {
+          "url": "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/",
+          "citation": "Tuko 2026: NSSF 6% each, SHIF 2.75% employee, AHL 1.5% each."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current rates and ceilings and the filing schedule.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "KE-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Employment Act and OSHA on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate; OSHA authority",
+      "applicability": "Every employer and employee covered by the Employment Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Employment Act, 2007, and comply with the Occupational Safety and Health Act, 2007 duties.",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Employment Act, 2007; Occupational Safety and Health Act, 2007",
+      "sourceCitations": [
+        {
+          "url": "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/",
+          "citation": "Tuko 2026: Kenyan labour/employment tax references (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current Employment Act/OSHA provisions and any 2026 amendments.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "KE-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Occupational Safety and Health Authority; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the OSHA.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply the OSHA 2007 duties, maintain safety arrangements and report occupational accidents to the competent authorities.",
+      "formOrPortal": "OSHA authority; labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Occupational Safety and Health Act, 2007",
+      "sourceCitations": [
+        {
+          "url": "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/",
+          "citation": "Tuko 2026: OSHA 2007 reference (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Confirm the current OSHA regulations and accident-reporting requirements.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "KE-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain county licences and location-specific permits",
+      "authority": "County governments; environmental authority (NEMA); sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the county trade/activity licence and any environmental (NEMA) or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "County government; NEMA; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "County Governments Act; EMCA; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/",
+          "citation": "Tuko 2026: county-level taxes and charges reference (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "KE-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Office of the Data Protection Commissioner (ODPC); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection (Data Protection Act) and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "ODPC; financial-intelligence unit",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.tuko.co.ke/business-economy/economy/634620-list-15-types-taxes-kenyan-individuals-businesses-pay-2026/",
+          "citation": "Tuko 2026: Kenyan regulatory context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable data-protection and AML/CFT reporting frameworks have not yet been fully confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

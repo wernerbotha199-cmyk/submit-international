@@ -1,0 +1,380 @@
+{
+  "code": "GH",
+  "name": "Ghana",
+  "region": "Western Africa",
+  "officialWorkingLanguageForLegalSources": [
+    "English"
+  ],
+  "currency": "GHS",
+  "subnationalModel": {
+    "units": "16 regions and districts; national law governs incorporation and tax, while district/municipal assemblies issue local licences and fees.",
+    "legalEffect": "National law applies uniformly; district and municipal assemblies administer local licences and fees.",
+    "jurisdictionCaptureRequired": [
+      "region",
+      "district",
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local licences and fees vary and require location-specific verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "English"
+    ],
+    "translationStatus": "No certified legal translation is represented by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm the current CIT 25% and sector rates against the Income Tax Act (Act 896) as amended.",
+    "Verify the VAT 15% standard rate plus 2.5% NHIL and 2.5% GETFL (effective 20%) and the GH¢750,000 goods registration threshold.",
+    "Confirm the SSNIT contribution split and the applicable Labour Act provisions."
+  ],
+  "topics": {
+    "businessFormation": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Office of the Registrar of Companies (Ministry of Trade and Industry)"
+      ],
+      "framework": [
+        "Companies Act, 2019 (Act 992)"
+      ],
+      "requirements": [
+        "Register the company with the Office of the Registrar of Companies and obtain the company registration certificate.",
+        "Register with the Ghana Revenue Authority (GRA) for a Taxpayer Identification Number (TIN) and VAT where applicable."
+      ],
+      "sourceUrls": [
+        "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf"
+      ]
+    },
+    "tax": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Ghana Revenue Authority (GRA)"
+      ],
+      "framework": {
+        "corporateIncomeTax": {
+          "headlineRate": "25% standard CIT; 35% mining/upstream petroleum; 22% hotels; sector and location-specific rates; 5% minimum chargeable income after five consecutive loss years."
+        }
+      },
+      "sourceUrls": [
+        "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf",
+        "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf"
+      ]
+    },
+    "payrollAndSocialSecurity": {
+      "status": "research-in-progress",
+      "authorities": [
+        "Social Security and National Insurance Trust (SSNIT)"
+      ],
+      "requirements": [
+        "Register with SSNIT and make statutory employer and employee contributions."
+      ],
+      "sourceUrls": [
+        "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf"
+      ]
+    },
+    "employmentAndOhs": {
+      "status": "research-in-progress",
+      "framework": [
+        "Labour Act, 2003 (Act 651)"
+      ],
+      "requirements": [
+        "Apply the statutory working time, leave, overtime and termination rules."
+      ],
+      "sourceUrls": [
+        "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf"
+      ]
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "National personal-data protection law not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting and audit framework not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs and environmental permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {
+    "S1-entity-registration": {
+      "id": "GH-S1-entity-registration",
+      "researchSlotId": "S1-entity-registration",
+      "category": "S1",
+      "title": "Register the company with the Office of the Registrar of Companies and obtain the TIN",
+      "authority": "Office of the Registrar of Companies (Ministry of Trade and Industry); Ghana Revenue Authority (GRA)",
+      "applicability": "Every person incorporating a company or carrying on business in Ghana.",
+      "trigger": "Before commencing business.",
+      "requiredAction": "Register the company with the Office of the Registrar of Companies and obtain the registration certificate, then register with the GRA for a Taxpayer Identification Number (TIN) and VAT where applicable.",
+      "formOrPortal": "Registrar of Companies; GRA online portal or office",
+      "deadline": "Per the Registrar's process; typically days to a few weeks.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Companies Act, 2019 (Act 992)",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf",
+          "citation": "PwC Ghana 2026: Companies Act 2019 (Act 992), residence, GRA registration."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm current fees and the online registration workflow.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S2-annual-returns": {
+      "id": "GH-S2-annual-returns",
+      "researchSlotId": "S2-annual-returns",
+      "category": "S2",
+      "title": "File the annual corporate tax return and financial statements",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "applicability": "All companies subject to CIT.",
+      "trigger": "End of the fiscal year.",
+      "requiredAction": "File the annual corporate tax return and financial statements within the statutory period after year-end, and pay tax due.",
+      "formOrPortal": "GRA online portal (tax.gov.gh) or office",
+      "deadline": "Per the statutory annual-return calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act, 2015 (Act 896), as amended",
+      "sourceCitations": [
+        {
+          "url": "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf",
+          "citation": "IFS/Ministry of Finance 2026 survey of the Ghanaian tax system."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the exact filing deadline and return form.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S3-direct-tax": {
+      "id": "GH-S3-direct-tax",
+      "researchSlotId": "S3-direct-tax",
+      "category": "S3",
+      "title": "Compute and pay corporate income tax at the applicable rate",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "applicability": "Resident and non-resident companies with Ghanaian-source profits.",
+      "trigger": "Each fiscal year; provisional payments where required.",
+      "requiredAction": "Apply the 25% standard CIT (35% mining/upstream petroleum, 22% hotels, and the location/sector rates), and the 5% minimum chargeable income after five consecutive loss years; apply the Growth and Sustainability Levy where applicable.",
+      "formOrPortal": "GRA online portal or office",
+      "deadline": "With the annual return and any provisional payments per the GRA schedule.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act, 2015 (Act 896), as amended; Growth and Sustainability Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf",
+          "citation": "IFS/Ministry of Finance 2026: 25% standard, 35% mining/petroleum, 22% hotels, 5% minimum after five loss years, GSL."
+        },
+        {
+          "url": "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf",
+          "citation": "PwC Ghana 2026: CIT rates and annual PAYE bands."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the current sector rates and any 2026 Finance Act changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S4-indirect-tax": {
+      "id": "GH-S4-indirect-tax",
+      "researchSlotId": "S4-indirect-tax",
+      "category": "S4",
+      "title": "Register for and account for VAT and other indirect taxes",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "applicability": "Carriers of taxable supplies and importers.",
+      "trigger": "Crossing the GH¢750,000 turnover threshold for goods; each taxable supply.",
+      "requiredAction": "Register for VAT, apply the 15% standard rate plus 2.5% NHIL and 2.5% GETFL (effective 20%), zero-rate exports, and file monthly returns.",
+      "formOrPortal": "GRA online portal or office",
+      "deadline": "Registration before or upon crossing the threshold; monthly returns.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Value Added Tax Act, 2013 (Act 870), as amended",
+      "sourceCitations": [
+        {
+          "url": "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf",
+          "citation": "IFS/Ministry of Finance 2026: 15% VAT, 2.5% NHIL and 2.5% GETFL, GH¢750,000 threshold, monthly returns."
+        },
+        {
+          "url": "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf",
+          "citation": "PwC Ghana 2026: VAT 15% plus NHIL/GETFL; no service-provider threshold."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "high",
+      "unresolvedQuestions": "Confirm the 2026 flat-rate-scheme abolition effects and any rate changes.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S5-payroll-withholding": {
+      "id": "GH-S5-payroll-withholding",
+      "researchSlotId": "S5-payroll-withholding",
+      "category": "S5",
+      "title": "Withhold and pay employee PAYE through payroll",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "applicability": "Employers with Ghanaian-source employment income; employees for their own returns.",
+      "trigger": "Each payroll period and the annual personal return.",
+      "requiredAction": "Apply the progressive PAYE scale (0-35%), withhold from wages and remit to the GRA, and file the required annual return.",
+      "formOrPortal": "GRA online portal or office",
+      "deadline": "Monthly with payroll; annual personal return per the statutory calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Income Tax Act, 2015 (Act 896), as amended",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf",
+          "citation": "PwC Ghana 2026: 2026 PAYE bands 0-35%."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "medium",
+      "unresolvedQuestions": "Confirm the current PAYE brackets and the annual return deadline.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S6-social-insurance": {
+      "id": "GH-S6-social-insurance",
+      "researchSlotId": "S6-social-insurance",
+      "category": "S6",
+      "title": "Register with SSNIT and make pension and other contributions",
+      "authority": "Social Security and National Insurance Trust (SSNIT)",
+      "applicability": "Employers and workers in covered employment.",
+      "trigger": "On hiring or registration; each contribution period.",
+      "requiredAction": "Register with SSNIT and pay the statutory employer and employee pension and other contributions.",
+      "formOrPortal": "SSNIT online or office; employer payroll",
+      "deadline": "Per the statutory contribution calendar.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "National Pensions Act, 2008 (Act 766); Social Security and National Insurance Act",
+      "sourceCitations": [
+        {
+          "url": "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf",
+          "citation": "IFS/Ministry of Finance 2026: SSNIT and levy references (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable contribution rates, ceilings and the administering body have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S7-employment": {
+      "id": "GH-S7-employment",
+      "researchSlotId": "S7-employment",
+      "category": "S7",
+      "title": "Comply with the Labour Act on contracts, hours, leave and termination",
+      "authority": "Ministry of Labour; labour inspectorate",
+      "applicability": "Every employer and employee covered by the Labour Act.",
+      "trigger": "Each hire, contract variation, working-day arrangement and termination.",
+      "requiredAction": "Apply the statutory working time, overtime, annual-leave and termination rules of the Labour Act, 2003 (Act 651).",
+      "formOrPortal": "Employer records; labour inspectorate",
+      "deadline": "Ongoing; statutory dates at termination.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act, 2003 (Act 651)",
+      "sourceCitations": [
+        {
+          "url": "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf",
+          "citation": "IFS/Ministry of Finance 2026: labour-law references (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable Labour Act provisions and any 2026 amendments have not yet been confirmed; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S8-ohs-hygiene": {
+      "id": "GH-S8-ohs-hygiene",
+      "researchSlotId": "S8-ohs-hygiene",
+      "category": "S8",
+      "title": "Maintain workplace safety and health and report occupational accidents",
+      "authority": "Ministry of Labour; Labour Department; labour inspectorate",
+      "applicability": "Every employer and workplace covered by the Labour Act.",
+      "trigger": "On establishing or changing a workplace, and continuously.",
+      "requiredAction": "Apply statutory hygiene and safety measures and report occupational accidents to the competent authorities.",
+      "formOrPortal": "Labour inspectorate; employer safety records",
+      "deadline": "Continuous; accident notification per statute.",
+      "deadlineStatus": "statutory-calendar",
+      "legalInstrument": "Labour Act, 2003 (Act 651); OSH regulations (to be confirmed)",
+      "sourceCitations": [
+        {
+          "url": "https://www.mofep.gov.gh/sites/default/files/reports/revenue/A-Survey-of-the-Ghanaian-Tax-System-Report.pdf",
+          "citation": "IFS/Ministry of Finance 2026: labour-law references (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The dedicated OSH regulations and accident-reporting requirements have not yet been confirmed.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S9-local-permits": {
+      "id": "GH-S9-local-permits",
+      "researchSlotId": "S9-local-permits",
+      "category": "S9",
+      "title": "Obtain local licences and location-specific permits",
+      "authority": "District/Municipal Assemblies; environmental authority; sector regulators",
+      "applicability": "Businesses whose activity, premises or location triggers a local licence or permit.",
+      "trigger": "Before commencing or materially changing a regulated activity or premises.",
+      "requiredAction": "Apply for the local trade/activity licence and any environmental, land-use or sector-specific permit required for the premises and activity.",
+      "formOrPortal": "District/Municipal Assembly; environmental authority; sector regulator",
+      "deadline": "Before commencing the activity or operating the premises.",
+      "deadlineStatus": "pre-operational",
+      "legalInstrument": "Local Government Act; environmental law; sector-specific statutes",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf",
+          "citation": "PwC Ghana 2026: registration and licensing context (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "Map the permits required for each target activity and confirm current fees and processing times.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    },
+    "S10-risk-overlays": {
+      "id": "GH-S10-risk-overlays",
+      "researchSlotId": "S10-risk-overlays",
+      "category": "S10",
+      "title": "Comply with personal-data protection, AML/CFT and related risk overlays",
+      "authority": "Data-protection authority (to be confirmed); financial-intelligence unit (to be confirmed)",
+      "applicability": "Controllers/processors of personal data and businesses subject to AML/CFT rules.",
+      "trigger": "On processing personal data or undertaking regulated financial activity.",
+      "requiredAction": "Identify and comply with the applicable data-protection and AML/CFT regime, including registration, reporting and record-keeping where required.",
+      "formOrPortal": "To be confirmed from the responsible authority",
+      "deadline": "To be confirmed once the framework is identified.",
+      "deadlineStatus": "research-pending",
+      "legalInstrument": "To be confirmed",
+      "sourceCitations": [
+        {
+          "url": "https://www.pwc.com/gh/en/assets/pdf/2026-tax-facts-and-figures-navigating-taxation.pdf",
+          "citation": "PwC Ghana 2026: regulatory framework (for direction only)."
+        }
+      ],
+      "effectiveFrom": null,
+      "reviewStatus": "official-guidance-checked-statutory-reconciliation-pending",
+      "evidenceConfidence": "low",
+      "unresolvedQuestions": "The applicable personal-data protection law and the national AML/CFT reporting framework have not yet been identified; primary-source research is required.",
+      "publicationStatus": "research-only",
+      "automationEligible": false
+    }
+  }
+}

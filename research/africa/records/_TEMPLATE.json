@@ -1,0 +1,105 @@
+{
+  "code": "XX",
+  "name": "Country Name",
+  "region": "Region",
+  "officialWorkingLanguageForLegalSources": [
+    "English"
+  ],
+  "currency": "XXX",
+  "subnationalModel": {
+    "units": "First-level administrative units",
+    "legalEffect": "National rules generally apply; local permits and levies vary by locality.",
+    "jurisdictionCaptureRequired": [
+      "locality",
+      "businessAddress",
+      "regulatedActivity"
+    ],
+    "subnationalRuleStatus": "Local by-laws and permit schedules require location-specific primary-source verification."
+  },
+  "localisation": {
+    "administrativeLanguage": [
+      "English"
+    ],
+    "translationStatus": "No legal translation is represented as certified by this dataset."
+  },
+  "researchStatus": "in-progress",
+  "openVerificationItems": [
+    "Confirm current rates, thresholds and filing calendars against the latest Finance Law / annual budget.",
+    "Verify authority names and online portals are current.",
+    "Reconcile any conflicting figures and mark them as unresolved rather than picking a value."
+  ],
+  "topics": {
+    "businessFormation": {
+      "authorities": [
+        "Registrar / company registry",
+        "Tax authority"
+      ],
+      "framework": [
+        "Company law",
+        "Tax registration law"
+      ],
+      "requirements": [
+        "Register the entity and obtain a tax identification number.",
+        "Obtain activity-specific licences where required."
+      ],
+      "sourceUrls": [],
+      "status": "research-in-progress"
+    },
+    "tax": {
+      "authority": "Revenue authority",
+      "corporateIncomeTax": {
+        "headlineRate": "Confirm current rate",
+        "sourceUrls": []
+      },
+      "vat": {
+        "rates": [],
+        "sourceUrls": []
+      },
+      "sourceUrls": [],
+      "status": "research-in-progress"
+    },
+    "payrollAndSocialSecurity": {
+      "authorities": [
+        "Social security body"
+      ],
+      "requirements": [
+        "Register employers and workers.",
+        "Contribute per the statutory schedule."
+      ],
+      "sourceUrls": [],
+      "status": "research-in-progress"
+    },
+    "employmentAndOhs": {
+      "framework": [
+        "Labour law",
+        "Occupational safety and health law"
+      ],
+      "requirements": [
+        "Comply with contracts, working time, leave and termination rules.",
+        "Maintain required employee records."
+      ],
+      "status": "research-in-progress"
+    },
+    "dataProtectionAndCyber": {
+      "status": "research-in-progress",
+      "note": "Personal-data and cybersecurity framework not yet researched."
+    },
+    "amlAndBeneficialOwnership": {
+      "status": "research-in-progress",
+      "note": "AML/CFT and beneficial-ownership framework not yet researched."
+    },
+    "accountingAuditAndRecords": {
+      "status": "research-in-progress",
+      "note": "Accounting, audit and record-retention requirements not yet researched."
+    },
+    "sectorCustomsEnvironment": {
+      "status": "research-in-progress",
+      "note": "Customs, environmental and sector-specific permits not yet researched."
+    },
+    "enforcementAndPenalties": {
+      "status": "research-in-progress",
+      "note": "Penalty and enforcement matrix not yet researched."
+    }
+  },
+  "obligations": {}
+}
