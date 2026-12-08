@@ -23,7 +23,7 @@ function load() {
   try {
     const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!raw.jwt) return null;
-    return { jwtSecret: decrypt(raw.jwt), ready: raw.ready !== false };
+    return { jwtSecret: decrypt(raw.jwt), ready: raw.ready !== false, setupComplete: raw.setupComplete === true };
   } catch {
     return null;
   }
@@ -37,6 +37,7 @@ function save(state) {
     version: 2,
     jwt: encrypt(state.jwtSecret),
     ready: state.ready !== false,
+    setupComplete: state.setupComplete === true,
   };
   fs.writeFileSync(SECRETS_FILE(), JSON.stringify(payload), { mode: 0o600 });
 }

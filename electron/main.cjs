@@ -1,5 +1,8 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const { ensureDatabase } = require('./bootstrapper.cjs');
+const secrets = require('./secrets.cjs');
+const fs = require('node:fs');
+const os = require('node:os');
 const { spawn, execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const path = require('node:path');
@@ -21,6 +24,9 @@ function createWindow() {
     minWidth: 1050,
     minHeight: 700,
     show: false,
+    icon: path.join(__dirname, 'assets', 'icon.png'),
+    title: 'SubMIT International',
+    backgroundColor: '#182f58',
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
@@ -29,7 +35,100 @@ function createWindow() {
     },
   });
   win.once('ready-to-show', () => win.show());
-  win.loadFile(path.join(__dirname, 'setup.html'));
+  win.setMenuBarVisibility(false);
+  if (setupComplete()) {
+    win.loadFile(path.join(__dirname, 'splash.html'));
+    startBackend()
+      .then(() => win && !win.isDestroyed() && win.loadURL(`${API_URL}/`))
+      .catch((error) => {
+        console.error('[SubMIT] start failed, reopening setup:', error);
+        win.loadFile(path.join(__dirname, 'setup.html'));
+      });
+  } else {
+    win.loadFile(path.join(__dirname, 'setup.html'));
+  }
+}
+
+// First-run setup is complete once the database was provisioned and the app launched once.
+function setupComplete() {
+  try {
+    return Boolean(secrets.load()?.setupComplete);
+  } catch {
+    return false;
+  }
+}
+
+function markSetupComplete() {
+  const state = secrets.ensureSecrets();
+  secrets.save({ ...state, setupComplete: true });
+}
+
+// Ollama: the official Windows installer installs per user into %LOCALAPPDATA%\Programs\Ollama.
+// A fresh install is not on this process's PATH yet, so resolve the executable directly.
+function ollamaExecutable() {
+  const candidate = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), 'AppData', 'Local'), 'Programs', 'Ollama', 'ollama.exe');
+  return fs.existsSync(candidate) ? candidate : 'ollama';
+}
+
+const OLLAMA_INSTALLER_URL = 'https://ollama.com/download/OllamaSetup.exe';
+
+function sendSetup(channel, payload) {
+  if (win && !win.isDestroyed()) win.webContents.send(channel, payload);
+}
+
+async function waitForOllama(timeoutMs = 90000) {
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    try {
+      const response = await fetch('http://127.0.0.1:11434/api/tags', { signal: AbortSignal.timeout(1500) });
+      if (response.ok) return true;
+    } catch { /* not up yet */ }
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+  }
+  return false;
+}
+
+function startOllamaService() {
+  const exe = ollamaExecutable();
+  const child = spawn(exe, ['serve'], { windowsHide: true, detached: true, stdio: 'ignore' });
+  child.on('error', () => {});
+  child.unref();
+}
+
+async function installOllama() {
+  const target = path.join(os.tmpdir(), `OllamaSetup-${Date.now()}.exe`);
+  sendSetup('setup:pull-progress', 'Downloading the official Ollama installer from ollama.com…');
+  const response = await fetch(OLLAMA_INSTALLER_URL, { redirect: 'follow' });
+  if (!response.ok || !response.body) throw new Error(`Ollama download failed (HTTP ${response.status}).`);
+  const total = Number(response.headers.get('content-length')) || 0;
+  const file = fs.createWriteStream(target);
+  let received = 0;
+  let lastReport = 0;
+  for await (const chunk of response.body) {
+    received += chunk.length;
+    if (!file.write(chunk)) await new Promise((resolve) => file.once('drain', resolve));
+    if (Date.now() - lastReport > 1000) {
+      lastReport = Date.now();
+      sendSetup('setup:pull-progress', total
+        ? `Downloading Ollama… ${Math.round((received / total) * 100)}% (${Math.round(received / 1048576)} MB)`
+        : `Downloading Ollama… ${Math.round(received / 1048576)} MB`);
+    }
+  }
+  await new Promise((resolve, reject) => file.end((error) => (error ? reject(error) : resolve())));
+  sendSetup('setup:pull-progress', 'Running the Ollama installer silently. This can take a few minutes…');
+  await new Promise((resolve, reject) => {
+    const child = spawn(target, ['/VERYSILENT', '/NORESTART', '/SUPPRESSMSGBOXES'], { windowsHide: true });
+    child.once('error', reject);
+    child.once('close', (code) => (code === 0 ? resolve() : reject(new Error(`The Ollama installer exited with code ${code}.`))));
+  });
+  fs.rmSync(target, { force: true });
+  sendSetup('setup:pull-progress', 'Ollama installed. Starting the local Ollama service…');
+  if (!(await waitForOllama(15000))) {
+    startOllamaService();
+    if (!(await waitForOllama())) throw new Error('Ollama installed, but its local service did not start. Start Ollama from the Start menu, then select Check again.');
+  }
+  sendSetup('setup:pull-progress', 'Ollama is running.');
+  return ollamaStatus();
 }
 
 async function ollamaStatus() {
@@ -49,6 +148,7 @@ async function ollamaStatus() {
     };
   } catch {
     try {
+      if (ollamaExecutable() !== 'ollama') return { installed: true, running: false, models: [], model: MODEL };
       const { stdout } = await execFileAsync('where.exe', ['ollama'], { windowsHide: true });
       return { installed: Boolean(stdout.trim()), running: false, models: [], model: MODEL };
     } catch {
@@ -113,7 +213,6 @@ async function startBackend() {
                 });
 
                 const entry = backendEntry();
-        const fs = require('node:fs');
         if (!fs.existsSync(entry)) {
           throw new Error(`Backend entry point was not packaged correctly: ${entry}`);
         }
@@ -169,6 +268,15 @@ async function startBackend() {
 
 ipcMain.handle('setup:status', ollamaStatus);
 ipcMain.handle('setup:open-installer', async () => {
+  const status = await ollamaStatus();
+  if (status.installed && !status.running) {
+    startOllamaService();
+    if (await waitForOllama(30000)) return ollamaStatus();
+  }
+  if (status.running) return status;
+  return installOllama();
+});
+ipcMain.handle('setup:open-ollama-site', async () => {
   await shell.openExternal('https://ollama.com/download/windows');
   return { opened: true };
 });
@@ -178,7 +286,7 @@ ipcMain.handle('setup:pull-model', async () => {
   if (!status.running) throw new Error('Ollama is not running. Install or start Ollama, then retry.');
 
   return new Promise((resolve, reject) => {
-    pullProcess = spawn('ollama', ['pull', MODEL], { windowsHide: true, shell: false });
+    pullProcess = spawn(ollamaExecutable(), ['pull', MODEL], { windowsHide: true, shell: false });
     let output = '';
     pullProcess.stdout.on('data', (chunk) => {
       const text = chunk.toString();
@@ -205,7 +313,11 @@ ipcMain.handle('setup:cancel-pull', async () => {
   if (pullProcess) pullProcess.kill();
   return { cancelled: true };
 });
-ipcMain.handle('setup:launch-app', startBackend);
+ipcMain.handle('setup:launch-app', async () => {
+  const result = await startBackend();
+  markSetupComplete();
+  return result;
+});
 ipcMain.handle('setup:provision-database', async () => {
   try {
     const runtime = await ensureDatabase({
@@ -234,7 +346,18 @@ async function stopBackend() {
   }
 }
 
-app.whenReady().then(createWindow);
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (win) {
+      if (win.isMinimized()) win.restore();
+      win.focus();
+    }
+  });
+  app.setAppUserModelId('com.sailabs.submitinternational');
+  app.whenReady().then(createWindow);
+}
 app.on('before-quit', () => {
   if (pullProcess) pullProcess.kill();
   void stopBackend();

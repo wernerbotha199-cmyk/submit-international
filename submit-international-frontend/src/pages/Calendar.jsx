@@ -109,7 +109,7 @@ export default function Calendar() {
     <div className="page-container">
       <div className="page-header">
         <h1>📅 Compliance Calendar</h1>
-        <p>Track your South African SMME compliance deadlines — sourced from your live compliance data</p>
+        <p>Track your compliance deadlines — sourced from your live compliance data</p>
       </div>
 
       <div className="calendar-controls">

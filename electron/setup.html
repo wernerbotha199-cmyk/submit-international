@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Welcome to SubMIT International</title>
@@ -13,6 +13,7 @@
     main{width:min(920px,100%);margin:0 auto;padding:40px 32px 28px}
     .brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}
     .brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#1e9e7b;font-size:21px;font-weight:800;color:#062219;box-shadow:0 8px 18px #0003}
+    .brand-logo{border-radius:10px;box-shadow:0 8px 18px #0003}
     .brand-name{font-weight:700;letter-spacing:.01em}.brand-caption{color:#91a4b9;font-size:12px}
     h1{font-size:32px;line-height:1.15;margin:0 0 10px;letter-spacing:-.03em}
     h2{font-size:20px;margin:0 0 8px}
@@ -64,8 +65,8 @@
 <body>
 <main>
   <header class="brand">
-    <span class="brand-mark" aria-hidden="true">S</span>
-    <div><div class="brand-name">SubMIT International</div><div class="brand-caption">COMPLIANCE WORKSPACE</div></div>
+    <img class="brand-logo" src="assets/icon.png" alt="" width="42" height="42">
+    <div><div class="brand-name">SubMIT International</div><div class="brand-caption">RE-IMAGINING INTELLIGENT ADMINISTRATION</div></div>
   </header>
 
   <div class="intro">
@@ -123,11 +124,11 @@
           <div class="step-panel" data-step="3" hidden>
             <p class="eyebrow">Optional service</p>
             <h2>Set up local AI, or skip it for now</h2>
-            <p>Emma-i can use Ollama running locally. You choose whether to install Ollama and download the starter model. Nothing is installed or downloaded automatically.</p>
+            <p>Emma-i can use Ollama running locally. You choose whether to install Ollama and download the starter model. SubMIT installs Ollama from the official ollama.com download only when you select Install Ollama.</p>
             <div class="ai-status"><strong id="status" role="status">Checking Ollama…</strong><p class="helper" id="aiHelp">Ollama is optional. SubMIT can open without it.</p></div>
             <div class="actions" style="margin-top:0">
               <button id="check" class="small">Check again</button>
-              <button id="install" class="small">Open official Ollama download</button>
+              <button id="install" class="small">Install Ollama</button>
               <button id="pull" class="small" disabled>Download starter model</button>
               <button id="cancel" class="small quiet">Cancel download</button>
             </div>

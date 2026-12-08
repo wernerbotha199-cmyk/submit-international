@@ -3,24 +3,19 @@ import './Sidebar.css';
 import { useAuthStore } from '../../stores/authStore';
 import { getNavigationText } from '../../i18n/africaLocales';
 import Icon from '../Icon';
+import { CORE_MODULE_KEYS, MODULE_CONFIG } from '../../pages/Compliance/moduleConfig';
+
+const COMPLIANCE_SUBMENU = CORE_MODULE_KEYS.map((key) => ({
+  path: `/compliance/${key}`,
+  label: MODULE_CONFIG[key].name,
+}));
 
 const NAVIGATION_ITEMS = [
   { path: '/', label: 'Dashboard', icon: 'dashboard' },
   {
     label: 'Compliance',
     icon: 'shieldCheck',
-    submenu: [
-      { path: '/compliance/cipc', label: 'CIPC' },
-      { path: '/compliance/sars', label: 'SARS Tax' },
-      { path: '/compliance/labour', label: 'Labour Law' },
-      { path: '/compliance/ohs', label: 'OHS' },
-      { path: '/compliance/popia', label: 'POPIA & PAIA' },
-      { path: '/compliance/bbee', label: 'B-BBEE' },
-      { path: '/compliance/fica', label: 'FICA' },
-      { path: '/compliance/municipal', label: 'Municipal' },
-      { path: '/compliance/industry', label: 'Industry & Sector' },
-      { path: '/compliance/tax-engine', label: 'Tax Engine' },
-    ],
+    submenu: COMPLIANCE_SUBMENU,
   },
   { path: '/africa-expansion', label: 'Africa Expansion', icon: 'globe' },
   { path: '/calendar', label: 'Calendar', icon: 'calendar' },
@@ -91,7 +86,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
       <div className="sidebar-footer">
         <p>Powered by Emma-i™ AI</p>
-        <p className="version">v0.1.0</p>
+        <p className="version">v3.1.0</p>
       </div>
     </aside>
   );

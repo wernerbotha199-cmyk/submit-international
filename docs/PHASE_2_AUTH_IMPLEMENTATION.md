@@ -207,7 +207,7 @@ Frontend (.env):
 ```
 VITE_API_URL=http://localhost:5000/api
 VITE_APP_NAME=SA-iLabs™ SubMIT™ International
-VITE_APP_VERSION=2.0.0
+VITE_APP_VERSION=3.1.0
 ```
 
 Backend (.env):
@@ -395,4 +395,4 @@ Redirect to Dashboard
 
 **Last Updated**: 2026-05-17  
 **Author**: Claude  
-**Version**: 2.0.0
+**Version**: 3.1.0

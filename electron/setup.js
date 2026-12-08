@@ -36,6 +36,7 @@ async function checkOllama() {
         ? 'Ollama is installed, but its local service is not responding. Start Ollama and check again.'
         : 'Ollama was not detected. You can install it or continue without AI.';
     $('pull').disabled = !ollamaStatus.running || ollamaStatus.modelReady;
+    $('install').hidden = Boolean(ollamaStatus.running);
     $('aiHelp').textContent = ollamaStatus.modelReady
       ? `Ready to use ${ollamaStatus.model}. AI responses can be inaccurate and should be checked.`
       : 'Ollama is optional. SubMIT can open without it.';
@@ -53,11 +54,16 @@ $('next').addEventListener('click', () => showStep(currentStep + 1));
 
 $('check').addEventListener('click', checkOllama);
 $('install').addEventListener('click', async () => {
+  $('install').disabled = true;
+  $('status').textContent = 'Installing Ollama. Keep this window open…';
+  $('log').textContent = '';
   try {
-    await window.submitSetup.openInstaller();
-    $('status').textContent = 'The official Ollama download page is open. Complete its installer, then select Check again.';
+    ollamaStatus = await window.submitSetup.openInstaller();
+    await checkOllama();
   } catch (error) {
-    $('status').textContent = error.message;
+    $('status').textContent = `Ollama could not be installed automatically: ${error.message} You can continue without AI.`;
+  } finally {
+    $('install').disabled = false;
   }
 });
 

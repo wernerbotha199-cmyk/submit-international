@@ -363,7 +363,7 @@ const DOMAIN_META = {
   enforcementAndPenalties: 'Enforcement and penalties',
 };
 
-function profileObligations(entry, countryCode) {
+export function profileObligations(entry, countryCode) {
   const profile = entry?.profile;
   if (!profile) return [];
   const today = new Date().toISOString().slice(0, 10);
@@ -418,9 +418,7 @@ export async function ensureCompanyObligations(companyId, countryCode, userId) {
     obligations = getSouthAfricaObligations();
   } else {
     const entry = await getCountryProfile(code);
-    obligations = entry?.profile?.obligations?.length
-      ? entry.profile.obligations
-      : profileObligations(entry, code);
+    obligations = profileObligations(entry, code);
   }
   if (!obligations.length) return { seeded: 0 };
 
@@ -594,7 +592,7 @@ export async function updateStatus(id, data, userId) {
     await db.run(
       `INSERT INTO compliance_tasks
         (id, company_id, obligation_id, title, description, due_date, status, priority, evidence, created_by_user_id, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, 'medium', '', $8, $9, $9)`,
+       VALUES ($1, $2, $3, $4, $5, $6, $7, 'normal', '', $8, $9, $9)`,
       [
         taskId,
         user.company_id,

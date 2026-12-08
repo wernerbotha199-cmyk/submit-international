@@ -1,6 +1,6 @@
 # SA-iLabs™ SubMIT™ International SA — Engineer/IT Installation Manual
 
-**Version:** 2.0.0  
+**Version:** 3.1.0  
 **Date:** 2026-05-17  
 **Author:** SA-iLabs Holdings (Pty) Ltd  
 **Platform:** SubMIT™ International SA — South African SMME Compliance Management  
@@ -349,7 +349,7 @@ You should see:
 **API Health Check:**
 ```bash
 curl http://localhost:5000/health
-# Expected: {"status":"ok","database":"connected","version":"2.0.0",...}
+# Expected: {"status":"ok","database":"connected","version":"3.1.0",...}
 ```
 
 ---
