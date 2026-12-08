@@ -66,8 +66,8 @@
   padding: 14px 16px;
   border: 1px solid #bfdbfe;
   border-radius: 10px;
-  background: #eff6ff;
-  color: #1e3a8a;
+  background: #f2f6fb;
+  color: #0f2040;
 }
 
 .login-account-notice p {
@@ -208,3 +208,6 @@
     font-size: 16px; /* iOS zoom fix */
   }
 }
+
+.login-logo { display: block; width: 240px; max-width: 80%; height: auto; margin: 0 auto 10px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

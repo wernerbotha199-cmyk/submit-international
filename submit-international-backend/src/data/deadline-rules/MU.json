@@ -1,0 +1,146 @@
+{
+  "country": "MU",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "MU-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE return and payment (monthly, combined PAYE/CSG/NSF return)",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "portal": "MRA e-Services",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 31,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.mra.mu/index.php/eservices1/individual/monthly-paye-csg-nsf-return",
+          "citation": "MRA: return and payment due electronically on or before the end of the month following the month in which contributions are payable or tax was withheld"
+        },
+        {
+          "url": "https://taxsummaries.pwc.com/mauritius/corporate/other-taxes",
+          "citation": "PwC: PAYE remitted on or before the end of the month immediately following the month of withholding"
+        }
+      ],
+      "openItems": [
+        "dayOfMonth 31 means last day of the month.",
+        "May and November periods are due two days (excluding Saturdays and public holidays) before the end of June and December; not modelled."
+      ]
+    },
+    {
+      "code": "MU-CSGNSF-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "CSG and NSF contributions (monthly)",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "portal": "MRA e-Services",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 31,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.mra.mu/index.php/eservices1/individual/monthly-paye-csg-nsf-return",
+          "citation": "MRA: monthly PAYE/CSG/NSF return and payment due on or before the end of the following month"
+        },
+        {
+          "url": "https://www.mra.mu/index.php/employers/npf-nsf-contributions",
+          "citation": "MRA: NSF contributions due one month after the end of the month for which the contribution is payable"
+        }
+      ],
+      "openItems": [
+        "NPF was replaced by CSG from 1 September 2020.",
+        "May/November exception (two days before end of June/December) not modelled."
+      ]
+    },
+    {
+      "code": "MU-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly filers)",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "portal": "MRA e-Services",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 31,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/mauritius/corporate/other-taxes",
+          "citation": "PwC: businesses with turnover above MUR 10 million submit monthly VAT returns by the end of the month following the taxable month"
+        }
+      ],
+      "openItems": [
+        "Smaller taxpayers file quarterly within 20 days after the end of the quarter (Mar/Jun/Sep/Dec); quarterly rule not modelled.",
+        "Confirm payment due date equals the return date with MRA."
+      ]
+    },
+    {
+      "code": "MU-APS-INSTALMENTS",
+      "module": "tax",
+      "title": "Advance Payment System (APS) statements and payments",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "portal": "MRA e-Services",
+      "rule": {
+        "type": "instalments",
+        "months": [
+          6,
+          9,
+          12
+        ],
+        "dayOfMonth": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.mra.mu/index.php/faqs/aps",
+          "citation": "MRA APS FAQ: three APS quarters per year; statement and tax due within 3 months from the end of the month in which the APS quarter ends"
+        },
+        {
+          "url": "https://taxsummaries.pwc.com/mauritius/corporate/tax-administration",
+          "citation": "PwC: APS statement filed and tax payable within three months from the end of the quarter"
+        }
+      ],
+      "openItems": [
+        "Applies to companies with gross income above MUR 10 million or with taxable income.",
+        "Quarters ending March/September are due two days (excl. Saturdays/public holidays) before the end of June/December; not modelled.",
+        "Optional fourth-quarter APS for June year-ends not modelled."
+      ]
+    },
+    {
+      "code": "MU-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax return and payment",
+      "authority": "Mauritius Revenue Authority (MRA)",
+      "portal": "MRA e-Services",
+      "rule": {
+        "type": "annual-after-year-end",
+        "monthsAfterYearEnd": 6
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/mauritius/corporate/tax-administration",
+          "citation": "PwC: return must be filed within six months of the financial year-end; tax due paid when the return is filed"
+        }
+      ],
+      "openItems": [
+        "Companies filing the optional fourth-quarter APS get an extended return deadline (end of January); not modelled."
+      ]
+    }
+  ]
+}

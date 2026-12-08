@@ -1,0 +1,51 @@
+{
+  "country": "SL",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "SL-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE remittance (monthly)",
+      "authority": "National Revenue Authority (NRA)",
+      "portal": "NRA Single Taxpayer Portal",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://afrotools.com/blog/sierra-leone-employer-payroll-compliance-2026/", "citation": "Afrotools (verified Aug 2026): employers withhold PAYE and pay it by the 15th of the following month" }
+      ],
+      "openItems": ["Secondary source; the NRA portal reportedly states the same 15th deadline but could not be opened (TLS certificate error). Confirm with NRA."]
+    },
+    {
+      "code": "SL-NASSIT-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "NASSIT social security contributions (monthly)",
+      "authority": "National Social Security and Insurance Trust (NASSIT)",
+      "portal": "NASSIT",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://afrotools.com/blog/sierra-leone-employer-payroll-compliance-2026/", "citation": "Afrotools (verified Aug 2026): total 15% NASSIT contribution due within 15 days after the end of the month, with a contribution schedule" }
+      ],
+      "openItems": ["'Within 15 days after month end' converted to dayOfMonth 15.", "Secondary source only; confirm against the NASSIT Act / NASSIT guidance."]
+    },
+    {
+      "code": "SL-GST-MONTHLY",
+      "module": "tax",
+      "title": "GST payment (monthly)",
+      "authority": "National Revenue Authority (NRA)",
+      "portal": "NRA Single Taxpayer Portal",
+      "rule": { "type": "monthly", "dayOfMonth": 31, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://lookuptax.com/tax-changes/sierra-leone/gst-payment-deadline-2026", "citation": "Lookuptax: Finance Act 2026 (effective 1 Jan 2026) replaces GST Act s.38(1) - GST due and payable not later than the end of the month following the tax period" }
+      ],
+      "openItems": ["dayOfMonth 31 = last day of the following month.", "A 2025 amendment reportedly set the GST return filing deadline at 21 days after the tax period; confirm whether return and payment dates now differ."]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "country": "GM",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "GM-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE schedule and payment (monthly)",
+      "authority": "Gambia Revenue Authority (GRA)",
+      "portal": "GRA e-filing",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.gra.gm/domestic-faqs",
+          "citation": "GRA Domestic Taxes FAQ: PAYE monthly, due 15 days after month end"
+        }
+      ],
+      "openItems": [
+        "Converted '15 days after month end' to the 15th of the following month."
+      ]
+    },
+    {
+      "code": "GM-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return (monthly)",
+      "authority": "Gambia Revenue Authority (GRA)",
+      "portal": "GRA e-filing",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.gra.gm/domestic-faqs",
+          "citation": "GRA Domestic Taxes FAQ: VAT return monthly, due 15 days after month end"
+        }
+      ],
+      "openItems": [
+        "Converted '15 days after month end' to the 15th of the following month."
+      ]
+    },
+    {
+      "code": "GM-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual return",
+      "authority": "Gambia Revenue Authority (GRA)",
+      "portal": "GRA e-filing",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 3,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.gra.gm/domestic-faqs",
+          "citation": "GRA Domestic Taxes FAQ: corporate income tax return, annually, due 31st March"
+        }
+      ],
+      "openItems": [
+        "A GRA e-filing document reportedly states 3 months after the end of the tax year; equivalent for December year ends. Confirm for non-calendar year ends.",
+        "Quarterly tax declaration due 15 days after each quarter end exists but cannot be expressed with current rule types (Q4 falls in the next year); not modelled.",
+        "Social security (SSHFC) contribution deadline not sourced."
+      ]
+    }
+  ]
+}

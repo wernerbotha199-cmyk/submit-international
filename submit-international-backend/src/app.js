@@ -14,9 +14,11 @@ import aiSettingsRoutes from './routes/aiSettings.js';
 import documentRoutes from './routes/documents.js';
 import regionsRoutes from './routes/regions.js';
 import runtimeRoutes from './routes/runtime.js';
+import i18nRoutes from './routes/i18n.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { healthCheck } from './config/database.js';
+import { eventStream, publishWrites } from './services/realtime.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -32,6 +34,8 @@ app.use(cors({
 app.use(express.json({limit:'50mb'}));
 app.use(express.urlencoded({limit:'50mb',extended:true}));
 app.use(requestLogger);
+app.get('/api/events',eventStream);
+app.use(publishWrites);
 app.use('/api/auth',authRoutes);
 app.use('/api/compliance',complianceRoutes);
 app.use('/api/companies',companyRoutes);
@@ -43,6 +47,7 @@ app.use('/api/ai-settings',aiSettingsRoutes);
 app.use('/api/documents',documentRoutes);
 app.use('/api/regions',regionsRoutes);
 app.use('/api/runtime',runtimeRoutes);
+app.use('/api/i18n',i18nRoutes);
 app.get('/api/version',(_req,res)=>{
   try { res.json(JSON.parse(readFileSync(path.join(distPath,'version.json'),'utf8'))); }
   catch { res.json({version:'unknown',buildTime:null}); }

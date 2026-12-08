@@ -204,7 +204,7 @@
   border-radius: 10px;
 }
 
-.score-icon { background: #eff6ff; }
+.score-icon { background: #f2f6fb; }
 .pending-icon { background: #f0fdf4; }
 .urgent-icon { background: #fef3c7; }
 .vault-icon { background: #f0fdf4; font-size: 20px; }
@@ -729,7 +729,7 @@
 }
 
 .emma-quick-actions button:hover {
-  background: #eff6ff;
+  background: #f2f6fb;
 }
 
 .emma-chat-input {

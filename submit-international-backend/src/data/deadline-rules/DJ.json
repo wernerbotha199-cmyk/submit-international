@@ -1,0 +1,87 @@
+{
+  "country": "DJ",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "DJ-ITS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Salary tax (ITS) withheld - payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI) / Trésorier Payeur National",
+      "portal": "Trésor Public",
+      "rule": { "type": "monthly", "dayOfMonth": 14, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://guichet-unique-djib.com/wp-content/uploads/2026/01/CGI2017-cgi.pdf", "citation": "Code général des impôts (2017 update), art. 287: ITS for a given month must be paid before the 15th of the following month to the Trésorier Payeur national" }],
+      "openItems": ["'Avant le quinze' mapped to the 14th.", "Employers whose ITS does not exceed 50,000 FD may pay quarterly before the 15th of the month following each quarter; not captured.", "Source is a 2016/2017 consolidated CGI; check later finance laws.", "CNSS social security contribution deadline not sourced; confirm with CNSS Djibouti."]
+    },
+    {
+      "code": "DJ-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT (TVA) return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Djibouti",
+      "rule": { "type": "monthly", "dayOfMonth": 20, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://guichet-unique-djib.com/wp-content/uploads/2026/01/CGI2017-cgi.pdf", "citation": "Code général des impôts, art. 207: VAT return filed no later than the 20th of each month, or the next working day if the 20th is a public holiday" },
+        { "url": "https://www.ministere-finances.dj/TVA/GUIDE%20TVA.pdf", "citation": "Ministry of Finance VAT guide: VAT-registered businesses file their VAT returns before the 20th of each month" }
+      ],
+      "openItems": ["Ministry guide says 'avant le 20' while CGI art. 207 says 'au plus tard le 20'; the CGI (later) wording is used.", "The CGI also contains a 'taxe sur les biens et services' (TBS) due by the 15th of the following month (art. 216) for non-VAT taxpayers; not captured."]
+    },
+    {
+      "code": "DJ-CIT-INSTALMENT1-ANNUAL",
+      "module": "tax",
+      "title": "Business profits tax (IBP) advance instalment 1 (25%)",
+      "authority": "Direction Générale des Impôts (DGI) / Trésorerie Générale",
+      "portal": "Trésorerie Générale",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://guichet-unique-djib.com/wp-content/uploads/2026/01/CGI2017-cgi.pdf", "citation": "CGI art. 294: three instalments, each 25% of prior-year tax, payable within the first fifteen days of April, August and November" }],
+      "openItems": ["Exempt where reference-year tax does not exceed 120,000 FD (art. 293)."]
+    },
+    {
+      "code": "DJ-CIT-INSTALMENT2-ANNUAL",
+      "module": "tax",
+      "title": "Business profits tax (IBP) advance instalment 2 (25%)",
+      "authority": "Direction Générale des Impôts (DGI) / Trésorerie Générale",
+      "portal": "Trésorerie Générale",
+      "rule": { "type": "annual-fixed", "month": 8, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://guichet-unique-djib.com/wp-content/uploads/2026/01/CGI2017-cgi.pdf", "citation": "CGI art. 294: instalments payable within the first fifteen days of April, August and November" }],
+      "openItems": []
+    },
+    {
+      "code": "DJ-CIT-INSTALMENT3-ANNUAL",
+      "module": "tax",
+      "title": "Business profits tax (IBP) advance instalment 3 (25%)",
+      "authority": "Direction Générale des Impôts (DGI) / Trésorerie Générale",
+      "portal": "Trésorerie Générale",
+      "rule": { "type": "annual-fixed", "month": 11, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://guichet-unique-djib.com/wp-content/uploads/2026/01/CGI2017-cgi.pdf", "citation": "CGI art. 294: instalments payable within the first fifteen days of April, August and November" }],
+      "openItems": []
+    },
+    {
+      "code": "DJ-CIT-RETURN-ANNUAL",
+      "module": "tax",
+      "title": "Business profits tax (IBP) annual results declaration (real regime)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Djibouti",
+      "rule": { "type": "annual-fixed", "month": 3, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://guichet-unique-djib.com/wp-content/uploads/2026/01/CGI2017-cgi.pdf", "citation": "CGI art. 49 (LFI 2015) and art. 53: taxpayers subject to IBP file their annual declaration and results statements before 1 April each year for the previous year" }],
+      "openItems": ["'Before 1 April' mapped to 31 March.", "Simplified-regime businesses file before 1 February (art. 42); not captured.", "Calendar-year assumption."]
+    }
+  ]
+}

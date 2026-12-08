@@ -21,7 +21,7 @@ export default function Header({ onMenuClick, user, onLogout }) {
         >
           <Icon name="menu" />
         </button>
-        <h1 className="header-title">SubMIT™ International</h1>
+        <h1 className="header-title" translate="no">SubMIT™ International</h1>
       </div>
 
       <div className="header-right">

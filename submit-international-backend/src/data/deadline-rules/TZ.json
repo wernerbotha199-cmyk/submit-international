@@ -1,0 +1,103 @@
+{
+  "country": "TZ",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "TZ-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE return and payment (monthly)",
+      "authority": "Tanzania Revenue Authority (TRA)",
+      "portal": "TRA Taxpayer Portal",
+      "rule": { "type": "monthly", "dayOfMonth": 7, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://news.bloombergtax.com/daily-tax-report/tanzania-tax-agency-posts-april-2026-tax-calendar", "citation": "Bloomberg Tax report of the TRA April 2026 tax calendar: April 7 to pay PAYE, SDL and other withholding taxes" },
+        { "url": "https://en.wikipedia.org/wiki/Taxation_in_Tanzania", "citation": "PAYE return filed on or before the 7th day of the following month" }
+      ],
+      "openItems": ["TRA site could not be fetched; confirm against the TRA tax calendar / Tax Administration Act.", "Confirm weekend/public-holiday treatment with TRA."]
+    },
+    {
+      "code": "TZ-SDL-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Skills Development Levy (SDL) return and payment (monthly)",
+      "authority": "Tanzania Revenue Authority (TRA)",
+      "portal": "TRA Taxpayer Portal",
+      "rule": { "type": "monthly", "dayOfMonth": 7, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://news.bloombergtax.com/daily-tax-report/tanzania-tax-agency-posts-april-2026-tax-calendar", "citation": "Bloomberg Tax report of the TRA April 2026 tax calendar: April 7 to pay PAYE, the skills development levy (SDL) and other withholding taxes" }],
+      "openItems": ["Confirm against the TRA tax calendar."]
+    },
+    {
+      "code": "TZ-NSSF-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "NSSF social security contributions (monthly)",
+      "authority": "National Social Security Fund (NSSF)",
+      "portal": "NSSF employer portal",
+      "rule": { "type": "monthly", "dayOfMonth": 31, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.tanzanialaws.com/national-social-security-fund-act/", "citation": "NSSF (General) Regulations, reg. 14(2): amount due shall be paid within one month after the end of the month in which the contribution period ends" }],
+      "openItems": ["'Within one month after the end of the month' mapped to the last day of the following month.", "Secondary payroll guides cite the 15th of the following month; confirm with NSSF.", "Workers Compensation Fund (WCF) monthly contributions omitted: secondary sources only (payable within the month or by the end of the following month); confirm with WCF."]
+    },
+    {
+      "code": "TZ-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Tanzania Revenue Authority (TRA)",
+      "portal": "TRA Taxpayer Portal",
+      "rule": { "type": "monthly", "dayOfMonth": 20, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://news.bloombergtax.com/daily-tax-report/tanzania-tax-agency-posts-april-2026-tax-calendar", "citation": "Bloomberg Tax report of the TRA April 2026 tax calendar: April 20 to file and pay March 2026 VAT" },
+        { "url": "https://en.wikipedia.org/wiki/Taxation_in_Tanzania", "citation": "Monthly VAT returns due before the 20th of the month following the month of business" }
+      ],
+      "openItems": ["TRA guidance (not fetched) reportedly moves the deadline to the next working day if the 20th is a weekend/holiday.", "Applies to Mainland Tanzania; Zanzibar VAT is administered by ZRA."]
+    },
+    {
+      "code": "TZ-CIT-ESTIMATE",
+      "module": "tax",
+      "title": "Statement of estimated income tax (provisional return)",
+      "authority": "Tanzania Revenue Authority (TRA)",
+      "portal": "TRA Taxpayer Portal",
+      "rule": { "type": "instalments", "months": [3], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/tanzania/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Tanzania, Tax administration): estimated tax statement due within three months from the beginning of the accounting period" }],
+      "openItems": []
+    },
+    {
+      "code": "TZ-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalments (quarterly)",
+      "authority": "Tanzania Revenue Authority (TRA)",
+      "portal": "TRA Taxpayer Portal",
+      "rule": { "type": "instalments", "months": [3, 6, 9, 12], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/tanzania/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Tanzania, Tax administration): four equal instalments not later than three, six, nine and 12 months from the beginning of the accounting period" }],
+      "openItems": []
+    },
+    {
+      "code": "TZ-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax final return and payment",
+      "authority": "Tanzania Revenue Authority (TRA)",
+      "portal": "TRA Taxpayer Portal",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 6 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/tanzania/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Tanzania, Tax administration): final return within six months from the end of the accounting period; final tax payable on the same date" }],
+      "openItems": []
+    }
+  ]
+}

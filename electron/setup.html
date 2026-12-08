@@ -87,11 +87,11 @@
     <div class="step-panel" data-step="0">
       <p class="eyebrow">Your workspace</p>
       <h2>One place to explore your compliance operations</h2>
-      <p>SubMIT brings key workflows into a single desktop experience. You can continue without an AI service; the core application does not require Ollama.</p>
+      <p>SubMIT brings key workflows into a single desktop experience. The core application works offline; only the Emma-i assistant uses the internet.</p>
       <div class="feature-grid">
         <article class="feature"><div class="feature-icon" aria-hidden="true">▦</div><h3>Compliance overview</h3><p>Review dashboard areas, jurisdiction information, and workflow navigation.</p></article>
         <article class="feature"><div class="feature-icon" aria-hidden="true">▤</div><h3>Document workspace</h3><p>Use the document workspace where configured storage and access controls are available.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">✦</div><h3>Optional local AI</h3><p>Connect an Ollama model for local assistant features. No cloud AI fallback is enabled.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">✦</div><h3>Emma-i assistant</h3><p>Free AI guidance through OpenRouter, configured by your administrator in Settings.</p></article>
       </div>
     </div>
 
@@ -105,7 +105,7 @@
             <div class="privacy-grid">
               <article class="privacy-item"><h3>Application service</h3><p>The local backend runs on this computer and serves the desktop interface over a loopback address.</p></article>
               <article class="privacy-item"><h3>Accounts and files</h3><p>Account registration, login and records use the local SQLite database created by SubMIT. Database files stay in your user data folder unless you choose to back them up.</p></article>
-              <article class="privacy-item"><h3>AI processing</h3><p>Local Ollama requests stay on this computer. Do not send sensitive records to an AI model unless your organization has approved that processing.</p></article>
+              <article class="privacy-item"><h3>AI processing</h3><p>Emma-i requests are sent to OpenRouter and the model provider it selects. Do not send sensitive records to Emma-i unless your organization has approved that processing.</p></article>
               <article class="privacy-item"><h3>Legal accuracy</h3><p>AI output is assistive, can be incorrect or out of date, and is not legal advice or proof of compliance.</p></article>
             </div>
           </div>
@@ -122,17 +122,13 @@
           </div>
 
           <div class="step-panel" data-step="3" hidden>
-            <p class="eyebrow">Optional service</p>
-            <h2>Set up local AI, or skip it for now</h2>
-            <p>Emma-i can use Ollama running locally. You choose whether to install Ollama and download the starter model. SubMIT installs Ollama from the official ollama.com download only when you select Install Ollama.</p>
-            <div class="ai-status"><strong id="status" role="status">Checking Ollama…</strong><p class="helper" id="aiHelp">Ollama is optional. SubMIT can open without it.</p></div>
+            <p class="eyebrow">Emma-i assistant</p>
+            <h2>Fast, free AI through OpenRouter</h2>
+            <p>Emma-i uses OpenRouter's Free Models Router, which picks an available zero-cost model for each request. Nothing is installed on this computer.</p>
+            <div class="ai-status"><strong role="status">No download required</strong><p class="helper">After launch, an administrator adds a free OpenRouter API key in <b>Settings → AI Assistant</b>. SubMIT works fully without it; only Emma-i needs the key.</p></div>
             <div class="actions" style="margin-top:0">
-              <button id="check" class="small">Check again</button>
-              <button id="install" class="small">Install Ollama</button>
-              <button id="pull" class="small" disabled>Download starter model</button>
-              <button id="cancel" class="small quiet">Cancel download</button>
+              <button id="openKeys" class="small">Get a free OpenRouter key</button>
             </div>
-            <pre id="log" class="log" aria-live="polite">No model download started.</pre>
           </div>
 
           <div class="step-panel" data-step="4" hidden>

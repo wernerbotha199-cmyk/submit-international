@@ -12,8 +12,8 @@
   --brand-900: #14283e;
   --brand-800: #1c3852;
   --brand-700: #28516d;
-  --accent: #168b8b;
-  --accent-strong: #087879;
+  --accent: #309050;
+  --accent-strong: #23763f;
   --accent-soft: #e5f4f2;
   --ink: #172536;
   --muted: #657487;
@@ -56,7 +56,7 @@ button { cursor: pointer; }
 a { color: var(--accent-strong); text-decoration: none; }
 a:hover { color: var(--brand-800); }
 ::selection { background: #c9e8e4; color: var(--brand-950); }
-:focus-visible { outline: 3px solid rgba(22,139,139,.28); outline-offset: 2px; }
+:focus-visible { outline: 3px solid rgba(48, 144, 80,.28); outline-offset: 2px; }
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: #edf1f5; }
 ::-webkit-scrollbar-thumb { background: #c5d0da; border: 2px solid #edf1f5; border-radius: 8px; }

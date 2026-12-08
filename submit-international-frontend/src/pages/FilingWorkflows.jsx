@@ -195,7 +195,7 @@ export default function FilingWorkflows() {
                 <div key={i} style={{ padding: '10px 14px', background: i % 2 === 0 ? '#f8fafc' : '#fff', borderRadius: '6px', marginBottom: '6px', fontSize: '0.85rem' }}>
                   <strong>Step {step.step}: {step.title}</strong>
                   <div style={{ color: '#475569', marginTop: '4px' }}>{step.description}</div>
-                  {step.url && <a href={step.url} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb', fontSize: '0.82rem' }}>{step.url}</a>}
+                  {step.url && <a href={step.url} target="_blank" rel="noopener noreferrer" style={{ color: '#183058', fontSize: '0.82rem' }}>{step.url}</a>}
                 </div>
               ))}
               {filingGuidance.commonMistakes?.length > 0 && (

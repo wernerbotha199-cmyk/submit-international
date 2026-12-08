@@ -86,3 +86,18 @@ export function loadCountryRules(countryCode) {
       return { ...entry, verificationStatus: status };
     });
 }
+
+// Per-country summary of the deadline engine: how many machine-readable rules drive task
+// generation, and how many of those a named reviewer has verified.
+export function countryRuntimeSummary(countryCode) {
+  const rules = loadCountryRules(countryCode);
+  const verified = rules.filter((entry) => REVIEWED.has(entry.verificationStatus)).length;
+  const categories = [...new Set(rules.map((entry) => entry.module || entry.category).filter(Boolean))];
+  return {
+    ruleCount: rules.length,
+    verifiedRuleCount: verified,
+    categories,
+    deadlineEngine: rules.length ? 'live' : 'profile-only',
+    verification: !rules.length ? 'none' : verified === rules.length ? 'verified' : verified ? 'partially-verified' : 'research',
+  };
+}

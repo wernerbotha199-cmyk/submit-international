@@ -1,337 +1,405 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import toast from 'react-hot-toast';
 import api from '../services/api';
+import Icon from '../components/Icon';
+import { useAuthStore } from '../stores/authStore';
+import { useT, useI18n } from '../i18n/I18nProvider';
+import { useRealtime, useRealtimeStatus } from '../hooks/useRealtime';
 import './Admin.css';
 
-function AddUserModal({ onClose, onCreated }) {
-  const [form, setForm] = useState({ name: '', email: '', role: 'viewer', password: '' });
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState(null);
+const ROLES = [
+  ['admin', 'Admin'],
+  ['compliance_officer', 'Compliance officer'],
+  ['viewer', 'Viewer'],
+];
+const errorText = (err, fallback) => err.response?.data?.error?.message || err.response?.data?.message || fallback;
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSaving(true);
-    setError(null);
-    try {
-      await api.post('/admin/users', form);
-      onCreated();
-      onClose();
-    } catch (err) {
-      setError(err.response?.data?.message || 'Failed to create user');
-    } finally {
-      setSaving(false);
-    }
-  };
+function formatBytes(bytes) {
+  if (!bytes && bytes !== 0) return '—';
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let value = bytes;
+  let i = 0;
+  while (value >= 1024 && i < units.length - 1) { value /= 1024; i += 1; }
+  return `${value.toFixed(i ? 1 : 0)} ${units[i]}`;
+}
 
-  const field = (label, props) => (
-    <div className="form-group">
-      <label>{label}</label>
-      <input {...props} />
-    </div>
-  );
+function formatUptime(seconds) {
+  if (!seconds && seconds !== 0) return '—';
+  const h = Math.floor(seconds / 3600);
+  const m = Math.floor((seconds % 3600) / 60);
+  return h ? `${h}h ${m}m` : `${m}m`;
+}
 
+function Kpi({ icon, label, value, tone }) {
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        <h3>Add New User</h3>
-        <form onSubmit={handleSubmit}>
-          {field('Full Name', { required: true, value: form.name, onChange: (e) => setForm({ ...form, name: e.target.value }), placeholder: 'Jane Smith' })}
-          {field('Email', { required: true, type: 'email', value: form.email, onChange: (e) => setForm({ ...form, email: e.target.value }), placeholder: 'jane@company.co.za' })}
-          <div className="form-group">
-            <label>Role</label>
-            <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
-              <option value="admin">Admin</option>
-              <option value="compliance_officer">Compliance Officer</option>
-              <option value="viewer">Viewer</option>
-            </select>
-          </div>
-          {field('Temporary Password (leave blank to auto-generate)', { type: 'password', value: form.password, onChange: (e) => setForm({ ...form, password: e.target.value }), placeholder: 'Auto-generated if blank' })}
-          {error && <p className="modal-error">{error}</p>}
-          <div className="modal-actions">
-            <button type="button" className="btn-cancel" onClick={onClose}>Cancel</button>
-            <button type="submit" className="add-btn" disabled={saving}>{saving ? 'Creating…' : 'Create User'}</button>
-          </div>
-        </form>
+    <div className={`adm-kpi ${tone ? `adm-kpi--${tone}` : ''}`}>
+      <span className="adm-kpi__icon"><Icon name={icon} size={18} /></span>
+      <div>
+        <strong>{typeof value === 'number' ? value.toLocaleString() : value}</strong>
+        <span>{label}</span>
       </div>
     </div>
   );
 }
 
-function UsersTab() {
+function Overview({ superView }) {
+  const t = useT();
+  const [stats, setStats] = useState(null);
+  const [error, setError] = useState('');
+  const live = useRealtimeStatus();
+  const load = useCallback(() => {
+    api.get('/admin/stats').then(({ data }) => { setStats(data); setError(''); })
+      .catch((err) => setError(errorText(err, t('Could not load the overview.'))));
+  }, [t]);
+  useEffect(() => { load(); }, [load]);
+  useRealtime(['', 'admin', 'user'], load, 800);
+
+  if (error) return <div className="adm-alert" role="alert">{error}</div>;
+  if (!stats) return <p className="adm-muted">{t('Loading overview…')}</p>;
+  const sys = stats.system;
+  return (
+    <>
+      <div className="adm-kpis">
+        <Kpi icon="user" label={t('Users')} value={stats.users} />
+        <Kpi icon="check" label={t('Active users')} value={stats.activeUsers} tone="ok" />
+        {superView && <Kpi icon="building" label={t('Companies')} value={stats.companies} />}
+        <Kpi icon="clipboardCheck" label={t('Open tasks')} value={stats.openTasks} />
+        <Kpi icon="warning" label={t('Overdue tasks')} value={stats.overdueTasks} tone={stats.overdueTasks ? 'warn' : undefined} />
+        <Kpi icon="folder" label={t('Documents')} value={stats.documents} />
+        <Kpi icon="bell" label={t('Unread alerts')} value={stats.unreadNotifications} />
+        <Kpi icon="book" label={t('Audit entries')} value={stats.auditEntries} />
+      </div>
+      {sys && (
+        <section className="adm-panel">
+          <header className="adm-panel__head"><h2>{t('System health')}</h2><span className="adm-pill adm-pill--ok"><span className="adm-dot" />{t('Operational')}</span></header>
+          <div className="adm-health">
+            <div><span>{t('Database')}</span><strong>{sys.database.connected ? t('Connected') : t('Unavailable')}</strong><small>{sys.database.engine} · {formatBytes(sys.database.sizeBytes)}</small></div>
+            <div><span>{t('Realtime')}</span><strong>{live === 'live' ? t('Live') : t('Reconnecting…')}</strong><small>{t('{count} connected sessions', { count: sys.realtimeClients })}</small></div>
+            <div><span>{t('Emma-i AI')}</span><strong>{sys.ai.configured ? t('Configured') : t('Not configured')}</strong><small>OpenRouter · {sys.ai.model || '—'}</small></div>
+            <div><span>{t('Deadline engines')}</span><strong>{sys.deadlineEngines.live} / {sys.deadlineEngines.total}</strong><small>{t('{count} rules', { count: sys.deadlineEngines.rules })}</small></div>
+            <div><span>{t('Uptime')}</span><strong>{formatUptime(sys.uptimeSeconds)}</strong><small>Node {sys.nodeVersion}</small></div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+function AddUserModal({ superView, companies, onClose, onCreated }) {
+  const t = useT();
+  const [form, setForm] = useState({ name: '', email: '', role: 'viewer', password: '', companyId: '' });
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [created, setCreated] = useState(null);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    setSaving(true);
+    setError('');
+    try {
+      const payload = { ...form };
+      if (!payload.companyId) delete payload.companyId;
+      const { data } = await api.post('/admin/users', payload);
+      onCreated();
+      if (data.temporaryPassword) setCreated({ email: form.email, password: data.temporaryPassword });
+      else { toast.success(t('User created.')); onClose(); }
+    } catch (err) {
+      setError(errorText(err, t('Could not create the user.')));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="adm-modal" role="dialog" aria-modal="true" aria-labelledby="adm-add-title" onClick={onClose}>
+      <div className="adm-modal__box" onClick={(e) => e.stopPropagation()}>
+        <h3 id="adm-add-title">{t('Add user')}</h3>
+        {created ? (
+          <>
+            <p className="adm-muted">{t('Share this temporary password securely. It is shown only once.')}</p>
+            <div className="adm-secret"><span>{created.email}</span><code>{created.password}</code></div>
+            <div className="adm-modal__actions">
+              <button type="button" className="adm-btn adm-btn--ghost" onClick={() => navigator.clipboard?.writeText(created.password).then(() => toast.success(t('Copied.')))}>{t('Copy password')}</button>
+              <button type="button" className="adm-btn adm-btn--primary" onClick={onClose}>{t('Done')}</button>
+            </div>
+          </>
+        ) : (
+          <form onSubmit={submit}>
+            <label className="adm-field">{t('Full name')}
+              <input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoComplete="off" />
+            </label>
+            <label className="adm-field">{t('Email')}
+              <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="off" />
+            </label>
+            <label className="adm-field">{t('Role')}
+              <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
+                {ROLES.map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
+              </select>
+            </label>
+            {superView && companies.length > 0 && (
+              <label className="adm-field">{t('Company')}
+                <select value={form.companyId} onChange={(e) => setForm({ ...form, companyId: e.target.value })}>
+                  <option value="">{t('My company')}</option>
+                  {companies.map((c) => <option key={c.id} value={c.id}>{c.name} ({c.country_code})</option>)}
+                </select>
+              </label>
+            )}
+            <label className="adm-field">{t('Temporary password')} <small>{t('Leave blank to generate one')}</small>
+              <input type="password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} autoComplete="new-password" />
+            </label>
+            {error && <div className="adm-alert" role="alert">{error}</div>}
+            <div className="adm-modal__actions">
+              <button type="button" className="adm-btn adm-btn--ghost" onClick={onClose}>{t('Cancel')}</button>
+              <button type="submit" className="adm-btn adm-btn--primary" disabled={saving}>{saving ? t('Creating…') : t('Create user')}</button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Users({ superView, companies }) {
+  const t = useT();
+  const { locale } = useI18n();
+  const me = useAuthStore((state) => state.user);
   const [users, setUsers] = useState([]);
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [showAdd, setShowAdd] = useState(false);
   const [page, setPage] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [showAdd, setShowAdd] = useState(false);
   const LIMIT = 20;
 
   const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
     try {
       const params = new URLSearchParams({ limit: LIMIT, offset: page * LIMIT });
       if (search) params.set('search', search);
       const { data } = await api.get(`/admin/users?${params}`);
       setUsers(data.users || []);
       setTotal(data.total || 0);
+      setError('');
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to load users');
+      setError(errorText(err, t('Could not load users.')));
     } finally {
       setLoading(false);
     }
-  }, [search, page]);
+  }, [search, page, t]);
+  useEffect(() => { const id = setTimeout(load, search ? 250 : 0); return () => clearTimeout(id); }, [load, search]);
+  useRealtime(['admin', 'user'], load);
 
-  useEffect(() => { load(); }, [load]);
-
-  const toggleActive = async (user) => {
+  const update = async (user, body, done) => {
     try {
-      await api.put(`/admin/users/${user.id}`, { is_active: !user.is_active });
+      await api.put(`/admin/users/${user.id}`, body);
+      toast.success(done);
       load();
     } catch (err) {
-      alert(err.response?.data?.message || 'Failed to update user');
-    }
-  };
-
-  const changeRole = async (user, role) => {
-    try {
-      await api.put(`/admin/users/${user.id}`, { role });
-      load();
-    } catch (err) {
-      alert(err.response?.data?.message || 'Failed to update role');
+      toast.error(errorText(err, t('Update failed.')));
     }
   };
 
   return (
-    <>
-      {showAdd && <AddUserModal onClose={() => setShowAdd(false)} onCreated={load} />}
-      <div className="admin-section">
-        <div className="section-header">
-          <h2>User Management {total > 0 && <span className="count-badge">{total}</span>}</h2>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <input
-              className="search-input"
-              value={search}
-              onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-              placeholder="Search users…"
-            />
-            <button className="add-btn" onClick={() => setShowAdd(true)}>+ Add User</button>
-          </div>
+    <section className="adm-panel">
+      {showAdd && <AddUserModal superView={superView} companies={companies} onClose={() => setShowAdd(false)} onCreated={load} />}
+      <header className="adm-panel__head">
+        <h2>{t('Users')} <span className="adm-count">{total}</span></h2>
+        <div className="adm-toolbar">
+          <input className="adm-search" value={search} placeholder={t('Search name, email or company…')}
+            onChange={(e) => { setSearch(e.target.value); setPage(0); }} aria-label={t('Search users')} />
+          <button type="button" className="adm-btn adm-btn--primary" onClick={() => setShowAdd(true)}>+ {t('Add user')}</button>
         </div>
-
-        {loading && <p className="loading-text">Loading users…</p>}
-        {error && <p className="error-text">{error}</p>}
-        {!loading && !error && users.length === 0 && (
-          <p className="loading-text">No users found{search ? ` matching "${search}"` : ''}.</p>
-        )}
-
-        {users.length > 0 && (
-          <div className="table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((u) => (
-                  <tr key={u.id} className={u.is_active ? '' : 'row-inactive'}>
-                    <td>{u.name || u.full_name || '—'}</td>
-                    <td>{u.email}</td>
+      </header>
+      {error && <div className="adm-alert" role="alert">{error}</div>}
+      {loading ? <p className="adm-muted">{t('Loading users…')}</p> : users.length === 0 ? <p className="adm-muted">{t('No users found.')}</p> : (
+        <div className="adm-table-wrap">
+          <table className="adm-table">
+            <thead>
+              <tr><th>{t('User')}</th>{superView && <th>{t('Company')}</th>}<th>{t('Role')}</th><th>{t('Status')}</th><th>{t('Last sign-in')}</th><th aria-label={t('Actions')} /></tr>
+            </thead>
+            <tbody>
+              {users.map((u) => {
+                const self = u.id === me?.id;
+                return (
+                  <tr key={u.id} className={u.is_active ? '' : 'is-inactive'}>
                     <td>
-                      <select
-                        value={u.role}
-                        onChange={(e) => changeRole(u, e.target.value)}
-                        className="role-select"
-                      >
-                        <option value="admin">Admin</option>
-                        <option value="compliance_officer">Compliance Officer</option>
-                        <option value="viewer">Viewer</option>
+                      <div className="adm-user">
+                        <span className="adm-avatar">{(u.name || u.email).slice(0, 1).toUpperCase()}</span>
+                        <div><strong>{u.name || '—'} {u.isSuperAdmin && <span className="adm-pill adm-pill--brand">{t('Platform admin')}</span>}{self && <span className="adm-you">{t('You')}</span>}</strong><small>{u.email}</small></div>
+                      </div>
+                    </td>
+                    {superView && <td>{u.companyName || '—'}<small className="adm-sub">{u.country}</small></td>}
+                    <td>
+                      <select className="adm-select" value={u.role} disabled={self && !superView}
+                        onChange={(e) => update(u, { role: e.target.value }, t('Role updated.'))} aria-label={t('Role')}>
+                        {ROLES.map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
                       </select>
                     </td>
-                    <td>
-                      <span className={`status-pill ${u.is_active ? 'pill-active' : 'pill-inactive'}`}>
-                        {u.is_active ? 'Active' : 'Inactive'}
-                      </span>
-                    </td>
-                    <td>{u.created_at ? new Date(u.created_at).toLocaleDateString('en-ZA') : '—'}</td>
-                    <td>
-                      <button
-                        className={`action-btn ${u.is_active ? 'btn-deactivate' : 'btn-activate'}`}
-                        onClick={() => toggleActive(u)}
-                      >
-                        {u.is_active ? 'Deactivate' : 'Activate'}
-                      </button>
+                    <td><span className={`adm-pill ${u.is_active ? 'adm-pill--ok' : 'adm-pill--off'}`}><span className="adm-dot" />{u.is_active ? t('Active') : t('Deactivated')}</span></td>
+                    <td className="adm-nowrap">{u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString(locale) : t('Never')}</td>
+                    <td className="adm-actions">
+                      {superView && !self && (
+                        <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm"
+                          onClick={() => update(u, { isSuperAdmin: !u.isSuperAdmin }, u.isSuperAdmin ? t('Platform access removed.') : t('Platform access granted.'))}>
+                          {u.isSuperAdmin ? t('Revoke platform admin') : t('Make platform admin')}
+                        </button>
+                      )}
+                      {!self && (
+                        <button type="button" className={`adm-btn adm-btn--sm ${u.is_active ? 'adm-btn--danger' : 'adm-btn--ghost'}`}
+                          onClick={() => update(u, { is_active: !u.is_active }, u.is_active ? t('User deactivated.') : t('User activated.'))}>
+                          {u.is_active ? t('Deactivate') : t('Activate')}
+                        </button>
+                      )}
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-
-        {total > LIMIT && (
-          <div className="pagination">
-            <button disabled={page === 0} onClick={() => setPage((p) => p - 1)}>← Prev</button>
-            <span>Page {page + 1} of {Math.ceil(total / LIMIT)}</span>
-            <button disabled={(page + 1) * LIMIT >= total} onClick={() => setPage((p) => p + 1)}>Next →</button>
-          </div>
-        )}
-      </div>
-    </>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {total > LIMIT && (
+        <div className="adm-pager">
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>{t('Previous')}</button>
+          <span>{t('Page {page} of {pages}', { page: page + 1, pages: Math.ceil(total / LIMIT) })}</span>
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={(page + 1) * LIMIT >= total} onClick={() => setPage((p) => p + 1)}>{t('Next')}</button>
+        </div>
+      )}
+    </section>
   );
 }
 
-function AuditTab() {
-  const [entries, setEntries] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [page, setPage] = useState(0);
-  const LIMIT = 25;
-
-  useEffect(() => {
-    (async () => {
-      setLoading(true);
-      setError(null);
-      try {
-        const { data } = await api.get(`/admin/audit-log?limit=${LIMIT}&offset=${page * LIMIT}`);
-        setEntries(data.entries || []);
-        setTotal(data.total || 0);
-      } catch (err) {
-        setError(err.response?.data?.message || 'Failed to load audit log');
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, [page]);
-
-  const ACTION_COLOR = {
-    create: '#2ecc71', update: '#3498db', delete: '#e74c3c',
-    login: '#9b59b6', logout: '#95a5a6',
-  };
-
+function Companies({ companies, reload }) {
+  const t = useT();
+  const { locale } = useI18n();
+  useRealtime(['admin', 'companies'], reload);
   return (
-    <div className="admin-section">
-      <div className="section-header">
-        <h2>Audit Log {total > 0 && <span className="count-badge">{total}</span>}</h2>
-      </div>
-
-      {loading && <p className="loading-text">Loading audit log…</p>}
-      {error && <p className="error-text">{error}</p>}
-      {!loading && !error && entries.length === 0 && <p className="loading-text">No audit entries recorded yet.</p>}
-
-      {entries.length > 0 && (
-        <div className="table-wrap">
-          <table className="admin-table">
-            <thead>
-              <tr><th>Timestamp</th><th>User</th><th>Action</th><th>Resource</th><th>Detail</th></tr>
-            </thead>
+    <section className="adm-panel">
+      <header className="adm-panel__head"><h2>{t('Companies')} <span className="adm-count">{companies.length}</span></h2></header>
+      {companies.length === 0 ? <p className="adm-muted">{t('No companies yet.')}</p> : (
+        <div className="adm-table-wrap">
+          <table className="adm-table">
+            <thead><tr><th>{t('Company')}</th><th>{t('Country')}</th><th>{t('Users')}</th><th>{t('Open tasks')}</th><th>{t('Created')}</th></tr></thead>
             <tbody>
-              {entries.map((e, i) => (
-                <tr key={i}>
-                  <td className="mono">{new Date(e.created_at).toLocaleString('en-ZA')}</td>
-                  <td>{e.user_name || e.user_id || '—'}</td>
-                  <td>
-                    <span className="action-tag" style={{ background: ACTION_COLOR[e.action] || '#95a5a6' }}>
-                      {e.action}
-                    </span>
-                  </td>
-                  <td>{e.resource_type}{e.resource_id ? ` #${e.resource_id}` : ''}</td>
-                  <td className="detail-cell">
-                    {e.details ? JSON.stringify(e.details).slice(0, 100) : '—'}
-                  </td>
+              {companies.map((c) => (
+                <tr key={c.id}>
+                  <td><strong>{c.name}</strong></td>
+                  <td>{c.country_code}</td>
+                  <td>{c.users}</td>
+                  <td>{c.open_tasks}</td>
+                  <td className="adm-nowrap">{new Date(c.created_at).toLocaleDateString(locale)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-
-      {total > LIMIT && (
-        <div className="pagination">
-          <button disabled={page === 0} onClick={() => setPage((p) => p - 1)}>← Prev</button>
-          <span>Page {page + 1} of {Math.ceil(total / LIMIT)}</span>
-          <button disabled={(page + 1) * LIMIT >= total} onClick={() => setPage((p) => p + 1)}>Next →</button>
-        </div>
-      )}
-    </div>
+    </section>
   );
 }
 
-function OverviewTab() {
-  const [stats, setStats] = useState(null);
+const ACTION_TONE = { login: 'brand', register: 'ok', create: 'ok', update: 'info', delete: 'danger' };
+
+function Audit() {
+  const t = useT();
+  const { locale } = useI18n();
+  const [entries, setEntries] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    api.get('/admin/stats')
-      .then(({ data }) => setStats(data))
-      .catch((err) => setError(err.response?.data?.message || 'Failed to load stats'))
-      .finally(() => setLoading(false));
-  }, []);
-
-  const STAT_ITEMS = stats
-    ? [
-        { label: 'Active Users', value: stats.activeUsers ?? 0, icon: '👥' },
-        { label: 'Audit Entries', value: stats.auditEntries ?? 0, icon: '📋' },
-        { label: 'Documents', value: stats.documents ?? 0, icon: '📁' },
-      ]
-    : [];
+  const [error, setError] = useState('');
+  const LIMIT = 25;
+  const load = useCallback(async () => {
+    try {
+      const { data } = await api.get(`/admin/audit-log?limit=${LIMIT}&offset=${page * LIMIT}`);
+      setEntries(data.entries || []);
+      setTotal(data.total || 0);
+      setError('');
+    } catch (err) {
+      setError(errorText(err, t('Could not load the audit log.')));
+    } finally {
+      setLoading(false);
+    }
+  }, [page, t]);
+  useEffect(() => { load(); }, [load]);
+  useRealtime(['', 'admin', 'user'], () => { if (page === 0) load(); }, 1000);
 
   return (
-    <div className="admin-section">
-      <div className="section-header"><h2>System Overview</h2></div>
-      {loading && <p className="loading-text">Loading…</p>}
-      {error && <p className="error-text">{error}</p>}
-      {stats && (
-        <div className="stats-grid">
-          {STAT_ITEMS.map((s) => (
-            <div key={s.label} className="stat-card">
-              <span className="stat-icon">{s.icon}</span>
-              <span className="stat-value">{s.value.toLocaleString()}</span>
-              <span className="stat-label">{s.label}</span>
-            </div>
-          ))}
+    <section className="adm-panel">
+      <header className="adm-panel__head"><h2>{t('Audit log')} <span className="adm-count">{total}</span></h2></header>
+      {error && <div className="adm-alert" role="alert">{error}</div>}
+      {loading ? <p className="adm-muted">{t('Loading audit log…')}</p> : entries.length === 0 ? <p className="adm-muted">{t('No audit entries yet.')}</p> : (
+        <div className="adm-table-wrap">
+          <table className="adm-table">
+            <thead><tr><th>{t('Time')}</th><th>{t('User')}</th><th>{t('Action')}</th><th>{t('Resource')}</th><th>{t('Detail')}</th></tr></thead>
+            <tbody>
+              {entries.map((e) => (
+                <tr key={e.id}>
+                  <td className="adm-nowrap adm-mono">{new Date(e.created_at).toLocaleString(locale)}</td>
+                  <td>{e.user_name || e.user_email || e.user_id || '—'}</td>
+                  <td><span className={`adm-pill adm-pill--${ACTION_TONE[e.action] || 'info'}`}>{t(e.action)}</span></td>
+                  <td>{e.resource_type}{e.jurisdiction ? ` · ${e.jurisdiction}` : ''}</td>
+                  <td className="adm-detail">{e.details && typeof e.details === 'object' ? Object.entries(e.details).map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`).join(' · ').slice(0, 140) : '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
-    </div>
+      {total > LIMIT && (
+        <div className="adm-pager">
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>{t('Previous')}</button>
+          <span>{t('Page {page} of {pages}', { page: page + 1, pages: Math.ceil(total / LIMIT) })}</span>
+          <button type="button" className="adm-btn adm-btn--ghost adm-btn--sm" disabled={(page + 1) * LIMIT >= total} onClick={() => setPage((p) => p + 1)}>{t('Next')}</button>
+        </div>
+      )}
+    </section>
   );
 }
 
 export default function AdminPanel() {
-  const [activeTab, setActiveTab] = useState('users');
+  const t = useT();
+  const user = useAuthStore((state) => state.user);
+  const superView = Boolean(user?.isSuperAdmin);
+  const isAdmin = superView || user?.role === 'admin';
+  const [tab, setTab] = useState('overview');
+  const [companies, setCompanies] = useState([]);
+  const loadCompanies = useCallback(() => {
+    if (!superView) return;
+    api.get('/admin/companies').then(({ data }) => setCompanies(data.companies || [])).catch(() => {});
+  }, [superView]);
+  useEffect(() => { loadCompanies(); }, [loadCompanies]);
 
-  const TABS = [
-    { id: 'users', label: 'Users' },
-    { id: 'audit', label: 'Audit Log' },
-    { id: 'overview', label: 'Overview' },
+  if (!isAdmin) {
+    return <div className="adm-page"><div className="adm-alert" role="alert">{t('You need administrator access to view this page.')}</div></div>;
+  }
+  const tabs = [
+    ['overview', t('Overview'), 'dashboard'],
+    ['users', t('Users'), 'user'],
+    ...(superView ? [['companies', t('Companies'), 'building']] : []),
+    ['audit', t('Audit log'), 'book'],
   ];
-
   return (
-    <div className="admin-container">
-      <div className="admin-header">
-        <h1>Admin Panel</h1>
-        <p>Manage users, audit activity, and system overview</p>
-      </div>
-
-      <div className="admin-tabs">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            className={`admin-tab ${activeTab === t.id ? 'active' : ''}`}
-            onClick={() => setActiveTab(t.id)}
-          >
-            {t.label}
+    <div className="adm-page" translate="no">
+      <header className="adm-hero">
+        <div>
+          <span className="adm-eyebrow">{superView ? t('Platform administration') : t('Company administration')}</span>
+          <h1>{superView ? t('Admin console') : t('Team & access')}</h1>
+          <p>{superView ? t('Users, companies, audit trail and system health across the whole platform.') : t('Manage who in your company can access SubMIT and what they can do.')}</p>
+        </div>
+        <span className={`adm-pill ${superView ? 'adm-pill--brand' : 'adm-pill--info'}`}><Icon name="verified" size={14} /> {superView ? t('Platform admin') : t('Company admin')}</span>
+      </header>
+      <nav className="adm-tabs" role="tablist">
+        {tabs.map(([id, label, icon]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={`adm-tab ${tab === id ? 'is-active' : ''}`} onClick={() => setTab(id)}>
+            <Icon name={icon} size={15} /> {label}
           </button>
         ))}
-      </div>
-
-      <div className="admin-content">
-        {activeTab === 'users' && <UsersTab />}
-        {activeTab === 'audit' && <AuditTab />}
-        {activeTab === 'overview' && <OverviewTab />}
-      </div>
+      </nav>
+      {tab === 'overview' && <Overview superView={superView} />}
+      {tab === 'users' && <Users superView={superView} companies={companies} />}
+      {tab === 'companies' && superView && <Companies companies={companies} reload={loadCompanies} />}
+      {tab === 'audit' && <Audit />}
     </div>
   );
 }

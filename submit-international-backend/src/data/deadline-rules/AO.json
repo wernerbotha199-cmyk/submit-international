@@ -1,0 +1,132 @@
+{
+  "country": "AO",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "AO-IRT-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IRT (employment income tax) withholding remittance (monthly)",
+      "authority": "Administracao Geral Tributaria (AGT)",
+      "portal": "AGT Portal do Contribuinte",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 31,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://angolex.com/paginas/codigos/codigo-do-imposto-sobre-rendimento-de-trabalho.html",
+          "citation": "Codigo do IRT art. 11(1): Group A tax delivered by the employer by the end of the month following payment"
+        }
+      ],
+      "openItems": [
+        "dayOfMonth 31 means last day of the month.",
+        "Confirm current article numbering after recent IRT Code amendments."
+      ]
+    },
+    {
+      "code": "AO-INSS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "INSS social security contributions (monthly)",
+      "authority": "Instituto Nacional de Seguranca Social (INSS)",
+      "portal": "INSS portal",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 10,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.dlapiperafrica.com/en/angola/insights/2018/binding-and-contribution-for-mandatory-social-protection.html",
+          "citation": "DLA Piper: contributions paid monthly until the 10th day of the month following that to which they relate"
+        }
+      ],
+      "openItems": [
+        "Some payroll guides cite other dates (15th/20th/last working day); the legal-framework sources state the 10th.",
+        "Special schemes may have different deadlines."
+      ]
+    },
+    {
+      "code": "AO-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (general regime, monthly)",
+      "authority": "Administracao Geral Tributaria (AGT)",
+      "portal": "AGT Portal do Contribuinte",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 2
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/angola/corporate/other-taxes",
+          "citation": "PwC: standard-regime taxpayers file monthly and pay by the 15th day of the second month following the month of the transactions"
+        }
+      ],
+      "openItems": [
+        "Simplified-regime filing date not confirmed; not modelled."
+      ]
+    },
+    {
+      "code": "AO-CIT-ADVANCE",
+      "module": "tax",
+      "title": "CIT advance payment (2% of H1 sales excluded from WHT)",
+      "authority": "Administracao Geral Tributaria (AGT)",
+      "portal": "AGT Portal do Contribuinte",
+      "rule": {
+        "type": "instalments",
+        "months": [
+          8
+        ],
+        "dayOfMonth": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/angola/corporate/tax-administration",
+          "citation": "PwC: general-regime taxpayers with sales excluded from WHT make advance CIT payments (2% of first-half sales) by the end of August"
+        }
+      ],
+      "openItems": [
+        "Assumes a calendar tax year.",
+        "Only applies to general-regime taxpayers with sales/services excluded from WHT; prior-year loss exemptions possible."
+      ]
+    },
+    {
+      "code": "AO-CIT-RETURN",
+      "module": "tax",
+      "title": "CIT annual return and final settlement (general regime)",
+      "authority": "Administracao Geral Tributaria (AGT)",
+      "portal": "AGT Portal do Contribuinte",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 5,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/angola/corporate/tax-administration",
+          "citation": "PwC: annual CIT return submitted by the last business day of May (general regime) / April (simplified regime)"
+        }
+      ],
+      "openItems": [
+        "Deadline is the last business day of May; 31 May used as an approximation.",
+        "Simplified regime: last business day of April; not modelled."
+      ]
+    }
+  ]
+}

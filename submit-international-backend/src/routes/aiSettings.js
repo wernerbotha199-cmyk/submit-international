@@ -1,37 +1,37 @@
 import { Router } from 'express';
-import { ollamaStatus } from '../services/ollama.js';
-import { requireAuth, requireOnboardingComplete } from '../middleware/auth.js';
-import { unavailable } from '../middleware/unavailable.js';
+import { getAiSettings, updateAiSettings, testConnection, listFreeModels, DEFAULT_MODEL } from '../services/aiProvider.js';
+import { requireAuth, requireOnboardingComplete, requireRole } from '../middleware/auth.js';
 
 const router = Router();
 router.use(requireAuth, requireOnboardingComplete);
+const adminOnly = requireRole(['admin', 'owner']);
 
-// Build 001.2 currently supports a local Ollama runtime. Keep the settings
-// contract explicit until encrypted, per-user provider persistence is added.
-router.get('/catalog', async (req, res) => {
-  const status = await ollamaStatus();
-  res.json({
-    providers: [{
-      id: 'ollama-local',
-      name: 'Ollama — Local AI',
-      tier: 'free',
-      description: status.available
-        ? (status.modelReady ? 'Local inference is available on this device.' : `Ollama is running, but ${status.model} is not installed.`)
-        : 'Install and start Ollama to enable private, on-device AI.',
-      recommendedModel: status.model,
-      models: (status.models || []).map((name) => ({ id: name, name, tier: 'free', contextWindow: 4096 })),
-      apiBase: 'http://127.0.0.1:11434',
-    }],
-    runtime: status,
-  });
-});
+const send = (handler) => async (req, res) => {
+  try {
+    await handler(req, res);
+  } catch (error) {
+    res.status(error.status || 500).json({ success: false, message: error.message });
+  }
+};
 
-router.get('/', unavailable('AI preferences persistence'));
-router.put('/preferences', unavailable('AI preferences persistence'));
+// Current AI settings (the API key itself is never returned).
+router.get('/', send(async (req, res) => {
+  res.json({ success: true, settings: await getAiSettings(), defaultModel: DEFAULT_MODEL });
+}));
 
-router.get('/health', async (req, res) => {
-  const runtime = await ollamaStatus();
-  res.json({ status: 'ready', module: 'aiSettings', runtime });
-});
+router.put('/', adminOnly, send(async (req, res) => {
+  const { apiKey, clearApiKey, model, temperature, maxTokens } = req.body || {};
+  const settings = await updateAiSettings({ apiKey, clearApiKey: clearApiKey === true, model, temperature, maxTokens }, req.user?.id);
+  res.json({ success: true, settings });
+}));
+
+router.get('/models', send(async (req, res) => {
+  res.json({ success: true, models: await listFreeModels() });
+}));
+
+router.post('/test', adminOnly, send(async (req, res) => {
+  const { apiKey, model } = req.body || {};
+  res.json({ success: true, result: await testConnection({ apiKey, model }) });
+}));
 
 export default router;

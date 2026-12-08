@@ -1,0 +1,100 @@
+{
+  "country": "ZM",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "ZM-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE return and payment (monthly)",
+      "authority": "Zambia Revenue Authority (ZRA)",
+      "portal": "ZRA TaxOnline",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dsr.mercans.com/payroll-dossiers/zambia/", "citation": "Mercans Zambia payroll dossier: PAYE remitted to the ZRA by the 10th of the following month" },
+        { "url": "https://zambiaprice-com.pages.dev/business/tax-guide-zambia", "citation": "Zambia tax guide: PAYE monthly return due 10th of following month" }
+      ],
+      "openItems": ["Secondary sources only; confirm against the Income Tax Act / ZRA PAYE guidance.", "Confirm weekend/public-holiday treatment with ZRA."]
+    },
+    {
+      "code": "ZM-NAPSA-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "NAPSA pension contributions (monthly)",
+      "authority": "National Pension Scheme Authority (NAPSA)",
+      "portal": "eNAPSA",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.myworkpay.com/blogs/understanding-zambias-national-pension-scheme", "citation": "Workpay: remit the combined amount with monthly returns within 10 days of the end of the month to which earnings relate" },
+        { "url": "https://dsr.mercans.com/payroll-dossiers/zambia/", "citation": "Mercans: NAPSA contributions remitted by the 10th" }
+      ],
+      "openItems": ["Rule is 'within 10 days after month end', expressed as day 10 of the following month.", "A 2020 NAPSA notice described month-end payment with a 10-day grace period; confirm with the National Pension Scheme Act / NAPSA.", "National Pensions Scheme Bill 2026 (N.A.B. 68 of 2026) may change the rules."]
+    },
+    {
+      "code": "ZM-NHIMA-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "NHIMA health insurance contributions (monthly)",
+      "authority": "National Health Insurance Management Authority (NHIMA)",
+      "portal": "NHIMA employer portal",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dsr.mercans.com/payroll-dossiers/zambia/", "citation": "Mercans: NHIMA remitted to the National Health Insurance Management Authority by the 10th of the following month" }
+      ],
+      "openItems": ["Secondary source only; confirm with the National Health Insurance Act / NHIMA."]
+    },
+    {
+      "code": "ZM-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Zambia Revenue Authority (ZRA)",
+      "portal": "ZRA TaxOnline",
+      "rule": { "type": "monthly", "dayOfMonth": 18, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://zambiaprice-com.pages.dev/business/tax-guide-zambia", "citation": "Zambia tax guide: VAT monthly return due 18th of following month (e-filing)" }
+      ],
+      "openItems": ["Single secondary source; confirm the 18th (e-filing) against the VAT Act / ZRA guidance.", "Small businesses may be on turnover tax instead of VAT; turnover tax deadline not captured.", "Quarterly or six-monthly VAT periods may apply in some cases."]
+    },
+    {
+      "code": "ZM-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Provisional income tax returns (quarterly)",
+      "authority": "Zambia Revenue Authority (ZRA)",
+      "portal": "ZRA TaxOnline",
+      "rule": { "type": "instalments", "months": [3, 6, 9, 12], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/zambia/corporate/tax-administration", "citation": "PwC: provisional returns due 31 March, 30 June, 30 September and 31 December; quarterly payments may be made by the 10th of the month following each quarter (ZRA concession)" },
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC quick chart: four instalments by 10 April, 10 July, 10 October and 10 January" }
+      ],
+      "openItems": ["Rule captures the quarterly provisional RETURN dates (last day of each quarter of the calendar charge year). Payment is due by the 10th of the following month under a ZRA concession; add a payment rule once the engine supports offsets past the year.", "Manual 1st-quarter return was due 5 March (2026); manual-filing variants not captured."]
+    },
+    {
+      "code": "ZM-CIT-RETURN",
+      "module": "tax",
+      "title": "Income tax annual return and final payment",
+      "authority": "Zambia Revenue Authority (ZRA)",
+      "portal": "ZRA TaxOnline",
+      "rule": { "type": "annual-fixed", "month": 6, "day": 21 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/zambia/corporate/tax-administration", "citation": "PwC: final tax return submitted by 21 June following the end of the tax year (5 June if filed manually)" },
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC quick chart: CIT return and final payment 21 June following the end of the tax year (online)" }
+      ],
+      "openItems": ["Manual filing deadline is 5 June; not captured.", "Assumes the calendar-year charge year."]
+    }
+  ]
+}

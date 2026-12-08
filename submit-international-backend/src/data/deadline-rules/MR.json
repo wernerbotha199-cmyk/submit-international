@@ -1,0 +1,84 @@
+{
+  "country": "MR",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "MR-ITS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Salary tax (ITS) and other withholding taxes - remittance (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Mauritanie",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/mauritania/individual/tax-administration", "citation": "PwC Worldwide Tax Summaries (Mauritania, Individual tax administration): WHTs are due by the 15th day of the month following the withholding month" }],
+      "openItems": ["PwC states this for withholding taxes generally; confirm it applies to ITS on salaries against the CGI.", "CNSS social security contribution deadline not sourced; confirm with CNSS Mauritanie."]
+    },
+    {
+      "code": "MR-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT (TVA) return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Mauritanie",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://trykintsugi.com/sales-tax-guides/africa/mauritania.md", "citation": "Kintsugi Mauritania VAT guide (citing PwC/DGI): VAT returns filed monthly, return and payment due by the 15th of the month following the taxable period" }],
+      "openItems": ["Secondary source only; confirm against the DGI calendrier des obligations / CGI."]
+    },
+    {
+      "code": "MR-CIT-INSTALMENT1-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 1 (40%)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Mauritanie",
+      "rule": { "type": "annual-fixed", "month": 3, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/mauritania/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Mauritania, Tax administration): before 31 March, 40% of CIT due" }],
+      "openItems": ["Calendar-year assumption; coincides with the annual return date."]
+    },
+    {
+      "code": "MR-CIT-INSTALMENT2-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 2 (30%)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Mauritanie",
+      "rule": { "type": "annual-fixed", "month": 6, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/mauritania/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Mauritania, Tax administration): before 30 June, 30% of CIT due" }],
+      "openItems": []
+    },
+    {
+      "code": "MR-CIT-INSTALMENT3-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 3 (balance)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Mauritanie",
+      "rule": { "type": "annual-fixed", "month": 9, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/mauritania/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Mauritania, Tax administration): before 30 September, the balance of CIT due" }],
+      "openItems": []
+    },
+    {
+      "code": "MR-CIT-RETURN-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax annual return and financial statements",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI Mauritanie",
+      "rule": { "type": "annual-fixed", "month": 3, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/mauritania/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Mauritania, Tax administration): annual tax return and financial statements submitted before 31 March of the following year" }],
+      "openItems": ["'Before 31 March' kept as 31 March; confirm whether filing must be made by 30 March."]
+    }
+  ]
+}

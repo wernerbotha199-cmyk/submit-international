@@ -1,0 +1,141 @@
+{
+  "country": "TG",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "TG-IRPP-SALARY-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IRPP withheld on salaries - remittance (monthly)",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "OTR, CGI and Livre des procédures fiscales updated 2025 (archived copy), LPF art. 27: IRPP withheld at source must be paid over at the latest on the 15th of the following month" }
+      ],
+      "openItems": ["The original OTR link now returns 404 after a site migration; the archived copy was used. Confirm against the current LPF."]
+    },
+    {
+      "code": "TG-CNSS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNSS social security contributions (monthly)",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://cnss.tg/cnss-media/2019/08/DEPLIANT_RECOUVREMENT.pdf", "citation": "CNSS Togo recovery leaflet (2019): a month's contributions must be paid within the first 15 days of the following month" }
+      ],
+      "openItems": ["Leaflet dates from 2019; a 2023 decree (AMU contributions) reportedly keeps the 15th - not opened. Confirm with CNSS."]
+    },
+    {
+      "code": "TG-DAS-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "Annual salary declaration (DAS)",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 1, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "LPF (2025 update), art. 28: an annual salary declaration (DAS) must be filed at the latest on 31 January each year" }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TG-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "LPF (2025 update), art. 60: every VAT payer must file with the tax office at the latest on the 15th of each month, for the previous month, a declaration in the prescribed form" }
+      ],
+      "openItems": ["Payment timing assumed to coincide with the declaration; confirm in the LPF payment section."]
+    },
+    {
+      "code": "TG-CIT-INSTALMENT-JAN",
+      "module": "tax",
+      "title": "Corporate income tax instalment - January",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 1, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "LPF (2025 update), art. 55: IS instalments (CGI arts 114-117) are paid at the latest on 31 January, 31 May, 31 July and 31 October each year" }
+      ],
+      "openItems": ["Fixed calendar dates; the IS return is for the financial year closed at 31 December."]
+    },
+    {
+      "code": "TG-CIT-INSTALMENT-MAY",
+      "module": "tax",
+      "title": "Corporate income tax instalment - May",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 5, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "LPF (2025 update), art. 55: instalment at the latest 31 May" }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TG-CIT-INSTALMENT-JUL",
+      "module": "tax",
+      "title": "Corporate income tax instalment - July",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 7, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "LPF (2025 update), art. 55: instalment at the latest 31 July" }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TG-CIT-INSTALMENT-OCT",
+      "module": "tax",
+      "title": "Corporate income tax instalment - October",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 10, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "LPF (2025 update), art. 55: instalment at the latest 31 October" }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TG-CIT-RETURN-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax return and balance payment",
+      "authority": "Office Togolais des Recettes (OTR)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 4, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://web.archive.org/web/2025id_/https://www.otr.tg/index.php/en/impots/reglementations-fiscales/code-general-des-impots/600-code-general-des-impots-livre-des-procedures-fiscales-mis-a-jour-2025/file.html", "citation": "LPF (2025 update), art. 49: IS taxpayers declare by 30 April the taxable result for the year closed on 31 December; art. 55: balance paid when the return is filed" }
+      ],
+      "openItems": ["Insurance and reinsurance companies: 31 May (not encoded)."]
+    }
+  ]
+}

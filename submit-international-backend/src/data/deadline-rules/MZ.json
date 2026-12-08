@@ -1,0 +1,84 @@
+{
+  "country": "MZ",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "MZ-IRPS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IRPS (employment income) withholding remittance (monthly)",
+      "authority": "Autoridade Tributaria de Mocambique (AT)",
+      "portal": "e-Tributacao",
+      "rule": { "type": "monthly", "dayOfMonth": 20, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/mozambique/individual/tax-administration", "citation": "PwC: employers pay withheld tax to the Finance Department within the following month, up to the 20th day" },
+        { "url": "https://www.rsm.global/mozambique/sites/default/files/media/documents/Tax%20Agenda%20September%202026%20.pdf", "citation": "RSM Tax Agenda September 2026: IRPS & IRPC withholding for August due 18 September (20 September 2026 falls on a Sunday)" }
+      ],
+      "openItems": ["RSM agenda moves the date earlier when the 20th is a weekend; confirm weekend/holiday treatment with AT."]
+    },
+    {
+      "code": "MZ-INSS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "INSS social security contributions (monthly)",
+      "authority": "Instituto Nacional de Seguranca Social (INSS)",
+      "portal": "INSS",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.rsm.global/mozambique/sites/default/files/media/documents/Tax%20Agenda%20September%202026%20.pdf", "citation": "RSM Tax Agenda September 2026: 10 September - payment of INSS contributions for August" }
+      ],
+      "openItems": ["Some secondary payroll guides cite the 15th of the following month; confirm against the INSS regulation."]
+    },
+    {
+      "code": "MZ-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (payment position, monthly)",
+      "authority": "Autoridade Tributaria de Mocambique (AT)",
+      "portal": "e-Tributacao",
+      "rule": { "type": "monthly", "dayOfMonth": 31, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/mozambique/corporate/other-taxes", "citation": "PwC: taxpayers in VAT payment position file by the end of the month; credit position by the 15th of the following month" },
+        { "url": "https://www.rsm.global/mozambique/sites/default/files/media/documents/Tax%20Agenda%20September%202026%20.pdf", "citation": "RSM Tax Agenda September 2026: 30 September - VAT return and payment for August; 15 September - credit/nil returns" }
+      ],
+      "openItems": ["dayOfMonth 31 = last day of the following month.", "Returns in a credit or nil position are due by the 15th of the following month - not modelled separately."]
+    },
+    {
+      "code": "MZ-IRPC-INSTALMENTS",
+      "module": "tax",
+      "title": "IRPC payments on account (pagamentos por conta)",
+      "authority": "Autoridade Tributaria de Mocambique (AT)",
+      "portal": "e-Tributacao",
+      "rule": { "type": "instalments", "months": [5, 7, 9], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/mozambique/corporate/tax-administration", "citation": "PwC: advance payments (80% of prior-year CIT) due in May, July and September, or the 5th, 7th and 9th months for non-calendar years" },
+        { "url": "https://www.rsm.global/mozambique/sites/default/files/media/documents/Tax%20Agenda%20September%202026%20.pdf", "citation": "RSM Tax Agenda September 2026: 30 September - IRPC 3rd instalment of the payment on account" }
+      ],
+      "openItems": ["dayOfMonth 31 = last day of the month.", "Special payments on account (pagamento especial por conta, 0.5% of turnover) not modelled: sources conflict on the months (June/August/October vs July/August/October)."]
+    },
+    {
+      "code": "MZ-IRPC-RETURN",
+      "module": "tax",
+      "title": "IRPC annual return (Modelo 22) and final payment",
+      "authority": "Autoridade Tributaria de Mocambique (AT)",
+      "portal": "e-Tributacao",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 5 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/mozambique/corporate/tax-administration", "citation": "PwC: annual return and final tax due by the last working day of May, or the last day of the 5th month after year-end for non-calendar years" }
+      ],
+      "openItems": ["Model uses the calendar end of the 5th month; statute says last working day for calendar-year companies."]
+    }
+  ]
+}

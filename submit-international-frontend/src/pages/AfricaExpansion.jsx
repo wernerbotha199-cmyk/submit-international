@@ -23,6 +23,23 @@ function lines(value) {
   });
 }
 
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ordinal = (n) => `${n}${[, 'st', 'nd', 'rd'][(n % 100 >> 3 ^ 1) && n % 10] || 'th'}`;
+const dayText = (d) => (d >= 31 ? 'last day' : `${ordinal(d)}`);
+function describeRule(rule = {}) {
+  switch (rule.type) {
+    case 'monthly': {
+      const after = rule.monthsAfterPeriod ?? 1;
+      return `Monthly · ${dayText(rule.dayOfMonth)} of the ${after === 0 ? 'same' : after === 1 ? 'following' : `${ordinal(after)} following`} month`;
+    }
+    case 'annual-fixed': return `Annual · ${rule.day >= 31 ? 'end' : rule.day} ${MONTHS[rule.month - 1]}`;
+    case 'annual-after-year-end': return `Annual · ${rule.monthsAfterYearEnd} months after year end`;
+    case 'instalments': return `Instalments · ${dayText(rule.dayOfMonth)} of months ${rule.months.join(', ')} of the year`;
+    default: return 'Schedule unavailable';
+  }
+}
+
 export default function AfricaExpansion() {
   const user = useAuthStore((state) => state.user);
   const updatePreferences = useAuthStore((state) => state.updatePreferences);
@@ -87,7 +104,11 @@ export default function AfricaExpansion() {
     <section className="africa-page" lang={locale} dir={isRtlLocale(locale) ? 'rtl' : 'ltr'}>
       <header className="africa-heading">
         <div><p className="africa-eyebrow">{t.eyebrow}</p><h1>{t.title}</h1><p>{t.subtitle}</p></div>
-        <div className="africa-count"><strong>{countries.length}</strong><span>{t.countries}</span></div>
+        <div className="africa-counts">
+          <div className="africa-count"><strong>{countries.length}</strong><span>{t.countries}</span></div>
+          <div className="africa-count africa-count--live"><strong>{countries.filter((c) => c.runtime?.deadlineEngine === 'live').length}</strong><span>Live deadline engines</span></div>
+          <div className="africa-count"><strong>{countries.reduce((sum, c) => sum + (c.runtime?.ruleCount || 0), 0)}</strong><span>Deadline rules</span></div>
+        </div>
       </header>
       {error && <div className="africa-alert" role="alert">{error}</div>}
       <div className="africa-notice"><strong>{t.legalNotice}</strong></div>
@@ -95,7 +116,7 @@ export default function AfricaExpansion() {
         <section className="africa-card">
           <div className="africa-card-head"><h2>{t.countries}</h2><span>{filtered.length} shown</span></div>
           <input aria-label={t.search} className="africa-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.search} />
-          <div className="africa-country-list">{filtered.map((item) => <button key={item.code} type="button" className={selected === item.code ? 'africa-country selected' : 'africa-country'} onClick={() => { setSelected(item.code); setSaved(false); }}><span><strong>{item.name}</strong><small>{item.region} · {item.code}</small></span><span className={item.code === 'ZA' ? 'status status-baseline' : 'status'}>{item.code === 'ZA' ? t.baseline : t.translated}</span></button>)}</div>
+          <div className="africa-country-list">{filtered.map((item) => <button key={item.code} type="button" className={selected === item.code ? 'africa-country selected' : 'africa-country'} onClick={() => { setSelected(item.code); setSaved(false); }}><span><strong>{item.name}</strong><small>{item.region} · {item.code}</small></span><span className={item.runtime?.deadlineEngine === 'live' ? 'status status-live' : 'status status-profile'}>{item.runtime?.deadlineEngine === 'live' ? `${item.runtime.ruleCount} deadlines` : 'Profile only'}</span></button>)}</div>
         </section>
         <section className="africa-card africa-detail">
           <p className="africa-eyebrow">{t.selected}</p>
@@ -103,6 +124,7 @@ export default function AfricaExpansion() {
             <h2>{country.name}</h2><p>{country.region} · ISO 3166-1 alpha-2: {country.code}</p>
             <div className="africa-detail-row"><span>{t.coverage}</span><strong>{status}</strong></div>
             <div className="africa-detail-row"><span>{t.legal}</span><strong>{profile ? t.translated : selected === 'ZA' ? t.baseline : t.none}</strong></div>
+                        <div className="africa-detail-row"><span>Deadline engine</span><strong>{runtime ? (runtime.deadlineRuntime?.ruleCount ? `Live · ${runtime.deadlineRuntime.ruleCount} rules (${runtime.deadlineRuntime.verification})` : 'Profile only — no dated rules yet') : 'Loading…'}</strong></div>
                         <div className="africa-detail-row"><span>Runtime source</span><strong>{runtime?.source || 'Loading…'}</strong></div>
                         {profile?.currency && <div className="africa-detail-row"><span>Currency</span><strong>{profile.currency}</strong></div>}
                         <div className="africa-detail-row"><span>Profile date</span><strong>{profile?.researchAsOf || (selected === 'ZA' ? 'Existing South African baseline' : t.translated)}</strong></div>
@@ -120,6 +142,21 @@ export default function AfricaExpansion() {
           </div>
         </section>
       </div>
+
+      {runtime?.deadlineRules?.length > 0 && <section className="africa-card africa-deadlines">
+        <div className="africa-card-head"><div><p className="africa-eyebrow">LIVE DEADLINE ENGINE</p><h2>Filing & payment deadlines · {country?.name}</h2></div><span>{runtime.deadlineRules.length} rules</span></div>
+        <div className="africa-deadline-table" role="table" aria-label="Deadline rules">
+          {runtime.deadlineRules.map((entry) => (
+            <div className="africa-deadline" role="row" key={entry.code}>
+              <div role="cell"><strong>{entry.title}</strong><small>{entry.code}{entry.authority ? ` · ${entry.authority}` : ''}</small></div>
+              <div role="cell" className="africa-deadline-when">{describeRule(entry.rule)}</div>
+              <div role="cell"><span className={`status ${entry.verificationStatus === 'research' ? 'status-research' : 'status-live'}`}>{entry.verificationStatus === 'research' ? 'Sourced · review pending' : 'Verified'}</span></div>
+              <div role="cell">{entry.sources?.[0]?.url && <a href={entry.sources[0].url} target="_blank" rel="noreferrer">Source</a>}</div>
+            </div>
+          ))}
+        </div>
+        <p className="africa-detail-note">Dated tasks are generated from these rules in country workspaces. Rules marked “review pending” are sourced from official or reputable references but not yet signed off by a named reviewer — confirm with the authority before filing.</p>
+      </section>}
 
       {profile && <section className="africa-card africa-domains">
         <div className="africa-card-head"><div><p className="africa-eyebrow">COUNTRY COMPLIANCE PROFILE</p><h2>{t.domains} · {country.name}</h2></div><span>AFRICA-00{profile.code === 'KM' || profile.code === 'CG' || profile.code === 'CD' || profile.code === 'DJ' || profile.code === 'EG' ? '3' : profile.code === 'BI' || profile.code === 'CV' || profile.code === 'CM' || profile.code === 'CF' || profile.code === 'TD' ? '2' : '1'}</span></div>

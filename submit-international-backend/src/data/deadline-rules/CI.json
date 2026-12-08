@@ -1,0 +1,141 @@
+{
+  "country": "CI",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "CI-ITS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Payroll taxes (ITS and employer payroll tax) return and payment (monthly)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-impots",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ivory-coast/individual/tax-administration", "citation": "PwC: monthly returns for employee tax and employer payroll tax; DGE/DME companies by the 10th (industrial/mining/oil), 15th (sales) or 20th (services); other tax offices by the 15th" }
+      ],
+      "openItems": ["Modelled at the 15th (commercial companies and other tax offices). DGE/DME industrial, mining and oil companies: 10th; service providers: 20th."]
+    },
+    {
+      "code": "CI-CNPS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNPS social security contributions (monthly, 20+ employees)",
+      "authority": "Caisse Nationale de Prevoyance Sociale (CNPS)",
+      "portal": "e-CNPS",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.cnps.ci/wp-content/uploads/2021/04/RECOUVREMENT-R.pdf", "citation": "CNPS Recouvrement (2021): contributions paid monthly if 20+ employees, quarterly if fewer; payment within the first 15 days after the month or quarter" }
+      ],
+      "openItems": ["Employers with fewer than 20 employees pay quarterly within 15 days after the quarter - not modelled."]
+    },
+    {
+      "code": "CI-DISA-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNPS annual salary declaration (DISA + DASC)",
+      "authority": "Caisse Nationale de Prevoyance Sociale (CNPS)",
+      "portal": "e-CNPS",
+      "rule": { "type": "annual-fixed", "month": 3, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.cnps.ci/wp-content/uploads/2021/04/RECOUVREMENT-R.pdf", "citation": "CNPS Recouvrement (2021): DISA transmitted to CNPS at the latest on 31 March of the following year with the DASC" }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "CI-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-impots",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://grantthornton.global/en/insights/indirect-tax-guide/indirect-tax---Cote_d_Ivoire", "citation": "Grant Thornton: VAT return monthly, generally the 15th; large/medium companies 10th (industrial, oil, mining), 15th (trade), 20th (services)" }
+      ],
+      "openItems": ["Modelled at the 15th. DGE/DME industrial/oil/mining companies: 10th; service providers: 20th.", "Taxpayers with monthly VAT below XOF 25,000 may file quarterly - not modelled."]
+    },
+    {
+      "code": "CI-CIT-INST1-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 1 (April)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-impots",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ivory-coast/corporate/tax-administration", "citation": "PwC: CIT paid in three instalments in April, June and September following year-end; 15 April/June/September for commercial companies and other tax offices" }
+      ],
+      "openItems": ["31 December year-end is mandatory.", "Industrial, oil and mining companies: 10th; service providers: 20th."]
+    },
+    {
+      "code": "CI-CIT-INST2-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 2 (June)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-impots",
+      "rule": { "type": "annual-fixed", "month": 6, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ivory-coast/corporate/tax-administration", "citation": "PwC: 15 April, 15 June and 15 September for commercial companies and companies with other tax offices" }
+      ],
+      "openItems": ["Industrial, oil and mining companies: 10th; service providers: 20th."]
+    },
+    {
+      "code": "CI-CIT-INST3-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 3 (September)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-impots",
+      "rule": { "type": "annual-fixed", "month": 9, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ivory-coast/corporate/tax-administration", "citation": "PwC: 15 April, 15 June and 15 September for commercial companies and companies with other tax offices" }
+      ],
+      "openItems": ["Industrial, oil and mining companies: 10th; service providers: 20th."]
+    },
+    {
+      "code": "CI-CIT-AUDITED-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax return (companies subject to audit)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-impots",
+      "rule": { "type": "annual-fixed", "month": 6, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ivory-coast/corporate/tax-administration", "citation": "PwC: filing deadline is 30 June for companies subject to audit requirements and 30 May for other entities" }
+      ],
+      "openItems": ["Applies only to companies with a statutory audit; see CI-CIT-OTHER-ANNUAL.", "A secondary calendar (iambeezy) gives 31 March; conflicts with PwC - not used."]
+    },
+    {
+      "code": "CI-CIT-OTHER-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax return (entities not subject to audit)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-impots",
+      "rule": { "type": "annual-fixed", "month": 5, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ivory-coast/corporate/tax-administration", "citation": "PwC: filing deadline is 30 June for companies subject to audit requirements and 30 May for other entities" }
+      ],
+      "openItems": ["Applies to entities without a statutory audit."]
+    }
+  ]
+}

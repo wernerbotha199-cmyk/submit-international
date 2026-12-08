@@ -1,0 +1,114 @@
+{
+  "country": "CM",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "CM-IRPP-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IRPP withheld on salaries - remittance and monthly declaration",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.impots.cm/sites/default/files/documents/TOUT SAVOIR SUR L'IRPP_0.pdf", "citation": "DGI leaflet 'Tout savoir sur l'IRPP': under article 82 of the CGI, IRPP withheld at source must be paid over at the latest on the 15th of the following month" }
+      ],
+      "openItems": ["Payroll levies collected on the same return (CAC, CRTV, communal development tax, housing fund contributions) assumed to share the 15th deadline; confirm with the DGI."]
+    },
+    {
+      "code": "CM-CNPS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNPS social security declaration (DIPE) and payment (monthly)",
+      "authority": "Caisse Nationale de Prévoyance Sociale (CNPS)",
+      "portal": "CNPS télédéclaration",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://lefisk.cm/blog/teledeclaration-cnps-cameroun-guide-dipe-employeur", "citation": "Lefisk CNPS guide (DIPE 2026): the CNPS declaration for month M must be sent and payment made before the 15th of month M+1" }
+      ],
+      "openItems": [
+        "Secondary source only; one other secondary source (AfriCarrières) gives payment before the 20th. Confirm with CNPS / official texts.",
+        "'Before the 15th' may mean by the 14th; confirm."
+      ]
+    },
+    {
+      "code": "CM-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://impots.cm/sites/default/files/documents/FICHE%20TVA.pdf", "citation": "DGI VAT information sheet: file a monthly declaration within the 15 days of the following month / before the 15th of the month after the operations" }
+      ],
+      "openItems": ["'Before the 15th' vs 'within 15 days' wording in the same leaflet; confirm whether the 15th itself is included."]
+    },
+    {
+      "code": "CM-CIT-ACOMPTE-MONTHLY",
+      "module": "tax",
+      "title": "Corporate income tax monthly instalment (acompte / minimum tax on turnover)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-cameroon/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Cameroon, Tax administration): instalment of the 2.2% or 5.5% minimum tax on each month's turnover is due not later than the 15th day of the following month" }
+      ],
+      "openItems": ["Conflict: PwC's CIT due-dates quick chart says quarterly instalments on the last day of months 3, 6, 9 and 12. The country tax-administration page (monthly, 15th) is used; confirm against CGI article 21."]
+    },
+    {
+      "code": "CM-CIT-RETURN-LTU",
+      "module": "tax",
+      "title": "Corporate income tax annual return and balance - Large Taxpayers' Unit",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 3, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-cameroon/corporate/tax-administration", "citation": "PwC (Cameroon, Tax administration): CIT return and balance due 15 March for taxpayers under the Large Taxpayers' Unit" }
+      ],
+      "openItems": ["Applies only to Large Taxpayers' Unit clients; the tax year is the calendar year. Client taxpayer category must be captured."]
+    },
+    {
+      "code": "CM-CIT-RETURN-MEDIUM",
+      "module": "tax",
+      "title": "Corporate income tax annual return and balance - Medium-sized / Specialised Tax Centres",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 4, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-cameroon/corporate/tax-administration", "citation": "PwC (Cameroon, Tax administration): 15 April for taxpayers reporting to Medium-sized Tax Centres and Specialized Tax Centres" }
+      ],
+      "openItems": ["Applies only to medium/specialised tax centre clients."]
+    },
+    {
+      "code": "CM-CIT-RETURN-DIVISIONAL",
+      "module": "tax",
+      "title": "Corporate income tax annual return and balance - Divisional Tax Centres",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 5, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-cameroon/corporate/tax-administration", "citation": "PwC (Cameroon, Tax administration): 15 May for taxpayers under Divisional Tax Centres" }
+      ],
+      "openItems": ["Applies only to divisional tax centre clients."]
+    }
+  ]
+}

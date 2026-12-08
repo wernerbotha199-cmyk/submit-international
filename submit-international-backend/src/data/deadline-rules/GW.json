@@ -1,0 +1,24 @@
+{
+  "country": "GW",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "GW-DECIRF-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Withholding tax declaration (DECIRF) - employment income tax (Imposto Profissional), Imposto de Democracia, stamp duty and other withholdings (monthly)",
+      "authority": "Direção-Geral das Contribuições e Impostos (DGCI)",
+      "portal": "Kontaktu",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://kontaktu.mef.gw/api/public_files/BAo5g30BVxKCKoELsx7W.pdf", "citation": "DGCI filling instructions for the DECIRF (version 3 December 2021, Instrução de Serviço 20/DGCI/2021), para. 9: the DECIRF is due by the 10th of each month for income paid in the previous month; covers employment income withholding (Código do Imposto Profissional art. 18)" }
+      ],
+      "openItems": [
+        "Source fixes the declaration deadline; confirm that payment of the withheld tax is due on the same date.",
+        "Not sourced (omitted): INSS social security contributions, IVA (VAT replaced the sales tax IGV - effective date unclear, 2023 vs 2025), Contribuição Industrial (corporate tax) annual return and instalments."
+      ]
+    }
+  ]
+}

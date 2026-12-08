@@ -1,0 +1,143 @@
+{
+  "country": "NE",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "NE-ITS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Salary withholding tax remittance (monthly)",
+      "authority": "Direction Générale des Impôts (DGI) Niger",
+      "portal": "DGI e-SINTAX / recette des impôts",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.profisc.net/wp-content/uploads/2023/05/CGI-MAJ-LF-2023-17-01-2023.pdf",
+          "citation": "CGI (updated LF 2023) art. 1061: employers pay salary withholding within the first fifteen days of the month following withholding"
+        }
+      ],
+      "openItems": [
+        "CNSS contribution deadline not sourced; not modelled.",
+        "CGI copy is a consolidated private reprint (profisc.net) - confirm against the current Loi de Finances."
+      ]
+    },
+    {
+      "code": "NE-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return (monthly)",
+      "authority": "Direction Générale des Impôts (DGI) Niger",
+      "portal": "DGI e-SINTAX / recette des impôts",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.profisc.net/wp-content/uploads/2023/05/CGI-MAJ-LF-2023-17-01-2023.pdf",
+          "citation": "CGI art. 257: the return for a given month must be filed no later than the 15th of the following month"
+        }
+      ],
+      "openItems": [
+        "Régime réel simplifié files quarterly by 15 April, 15 July, 15 October and 15 January (art. 257) - not modelled."
+      ]
+    },
+    {
+      "code": "NE-IS-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax return and balance",
+      "authority": "Direction Générale des Impôts (DGI) Niger",
+      "portal": "DGI e-SINTAX / recette des impôts",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 4,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.profisc.net/wp-content/uploads/2023/05/CGI-MAJ-LF-2023-17-01-2023.pdf",
+          "citation": "CGI art. 28: real-regime businesses (fiscal year 1 Jan-31 Dec) declare taxable result no later than 30 April; art. 1050: balance paid within the filing deadline"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "NE-ISACOMPTE1-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalment 1 (20%)",
+      "authority": "Direction Générale des Impôts (DGI) Niger",
+      "portal": "DGI e-SINTAX / recette des impôts",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 6,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.profisc.net/wp-content/uploads/2023/05/CGI-MAJ-LF-2023-17-01-2023.pdf",
+          "citation": "CGI art. 1051: three instalments of 20% of prior-year tax, before 1 July, before 1 September and before 1 November"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "NE-ISACOMPTE2-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalment 2 (20%)",
+      "authority": "Direction Générale des Impôts (DGI) Niger",
+      "portal": "DGI e-SINTAX / recette des impôts",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 8,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.profisc.net/wp-content/uploads/2023/05/CGI-MAJ-LF-2023-17-01-2023.pdf",
+          "citation": "CGI art. 1051: second instalment before 1 September"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "NE-ISACOMPTE3-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalment 3 (20%)",
+      "authority": "Direction Générale des Impôts (DGI) Niger",
+      "portal": "DGI e-SINTAX / recette des impôts",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 10,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.profisc.net/wp-content/uploads/2023/05/CGI-MAJ-LF-2023-17-01-2023.pdf",
+          "citation": "CGI art. 1051: third instalment before 1 November"
+        }
+      ],
+      "openItems": []
+    }
+  ]
+}

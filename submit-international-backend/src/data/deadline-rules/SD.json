@@ -1,0 +1,21 @@
+{
+  "country": "SD",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "SD-EMPLIST-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "Employer annual salary list",
+      "authority": "Sudan Taxation Chamber",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 1, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.mohamah.net/law/?p=44275", "citation": "Income Tax Act 1986, art. 41(1): employers paying salaries submit a salary list by 31 January immediately following the period" }
+      ],
+      "openItems": ["Source is the 1986 Act text on a law-portal site; confirm it is current (amendments) with the Taxation Chamber.", "Monthly PAYE, VAT and business profit tax return deadlines not captured: no reliable source found. The 1986 Act lets the Secretary-General set return deadlines by notice (art. 38)."]
+    }
+  ]
+}

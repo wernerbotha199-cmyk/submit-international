@@ -1,0 +1,84 @@
+{
+  "country": "SO",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "SO-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Employee PIT withholding and return (monthly)",
+      "authority": "Ministry of Finance, Federal Government of Somalia - Inland Revenue Department (IRD)",
+      "portal": "MoF Revenue Directorate",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+          "citation": "MoF Income Tax Manual (Nov 2025), ITR 2025 art. 90: employers withhold and pay employee tax by the 15th of every subsequent month; return due on or before the 15th of the following month"
+        }
+      ],
+      "openItems": [
+        "Federal (FGS) rules only under the Income Tax Law 2025 / Regulations 2025; Somaliland, Puntland and other member states administer their own taxes - not covered.",
+        "No federal social security contribution scheme sourced."
+      ]
+    },
+    {
+      "code": "SO-CIT-RETURN",
+      "module": "tax",
+      "title": "Annual income tax return and balance payment",
+      "authority": "Ministry of Finance, Federal Government of Somalia - Inland Revenue Department (IRD)",
+      "portal": "MoF Revenue Directorate",
+      "rule": {
+        "type": "annual-after-year-end",
+        "monthsAfterYearEnd": 3
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+          "citation": "MoF Income Tax Manual: annual return within 3 months after the end of the income tax year (31 March for calendar years); balance paid by the same date"
+        }
+      ],
+      "openItems": [
+        "Federal (FGS) rules only under the Income Tax Law 2025 / Regulations 2025; Somaliland, Puntland and other member states administer their own taxes - not covered."
+      ]
+    },
+    {
+      "code": "SO-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Income tax quarterly instalments",
+      "authority": "Ministry of Finance, Federal Government of Somalia - Inland Revenue Department (IRD)",
+      "portal": "MoF Revenue Directorate",
+      "rule": {
+        "type": "instalments",
+        "months": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "dayOfMonth": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://mof.gov.so/sites/default/files/Publications/Somalia%20Income%20Tax%20Manual_English%20Version.pdf",
+          "citation": "MoF Income Tax Manual: estimated tax paid in 4 quarterly instalments by the end of each quarter (31 March, 30 June, 30 September, 31 December)"
+        }
+      ],
+      "openItems": [
+        "Federal (FGS) rules only under the Income Tax Law 2025 / Regulations 2025; Somaliland, Puntland and other member states administer their own taxes - not covered.",
+        "Sales tax / VAT filing deadlines not sourced; not modelled."
+      ]
+    }
+  ]
+}

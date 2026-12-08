@@ -1,0 +1,148 @@
+{
+  "country": "CV",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "CV-IRPS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IRPS employee withholding remittance (monthly)",
+      "authority": "Direção Nacional de Receitas do Estado (DNRE)",
+      "portal": "DNRE e-tax portal",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/cape-verde/tax-and-payroll",
+          "citation": "Teamed hiring guide: withheld tax is handed over by the 15th of the following month"
+        }
+      ],
+      "openItems": [
+        "Only a secondary (employer-of-record) source found; other guides cite the 15th or 20th. Confirm against the IRPS Code / DNRE."
+      ]
+    },
+    {
+      "code": "CV-INPS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "INPS social security contributions (monthly)",
+      "authority": "Instituto Nacional de Previdência Social (INPS)",
+      "portal": "INPS",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/cape-verde/tax-and-payroll",
+          "citation": "Teamed hiring guide: INPS contributions paid by the 15th of the month after the pay month"
+        }
+      ],
+      "openItems": [
+        "Only a secondary (employer-of-record) source found; some guides state month-end. Confirm with INPS."
+      ]
+    },
+    {
+      "code": "CV-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax (IRPC) return and self-assessment",
+      "authority": "Direção Nacional de Receitas do Estado (DNRE)",
+      "portal": "DNRE e-tax portal",
+      "rule": {
+        "type": "annual-after-year-end",
+        "monthsAfterYearEnd": 5
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/cabo-verde/corporate/tax-administration",
+          "citation": "PwC: return and self-assessment by 31 May of the following year; for non-calendar tax years by the last day of the fifth month following year-end"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "CV-CITPP1-ANNUAL",
+      "module": "tax",
+      "title": "IRPC pre-payment 1 (30%) - standard regime",
+      "authority": "Direção Nacional de Receitas do Estado (DNRE)",
+      "portal": "DNRE e-tax portal",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 3,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/cabo-verde/corporate/tax-administration",
+          "citation": "PwC: standard-regime pre-payments due by the end of March, July and November (30%, 30% and 20% of prior-year tax)"
+        }
+      ],
+      "openItems": [
+        "Assumes a calendar tax year.",
+        "Micro and small companies instead pay 4% of turnover by the last day of April, July, October and January - not modelled."
+      ]
+    },
+    {
+      "code": "CV-CITPP2-ANNUAL",
+      "module": "tax",
+      "title": "IRPC pre-payment 2 (30%) - standard regime",
+      "authority": "Direção Nacional de Receitas do Estado (DNRE)",
+      "portal": "DNRE e-tax portal",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 7,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/cabo-verde/corporate/tax-administration",
+          "citation": "PwC: standard-regime pre-payments due by the end of March, July and November"
+        }
+      ],
+      "openItems": [
+        "Assumes a calendar tax year."
+      ]
+    },
+    {
+      "code": "CV-CITPP3-ANNUAL",
+      "module": "tax",
+      "title": "IRPC pre-payment 3 (20%) - standard regime",
+      "authority": "Direção Nacional de Receitas do Estado (DNRE)",
+      "portal": "DNRE e-tax portal",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 11,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/cabo-verde/corporate/tax-administration",
+          "citation": "PwC: standard-regime pre-payments due by the end of March, July and November"
+        }
+      ],
+      "openItems": [
+        "Assumes a calendar tax year."
+      ]
+    }
+  ]
+}

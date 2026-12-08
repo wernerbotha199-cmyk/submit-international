@@ -5,6 +5,8 @@ import { getJwtSecret } from '../config/jwt.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { africanJurisdictions, languageCatalogue } from '../data/africa-catalogue.js';
 import { ensureCompanyObligations } from '../services/complianceService.js';
+import { log as audit } from '../services/auditService.js';
+import { publish } from '../services/realtime.js';
 
 const supportedLocales = new Set([
   ...languageCatalogue.map((item) => item.tag),
@@ -30,6 +32,8 @@ function accountPayload(user) {
     id: user.id,
     email: user.email,
     role: user.role,
+    isSuperAdmin: Boolean(user.is_super_admin),
+    isActive: user.is_active === undefined ? true : Boolean(user.is_active),
     firstName,
     lastName,
     fullName: `${firstName} ${lastName}`.trim(),
@@ -46,6 +50,7 @@ function issueToken(user, secret) {
     userId: user.id,
     email: user.email,
     role: user.role,
+    isSuperAdmin: Boolean(user.is_super_admin),
     companyId: user.company_id,
     preferredCountryCode: user.preferred_country_code || 'ZA',
     preferredLocale: user.preferred_locale || 'en-ZA',
@@ -72,14 +77,17 @@ export const login = async (req, res, next) => {
 
     const user = await db.oneOrNone(
       `SELECT u.id, u.email, u.password_hash, u.first_name, u.last_name, u.company_name,
-        u.role, u.company_id, u.preferred_country_code, u.preferred_locale, u.onboarding_complete
+        u.role, u.company_id, u.preferred_country_code, u.preferred_locale, u.onboarding_complete, u.is_active, u.is_super_admin
        FROM users u WHERE LOWER(u.email) = $1`,
       [email]
     );
     if (!user || !await bcryptjs.compare(password, user.password_hash)) {
       throw new AppError('Invalid credentials', 401);
     }
+    if (user.is_active === 0 || user.is_active === false) throw new AppError('This account has been deactivated. Contact your administrator.', 403);
     await db.none('UPDATE users SET last_login_at = NOW() WHERE id = $1', [user.id]);
+    await audit({ userId: user.id, action: 'login', entityType: 'user', entityId: user.id, newValue: { email: user.email } }).catch(() => {});
+    publish({ type: 'user.login', scope: 'admin', data: { email: user.email } });
 
     const currentUser = accountPayload(user);
     res.json({ token: issueToken(user, jwtSecret), user: currentUser });
@@ -122,7 +130,7 @@ export const register = async (req, res, next) => {
           (email, password_hash, first_name, last_name, company_name, role, preferred_country_code, preferred_locale)
          VALUES ($1, $2, $3, $4, $5, 'admin', $6, $7)
          RETURNING id, email, first_name, last_name, company_name, role, company_id,
-           preferred_country_code, preferred_locale, onboarding_complete`,
+           preferred_country_code, preferred_locale, onboarding_complete, is_active, is_super_admin`,
         [email, passwordHash, firstName, lastName, companyName, countryCode, locale]
       );
       const company = await transaction.one(
@@ -134,11 +142,13 @@ export const register = async (req, res, next) => {
       return transaction.one(
         `UPDATE users SET company_id = $1 WHERE id = $2
          RETURNING id, email, first_name, last_name, company_name, role, company_id,
-           preferred_country_code, preferred_locale, onboarding_complete`,
+           preferred_country_code, preferred_locale, onboarding_complete, is_active, is_super_admin`,
         [company.id, createdUser.id]
       );
     });
 
+    await audit({ userId: user.id, action: 'register', entityType: 'user', entityId: user.id, newValue: { email: user.email, companyName } }).catch(() => {});
+    publish({ type: 'user.registered', scope: 'admin', data: { email: user.email, companyName } });
     const currentUser = accountPayload(user);
     res.status(201).json({ token: issueToken(user, jwtSecret), user: currentUser });
   } catch (error) {
@@ -157,16 +167,11 @@ export const refreshToken = async (req, res, next) => {
     if (!token) throw new AppError('Token required', 400);
     const secret = getJwtSecret();
     const decoded = jwt.verify(token, secret);
-    const newToken = jwt.sign({
-      userId: decoded.userId,
-      email: decoded.email,
-      role: decoded.role,
-      companyId: decoded.companyId,
-      preferredCountryCode: decoded.preferredCountryCode,
-      preferredLocale: decoded.preferredLocale,
-      onboardingComplete: decoded.onboardingComplete,
-    }, secret, { expiresIn: JWT_EXPIRY });
-    res.json({ token: newToken });
+    const user = await db.oneOrNone(
+      `SELECT id, email, role, company_id, preferred_country_code, preferred_locale, onboarding_complete, is_active, is_super_admin
+       FROM users WHERE id = $1`, [decoded.userId]);
+    if (!user || user.is_active === 0) throw new AppError('Invalid or expired token', 401);
+    res.json({ token: issueToken(user, secret) });
   } catch (error) {
     if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError') {
       return next(new AppError('Invalid or expired token', 401));
@@ -183,7 +188,7 @@ export const getCurrentUser = async (req, res, next) => {
   try {
     const user = await db.oneOrNone(
       `SELECT id, email, first_name, last_name, role, company_id, company_name,
-        preferred_country_code, preferred_locale, onboarding_complete
+        preferred_country_code, preferred_locale, onboarding_complete, is_active, is_super_admin
        FROM users WHERE id = $1`,
       [req.user.userId]
     );
@@ -209,7 +214,7 @@ export const updatePreferences = async (req, res, next) => {
       `UPDATE users SET preferred_country_code = $1, preferred_locale = $2
        WHERE id = $3
        RETURNING id, email, first_name, last_name, role, company_id, company_name,
-         preferred_country_code, preferred_locale, onboarding_complete`,
+         preferred_country_code, preferred_locale, onboarding_complete, is_active, is_super_admin`,
       [countryCode, locale, req.user.userId]
     );
 
@@ -248,7 +253,7 @@ export const completeOnboarding = async (req, res, next) => {
       return transaction.one(
         `UPDATE users SET onboarding_complete = TRUE WHERE id = $1
          RETURNING id, email, first_name, last_name, role, company_id, company_name,
-           preferred_country_code, preferred_locale, onboarding_complete`,
+           preferred_country_code, preferred_locale, onboarding_complete, is_active, is_super_admin`,
         [req.user.userId]
       );
     });

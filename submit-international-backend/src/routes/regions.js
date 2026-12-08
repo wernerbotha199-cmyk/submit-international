@@ -2,6 +2,12 @@ import { Router } from 'express';
 import { africanJurisdictions, languageCatalogue, southAfricanOfficialLanguages } from '../data/africa-catalogue.js';
 import { getAllCountryProfileEntries, getComplianceBatch, getCountryProfile } from '../services/africaComplianceCatalogue.js';
 import { southAfricaBaseline } from '../services/southAfricaBaseline.js';
+import { countryRuntimeSummary, loadCountryRules } from '../services/deadlineRules.js';
+
+const ruleDigest = (code) => loadCountryRules(code).map((entry) => ({
+  code: entry.code, title: entry.title, authority: entry.authority || null, rule: entry.rule,
+  verificationStatus: entry.verificationStatus, sources: (entry.sources || []).map((source) => (typeof source === 'string' ? { url: source } : source)),
+}));
 
 const router = Router();
 const batchIds = Array.from({ length: 11 }, (_, index) => String(index + 1).padStart(3, '0'));
@@ -24,9 +30,25 @@ router.get('/countries', (_req, res) => res.json({
     coverageStatus: liveStatus(country.code),
     legalContentStatus: liveStatus(country.code),
     lastVerifiedAt: country.code === 'ZA' ? southAfricaBaseline.provenance?.verifiedAt || null : null,
+    runtime: countryRuntimeSummary(country.code),
   })),
   note: 'All 54 African jurisdictions are in the live country catalogue with the operational compliance modules available for the selected workspace.',
 }));
+router.get('/runtime-coverage', (_req, res) => {
+  const rows = africanJurisdictions.map((country) => ({ code: country.code, name: country.name, region: country.region, ...countryRuntimeSummary(country.code) }));
+  const live = rows.filter((row) => row.deadlineEngine === 'live');
+  res.json({
+    success: true,
+    data: {
+      total: rows.length,
+      liveDeadlineEngines: live.length,
+      totalRules: rows.reduce((sum, row) => sum + row.ruleCount, 0),
+      verifiedRules: rows.reduce((sum, row) => sum + row.verifiedRuleCount, 0),
+      countries: rows,
+    },
+    note: 'A live deadline engine generates dated tasks from machine-readable rules. Rules marked research are sourced but not yet reviewed by a named professional; confirm with the authority before filing.',
+  });
+});
 router.get('/country-preview', async (_req, res, next) => {
   try {
     const countries = await Promise.all(firstFiveAfricaCountries.map(async (code) => {
@@ -110,6 +132,7 @@ router.get('/countries/:code/compliance', async (req, res, next) => {
       sourceHash: entry.sourceHash,
       publicationStatus: liveStatus(code),
             runtimeStatus: liveRuntimeStatus(code),
+            deadlineRuntime: countryRuntimeSummary(code), deadlineRules: ruleDigest(code),
             note: 'The selected workspace has the country profile and operational compliance modules available. Confirm current thresholds, forms and filing deadlines with the responsible authority before acting.',
           } });
         } catch (error) {
@@ -125,6 +148,7 @@ router.get('/countries/:code/compliance', async (req, res, next) => {
           if (code === 'ZA') return res.json({ success: true, data: {
             catalogue, profile: southAfricaBaseline, source: 'existing-south-africa-baseline',
             runtimeStatus: liveRuntimeStatus(code),
+            deadlineRuntime: countryRuntimeSummary(code), deadlineRules: ruleDigest(code),
             note: 'Existing South African compliance modules are operational and seeded per workspace.',
           } });
           const entry = await getCountryProfile(code);
@@ -138,6 +162,7 @@ router.get('/countries/:code/compliance', async (req, res, next) => {
             researchAsOf: entry?.researchAsOf || null,
             publicationStatus: liveStatus(code),
             runtimeStatus: liveRuntimeStatus(code),
+            deadlineRuntime: countryRuntimeSummary(code), deadlineRules: ruleDigest(code),
             note: 'The selected workspace has the country profile and operational compliance modules available. Confirm current thresholds, forms and filing deadlines with the responsible authority before acting.',
           } });
         } catch (error) { return next(error); }

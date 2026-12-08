@@ -1,0 +1,83 @@
+{
+  "country": "CG",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "CG-TUS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Single tax on remuneration (TUS) payment (monthly)",
+      "authority": "Direction Générale des Impôts et des Domaines (DGID)",
+      "portal": "e-Tax Congo",
+      "rule": { "type": "monthly", "dayOfMonth": 20, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-congo/corporate/other-taxes", "citation": "PwC: single tax on remuneration payable on the 20th day of the month following the month the remuneration was due" }
+      ],
+      "openItems": ["Employee IRPP withholding deadline not separately sourced; a secondary guide (africarrieres) says payroll withholdings are declared generally before the 15th of the following month. Confirm with the CGI."]
+    },
+    {
+      "code": "CG-CNSS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNSS social security contributions (monthly)",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://africarrieres.com/congo/en/guide/employeur-entreprise/employer-taxes", "citation": "Africarrières employer guide: payslips and withholdings go to the CNSS and DGI monthly, generally before the 15th of the following month" }
+      ],
+      "openItems": ["Weak secondary source ('generally'); confirm the statutory CNSS deadline (Code de sécurité sociale) before relying on it.", "Quarterly payment may apply to small employers; not confirmed."]
+    },
+    {
+      "code": "CG-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Direction Générale des Impôts et des Domaines (DGID)",
+      "portal": "e-Tax Congo",
+      "rule": { "type": "monthly", "dayOfMonth": 20, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-congo/corporate/other-taxes", "citation": "PwC: a VAT return must be filed on a monthly basis before the 20th day of every month" }
+      ],
+      "openItems": ["'Before the 20th' may mean the 19th is the last day; confirm with the CGI."]
+    },
+    {
+      "code": "CG-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Corporate income tax quarterly instalments",
+      "authority": "Direction Générale des Impôts et des Domaines (DGID)",
+      "portal": "e-Tax Congo",
+      "rule": { "type": "instalments", "months": [2, 5, 8, 11], "dayOfMonth": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC quick chart: quarterly instalments due on 15 February, 15 May, 15 August and 15 November" },
+        { "url": "https://taxsummaries.pwc.com/republic-of-congo/corporate/tax-administration", "citation": "PwC tax administration: quarterly instalments 20 February, 20 May, 25 August and 20 November" }
+      ],
+      "openItems": ["CONFLICT between two PwC pages (15th vs 20th/25 Aug). Using the earlier (15th) dates until confirmed against the current CGI / finance law.", "Fixed calendar dates; months [2,5,8,11] are correct only for a calendar-year accounting period (OHADA standard)."]
+    },
+    {
+      "code": "CG-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual return and balance payment",
+      "authority": "Direction Générale des Impôts et des Domaines (DGID)",
+      "portal": "e-Tax Congo",
+      "rule": { "type": "annual-fixed", "month": 5, "day": 20 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-congo/corporate/tax-administration", "citation": "PwC: the annual CIT return must be filed on 20 May at the latest; balance over instalments paid with the return" },
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC quick chart: CIT return and final payment 20 May" }
+      ],
+      "openItems": []
+    }
+  ]
+}

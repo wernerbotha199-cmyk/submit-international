@@ -1,0 +1,71 @@
+{
+  "country": "RW",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "RW-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE declaration and payment (monthly)",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "portal": "RRA e-Tax",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/rwanda/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Rwanda, Other taxes): tax deducted should be remitted to the RRA by the 15th day of the following month" }],
+      "openItems": ["Confirm whether small employers may declare PAYE quarterly.", "Confirm weekend/public-holiday treatment with RRA."]
+    },
+    {
+      "code": "RW-RSSB-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "RSSB social security contributions (pension, occupational hazards, maternity, CBHI) (monthly)",
+      "authority": "Rwanda Social Security Board (RSSB)",
+      "portal": "RRA e-Tax / RSSB",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/rwanda/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Rwanda, Other taxes): contributions remitted to the RSSB by the 15th day of the following month" }],
+      "openItems": []
+    },
+    {
+      "code": "RW-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "portal": "RRA e-Tax",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/rwanda/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Rwanda, Other taxes): VAT returns and payment due monthly by the 15th day of the following month" }],
+      "openItems": ["Small taxpayers (turnover of RWF 200 million or less) file quarterly, within 15 days after the quarter end; not captured as a separate rule."]
+    },
+    {
+      "code": "RW-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Corporate income tax quarterly prepayments",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "portal": "RRA e-Tax",
+      "rule": { "type": "instalments", "months": [6, 9, 12], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/rwanda/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Rwanda, Tax administration): advance payments due 30 June, 30 September and 31 December (sixth, ninth and twelfth months of the tax period)" }],
+      "openItems": ["Day 31 is clamped to the last day of the month (30 June, 30 September, 31 December for a calendar year)."]
+    },
+    {
+      "code": "RW-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual declaration and final payment",
+      "authority": "Rwanda Revenue Authority (RRA)",
+      "portal": "RRA e-Tax",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 3 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/rwanda/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Rwanda, Tax administration): annual return within three months after the tax period; final payment by the last day of the third month after year-end (31 March for December year-end)" }],
+      "openItems": []
+    }
+  ]
+}

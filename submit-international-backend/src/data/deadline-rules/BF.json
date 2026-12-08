@@ -1,0 +1,96 @@
+{
+  "country": "BF",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "BF-IUTS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IUTS (salary tax) declaration and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "eSINTAX",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf", "citation": "CGI 2023, art. 116-1: withholdings for a given month must be declared and paid within the first ten (10) days of the following month" }
+      ],
+      "openItems": ["Rule is 'within the first 10 days of the following month', expressed as day 10.", "Withholdings not exceeding 5,000 FCFA/month may be paid half-yearly (first 10 days of July and January).", "Check 2024-2026 finance laws for changes.", "CNSS contribution deadline not captured: only a press report of a 15-day grace period was found."]
+    },
+    {
+      "code": "BF-VAT-MONTHLY",
+      "module": "tax",
+      "title": "TVA return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "eSINTAX",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf", "citation": "CGI 2023, art. 334-1 (as amended by Loi 029-2022): every VAT payer files by the 15th of each month a return for the previous month's operations; tax paid on the return" }
+      ],
+      "openItems": ["Applies to taxpayers under the réel normal regime; simplified-regime taxpayers have different obligations.", "Check 2024-2026 finance laws for changes."]
+    },
+    {
+      "code": "BF-CIT-RETURN",
+      "module": "tax",
+      "title": "Impôt sur les sociétés annual return",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "eSINTAX",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf", "citation": "CGI 2023, art. 95: companies declare by 30 April each year the taxable result for the financial year closed on 31 December of the previous year" }
+      ],
+      "openItems": ["Minimum forfaitaire and balance payment rules not captured."]
+    },
+    {
+      "code": "BF-CITA1-ANNUAL",
+      "module": "tax",
+      "title": "IS provisional instalment 1 (acompte)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "eSINTAX",
+      "rule": { "type": "annual-fixed", "month": 7, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf", "citation": "CGI 2023, art. 91-92 (Loi 035-2020): three equal instalments of 75% of prior-year IS, paid by 15 July, 15 October and 15 January" }
+      ],
+      "openItems": ["New companies are exempt in their first financial year."]
+    },
+    {
+      "code": "BF-CITA2-ANNUAL",
+      "module": "tax",
+      "title": "IS provisional instalment 2 (acompte)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "eSINTAX",
+      "rule": { "type": "annual-fixed", "month": 10, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf", "citation": "CGI 2023, art. 92: instalments paid by 15 July, 15 October and 15 January" }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "BF-CITA3-ANNUAL",
+      "module": "tax",
+      "title": "IS provisional instalment 3 (acompte)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "eSINTAX",
+      "rule": { "type": "annual-fixed", "month": 1, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://dgi.bf/wp-content/uploads/2023/10/CODE-GENERAL-DES-IMPOTS-2023-A-JOUR-AVEC-LA-LOI-DE-FINANCE-2023.pdf", "citation": "CGI 2023, art. 92: instalments paid by 15 July, 15 October and 15 January" }
+      ],
+      "openItems": ["The 15 January instalment relates to the financial year that ended on the preceding 31 December."]
+    }
+  ]
+}

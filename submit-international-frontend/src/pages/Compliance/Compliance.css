@@ -24,7 +24,7 @@
 .compliance-header h1 {
   font-size: 28px;
   font-weight: 700;
-  color: #0c1e30;
+  color: #0f2040;
   margin: 0 0 8px 0;
 }
 
@@ -183,7 +183,7 @@
 .module-title h1 {
   font-size: 24px;
   font-weight: 700;
-  color: #0c1e30;
+  color: #0f2040;
   margin: 0 0 4px 0;
 }
 
@@ -338,7 +338,7 @@
 .status-badge.completed { background: #dcfce7; color: #15803d; }
 .status-badge.pending { background: #fef3c7; color: #92400e; }
 .status-badge.overdue { background: #fee2e2; color: #991b1b; }
-.status-badge.in_progress { background: #dbeafe; color: #1d4ed8; }
+.status-badge.in_progress { background: #e3eaf5; color: #0f2240; }
 .status-badge.at_risk { background: #fef3c7; color: #92400e; }
 .status-badge.not_applicable { background: #f3f4f6; color: #6b7280; }
 
@@ -414,13 +414,13 @@
 }
 
 .action-btn.progress {
-  background: #dbeafe;
-  border-color: #3b82f6;
-  color: #1d4ed8;
+  background: #e3eaf5;
+  border-color: #2d5286;
+  color: #0f2240;
 }
 
 .action-btn.progress:hover {
-  background: #3b82f6;
+  background: #2d5286;
   color: white;
 }
 
@@ -502,7 +502,7 @@
 .status-text.completed { color: #16a34a; }
 .status-text.pending { color: #f59e0b; }
 .status-text.overdue { color: #dc2626; }
-.status-text.in_progress { color: #3b82f6; }
+.status-text.in_progress { color: #2d5286; }
 
 .modal-notes {
   margin-top: 20px;
@@ -535,7 +535,7 @@
   white-space: nowrap;
 }
 .prov-document     { background: #f0fdf4; color: #15803d; }
-.prov-api          { background: #eff6ff; color: #1d4ed8; }
+.prov-api          { background: #f2f6fb; color: #0f2240; }
 .prov-manual       { background: #f5f3ff; color: #6d28d9; }
 .prov-noncompliant { background: #fef9c3; color: #a16207; }
 
