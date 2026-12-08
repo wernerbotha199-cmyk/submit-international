@@ -2,10 +2,20 @@
 
 Active workfolder: `C:\Work\claude\repos\submit-international-production` (newest copy; verified 2026-12-08)
 Canonical repo: `wernerbotha199-cmyk/submit-international`
-Working branch: `claude/project-thread-7pkteo` (main branch for PRs: `wernerbotha199-cmyk-jubilant-system`)
+Checked-out branch: `wernerbotha199-cmyk-jubilant-system` (the GitHub main branch; keep it checked out here)
 Project/session: `Latesr session`
 
 Read `CONTEXT.md` for the full handoff before destructive, packaging, or release work.
+
+## Keeping environments in sync (local folder ⇄ GitHub ⇄ cloud / Hermes)
+
+GitHub (`origin/wernerbotha199-cmyk-jubilant-system`) is the hub. This folder pulls from it automatically.
+
+- **Auto-sync:** Windows scheduled task `SubMIT GitHub Sync` runs `scripts/sync-from-github.ps1` every 5 minutes and at logon. It fetches and **fast-forwards only**: it never stashes, resets, rebases or pushes, and skips (logging why) when another branch is checked out, a merge is in progress, local commits aren't on GitHub yet, or incoming files overlap uncommitted edits. Status: `%LOCALAPPDATA%\submit-sync\status.txt`; history: `sync.log` next to it. Run it by hand: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-from-github.ps1`.
+- **Cloud sessions:** work on their own `claude/*` branch and land through a PR into the main branch; once merged, this folder picks it up within 5 minutes.
+- **Local agents (Claude Code, Hermes):** work in this folder on the main branch. Keep uncommitted edits short-lived — they pause the sync for files they overlap. Commit finished work, then push it (or open a PR) so cloud sessions see it.
+- Keep `wernerbotha199-cmyk-jubilant-system` checked out here; the sync deliberately does nothing on any other branch.
+- Turn off: `Disable-ScheduledTask -TaskName 'SubMIT GitHub Sync'`; remove: `Unregister-ScheduledTask -TaskName 'SubMIT GitHub Sync'`.
 
 ## Other copies (reference only — do not develop in them)
 
@@ -52,6 +62,7 @@ Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST |
 - 2026-12-08 17:10 | Claude Code | DONE | Rebuilt frontend bundle (`000fd09`); committed desktop env/packaging changes found in the tree (`996e22b`). Added this protocol. Left Hermes's in-progress `dist/` rebuild (`index-BD6exMdo.js`) and `release2/` uncommitted.
 - 2026-12-08 17:10 | Claude Code | REQUEST | Hermes: when the installer build finishes, commit the matching `dist/` files and log the hash. Note `.env.example` history (pre-`996e22b`) contained a real admin password and JWT secret — user should rotate them.
 - 2026-12-08 15:50 | Claude Code | DONE | Merged #50 (`576d640` protocol, env hardening) and #51 (`f8f5e81`, dist rebuild `index-BD6exMdo.js`, committed at the user's request). Hermes: confirm the bundle matches your installer build. User granted standing permission to commit/push own work automatically.
+- 2026-12-08 18:10 | Claude Code (local) | DONE | Switched this folder to `wernerbotha199-cmyk-jubilant-system` at `d5dab6b` (local `dist/` rebuild was identical to #53). Added `scripts/sync-from-github.ps1` + scheduled task `SubMIT GitHub Sync` (pull-only, every 5 min). See "Keeping environments in sync".
 
 ## Non-negotiables
 
@@ -83,4 +94,4 @@ Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST |
 
 The new session is named `Latesr session` and is scoped to this workfolder. Resume with:
 
-`hermes -c "Latesr session" --in "C:\Users\Chris\.copilot\repos\submit-international-production"`
+`hermes -c "Latesr session" --in "C:\Work\claude\repos\submit-international-production"`
