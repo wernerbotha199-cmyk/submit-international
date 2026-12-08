@@ -167,7 +167,7 @@ export default function WhatsAppAlerts() {
             <button className="btn-primary" onClick={handleSavePhone} disabled={saving}>
               {saving ? 'Saving…' : 'Save Number'}
             </button>
-            <p className="hint-text">South African mobile numbers accepted (+27)</p>
+            <p className="hint-text">Use the mobile format for your selected jurisdiction.</p>
           </div>
 
           {/* Channel Toggles */}

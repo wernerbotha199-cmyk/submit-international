@@ -14,7 +14,7 @@ const SUGGESTED_QUESTIONS = [
 
 const WELCOME_MESSAGE = {
   role: 'assistant',
-  content: "Hi! I'm Emma-i™, your AI-powered South African SMME compliance assistant.\n\nI can help you understand your tax obligations, check compliance deadlines, explain regulations, and guide you through filing processes.\n\nWhat would you like to know?",
+  content: "Hi! I'm Emma-i™, your AI-powered compliance assistant. I can help you understand your obligations, check deadlines, explain regulations, and guide you through filing processes for the country selected in your workspace.\n\nWhat would you like to know?",
   timestamp: Date.now(),
 };
 

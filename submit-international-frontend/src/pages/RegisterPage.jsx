@@ -12,25 +12,23 @@ export default function RegisterPage() {
   const isLoading = useAuthStore((state) => state.loading);
 
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    confirmPassword: '',
-    firstName: '',
-    lastName: '',
-    companyName: '',
-    countryCode: 'ZA',
-    locale: 'en-ZA',
-  });
+      email: '',
+      password: '',
+      confirmPassword: '',
+      firstName: '',
+      lastName: '',
+      companyName: '',
+      countryCode: 'ZA',
+      locale: 'en-ZA',
+    });
 
-  const [errors, setErrors] = useState({});
-  const [countries, setCountries] = useState([]);
-  const [catalogueLanguages, setCatalogueLanguages] = useState([]);
-  useEffect(() => {
-    Promise.all([api.get('/regions/countries'), api.get('/regions/languages')])
-      .then(([countryResult, languageResult]) => { setCountries(countryResult.data.data || []); setCatalogueLanguages(languageResult.data.data || []); })
-      .catch(() => setCountries([{ code: 'ZA', name: 'South Africa' }]));
-  }, []);
-  const additionalLocales = catalogueLanguages.filter((item) => !localeOptions.some((option) => option.tag.split('-')[0] === item.tag)).map((item) => ({ tag: item.tag, name: item.name, translated: false }));
+    const [errors, setErrors] = useState({});
+    const [countries, setCountries] = useState([]);
+    useEffect(() => {
+      api.get('/regions/countries')
+        .then((countryResult) => setCountries(countryResult.data.data || []))
+        .catch(() => setCountries([{ code: 'ZA', name: 'South Africa' }]));
+    }, []);
 
   const validateForm = () => {
     const newErrors = {};
@@ -178,7 +176,7 @@ export default function RegisterPage() {
             <div className="form-group">
               <label htmlFor="locale">Preferred interface language</label>
               <select id="locale" name="locale" value={formData.locale} onChange={handleChange} disabled={isLoading}>
-                {[...localeOptions, ...additionalLocales].map((locale) => <option key={locale.tag} value={locale.tag}>{locale.name}{locale.translated ? '' : ' (English fallback)'}</option>)}
+                {localeOptions.map((locale) => <option key={locale.tag} value={locale.tag}>{locale.name}</option>)}
               </select>
             </div>
           </div>

@@ -37,6 +37,64 @@ export const africaTranslations = {
 've-ZA': { eyebrow:'TSHUMBELO YA DZIDZHURISDIKISHENI',title:'U engedzedzwa ha Afurika',subtitle:'Phurofaḽi dza u tevhedza milayo ya mashango, nyambo na tsireledzo.',countries:'Mashango',search:'Ṱoḓani shango kana khoudu ya ISO…',selected:'SHANGO ḼO NANGWAHO',coverage:'Maimo a tsireledzo',legal:'Zwi re kha mulayo',sources:'Vhubvo na tshivhumbeo tsha mulayo',languages:'Luambo na vhupo',save:'Vhulungani zwe na nanga',saved:'Zwe na nanga zwo vhulungwa',loading:'Hu khou ḽodelwa mafhungo a shango…',error:'A zwi konadzei u ḽodela mafhungo a shango.',notice:'Maimo a ṱhoḓisiso: phurofaḽi dza mvetamveto ndi dza mafhungo fhedzi. Ni songo shumisa mitengo kana maḓuvha a songo khwaṱhisedzwaho.',draft:'Mvetamveto ya ṱhoḓisiso — a yo ngo khwaṱhisedzwa',baseline:'Musingo wa Afrika Tshipembe wo no vha hone',pending:'Ṱhoḓisiso i kha ḓi lindela',none:'A hu na phurofaḽi yo anḓadzwaho',domains:'Masia a u tevhedza',formation:'U thoma bindu',tax:'Muthelo na masheleni',payroll:'Mbadelo na tsireledzo ya matshilisano',labour:'Mushumo na tsireledzo',privacy:'Tsireledzo ya data',aml:'U lwa na u kunakisa tshelede na vhane vha vha nayo',accounting:'Bugu dza masheleni na tsenguluso',sector:'Vhubindudzi, foromo na mupo',enforcement:'U kombetshedza na ndatiso',issues:'Mafhungo ane a kha ḓi ṱoḓa khwaṱhisedzo',translation:'Luambo lwa app',translated:'App yo ṱalutshedzwaho',fallback:'Hu shumiswa Luisimane; ṱhalutshedzo a yo ngo sedzuluswa',legalNotice:'Zwi re kha mulayo zwi sala nga luambo lwa mulayo kana ṱhalutshedzo yo tendelwaho.' },
 'nr-ZA': { eyebrow:'UKUPHATHWA KWAMAGUNYA',title:'Ukwandiswa kwe-Afrika',subtitle:'Amaphrofayili wokuthobela imithetho yeenarha, amalimi nokugujwa.',countries:'Iinarha',search:'Funa inarha namkha ikhowudi ye-ISO…',selected:'INARHA EKHETHIWEKO',coverage:'Ubujamo bokugujwa',legal:'Okuqukethweko komthetho',sources:'Imithombo nesakhiwo somthetho',languages:'Ilimi nendawo',save:'Bulunga okukhethileko',saved:'Okukhethileko kubulungwe',loading:'Kulayishwa imininingwana yenarha…',error:'Akukghonekanga ukulayisha imininingwana yenarha.',notice:'Ubujamo berhubhululo: amaphrofayili asadwetjwa ngawelwazi kwaphela. Ungasebenzisi amanani namalanga angakaqinisekiswa.',draft:'Umdwebo werhubhululo — awukaqinisekiswa',baseline:'Isisekelo esikhona seSewula Afrika',pending:'Irhubhululo lisalindile',none:'Ayikho iphrofayili epapashiweko',domains:'Iindawo zokuthobela',formation:'Ukusungula ibhizinisi',tax:'Umthelo nezeemali',payroll:'Imiholo nokuvikeleka komphakathi',labour:'Umsebenzi nokuphepha',privacy:'Ukuvikelwa kwedatha',aml:'Ukulwisana nokuhlanzwa kwemali nobunikazi',accounting:'Iincwadi zeemali nokuhlolwa',sector:'Umkhakha, amasiko nemvelo',enforcement:'Ukuphoqelela neenhlawulo',issues:'Iindaba ezisafuna ukuqinisekiswa',translation:'Ilimi lohlelo',translated:'Uhlelo olutjhugululiweko',fallback:'Kusetjenziswa isiNgisi; itjhugululo alikabuyekezwa',legalNotice:'Okuqukethweko komthetho kuhlala ngelimi lako namkha etjhugululweni evunyiweko.' }
 };
+const liveI18n = {
+  'en-ZA': {
+    live: 'Live profile',
+    liveNotice: 'Live profiles: country selection controls the active jurisdiction context and the obligations loaded for this workspace. Confirm current thresholds and deadlines with the responsible authority before acting.',
+    provenance: 'Profile provenance: {artifact}. Live profile loaded for this workspace.',
+  },
+  'af-ZA': {
+    live: 'Live profiel',
+    liveNotice: 'Woordelike profiele: landkeuse beheer die aktiewe juriëdriese konteks en die verbintenskappe wat vir hierdie werkruimte belaa is. Bevestig huidige drempelwaardes en terme deur die verantwoordelike amptelike een voor u kon handel.',
+    provenance: 'Provenans van die profiel: {artifact}. Woordelike profiel gelaai vir hierdie werkruimte.',
+  },
+  'zu-ZA': {
+    live: 'Iphrofayela elivela',
+    liveNotice: 'Iphrofayela ezivela: ukukhetha izwe kumaqondana womkhawulo wesixeko esisesha nezinto ezithobela ezifakwayewi kwale ndawo. Qinisekisa imininingwa yokuziphatha, amafomu nezikhathi ezisodwa yeminye yezokulungisa ngaphambi kokuzama.',
+    provenance: 'Ukubonakala kwephrofayela: {artifact}. Iphrofayela elivela lidalwa kulo ndawo.',
+  },
+  'xh-ZA': {
+    live: 'Iphrofayela elivela',
+    liveNotice: 'Iiprofayeli ezivela: ukukhetha ilizwe kumaqondana womkhawulo wesixeko esisesha nezinto ezithobela ezifakwayewi kwale ndawo. Qinisekisa imininingwa yokuziphatha, amafomu nezikhathi ezisodwa yeminye yezokulungisa ngaphambi kokuzama.',
+    provenance: 'Ukubonakala kwephrofayeli: {artifact}. Iphrofayela elivela lidalwa kulo ndawo.',
+  },
+  'nso-ZA': {
+    live: 'Phrofayela e leng',
+    liveNotice: 'Dithrofayela tse di leng: khetho ya naga e laola mokgwa wa taolo ya jurisdiction le ditiragalo tse di beilweng kwa setšhabeong se se amegang. Netefatsa ditlhopho tsa bokgoni, dithiposi le mela ya go rarabolola ka mokgwa wa motheo pele ga go dira.',
+    provenance: 'Tshwao ya phrofayela: {artifact}. Phrofayela e leng e filwwe mo setšhabeng se se amegang.',
+  },
+  'tn-ZA': {
+    live: 'Phrofayela e leng',
+    liveNotice: 'Diprofaele tse di leng: khetho ya naga e laola mokgwa wa taolo ya jurisdiction le ditiragalo tse di beilweng kwa setšhabeng se se amegang. Netefatsa ditlhopho tsa bokgoni, dithiposi le mela ya go rarabolola ka mokgwa wa motheo pele ga go dira.',
+    provenance: 'Tshwao ya phrofayela: {artifact}. Phrofayela e leng e filwwe mo setšhabeng se se amegang.',
+  },
+  'st-ZA': {
+    live: 'Phrofayela e leng',
+    liveNotice: 'Diprofaele tse di leng: khetho ya naha e laola mokgwa wa taolo ya jurisdiction le ditiragalo tse di beilweng kwa setšhabeng se se amegang. Netefatsa ditlhopho tsa bokgoni, ditlhopho tsa boitekanelo le mela ya go rarabolola ka mokgwa wa motheo pele ga go dira.',
+    provenance: 'Tshwao ya phrofayela: {artifact}. Phrofayela e leng e filwwe mo setšhabeng se se amegang.',
+  },
+  'ts-ZA': {
+    live: 'Phrofayela e leng',
+    liveNotice: 'Tiprofayili tse leng: khetho ya tiko i laola mokgwala wa taolo ya jurisdiction le ndhawu tse dielekisiwewi ku ndawo ye iyi. Netefatsa mimpanelo ya vukanyiwa, maphotela le masiku a hodlwana ka mokgwala wa motheo pele ha u itshiera.',
+    provenance: 'Tshwao ya profayili: {artifact}. Phrofayela e leng e gwetsweki ku ndawo ye iyi.',
+  },
+  'ss-ZA': {
+    live: 'Iphrofayela elivela',
+    liveNotice: 'Iphrofayela ezivela: ukukhetha izwe kumaqondana womkhawulo wesixeko esisesha nezinto ezithobela ezifakwayewi kwale ndawo. Qinisekisa imininingwa yokuziphatha, amafomu nezikhathi ezisodwa yeminye yezokulungisa ngaphambi kokuzama.',
+    provenance: 'Ukubonakala kwephrofayela: {artifact}. Iphrofayela elivela lidalwa kulo ndawo.',
+  },
+  've-ZA': {
+    live: 'Phrofayela ye leng',
+    liveNotice: 'Ziphurofaḽi zva leng: khuso kwe shango kudzivirira mhoro yemukati we jurisdiction ne zvipingwa zvakaperekwa kune ndawo iyi. Vhura zvinochenzera zvehukoni, maofu nezvinhu zvekuwanda vhanga vhu vhu muoko.',
+    provenance: 'Tshwao yevhurwo va phurofaḽi: {artifact}. Phurofaḽi ye leng yakaperekwa kune ndawo iyi.',
+  },
+  'nr-ZA': {
+    live: 'Iphrofayela elive',
+    liveNotice: 'Iphrofayela ezive: ukukhetha izwe kumaqondana womkhawulo wesixeko esisesha nezinto ezithobela ezifakwayewi kwale ndawo. Qinisekisa imininingwa yokuziphatha, amafomu nezikhathi ezisodwa yeminye yezokulungisa ngaphambi kokuzama.',
+    provenance: 'Ukubonakala kwephrofayela: {artifact}. Iphrofayela elive lidalwa kulo ndawo.',
+  },
+};
+
 export function getAfricaText(locale) {
   const key = africaTranslations[locale] ? locale : 'en-ZA';
   return { ...africaTranslations['en-ZA'], ...africaTranslations[key] };

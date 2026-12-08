@@ -23,6 +23,42 @@ describe('SQLite runtime integration', () => {
     fs.rmSync(path.dirname(databasePath), { recursive: true, force: true });
   });
 
+  it('seeds and serves a non-South-African jurisdiction dashboard', async () => {
+    const registered = await request(app).post('/api/auth/register').send({
+      email: `sqlite-${randomUUID()}@example.test`,
+      password: 'StrongPass9',
+      fullName: 'Zimbabwe User',
+      companyName: 'Zimbabwe Company',
+      countryCode: 'ZW',
+      locale: 'en-ZA',
+    });
+    expect(registered.status).toBe(201);
+
+    const onboarding = await request(app)
+      .put('/api/auth/onboarding')
+      .set('Authorization', `Bearer ${registered.body.token}`)
+      .send({ entityType: 'private-company', registrationNumber: 'ZW-1', taxReference: 'ZW-TAX' });
+    expect(onboarding.status).toBe(200);
+    const token = onboarding.body.token;
+    expect(onboarding.body.obligationsSeeded).toBeGreaterThan(0);
+
+    const dashboard = await request(app)
+          .get('/api/compliance/dashboard')
+          .set('Authorization', `Bearer ${token}`);
+        expect(dashboard.status).toBe(200);
+    expect(dashboard.body.total).toBeGreaterThan(10);
+    expect(dashboard.body.moduleHealth).toHaveProperty('tax');
+    expect(dashboard.body.moduleHealth).toHaveProperty('businessFormation');
+
+    const tax = await request(app)
+      .get('/api/compliance/tax')
+      .set('Authorization', `Bearer ${token}`);
+    expect(tax.status).toBe(200);
+    expect(tax.body.module).toBe('tax');
+    expect(tax.body.requirements.length).toBeGreaterThan(0);
+    expect(tax.body.summary.total).toBeGreaterThan(0);
+  });
+
   it('persists registration, onboarding, company ownership, obligations and task completion', async () => {
     const registered = await request(app).post('/api/auth/register').send({
       email: `sqlite-${randomUUID()}@example.test`,
