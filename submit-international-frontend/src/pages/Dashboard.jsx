@@ -4,6 +4,7 @@ import { useComplianceStore } from '../stores/complianceStore';
 import { useAuthStore } from '../stores/authStore';
 import { useAIInsightsStore } from '../stores/aiInsightsStore';
 import api from '../services/api';
+import { CORE_MODULE_KEYS, MODULE_CONFIG } from './Compliance/moduleConfig';
 import complianceHero from '../assets/compliance-hero.svg';
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
@@ -12,18 +13,6 @@ import NotificationsPanel from '../components/Notifications/NotificationsPanel';
 import './Dashboard.css';
 
 // ── Static config (colors/paths — not data) ──────────────────────────────────
-const MODULE_CONFIG = {
-  cipc:      { name: 'CIPC',    color: '#3b82f6', path: '/compliance/cipc' },
-  sars:      { name: 'SARS',    color: '#22c55e', path: '/compliance/sars' },
-  labour:    { name: 'Labour',  color: '#f59e0b', path: '/compliance/labour' },
-  ohs:       { name: 'OHS',     color: '#ef4444', path: '/compliance/ohs' },
-  popia:     { name: 'POPIA',   color: '#8b5cf6', path: '/compliance/popia' },
-  bbbee:     { name: 'B-BBEE',  color: '#06b6d4', path: '/compliance/bbbee' },
-  fica:      { name: 'FICA',    color: '#ec4899', path: '/compliance/fica' },
-  municipal: { name: 'Municipal', color: '#84cc16', path: '/compliance/municipal' },
-  industry:  { name: 'Industry',  color: '#f97316', path: '/compliance/industry' },
-};
-
 const MATURITY_LABELS = ['', 'Ad-hoc', 'Reactive', 'Operationally', 'Managed', 'Optimized', 'Leading'];
 
 const FILING_PORTALS = [
@@ -75,8 +64,10 @@ export default function Dashboard() {
   const navigate = useNavigate();
   const { fetchDashboardData, dashboardData: data, loading, error } = useComplianceStore();
   const user = useAuthStore((s) => s.user);
-  const [jurisdictionProfile, setJurisdictionProfile] = useState(null);
-  const [showNotifications, setShowNotifications] = useState(false);
+    const [jurisdictionProfile, setJurisdictionProfile] = useState(null);
+    const countryName = jurisdictionProfile?.catalogue?.name
+      || (user?.preferredCountryCode === 'ZA' ? 'South Africa' : user?.preferredCountryCode || 'South Africa');
+    const [showNotifications, setShowNotifications] = useState(false);
   const [dismissedAlerts, setDismissedAlerts] = useState(new Set());
   const [showChat, setShowChat] = useState(false);
   const [chatInput, setChatInput] = useState('');
@@ -84,11 +75,9 @@ export default function Dashboard() {
   const [chatLoading, setChatLoading] = useState(false);
   const { insights, insightsLoading, fetchInsights } = useAIInsightsStore();
 
-  const isSouthAfricanWorkspace = (user?.preferredCountryCode || 'ZA') === 'ZA';
-
-  // South African operational data must never be requested for another active jurisdiction.
-  useEffect(() => { if (isSouthAfricanWorkspace) fetchDashboardData(); }, [fetchDashboardData, isSouthAfricanWorkspace]);
-  useEffect(() => { if (isSouthAfricanWorkspace) fetchInsights(); }, [fetchInsights, isSouthAfricanWorkspace, user?.preferredLocale]);
+  // Fetch the live operational dashboard for the active jurisdiction, not only South Africa.
+    useEffect(() => { fetchDashboardData(); }, [fetchDashboardData]);
+    useEffect(() => { fetchInsights(); }, [fetchInsights, user?.preferredLocale]);
 
   useEffect(() => {
     const code = user?.preferredCountryCode || 'ZA';
@@ -110,9 +99,9 @@ export default function Dashboard() {
     .filter(o => !dismissedAlerts.has(o.regulationCode || o.name))
     .slice(0, 5);
 
-  const moduleGauges = Object.entries(MODULE_CONFIG)
-    .map(([key, cfg]) => ({ ...cfg, score: moduleHealth[key] ?? 0 }))
-    .filter(m => m.score > 0);
+  const moduleGauges = CORE_MODULE_KEYS
+      .map((key) => ({ key, ...MODULE_CONFIG[key], score: moduleHealth[key] ?? 0 }))
+      .filter(m => m.score > 0);
 
   // Predictive fine risks derived from real overdue items
   const fineRisks = overdueItems.slice(0, 4).map(o => {
@@ -161,45 +150,6 @@ export default function Dashboard() {
         </div>
       );
     }
-
-  if ((user?.preferredCountryCode || 'ZA') !== 'ZA') {
-    const profile = jurisdictionProfile?.profile;
-    const domains = [
-      ['businessFormation', 'Company formation'],
-      ['tax', 'Tax & finance'],
-      ['payrollAndSocialSecurity', 'Payroll & social security'],
-      ['employmentAndOhs', 'Employment & OHS'],
-      ['dataProtectionAndCyber', 'Data protection & cybersecurity'],
-      ['amlAndBeneficialOwnership', 'AML & beneficial ownership'],
-      ['accountingAuditAndRecords', 'Accounting, audit & records'],
-      ['sectorCustomsEnvironment', 'Sector, customs & environment'],
-      ['enforcementAndPenalties', 'Enforcement & penalties'],
-    ];
-    return (
-      <div className="dashboard-container">
-        <div className="jurisdiction-context-banner">
-          <div><strong>Active jurisdiction: {user?.preferredCountryCode}</strong><span> · Interface language: {user?.preferredLocale || 'en-ZA'}</span>
-            <p>The South African dashboard, risk scores, deadlines and penalty estimates are disabled for this jurisdiction. No unverified foreign-country rules are used to calculate compliance results.</p>
-          </div>
-          <Link to="/africa-expansion">Manage country & language</Link>
-        </div>
-        <section className="jurisdiction-profile-summary">
-          <div><span className="dashboard-section-eyebrow">JURISDICTION RESEARCH STATUS</span>
-            <h2>{jurisdictionProfile?.catalogue?.name || user?.preferredCountryCode}</h2>
-            <p>{profile ? 'Research draft only. The profile is not an approved compliance engine and must not be used for statutory calculations or filings.' : 'No detailed country profile is available yet. This jurisdiction is catalogue-only.'}</p>
-          </div>
-          {profile && <div className="jurisdiction-profile-domains">{domains.map(([key, label]) => <div key={key}><strong>{label}</strong><span>{profile[key]?.status || 'Research draft / verification pending'}</span></div>)}</div>}
-          <Link to="/africa-expansion">Open full jurisdiction profile</Link>
-        </section>
-        <section className="jurisdiction-guard" role="status">
-          <div className="jurisdiction-guard__eyebrow">COUNTRY WORKSPACE NOT YET RELEASED</div>
-          <h2>Country-specific compliance operations are being prepared</h2>
-          <p>Registration, tax calculations, payroll, filing calendars, risk analytics and penalties will only be enabled after the country's laws, effective dates, thresholds and filing rules have passed primary-source verification, local legal review and functional testing.</p>
-          <Link to="/settings" className="jurisdiction-guard__secondary">Review jurisdiction settings</Link>
-        </section>
-      </div>
-    );
-  }
 
   return (
     <div className="dashboard-container">
