@@ -1,0 +1,123 @@
+{
+  "country": "CD",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "CD-IPR-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Payroll tax (IPR) and exceptional salaries tax (IER) return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI e-Tax",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (DRC, Other taxes): payroll tax return filed on the 15th day of the month following payment of salaries; IER obligations identical to IPR" }],
+      "openItems": ["Annual payroll tax return also required ('15th day of the year following'); exact date unclear, not captured."]
+    },
+    {
+      "code": "CD-CNSS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Social security contributions (CNSS, formerly INSS) (monthly)",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": "CNSS",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (DRC, Other taxes): social security return and payment due on the 15th of the month following payment of salary" }],
+      "openItems": ["PwC refers to INSS; the fund now operates as CNSS. Confirm current name and deadline with CNSS."]
+    },
+    {
+      "code": "CD-INPP-ONEM-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "INPP and ONEM payroll contributions (monthly)",
+      "authority": "INPP / ONEM",
+      "portal": "INPP / ONEM",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (DRC, Other taxes): INPP and ONEM filed and paid in a single return by the 15th day of the month following the month the salary was paid" }],
+      "openItems": []
+    },
+    {
+      "code": "CD-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI e-Tax",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (DRC, Other taxes): VAT returns filed by the 15th day of each month for the previous month's transactions" }],
+      "openItems": []
+    },
+    {
+      "code": "CD-CIT-INSTALMENT1-ANNUAL",
+      "module": "tax",
+      "title": "CIT instalment 1 (30%) - large taxpayers (DGE/CDI)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI e-Tax",
+      "rule": { "type": "annual-fixed", "month": 7, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (DRC, Tax administration): from 2024, 30% before 1 August of the year in which taxable income is earned" }],
+      "openItems": ["'Before 1 August' mapped to 31 July.", "Applies to large/medium taxpayers (DGE/CDI); calendar-year assumption."]
+    },
+    {
+      "code": "CD-CIT-INSTALMENT2-ANNUAL",
+      "module": "tax",
+      "title": "CIT instalment 2 (30%) - large taxpayers (DGE/CDI)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI e-Tax",
+      "rule": { "type": "annual-fixed", "month": 9, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (DRC, Tax administration): 30% before 1 October of the year in which taxable income is earned" }],
+      "openItems": ["'Before 1 October' mapped to 30 September."]
+    },
+    {
+      "code": "CD-CIT-INSTALMENT3-ANNUAL",
+      "module": "tax",
+      "title": "CIT instalment 3 (20%) - large taxpayers (DGE/CDI)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI e-Tax",
+      "rule": { "type": "annual-fixed", "month": 11, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (DRC, Tax administration): 20% before 1 December of the year in which taxable income is earned" }],
+      "openItems": ["'Before 1 December' mapped to 30 November."]
+    },
+    {
+      "code": "CD-CIT-SMEADVANCE-ANNUAL",
+      "module": "tax",
+      "title": "CIT advance payment (60%) - small companies",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI e-Tax",
+      "rule": { "type": "annual-fixed", "month": 1, "day": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (DRC, Tax administration): small companies make an advance payment of 60% no later than 31 January of the following year; balance by 30 April" }],
+      "openItems": ["Applies only to small companies; balance falls on CD-CIT-RETURN-ANNUAL date."]
+    },
+    {
+      "code": "CD-CIT-RETURN-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax annual return and final payment",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": "DGI e-Tax",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/democratic-republic-of-the-congo/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (DRC, Tax administration): yearly CIT return and final payment due by 30 April of the following year" }],
+      "openItems": ["Fixed date assumes a calendar (31 December) financial year."]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "country": "ET",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "ET-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Employment income tax (PAYE) remittance (monthly)",
+      "authority": "Ministry of Revenues (MoR)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 30, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ethiopia/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Ethiopia, Other taxes): tax withheld should be remitted to the MoR on or before the 30th day of the month following the payroll month" },
+        { "url": "https://taxsummaries.pwc.com/ethiopia/individual/tax-administration", "citation": "PwC (Ethiopia, Individual tax administration): PAYE paid by the end of the month following the month earned; for December payments this is 7 or 8 February (Ethiopian calendar)" }
+      ],
+      "openItems": [
+        "Ethiopia uses the Ethiopian calendar (30-day months; fiscal year ends 7 July). The real deadline is the end of the following Ethiopian month, which falls around the 7th-10th of the second Gregorian month after the payroll month. Encoded as day 30 of the following Gregorian month as an approximation: a reviewer must confirm or replace with an Ethiopian-calendar conversion.",
+        "Confirm weekend/public-holiday treatment with the MoR."
+      ]
+    },
+    {
+      "code": "ET-PENSION-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Private organisation employees' pension contributions (monthly)",
+      "authority": "Private Organizations Employees' Social Security Administration",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 30, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ethiopia/individual/other-taxes", "citation": "PwC Worldwide Tax Summaries (Ethiopia, Other taxes): employer must remit both employee (7%) and employer (11%) contributions within 30 days from the date of deduction" }
+      ],
+      "openItems": [
+        "Rule is '30 days from the date of deduction', not a fixed day; encoded as day 30 of the following month assuming deduction at month end.",
+        "Secondary sources count the 30 days from the end of the month in which salary was paid; confirm against Proclamation 1268/2022 (which repealed Proclamation 715/2011).",
+        "Ethiopian calendar applies (fiscal year ends 7 July); Gregorian dates are approximations."
+      ]
+    },
+    {
+      "code": "ET-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Ministry of Revenues (MoR)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 31, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://quaderno.io/guides/ethiopia/vat/", "citation": "Quaderno Ethiopia VAT guide: you have until the last day of the month following the end of your reporting period" },
+        { "url": "https://taxsummaries.pwc.com/ethiopia/corporate/other-taxes", "citation": "PwC (Ethiopia, Other taxes): refers to monthly VAT returns (no due day stated)" }
+      ],
+      "openItems": [
+        "Only a secondary source states the due day; confirm against VAT Proclamation No. 1341/2024 and MoR guidance. One secondary source (vatcalc) claims the 21st of the following month - conflict noted.",
+        "dayOfMonth 31 = last day of the month. Ethiopian calendar months differ from Gregorian months; Gregorian dates are approximations.",
+        "Turnover tax (TOT) for non-VAT-registered small taxpayers not researched."
+      ]
+    },
+    {
+      "code": "ET-CIT-RETURN",
+      "module": "tax",
+      "title": "Business income (corporate) tax annual return and payment",
+      "authority": "Ministry of Revenues (MoR)",
+      "portal": null,
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 4 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/ethiopia/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Ethiopia, Tax administration): return due on the last day of the fourth month after the end of the tax year; payment on or before the same date" },
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC CIT due dates quick chart (Ethiopia): return and payment by the last day of the fourth month after year-end" }
+      ],
+      "openItems": [
+        "The Ethiopian tax year runs 8 July - 7 July (Ethiopian calendar). For a 7 July year-end the true deadline is the end of the 4th Ethiopian month (around early-to-mid November Gregorian); the engine computes from the Gregorian year-end month, so set the client's fiscalYearEndMonth carefully and have a reviewer confirm the Gregorian date.",
+        "Advance (quarterly) tax instalments of 25% of prior-year tax are described inconsistently by PwC (quick chart: within 30 days after each quarter end; tax administration page: after the return due date). Not encoded until confirmed against the Income Tax Proclamation."
+      ]
+    }
+  ]
+}

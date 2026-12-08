@@ -1,0 +1,55 @@
+{
+  "country": "LS",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "LS-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE remittance (monthly)",
+      "authority": "Revenue Services Lesotho (RSL)",
+      "portal": "RSL e-Tax",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.teamed.global/country-hiring-guides/lesotho/tax-and-payroll",
+          "citation": "Teamed guide: employer remits PAYE to Revenue Services Lesotho by the 15th of the following month"
+        }
+      ],
+      "openItems": [
+        "RSL's own PAYE page and Employment Income guide (rsl.org.ls) reportedly state the 15th but could not be opened (connection refused); confirm with RSL."
+      ]
+    },
+    {
+      "code": "LS-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Revenue Services Lesotho (RSL)",
+      "portal": "RSL e-Tax",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 20,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.lookuptax.com/docs/country/lesotho-vat-guidelines-indirect-tax",
+          "citation": "LookupTax: returns due within twenty days after the end of the period (VAT Act 2001 s.27(1)); payment due on the return date (s.37(1)(a))"
+        }
+      ],
+      "openItems": [
+        "Converted 'within 20 days after the period' to the 20th of the following month.",
+        "Secondary source; confirm against the VAT Act 2001 text (lesotholii.org returned 403)."
+      ]
+    }
+  ]
+}

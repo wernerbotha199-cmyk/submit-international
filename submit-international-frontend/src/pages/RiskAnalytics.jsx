@@ -97,7 +97,7 @@ export default function RiskAnalytics() {
               <div key={i} style={{ padding: '10px 14px', background: '#f8fafc', borderRadius: '8px', marginTop: '8px', fontSize: '0.85rem' }}>
                 <strong>{risk.title}</strong> <span style={{ color: '#64748b' }}>({risk.module})</span>
                 <div style={{ color: '#475569', marginTop: '4px' }}>{risk.explanation}</div>
-                {risk.mitigation && <div style={{ color: '#2563eb', marginTop: '4px' }}>Mitigation: {risk.mitigation}</div>}
+                {risk.mitigation && <div style={{ color: '#183058', marginTop: '4px' }}>Mitigation: {risk.mitigation}</div>}
               </div>
             ))}
           </div>

@@ -135,7 +135,7 @@ export default function AuditReport() {
             )}
             {auditNarrative.recommendations?.length > 0 && (
               <div>
-                <strong style={{ fontSize: '0.85rem', color: '#2563eb' }}>💡 Recommendations:</strong>
+                <strong style={{ fontSize: '0.85rem', color: '#183058' }}>💡 Recommendations:</strong>
                 <ul style={{ margin: '4px 0 0', paddingLeft: '18px', fontSize: '0.85rem', color: '#374151' }}>
                   {auditNarrative.recommendations.map((r, i) => <li key={i}>{r}</li>)}
                 </ul>

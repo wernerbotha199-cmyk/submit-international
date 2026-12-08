@@ -19,7 +19,7 @@ const FILING_PORTALS = [
   { icon: '\u{1F1FF}\u{1F1E6}', name: 'SARS eFiling',                color: '#0066cc', url: 'https://www.sarsefiling.co.za' },
   { icon: '\u{1F3E2}',          name: 'CIPC e-Services',              color: '#059669', url: 'https://eservices.cipc.co.za' },
   { icon: '\u{1F6E1}',          name: 'CompEasy (COIDA)',              color: '#7c3aed', url: 'https://www.compeasy.co.za' },
-  { icon: '\u{1F477}',          name: 'UIF u-Filing',                 color: '#0891b2', url: 'https://www.ufiling.co.za' },
+  { icon: '\u{1F477}',          name: 'UIF u-Filing',                 color: '#309050', url: 'https://www.ufiling.co.za' },
   { icon: '\u{2696}',           name: 'Dept. of Employment & Labour', color: '#d97706', url: 'https://www.labour.gov.za' },
   { icon: '\u{1F4CA}',          name: 'SANAS / B-BBEE Verification',  color: '#be185d', url: 'https://www.sanas.co.za' },
 ];
@@ -127,8 +127,9 @@ export default function Dashboard() {
     try {
       const { data: res } = await api.post('/ai/chat', { messages: [...chatMessages, userMsg], countryCode: user?.preferredCountryCode || 'ZA', locale: user?.preferredLocale || 'en-ZA' });
       setChatMessages(prev => [...prev, { role: 'assistant', content: res.message || 'No response.' }]);
-    } catch {
-      setChatMessages(prev => [...prev, { role: 'assistant', content: 'Unable to connect to Emma-i. Please configure an AI provider in Settings.' }]);
+    } catch (err) {
+      const reason = err.response?.data?.message || 'Unable to reach Emma-i. Check the connection, or add an OpenRouter key in Settings → Emma-i AI assistant.';
+      setChatMessages(prev => [...prev, { role: 'assistant', content: reason }]);
     }
     setChatLoading(false);
   }, [chatInput, chatLoading, chatMessages]);
@@ -157,6 +158,7 @@ export default function Dashboard() {
               <div>
                 <strong>Active jurisdiction: {jurisdictionProfile?.catalogue?.name || user?.preferredCountryCode || 'South Africa'}</strong>
                 <span> · Interface language: {user?.preferredLocale || 'en-ZA'}</span>
+                {jurisdictionProfile?.deadlineRuntime && <span> · {jurisdictionProfile.deadlineRuntime.ruleCount ? `Live deadline engine (${jurisdictionProfile.deadlineRuntime.ruleCount} rules)` : 'Profile only — no dated deadline rules yet'}</span>}
                 <p>
                   {jurisdictionProfile?.profile
                     ? 'Operational compliance obligations are loaded for this country. Confirm current thresholds, forms and deadlines with the responsible authority before acting.'
@@ -293,7 +295,7 @@ export default function Dashboard() {
             {insights.map((insight, i) => (
               <div key={i} style={{
                 padding: '12px 16px', borderRadius: '8px', fontSize: '0.88rem',
-                background: insight.type === 'warning' ? '#fef3c7' : insight.type === 'action' ? '#dbeafe' : insight.type === 'success' ? '#dcfce7' : '#f1f5f9',
+                background: insight.type === 'warning' ? '#fef3c7' : insight.type === 'action' ? '#e3eaf5' : insight.type === 'success' ? '#dcfce7' : '#f1f5f9',
               }}>
                 <div style={{ fontWeight: 600, marginBottom: '4px' }}>
                   {insight.type === 'warning' ? '⚠' : insight.type === 'action' ? '→' : insight.type === 'success' ? '✓' : 'ℹ'} {insight.title}

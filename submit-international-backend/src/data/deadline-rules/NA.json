@@ -1,0 +1,90 @@
+{
+  "country": "NA",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "NA-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE (employee tax) return and payment (monthly)",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "portal": "ITAS",
+      "rule": { "type": "monthly", "dayOfMonth": 20, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-namibia/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Namibia, Other taxes): employee taxes are due on the 20th day of the month following the month during which the payment was made" },
+        { "url": "https://www.namra.org.na/documents/cms/uploaded/information-brochure--general-tax-information--66d64f0d7f.pdf", "citation": "NamRA General Tax Information brochure, due dates table: Employer's Tax Return - 20th day of the month following end of period" }
+      ],
+      "openItems": ["Confirm weekend/public-holiday treatment of the 20th with NamRA."]
+    },
+    {
+      "code": "NA-SSC-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Social Security Commission contributions (monthly)",
+      "authority": "Social Security Commission (SSC)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 30, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.namibiansun.com/news/ssc-lays-down-the-law-for-bosses-workers", "citation": "Namibian Sun, quoting the SSC: employers must pay contributions within the prescribed period, 30 days after the month-end (Social Security Act 34 of 1994, s21)" }
+      ],
+      "openItems": [
+        "Statutory rule is 'within 30 days after month-end'; encoded as day 30 of the following month (clamped to month end in February). Confirm against Social Security Act 34 of 1994 s21 and its regulations.",
+        "Source is a press report quoting the SSC, not the Act itself."
+      ]
+    },
+    {
+      "code": "NA-VAT-PERIODIC",
+      "module": "tax",
+      "title": "VAT return and payment",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "portal": "ITAS",
+      "rule": { "type": "monthly", "dayOfMonth": 25, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-namibia/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Namibia, Other taxes): VAT returns are due within 25 days following the month to which the VAT relates" },
+        { "url": "https://www.namra.org.na/documents/cms/uploaded/information-brochure--general-tax-information--66d64f0d7f.pdf", "citation": "NamRA General Tax Information brochure: Value Added Tax - 25th day of the month following end of period" }
+      ],
+      "openItems": [
+        "Most registered vendors have a two-month VAT tax period (farmers may have longer periods); the 25th applies to the month after the END of the tax period, not every month. The 'monthly' rule over-generates occurrences for bi-monthly filers: needs a per-client tax-period setting.",
+        "Import VAT on the deferment account is due on the 20th of the month following importation (not encoded)."
+      ]
+    },
+    {
+      "code": "NA-CIT-PROVISIONAL",
+      "module": "tax",
+      "title": "Provisional tax payments (first and second)",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "portal": "ITAS",
+      "rule": { "type": "instalments", "months": [6, 12], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-namibia/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Namibia, Tax administration): first provisional payment within six months from the commencement of the financial year (at least 40%); second on/before the last day of the tax year (at least 80%)" }
+      ],
+      "openItems": ["Confirm whether 'within six months from commencement' means the last day of month 6 (as encoded) with NamRA."]
+    },
+    {
+      "code": "NA-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual return and final payment",
+      "authority": "Namibia Revenue Agency (NamRA)",
+      "portal": "ITAS",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 7 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-namibia/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Namibia, Tax administration): return and final payment due within seven months after the financial year-end; extension up to five further months possible" },
+        { "url": "https://www.namra.org.na/documents/cms/uploaded/information-brochure--general-tax-information--66d64f0d7f.pdf", "citation": "NamRA General Tax Information brochure: Companies Tax Return - seven months after financial year end" }
+      ],
+      "openItems": ["Extension of up to five months (if no prior-year returns outstanding) not modelled."]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "country": "KM",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "KM-ITS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Salary withholding tax remittance (monthly)",
+      "authority": "Administration Générale des Impôts et des Domaines (AGID)",
+      "portal": "AGID tax office (recette des impôts)",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://justice.gouv.km/wp-content/uploads/2025/03/comores-cgi-2023.pdf",
+          "citation": "CGI 2023 art. 105: withholdings for a given month must be paid over no later than the 15th of the following month"
+        }
+      ],
+      "openItems": [
+        "Social security (Caisse de Retraite / CNPS) contribution deadline not sourced; not modelled."
+      ]
+    },
+    {
+      "code": "KM-TC-MONTHLY",
+      "module": "tax",
+      "title": "Consumption tax (taxe sur la consommation) monthly return",
+      "authority": "Administration Générale des Impôts et des Domaines (AGID)",
+      "portal": "AGID tax office (recette des impôts)",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 14,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://justice.gouv.km/wp-content/uploads/2025/03/comores-cgi-2023.pdf",
+          "citation": "CGI 2023 art. 149: every consumption tax payer must file, before the 15th of each month, a return for the previous month"
+        }
+      ],
+      "openItems": [
+        "\"Before the 15th\" encoded as day 14."
+      ]
+    },
+    {
+      "code": "KM-IS-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax return (liasse fiscale)",
+      "authority": "Administration Générale des Impôts et des Domaines (AGID)",
+      "portal": "AGID tax office (recette des impôts)",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 4,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://justice.gouv.km/wp-content/uploads/2025/03/comores-cgi-2023.pdf",
+          "citation": "CGI 2023 art. 42 (LFR 2022): taxpayers must file the results declaration (liasse fiscale) no later than 30 April"
+        }
+      ],
+      "openItems": [
+        "Conflict: art. 38 still says the year-end regularisation is made on 31 March at liasse filing; art. 42 (amended 2022) says 30 April. Confirm with AGID.",
+        "Minimum tax 1.5% of prior-year turnover (art. 35)."
+      ]
+    },
+    {
+      "code": "KM-ISACOMPTE1-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalment 1",
+      "authority": "Administration Générale des Impôts et des Domaines (AGID)",
+      "portal": "AGID tax office (recette des impôts)",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 6,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://justice.gouv.km/wp-content/uploads/2025/03/comores-cgi-2023.pdf",
+          "citation": "CGI 2023 art. 38: three provisional instalments due 30 June, 30 September and 31 December, each one quarter of prior-year tax"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "KM-ISACOMPTE2-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalment 2",
+      "authority": "Administration Générale des Impôts et des Domaines (AGID)",
+      "portal": "AGID tax office (recette des impôts)",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 9,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://justice.gouv.km/wp-content/uploads/2025/03/comores-cgi-2023.pdf",
+          "citation": "CGI 2023 art. 38: instalments due 30 June, 30 September and 31 December"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "KM-ISACOMPTE3-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalment 3",
+      "authority": "Administration Générale des Impôts et des Domaines (AGID)",
+      "portal": "AGID tax office (recette des impôts)",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 12,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://justice.gouv.km/wp-content/uploads/2025/03/comores-cgi-2023.pdf",
+          "citation": "CGI 2023 art. 38: instalments due 30 June, 30 September and 31 December"
+        }
+      ],
+      "openItems": []
+    }
+  ]
+}

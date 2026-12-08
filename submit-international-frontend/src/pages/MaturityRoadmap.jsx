@@ -161,11 +161,11 @@ export default function MaturityRoadmap() {
               </div>
             )}
             {maturityAdvice.nextLevel && (
-              <div style={{ background: '#eff6ff', padding: '12px 16px', borderRadius: '8px', fontSize: '0.85rem' }}>
+              <div style={{ background: '#f2f6fb', padding: '12px 16px', borderRadius: '8px', fontSize: '0.85rem' }}>
                 <strong>Next: Level {maturityAdvice.nextLevel.level} — {maturityAdvice.nextLevel.name}</strong>
                 <p style={{ margin: '4px 0 0', color: '#475569' }}>{maturityAdvice.nextLevel.description}</p>
                 {maturityAdvice.nextLevel.estimatedMonths && (
-                  <p style={{ margin: '4px 0 0', color: '#2563eb' }}>Estimated: {maturityAdvice.nextLevel.estimatedMonths} months</p>
+                  <p style={{ margin: '4px 0 0', color: '#183058' }}>Estimated: {maturityAdvice.nextLevel.estimatedMonths} months</p>
                 )}
               </div>
             )}

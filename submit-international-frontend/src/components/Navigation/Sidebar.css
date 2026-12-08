@@ -4,19 +4,21 @@
   color: #e9f0f5; display: flex; flex-direction: column;
   border-right: 1px solid rgba(255,255,255,.07); overflow-y: auto;
 }
-.sidebar-header { min-height: 76px; padding: 18px 19px; border-bottom: 1px solid rgba(255,255,255,.10); display:flex; align-items:center; justify-content:space-between; }
+.sidebar-header { min-height: 112px; padding: 20px 18px 16px; border-bottom: 1px solid rgba(255,255,255,.10); display:flex; align-items:center; justify-content:space-between; }
 .logo { display:flex; align-items:center; gap:11px; font-weight:650; font-size:14px; letter-spacing:.1px; }
-.logo-icon { width:34px; height:34px; display:grid; place-items:center; border-radius:9px; background:rgba(22,139,139,.2); color:#7ed0c7; font-size:19px; }
-.logo-text { color:#f4f7fa; }
+.logo { text-decoration:none; }
+.logo-image { display:block; width:196px; height:auto; filter:drop-shadow(0 2px 8px rgba(0,0,0,.25)); }
+.footer-brand { display:flex; align-items:center; gap:8px; color:#b6c4d6; font-weight:600; }
+.footer-brand img { border-radius:5px; }
 .close-btn { display:none; background:transparent; border:0; color:#fff; font-size:20px; cursor:pointer; }
 .sidebar-nav { flex:1; padding:17px 11px; display:flex; flex-direction:column; gap:3px; }
 .nav-item-group { padding:0; }
 .nav-label { padding:8px 12px; font-size:10px; font-weight:700; text-transform:uppercase; color:#8fa2b4; letter-spacing:1.15px; }
 .nav-link { display:flex; align-items:center; gap:12px; min-height:39px; padding:8px 12px; color:#c6d2dc; text-decoration:none; border-radius:6px; transition:background .16s ease,color .16s ease; font-size:13px; font-weight:500; }
 .nav-link:hover { background:rgba(255,255,255,.075); color:#fff; }
-.nav-link.active { background:rgba(22,139,139,.22); color:#fff; box-shadow:inset 3px 0 #45b9ad; }
+.nav-link.active { background:linear-gradient(90deg, rgba(63,180,104,.22), rgba(63,180,104,.06)); color:#fff; box-shadow:inset 3px 0 #3fb468; }
 .nav-icon { width:19px; min-width:19px; text-align:center; color:#9db1c1; font-size:15px; filter:grayscale(1); }
-.nav-link.active .nav-icon { color:#78d0c6; }
+.nav-link.active .nav-icon { color:#8fd6a6; }
 .submenu { display:flex; flex-direction:column; gap:2px; padding:2px 0 8px 16px; border-left:1px solid rgba(255,255,255,.12); margin-left:20px; }
 .submenu-link { min-height:31px; padding:6px 10px; font-size:12px; color:#b7c5d1; }
 .sidebar-footer { padding:15px 18px 18px; border-top:1px solid rgba(255,255,255,.10); text-align:left; font-size:11px; color:#91a4b5; }

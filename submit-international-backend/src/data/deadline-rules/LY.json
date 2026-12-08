@@ -1,0 +1,52 @@
+{
+  "country": "LY",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "LY-SOCSEC-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Social security contributions (monthly)",
+      "authority": "Social Security Fund (Libya)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/libya/corporate/other-taxes", "citation": "PwC: social security payable monthly, within ten days after the month end" }
+      ],
+      "openItems": ["Rule is 'within 10 days after month end', expressed as day 10 of the following month.", "Payroll income tax (PIT) is due 60 days (+15 days grace) after month end per PwC; not expressible with current rule types, not captured."]
+    },
+    {
+      "code": "LY-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Corporate income tax quarterly payments",
+      "authority": "Libyan Tax Authority",
+      "portal": null,
+      "rule": { "type": "instalments", "months": [3, 6, 9, 12], "dayOfMonth": 10 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/libya/corporate/tax-administration", "citation": "PwC: CIT payable quarterly (10 March, 10 June, 10 September, 10 December), generally starting from the first quarterly date after assessment" },
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC quick chart: CIT payable quarterly on 10 June, 10 September, 10 December and 10 March after assessment" }
+      ],
+      "openItems": ["These are fixed calendar dates after assessment; months [3,6,9,12] are correct only for a calendar-year accounting period.", "Payments start only after an assessment is issued; a missed instalment accelerates the remainder."]
+    },
+    {
+      "code": "LY-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual return",
+      "authority": "Libyan Tax Authority",
+      "portal": null,
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 4 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/libya/corporate/tax-administration", "citation": "PwC: annual filing within four months of year-end, or one month after the audit report if earlier" }
+      ],
+      "openItems": ["Earlier deadline applies if the audit report is issued sooner (one month after the audit report); not captured."]
+    }
+  ]
+}

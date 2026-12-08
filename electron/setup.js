@@ -2,7 +2,6 @@ const $ = (id) => document.getElementById(id);
 const panels = [...document.querySelectorAll('.step-panel')];
 const stepItems = [...document.querySelectorAll('.stepper li')];
 let currentStep = 0;
-let ollamaStatus = null;
 let backendReady = false;
 let dbReady = false;
 let provisioning = false;
@@ -20,75 +19,14 @@ function showStep(index) {
   $('back').disabled = currentStep === 0;
   $('next').hidden = currentStep === panels.length - 1;
   $('stepStatus').textContent = `Step ${currentStep + 1} of ${panels.length}`;
-  if (currentStep === 3 && !ollamaStatus) checkOllama();
     const focusId = currentStep === 2 ? 'dbButton' : (currentStep === panels.length - 1 ? 'launch' : 'next');
     $(focusId).focus();
-}
-
-async function checkOllama() {
-  $('status').textContent = 'Checking local Ollama service…';
-  $('check').disabled = true;
-  try {
-    ollamaStatus = await window.submitSetup.status();
-    $('status').textContent = ollamaStatus.running
-      ? `Ollama is running. ${ollamaStatus.modelReady ? 'The starter model is ready.' : 'The starter model is not downloaded yet.'}`
-      : ollamaStatus.installed
-        ? 'Ollama is installed, but its local service is not responding. Start Ollama and check again.'
-        : 'Ollama was not detected. You can install it or continue without AI.';
-    $('pull').disabled = !ollamaStatus.running || ollamaStatus.modelReady;
-    $('install').hidden = Boolean(ollamaStatus.running);
-    $('aiHelp').textContent = ollamaStatus.modelReady
-      ? `Ready to use ${ollamaStatus.model}. AI responses can be inaccurate and should be checked.`
-      : 'Ollama is optional. SubMIT can open without it.';
-    if (ollamaStatus.modelReady) $('log').textContent = `Ready: ${ollamaStatus.model}`;
-  } catch (error) {
-    ollamaStatus = null;
-    $('status').textContent = `Could not check Ollama: ${error.message}`;
-  } finally {
-    $('check').disabled = false;
-  }
 }
 
 $('back').addEventListener('click', () => showStep(currentStep - 1));
 $('next').addEventListener('click', () => showStep(currentStep + 1));
 
-$('check').addEventListener('click', checkOllama);
-$('install').addEventListener('click', async () => {
-  $('install').disabled = true;
-  $('status').textContent = 'Installing Ollama. Keep this window open…';
-  $('log').textContent = '';
-  try {
-    ollamaStatus = await window.submitSetup.openInstaller();
-    await checkOllama();
-  } catch (error) {
-    $('status').textContent = `Ollama could not be installed automatically: ${error.message} You can continue without AI.`;
-  } finally {
-    $('install').disabled = false;
-  }
-});
-
-$('pull').addEventListener('click', async () => {
-  $('pull').disabled = true;
-  $('log').textContent = 'Starting the model download…';
-  try {
-    const result = await window.submitSetup.pullModel();
-    $('log').textContent += `\nDownload complete: ${result.model}`;
-    ollamaStatus = null;
-    await checkOllama();
-  } catch (error) {
-    $('log').textContent += `\n${error.message}`;
-    $('pull').disabled = false;
-  }
-});
-
-$('cancel').addEventListener('click', async () => {
-  try {
-    await window.submitSetup.cancelPull();
-    $('log').textContent += '\nDownload cancellation requested.';
-  } catch (error) {
-    $('log').textContent += `\n${error.message}`;
-  }
-});
+$('openKeys').addEventListener('click', () => window.submitSetup.openOpenRouterKeys());
 
 async function provisionDatabase() {
   if (provisioning) return dbReady;
@@ -143,11 +81,6 @@ $('launch').addEventListener('click', async () => {
 
 $('openApp').addEventListener('click', () => {
   if (backendReady) window.location.href = 'http://127.0.0.1:5100/';
-});
-
-window.submitSetup.onPullProgress((text) => {
-  $('log').textContent = (`${$('log').textContent}\n${text}`).slice(-10000);
-  $('log').scrollTop = $('log').scrollHeight;
 });
 
 window.submitSetup.onProvisionProgress((event) => {

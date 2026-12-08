@@ -38,10 +38,9 @@ export default function Sidebar({ isOpen, onClose }) {
   return (
     <aside className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
       <div className="sidebar-header">
-        <div className="logo">
-          <span className="logo-icon"><Icon name="brand" size={22} strokeWidth={2} /></span>
-          <span className="logo-text">SubMIT™ International</span>
-        </div>
+        <NavLink to="/" className="logo" aria-label="SubMIT International — Dashboard" onClick={() => onClose()}>
+          <img src="/assets/brand/submit-logo-light.png" alt="SubMIT International" className="logo-image" width="196" height="90" />
+        </NavLink>
         <button type="button" className="close-btn" onClick={onClose} aria-label="Close sidebar">
           <Icon name="close" />
         </button>
@@ -85,7 +84,7 @@ export default function Sidebar({ isOpen, onClose }) {
       </nav>
 
       <div className="sidebar-footer">
-        <p>Powered by Emma-i™ AI</p>
+        <p className="footer-brand"><img src="/assets/brand/submit-mark.png" alt="" width="18" height="18" /> Emma-i™ AI · OpenRouter</p>
         <p className="version">v3.1.0</p>
       </div>
     </aside>

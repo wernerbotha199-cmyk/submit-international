@@ -1,0 +1,81 @@
+{
+  "country": "GQ",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "GQ-PIT-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Employee income tax withholding remittance (monthly)",
+      "authority": "Ministerio de Hacienda, Economia y Planificacion - Direccion General de Impuestos y Contribuciones",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/equatorial-guinea/individual/tax-administration", "citation": "PwC: withheld PIT paid to the Public Treasury during the first 15 days of the month following the month of salary payment" }
+      ],
+      "openItems": ["INSESO social security (21.5% employer / 4.5% employee) is monthly but no payment day was found - not modelled."]
+    },
+    {
+      "code": "GQ-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return (monthly)",
+      "authority": "Ministerio de Hacienda, Economia y Planificacion - Direccion General de Impuestos y Contribuciones",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.healyconsultants.com/equatorial-guinea-company-registration/accounting-and-legal/", "citation": "Healy Consultants: VAT returns filed monthly by the 15th of the following month; payment within 15 days after filing" }
+      ],
+      "openItems": ["Secondary source only; confirm against the tax code.", "Payment reportedly due within 15 days after filing - not modelled separately."]
+    },
+    {
+      "code": "GQ-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax return",
+      "authority": "Ministerio de Hacienda, Economia y Planificacion - Direccion General de Impuestos y Contribuciones",
+      "portal": null,
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 6 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/equatorial-guinea/corporate/tax-administration", "citation": "PwC: CIT returns filed within the first six months of the year following the fiscal year; CIT payment within 15 days following filing" }
+      ],
+      "openItems": ["Conflict: Healy Consultants gives 30 April of the following year. PwC (six months) used; confirm against the current tax code.", "CIT payment due within 15 days after filing - not modelled separately."]
+    },
+    {
+      "code": "GQ-MIT-JUL-ANNUAL",
+      "module": "tax",
+      "title": "Minimum income tax (MIT) payment - July",
+      "authority": "Ministerio de Hacienda, Economia y Planificacion - Direccion General de Impuestos y Contribuciones",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 7, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/equatorial-guinea/corporate/tax-administration", "citation": "PwC: the MIT is due by 15 July and 15 January" }
+      ],
+      "openItems": ["Assumes December year-end. Confirm how MIT payments interact with the CIT liability."]
+    },
+    {
+      "code": "GQ-MIT-JAN-ANNUAL",
+      "module": "tax",
+      "title": "Minimum income tax (MIT) payment - January",
+      "authority": "Ministerio de Hacienda, Economia y Planificacion - Direccion General de Impuestos y Contribuciones",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 1, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/equatorial-guinea/corporate/tax-administration", "citation": "PwC: the MIT is due by 15 July and 15 January" }
+      ],
+      "openItems": ["Assumes December year-end."]
+    }
+  ]
+}
