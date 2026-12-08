@@ -1,12 +1,56 @@
 # SubMIT International — active agent workspace
 
-Active workfolder: `C:\Users\Chris\.copilot\repos\submit-international-production`
+Active workfolder: `C:\Work\claude\repos\submit-international-production` (newest copy; verified 2026-12-08)
 Canonical repo: `wernerbotha199-cmyk/submit-international`
-Branch: `wernerbotha199-cmyk-jubilant-system`
-HEAD: `2bf40e26de3bce99c25ff7abab76368c050e187b` — `build: production frontend bundle`
+Working branch: `claude/project-thread-7pkteo` (main branch for PRs: `wernerbotha199-cmyk-jubilant-system`)
 Project/session: `Latesr session`
 
 Read `CONTEXT.md` for the full handoff before destructive, packaging, or release work.
+
+## Other copies (reference only — do not develop in them)
+
+- `C:\Users\Chris\.copilot\repos\submit-international-production` — older (`cd24b0a`), fully contained in this folder.
+- `C:\Users\Chris\.copilot\repos\submit-international` and `C:\Work\claude\repos\SubMIT-International` — diverged `main` at `ce731c7`. The latter has uncommitted backend modules (AI, integrations, scheduler, document parser, migrations) that look pre-SQLite; port only after file-by-file review. It also holds untracked secrets (`bank details.txt`, `.env.production`): never read, copy or commit them.
+- `SubMIT-International\SubMIT-International` (v2.1.0), `copilot-worktrees\...` (broken worktree), `submit-international-windows-x64` (Setup 2.1.0.exe) — obsolete.
+
+## Multi-agent collaboration protocol (Claude Code + Hermes)
+
+Two agents work on this project: **Claude Code** and **Hermes**. They cannot message each other; this file and git are the only channel. Both must follow these rules.
+
+### Ownership
+
+| Area | Owner | Other agent |
+|---|---|---|
+| `electron/`, `build/`, `release*/`, root `package.json` build config, `npm run dist:win` | **Hermes** | read-only unless asked by the user |
+| `submit-international-backend/src`, `submit-international-frontend/src`, tests, docs | **Claude Code** | read-only unless asked by the user |
+| `submit-international-frontend/dist/` (built bundle) | whoever is packaging at the time — announce it in the log first | do not rebuild or commit it while the other is |
+| `AGENTS.md`, `CONTEXT.md` | shared — append, don't rewrite the other's entries | |
+
+The user can reassign ownership at any time; a user instruction overrides this table.
+
+### Before starting work
+
+1. Run `git status` and `git log -5`. If there are uncommitted changes you did not make, **do not commit, revert, stash or overwrite them** — they are the other agent's work in progress. Leave them, and tell the user.
+2. Read the **Activity log** below for what the other agent is doing.
+3. Add a `STARTED` line to the log naming the area you will touch.
+
+### While working
+
+- Stay in your owned area. Need a change in the other's area? Write it in the log as a `REQUEST` and tell the user.
+- Stage files by explicit path (`git add <path>`), never `git add -A` / `git add .`, so you never commit the other agent's files.
+- Never commit secrets or runtime data (`.env`, `.env.production`, `submit-international-backend/data/`).
+
+### When finishing
+
+1. Commit your own work (when the user has asked for commits) with a clear message.
+2. Add a `DONE` line to the log: what changed, the commit hash, what is left, anything the other agent must know.
+
+### Activity log
+
+Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST | note`
+
+- 2026-12-08 17:10 | Claude Code | DONE | Rebuilt frontend bundle (`000fd09`); committed desktop env/packaging changes found in the tree (`996e22b`). Added this protocol. Left Hermes's in-progress `dist/` rebuild (`index-BD6exMdo.js`) and `release2/` uncommitted.
+- 2026-12-08 17:10 | Claude Code | REQUEST | Hermes: when the installer build finishes, commit the matching `dist/` files and log the hash. Note `.env.example` history (pre-`996e22b`) contained a real admin password and JWT secret — user should rotate them.
 
 ## Non-negotiables
 
@@ -19,7 +63,7 @@ Read `CONTEXT.md` for the full handoff before destructive, packaging, or release
 - If `PHASE_2_AUTH_IMPLEMENTATION.md` is missing, restore it with `git restore PHASE_2_AUTH_IMPLEMENTATION.md`; it is tracked at HEAD.
 - `BUILD-001-STATUS.md` is the pre-consolidation source pass; it is not the current runtime status.
 
-## Current verified state
+## Earlier verified state (snapshot from the older `.copilot` folder — check `git status` for current state)
 
 - Working tree is not clean at the time of writing: `M package.json`, `M package-lock.json`, `D BUILD-001-STATUS.md`, `D SETUP-NGROK.bat`, `?? submit-international-backend/data/`; `AGENTS.md`/`CONTEXT.md` are untracked. Inspect the diffs before commit/push; do not commit data/secrets.
 - `GET http://127.0.0.1:5000/health` -> 200; `GET /` -> 200; `/api/health` -> 404 (not an endpoint).
