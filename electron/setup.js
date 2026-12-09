@@ -5,6 +5,7 @@ let currentStep = 0;
 let backendReady = false;
 let dbReady = false;
 let provisioning = false;
+let appUrl = 'http://127.0.0.1:5100/';
 
 function showStep(index) {
   currentStep = Math.max(0, Math.min(index, panels.length - 1));
@@ -69,10 +70,11 @@ $('launch').addEventListener('click', async () => {
       const ready = await provisionDatabase();
       if (!ready) throw new Error('Database setup failed.');
     }
-    await window.submitSetup.launchApp();
+    const started = await window.submitSetup.launchApp();
+    if (started?.url) appUrl = started.url.replace(/\/?$/, '/');
         backendReady = true;
         $('launchStatus').textContent = 'Opening the application…';
-        window.location.href = 'http://127.0.0.1:5100/';
+        window.location.href = appUrl;
       } catch (error) {
     $('launchStatus').textContent = `Could not start SubMIT: ${error.message}`;
     $('launch').disabled = false;
@@ -80,7 +82,7 @@ $('launch').addEventListener('click', async () => {
 });
 
 $('openApp').addEventListener('click', () => {
-  if (backendReady) window.location.href = 'http://127.0.0.1:5100/';
+  if (backendReady) window.location.href = appUrl;
 });
 
 window.submitSetup.onProvisionProgress((event) => {
@@ -94,5 +96,5 @@ window.submitSetup.onProvisionProgress((event) => {
 // then hand them a single Start action. The installer launches this app for them.
 showStep(2);
 provisionDatabase().then((ready) => {
-  if (ready) showStep(4);
+  if (ready) showStep(3);
 });

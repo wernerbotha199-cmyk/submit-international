@@ -23,12 +23,13 @@ import { eventStream, publishWrites } from './services/realtime.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const app = express();
+const appVersion = (()=>{ try { return JSON.parse(readFileSync(path.join(__dirname,'../package.json'),'utf8')).version; } catch { return 'unknown'; } })();
 const allowedOrigins = [process.env.FRONTEND_URL || 'http://localhost:5173'];
 app.use(cors({
   origin: (origin, cb) => {
-    const localOrigins = ['http://localhost:5000','http://127.0.0.1:5000','http://127.0.0.1:5100'];
+    const localOrigins = ['http://localhost:5000','http://127.0.0.1:5000','http://127.0.0.1:5100','http://localhost:5100',process.env.PORT?`http://127.0.0.1:${process.env.PORT}`:null,process.env.PORT?`http://localhost:${process.env.PORT}`:null];
     if (!origin || allowedOrigins.includes(origin) || localOrigins.includes(origin)) return cb(null,true);
-    return cb(new Error('Origin not allowed by CORS'));
+    return cb(null,false);
   }, credentials:true,
 }));
 app.use(express.json({limit:'50mb'}));
@@ -54,7 +55,7 @@ app.get('/api/version',(_req,res)=>{
 });
 app.get('/health',async(_req,res)=>{
   const dbHealthy=await healthCheck();
-  res.json({status:dbHealthy?'ok':'degraded',timestamp:new Date().toISOString(),database:dbHealthy?'connected':'disconnected',uptime:process.uptime(),version:process.env.npm_package_version||'2.0.0'});
+  res.json({status:dbHealthy?'ok':'degraded',timestamp:new Date().toISOString(),database:dbHealthy?'connected':'disconnected',uptime:process.uptime(),version:process.env.SUBMIT_APP_VERSION||process.env.npm_package_version||appVersion});
 });
 const distPath=process.env.FRONTEND_DIST_DIR||path.join(__dirname,'../../submit-international-frontend/dist');
 app.use(express.static(distPath));
@@ -62,5 +63,6 @@ app.get('*',(req,res,next)=>{
   if(req.path.startsWith('/api')||req.path==='/health') return next();
   res.sendFile(path.join(distPath,'index.html'));
 });
+app.use('/api',(req,res)=>res.status(404).json({success:false,message:`No API endpoint for ${req.method} ${req.originalUrl}`}));
 app.use(errorHandler);
 export default app;

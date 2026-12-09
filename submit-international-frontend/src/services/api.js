@@ -21,4 +21,21 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+// An expired or revoked session (24 h tokens) sends the user back to sign in instead of
+// leaving every page failing silently.
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const status = error.response?.status;
+    const url = error.config?.url || '';
+    if (status === 401 && localStorage.getItem('token') && !/\/auth\/(login|register|logout)/.test(url)) {
+      localStorage.removeItem('token');
+      if (typeof window !== 'undefined' && !/\/login$/.test(window.location.pathname)) {
+        window.location.assign('/login?expired=1');
+      }
+    }
+    return Promise.reject(error);
+  },
+);
+
 export default api;

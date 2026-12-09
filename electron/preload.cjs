@@ -2,6 +2,7 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('submitSetup', {
   openOpenRouterKeys: () => ipcRenderer.invoke('setup:open-openrouter-keys'),
+  openExternal: (url) => ipcRenderer.invoke('setup:open-external', url),
   launchApp: () => ipcRenderer.invoke('setup:launch-app'),
   provisionDatabase: () => ipcRenderer.invoke('setup:provision-database'),
   onProvisionProgress: (callback) => {

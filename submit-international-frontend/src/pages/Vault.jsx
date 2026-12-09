@@ -4,6 +4,7 @@ import './Vault.css';
 
 const API = '/api/documents';
 const getToken = () => localStorage.getItem('token');
+const authHeaders = () => ({ Authorization: `Bearer ${getToken()}` });
 
 const CATEGORIES = [
   { value: '', label: 'All Documents' },
@@ -87,7 +88,7 @@ export default function VaultPage() {
     try {
       const res = await fetch(`${API}/${deleteId}`, {
         method: 'DELETE',
-        headers: authHeader,
+        headers: authHeaders(),
       });
       if (!res.ok) throw new Error();
       toast.success('Document deleted');
@@ -103,7 +104,7 @@ export default function VaultPage() {
     try {
       const res = await fetch(`${API}/${doc.id}/analyze`, {
         method: 'POST',
-        headers: authHeader,
+        headers: authHeaders(),
       });
       const data = await res.json();
       if (data.status === 'success') {
@@ -251,8 +252,8 @@ function UploadModal({ onClose, onSuccess }) {
         body: fd,
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Upload failed');
-      toast.success('Document uploaded — extraction in progress');
+      if (!res.ok) throw new Error(data.message || data.error || 'Upload failed');
+      toast.success('Document uploaded');
       onSuccess();
     } catch (err) {
       toast.error(err.message);

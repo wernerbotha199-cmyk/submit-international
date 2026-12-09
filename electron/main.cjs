@@ -4,12 +4,14 @@ const secrets = require('./secrets.cjs');
 const fs = require('node:fs');
 const { spawn, execFile } = require('node:child_process');
 const { promisify } = require('node:util');
+const net = require('node:net');
 const path = require('node:path');
 
 const execFileAsync = promisify(execFile);
 const API_HOST = '127.0.0.1';
-const API_PORT = 5100;
-const API_URL = `http://${API_HOST}:${API_PORT}`;
+const PREFERRED_PORT = 5100;
+let API_PORT = PREFERRED_PORT;
+let API_URL = `http://${API_HOST}:${API_PORT}`;
 let win;
 let backendProcess;
 let backendStarting;
@@ -32,6 +34,11 @@ function createWindow() {
     },
   });
   win.once('ready-to-show', () => win.show());
+  // Links that open a new window (provider key pages, help) go to the user's browser.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https:\/\//i.test(url)) void shell.openExternal(url);
+    return { action: 'deny' };
+  });
   win.setMenuBarVisibility(false);
   if (setupComplete()) {
     win.loadFile(path.join(__dirname, 'splash.html'));
@@ -49,10 +56,38 @@ function createWindow() {
 // First-run setup is complete once the database was provisioned and the app launched once.
 function setupComplete() {
   try {
-    return Boolean(secrets.load()?.setupComplete);
-  } catch {
-    return false;
+    if (secrets.load()?.setupComplete) return true;
+  } catch { /* fall through */ }
+  // An existing database means setup already ran (for example after secrets were reset).
+  return fs.existsSync(path.join(app.getPath('userData'), 'submit.sqlite'));
+}
+
+function portFree(port) {
+  return new Promise((resolve) => {
+    const server = net.createServer();
+    server.once('error', () => resolve(false));
+    server.once('listening', () => server.close(() => resolve(true)));
+    server.listen(port, API_HOST);
+  });
+}
+
+// Use 5100 when it is free; otherwise the next free port, so another program (or a backend
+// left over from a crash) cannot block startup.
+async function choosePort() {
+  for (let port = PREFERRED_PORT; port < PREFERRED_PORT + 40; port += 1) {
+    if (await portFree(port)) return port;
   }
+  throw new Error(`No free local port between ${PREFERRED_PORT} and ${PREFERRED_PORT + 39}.`);
+}
+
+// Variables in the user's own Windows environment must not change how the packaged app
+// behaves (an OPENROUTER_API_KEY there once made the AI work only on the developer's PC).
+function cleanEnvironment() {
+  const env = { ...process.env };
+  for (const key of Object.keys(env)) {
+    if (/^(OPENROUTER|OPENAI|GEMINI|GOOGLE_API|GROQ|NVIDIA|AI_SETTINGS|DATABASE_|JWT_|NODE_OPTIONS$|PORT$|HOST$|FRONTEND_|DOCUMENT_STORAGE|SUPERADMIN_|SMTP_|WHATSAPP_)/i.test(key)) delete env[key];
+  }
+  return env;
 }
 
 function markSetupComplete() {
@@ -128,12 +163,15 @@ async function startBackend() {
         let backendListening = false;
         let backendOutput = '';
         const appendOutput = (chunk) => { backendOutput = (backendOutput + chunk.toString()).slice(-12000); };
+        API_PORT = await choosePort();
+        API_URL = `http://${API_HOST}:${API_PORT}`;
         const child = spawn(process.execPath, [entry], {
           cwd: backendRoot(),
           windowsHide: true,
           stdio: ['ignore', 'pipe', 'pipe'],
           env: {
-            ...process.env,
+            ...cleanEnvironment(),
+            SUBMIT_APP_VERSION: app.getVersion(),
             ELECTRON_RUN_AS_NODE: '1',
             HOST: API_HOST,
             PORT: String(API_PORT),
@@ -169,9 +207,14 @@ async function startBackend() {
   }
 }
 
-// Emma-i uses OpenRouter's free models router; the key is entered later in Settings → AI Assistant.
+// Emma-i keys (Google AI Studio by default) are entered later in Settings → AI Assistant.
 ipcMain.handle('setup:open-openrouter-keys', async () => {
-  await shell.openExternal('https://openrouter.ai/settings/keys');
+  await shell.openExternal('https://aistudio.google.com/apikey');
+  return { opened: true };
+});
+ipcMain.handle('setup:open-external', async (_event, url) => {
+  if (typeof url !== 'string' || !/^https:\/\//i.test(url)) return { opened: false };
+  await shell.openExternal(url);
   return { opened: true };
 });
 ipcMain.handle('setup:launch-app', async () => {
@@ -219,8 +262,13 @@ if (!app.requestSingleInstanceLock()) {
   app.setAppUserModelId('com.sailabs.submitinternational');
   app.whenReady().then(createWindow);
 }
-app.on('before-quit', () => {
-  void stopBackend();
+let quitting = false;
+app.on('before-quit', (event) => {
+  if (quitting || !backendProcess) return;
+  // Wait for the backend to stop so it cannot linger and hold the port or the database.
+  event.preventDefault();
+  quitting = true;
+  stopBackend().finally(() => app.quit());
 });
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();

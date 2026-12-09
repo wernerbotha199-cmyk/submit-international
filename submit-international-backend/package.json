@@ -1,6 +1,6 @@
 {
   "name": "submit-international-backend",
-  "version": "3.1.0",
+  "version": "3.2.1",
   "description": "SubMIT International Express backend",
   "type": "module",
   "main": "src/app.js",

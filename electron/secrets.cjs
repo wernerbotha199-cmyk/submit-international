@@ -24,7 +24,11 @@ function load() {
     const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (!raw.jwt) return null;
     return { jwtSecret: decrypt(raw.jwt), ready: raw.ready !== false, setupComplete: raw.setupComplete === true };
-  } catch {
+  } catch (error) {
+    // Unreadable (corrupted, or encrypted for another Windows user). Keep the old file for
+    // diagnosis instead of overwriting it silently; a new secret is created next.
+    try { fs.renameSync(file, `${file}.unreadable-${Date.now()}`); } catch { /* ignore */ }
+    console.error('[SubMIT] secrets.bin could not be read; a new session secret will be created. Users must sign in again and AI keys must be re-entered.', error.message);
     return null;
   }
 }

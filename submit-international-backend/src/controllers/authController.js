@@ -125,13 +125,15 @@ export const register = async (req, res, next) => {
     const lastName = nameParts.slice(1).join(' ') || nameParts[0];
 
     const user = await db.tx(async (transaction) => {
+      // The first account on an installation administers the platform (desktop installs have no other admin).
+      const firstAccount = !(await transaction.oneOrNone('SELECT 1 AS found FROM users WHERE is_super_admin = 1 LIMIT 1'));
       const createdUser = await transaction.one(
         `INSERT INTO users
-          (email, password_hash, first_name, last_name, company_name, role, preferred_country_code, preferred_locale)
-         VALUES ($1, $2, $3, $4, $5, 'admin', $6, $7)
+          (email, password_hash, first_name, last_name, company_name, role, preferred_country_code, preferred_locale, is_super_admin)
+         VALUES ($1, $2, $3, $4, $5, 'admin', $6, $7, $8)
          RETURNING id, email, first_name, last_name, company_name, role, company_id,
            preferred_country_code, preferred_locale, onboarding_complete, is_active, is_super_admin`,
-        [email, passwordHash, firstName, lastName, companyName, countryCode, locale]
+        [email, passwordHash, firstName, lastName, companyName, countryCode, locale, firstAccount ? 1 : 0]
       );
       const company = await transaction.one(
         `INSERT INTO companies (id, owner_user_id, name, country_code)

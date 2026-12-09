@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSettingsStore } from '../stores/settingsStore';
 import { useAuthStore } from '../stores/authStore';
 import { localeOptions } from '../i18n/africaLocales';
@@ -6,15 +6,10 @@ import Icon from '../components/Icon';
 import api from '../services/api';
 import './Settings.css';
 
-const OPENROUTER_KEYS_URL = 'https://openrouter.ai/settings/keys';
-const OPENROUTER_PRIVACY_URL = 'https://openrouter.ai/settings/privacy';
 
 function openExternal(url) {
-  if (window.submitSetup?.openOpenRouterKeys && url === OPENROUTER_KEYS_URL) {
-    window.submitSetup.openOpenRouterKeys();
-  } else {
-    window.open(url, '_blank', 'noopener,noreferrer');
-  }
+  if (window.submitSetup?.openExternal) window.submitSetup.openExternal(url);
+  else window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 function Notice({ tone = 'info', children }) {
@@ -103,152 +98,168 @@ function JurisdictionSection() {
   );
 }
 
+function ProviderCard({ provider, isAdmin, saving, onSave, onTest, testResult, testing }) {
+  const [apiKey, setApiKey] = useState('');
+  const [showKey, setShowKey] = useState(false);
+  const [model, setModel] = useState(provider.model);
+  const [baseUrl, setBaseUrl] = useState(provider.baseUrl || '');
+  const [models, setModels] = useState([]);
+  useEffect(() => { setModel(provider.model); setBaseUrl(provider.baseUrl || ''); }, [provider.model, provider.baseUrl]);
+  useEffect(() => {
+    if (!provider.configured) return;
+    api.get('/ai-settings/models', { params: { provider: provider.id } })
+      .then(({ data }) => setModels(data.models || []))
+      .catch(() => setModels([]));
+  }, [provider.id, provider.configured]);
+
+  const dirty = apiKey.trim() || model !== provider.model || (provider.id === 'custom' && baseUrl !== (provider.baseUrl || ''));
+  const save = async () => {
+    const change = { model };
+    if (apiKey.trim()) change.apiKey = apiKey.trim();
+    if (provider.id === 'custom') change.baseUrl = baseUrl;
+    if (await onSave({ providers: { [provider.id]: change } })) setApiKey('');
+  };
+  const pill = provider.coolingDownUntil
+    ? <span className="st-pill st-pill--warn"><span className="st-dot" />{provider.lastError || 'Rate limited'}</span>
+    : provider.configured
+      ? <span className="st-pill st-pill--ok"><span className="st-dot" />{provider.primary ? 'Primary' : (provider.enabled ? 'Fallback' : 'Off')}</span>
+      : <span className="st-pill"><span className="st-dot" />Not connected</span>;
+
+  return (
+    <div className="st-provider" style={{ border: '1px solid #e2e8f0', borderRadius: 10, padding: 14, marginBottom: 12 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+        <strong>{provider.name}</strong>
+        <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          {provider.configured && <small className="st-muted">{provider.requestsToday} requests today</small>}
+          {pill}
+        </span>
+      </div>
+      <p className="st-muted" style={{ margin: '6px 0 10px' }}>{provider.note}</p>
+      {provider.id === 'custom' && (
+        <Row label="Endpoint URL" hint="OpenAI-compatible, ending in /v1" htmlFor={`st-url-${provider.id}`}>
+          <input id={`st-url-${provider.id}`} className="st-input st-input--mono" value={baseUrl} disabled={!isAdmin}
+            placeholder="http://127.0.0.1:11434/v1" onChange={(e) => setBaseUrl(e.target.value)} />
+        </Row>
+      )}
+      <Row label={provider.configured ? 'Replace API key' : 'API key'} hint={provider.keyExample} htmlFor={`st-key-${provider.id}`}>
+        <div className="st-inline">
+          <input id={`st-key-${provider.id}`} className="st-input st-input--mono" type={showKey ? 'text' : 'password'}
+            autoComplete="off" spellCheck={false} disabled={!isAdmin}
+            placeholder={provider.configured ? `Saved (${provider.keyHint}) — paste a new key to replace` : provider.keyExample}
+            value={apiKey} onChange={(e) => setApiKey(e.target.value)} />
+          <button type="button" className="st-btn st-btn--ghost st-btn--icon" onClick={() => setShowKey((v) => !v)} disabled={!apiKey}>
+            {showKey ? 'Hide' : 'Show'}
+          </button>
+          {provider.keyUrl && (
+            <button type="button" className="st-btn st-btn--ghost" onClick={() => openExternal(provider.keyUrl)}>
+              Get a free key <Icon name="arrowRight" size={14} />
+            </button>
+          )}
+        </div>
+      </Row>
+      <Row label="Model" hint={`Default: ${provider.defaultModel || 'enter a model id'}`} htmlFor={`st-model-${provider.id}`}>
+        <input id={`st-model-${provider.id}`} className="st-input st-input--mono" list={`st-models-${provider.id}`} value={model}
+          disabled={!isAdmin} onChange={(e) => setModel(e.target.value)} />
+        <datalist id={`st-models-${provider.id}`}>
+          {models.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+        </datalist>
+      </Row>
+      {isAdmin && (
+        <div className="st-actions">
+          <button type="button" className="st-btn st-btn--ghost" disabled={testing || (!provider.configured && !apiKey.trim())}
+            onClick={() => onTest({ provider: provider.id, model, ...(apiKey.trim() ? { apiKey: apiKey.trim() } : {}), ...(provider.id === 'custom' ? { baseUrl } : {}) })}>
+            <Icon name="refresh" size={14} /> {testing ? 'Checking…' : 'Check key'}
+          </button>
+          {provider.configured && !provider.primary && (
+            <button type="button" className="st-btn st-btn--ghost" disabled={saving} onClick={() => onSave({ provider: provider.id })}>Make primary</button>
+          )}
+          {provider.configured && !provider.primary && (
+            <button type="button" className="st-btn st-btn--ghost" disabled={saving}
+              onClick={() => onSave({ providers: { [provider.id]: { enabled: !provider.enabled } } })}>
+              {provider.enabled ? 'Disable fallback' : 'Enable fallback'}
+            </button>
+          )}
+          {provider.configured && (
+            <button type="button" className="st-btn st-btn--danger" disabled={saving}
+              onClick={() => onSave({ providers: { [provider.id]: { clearApiKey: true } } })}>Remove key</button>
+          )}
+          <button type="button" className="st-btn st-btn--primary" disabled={saving || !dirty} onClick={save}>
+            {saving ? 'Saving…' : 'Save'}
+          </button>
+        </div>
+      )}
+      {testResult && testResult.provider === provider.id && (testResult.ok
+        ? <Notice tone={testResult.modelAvailable === false ? 'info' : 'success'}>
+            Key accepted ({(testResult.latencyMs / 1000).toFixed(1)} s).
+            {testResult.modelAvailable === false && <> The model {testResult.model} is not in this key&apos;s model list; pick one from the list.</>}
+          </Notice>
+        : <Notice tone="error">{testResult.message}</Notice>)}
+    </div>
+  );
+}
+
 function AiSection() {
   const user = useAuthStore((state) => state.user);
   const isAdmin = ['admin', 'owner'].includes(String(user?.role || '').toLowerCase());
-  const { ai, defaultModel, models, modelsError, loading, saving, testing, error, testResult,
-    fetchSettings, fetchModels, saveSettings, testConnection } = useSettingsStore();
-
-  const [apiKey, setApiKey] = useState('');
-  const [showKey, setShowKey] = useState(false);
-  const [model, setModel] = useState(defaultModel);
-  const [customModel, setCustomModel] = useState(false);
+  const { ai, loading, saving, testing, error, testResult, fetchSettings, saveSettings, testConnection } = useSettingsStore();
   const [temperature, setTemperature] = useState(0.2);
   const [maxTokens, setMaxTokens] = useState(1200);
   const [saved, setSaved] = useState(false);
+  const [lastTest, setLastTest] = useState(null);
 
-  useEffect(() => { fetchSettings(); fetchModels(); }, [fetchSettings, fetchModels]);
-  useEffect(() => {
-    if (!ai) return;
-    setModel(ai.model);
-    setTemperature(ai.temperature);
-    setMaxTokens(ai.maxTokens);
-  }, [ai]);
+  useEffect(() => { fetchSettings(); }, [fetchSettings]);
+  useEffect(() => { if (ai) { setTemperature(ai.temperature); setMaxTokens(ai.maxTokens); } }, [ai]);
 
-  const modelListed = useMemo(() => models.some((m) => m.id === model), [models, model]);
-  useEffect(() => { if (models.length && !modelListed) setCustomModel(true); }, [models.length, modelListed]);
-
-  const dirty = ai && (apiKey.trim() || model !== ai.model || Number(temperature) !== ai.temperature || Number(maxTokens) !== ai.maxTokens);
-
-  const save = async () => {
+  const save = async (payload) => {
     setSaved(false);
-    const ok = await saveSettings({
-      ...(apiKey.trim() ? { apiKey: apiKey.trim() } : {}),
-      model,
-      temperature: Number(temperature),
-      maxTokens: Number(maxTokens),
-    });
-    if (ok) { setApiKey(''); setSaved(true); }
+    const ok = await saveSettings(payload);
+    if (ok) setSaved(true);
+    return ok;
   };
-
+  const test = async (payload) => {
+    const result = await testConnection(payload);
+    setLastTest({ ...result, provider: payload.provider });
+  };
+  const providers = ai?.providers || [];
+  const ordered = [...providers].sort((a, b) => (b.primary - a.primary) || (b.configured - a.configured));
   const status = !ai ? null : ai.configured
     ? <span className="st-pill st-pill--ok"><span className="st-dot" />Connected</span>
     : <span className="st-pill st-pill--warn"><span className="st-dot" />Not configured</span>;
+  const generalDirty = ai && (Number(temperature) !== ai.temperature || Number(maxTokens) !== ai.maxTokens);
 
   return (
     <Section icon="sparkles" title="Emma-i AI assistant"
-      description="Emma-i runs on OpenRouter. The free models router picks an available zero-cost model for each request, so there is nothing to install and nothing to pay."
+      description="Connect one or more free AI providers. The primary provider answers first; if it is busy or out of its daily allowance, Emma-i automatically uses the next connected provider. Google AI Studio is recommended (free, about 14,400 requests a day)."
       aside={status}>
       {loading && !ai && <p className="st-muted">Loading AI settings…</p>}
-
-      {ai && (
-        <>
-          <div className="st-keybox">
-            <div>
-              <strong>API key</strong>
-              <p className="st-muted">
-                {ai.configured
-                  ? (ai.keySource === 'environment'
-                    ? <>Using key {ai.keyHint} from the server environment (OPENROUTER_API_KEY). A key saved here takes priority.</>
-                    : <>Key {ai.keyHint} is saved encrypted and never sent back to the browser.</>)
-                  : <>Create a free key at OpenRouter (sign in, then “Create key”) and paste it below.</>}
-              </p>
-            </div>
-            <button type="button" className="st-btn st-btn--ghost" onClick={() => openExternal(OPENROUTER_KEYS_URL)}>
-              Get a free key <Icon name="arrowRight" size={14} />
-            </button>
-          </div>
-
-          {!isAdmin && <Notice>Only an administrator can change AI settings.</Notice>}
-
-          <Row label={ai.configured ? 'Replace API key' : 'OpenRouter API key'} hint="Starts with sk-or-" htmlFor="st-key">
-            <div className="st-inline">
-              <input id="st-key" className="st-input st-input--mono" type={showKey ? 'text' : 'password'}
-                autoComplete="off" spellCheck={false} placeholder={ai.configured ? `Saved (${ai.keyHint}) — paste a new key to replace` : 'sk-or-v1-…'}
-                value={apiKey} disabled={!isAdmin} onChange={(e) => { setApiKey(e.target.value); setSaved(false); }} />
-              <button type="button" className="st-btn st-btn--ghost st-btn--icon" onClick={() => setShowKey((v) => !v)}
-                aria-label={showKey ? 'Hide key' : 'Show key'} disabled={!apiKey}>
-                {showKey ? 'Hide' : 'Show'}
-              </button>
-            </div>
-          </Row>
-
-          <Row label="Model" hint={`Default: ${defaultModel} (free models router)`} htmlFor="st-model">
-            {customModel ? (
-              <div className="st-inline">
-                <input id="st-model" className="st-input st-input--mono" value={model} disabled={!isAdmin}
-                  placeholder="google/gemma-4-31b-it:free" onChange={(e) => { setModel(e.target.value); setSaved(false); }} />
-                {models.length > 0 && (
-                  <button type="button" className="st-btn st-btn--ghost" onClick={() => { setCustomModel(false); setModel(defaultModel); }}>List</button>
-                )}
-              </div>
-            ) : (
-              <div className="st-inline">
-                <select id="st-model" className="st-input" value={model} disabled={!isAdmin}
-                  onChange={(e) => { setModel(e.target.value); setSaved(false); }}>
-                  {models.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.id === defaultModel ? 'Free models router (recommended)' : m.name}
-                      {m.contextLength ? ` · ${Math.round(m.contextLength / 1000)}k context` : ''}
-                    </option>
-                  ))}
-                </select>
-                <button type="button" className="st-btn st-btn--ghost" disabled={!isAdmin} onClick={() => setCustomModel(true)}>Custom</button>
-              </div>
-            )}
-            {modelsError && <small className="st-muted">Model list unavailable ({modelsError}); enter a model id manually.</small>}
-          </Row>
-
-          <Row label="Creativity" hint="Lower is more precise and consistent" htmlFor="st-temp">
-            <div className="st-inline">
-              <input id="st-temp" type="range" min="0" max="1" step="0.05" className="st-range" value={temperature} disabled={!isAdmin}
-                onChange={(e) => { setTemperature(e.target.value); setSaved(false); }} />
-              <span className="st-value">{Number(temperature).toFixed(2)}</span>
-            </div>
-          </Row>
-
-          <Row label="Maximum answer length" hint="Tokens per reply (64–8000)" htmlFor="st-tokens">
-            <input id="st-tokens" type="number" min="64" max="8000" step="50" className="st-input st-input--short" value={maxTokens} disabled={!isAdmin}
-              onChange={(e) => { setMaxTokens(e.target.value); setSaved(false); }} />
-          </Row>
-
-          {isAdmin && (
-            <div className="st-actions">
-              <button type="button" className="st-btn st-btn--ghost" disabled={testing || (!ai.configured && !apiKey.trim())}
-                onClick={() => testConnection({ ...(apiKey.trim() ? { apiKey: apiKey.trim() } : {}), model })}>
-                <Icon name="refresh" size={14} /> {testing ? 'Testing…' : 'Test connection'}
-              </button>
-              {ai.keySource === 'settings' && (
-                <button type="button" className="st-btn st-btn--danger" disabled={saving}
-                  onClick={async () => { setSaved(false); await saveSettings({ clearApiKey: true }); }}>
-                  Remove key
-                </button>
-              )}
-              <button type="button" className="st-btn st-btn--primary" disabled={saving || !dirty} onClick={save}>
-                {saving ? 'Saving…' : 'Save AI settings'}
-              </button>
-            </div>
-          )}
-
-          {testResult && (testResult.ok
-            ? <Notice tone="success">Connected to {testResult.model} in {(testResult.latencyMs / 1000).toFixed(1)} s.</Notice>
-            : <Notice tone="error">{testResult.message}
-              {/ZDR|privacy|Zero Data Retention/i.test(testResult.message || '') && (
-                <> <button type="button" className="st-btn st-btn--ghost" onClick={() => openExternal(OPENROUTER_PRIVACY_URL)}>Open OpenRouter privacy settings</button></>
-              )}</Notice>)}
-          {saved && <Notice tone="success">AI settings saved.</Notice>}
-        </>
+      {!isAdmin && <Notice>Only an administrator can change AI settings.</Notice>}
+      {ai && !ai.configured && (
+        <Notice>To connect Emma-i: open Google AI Studio with “Get a free key”, sign in with a Google account, choose “Create API key”, then paste the key (it starts with AIza) below and press Save.</Notice>
       )}
+      {ordered.map((p) => (
+        <ProviderCard key={p.id} provider={p} isAdmin={isAdmin} saving={saving} testing={testing}
+          onSave={save} onTest={test} testResult={lastTest || (testResult && { ...testResult, provider: ai.provider })} />
+      ))}
+      <Row label="Creativity" hint="Lower is more precise and consistent" htmlFor="st-temp">
+        <div className="st-inline">
+          <input id="st-temp" type="range" min="0" max="1" step="0.05" className="st-range" value={temperature} disabled={!isAdmin}
+            onChange={(e) => { setTemperature(e.target.value); setSaved(false); }} />
+          <span className="st-value">{Number(temperature).toFixed(2)}</span>
+        </div>
+      </Row>
+      <Row label="Maximum answer length" hint="Tokens per reply (64–8000)" htmlFor="st-tokens">
+        <input id="st-tokens" type="number" min="64" max="8000" step="50" className="st-input st-input--short" value={maxTokens} disabled={!isAdmin}
+          onChange={(e) => { setMaxTokens(e.target.value); setSaved(false); }} />
+      </Row>
+      {isAdmin && (
+        <div className="st-actions">
+          <button type="button" className="st-btn st-btn--primary" disabled={saving || !generalDirty}
+            onClick={() => save({ temperature: Number(temperature), maxTokens: Number(maxTokens) })}>
+            {saving ? 'Saving…' : 'Save answer settings'}
+          </button>
+        </div>
+      )}
+      {saved && <Notice tone="success">AI settings saved.</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
     </Section>
   );

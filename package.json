@@ -1,6 +1,6 @@
 {
   "name": "submit-international-desktop",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "private": true,
   "description": "SubMIT International - local compliance engine for Windows",
   "repository": {
@@ -67,7 +67,7 @@
       "installerHeader": "build/installerHeader.bmp",
       "shortcutName": "SubMIT International",
       "uninstallDisplayName": "SubMIT International",
-      "artifactName": "SubMIT-Africa-v3.1-Alpha.${ext}"
+      "artifactName": "SubMIT-Africa-v3.2.1.${ext}"
     },
     "asarUnpack": [
       "submit-international-frontend/dist/**/*"

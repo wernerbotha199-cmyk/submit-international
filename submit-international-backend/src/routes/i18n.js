@@ -11,6 +11,9 @@ const router = Router();
 router.use(requireAuth);
 const hash = (text) => crypto.createHash('sha256').update(text).digest('hex').slice(0, 32);
 const inFlight = new Map();
+// After a failed AI translation, wait before trying that language again so page loads do not
+// burn the provider's daily allowance on repeated failures.
+const failedUntil = new Map();
 
 function cached(locale, strings) {
   const map = {};
@@ -28,7 +31,7 @@ async function translateBatch(locale, missing) {
   const result = await generate([{ role: 'user', content: JSON.stringify(numbered) }], {
     system: `You translate user-interface text for a business compliance web application into ${name} (${locale}).
 Return ONLY a JSON array of objects {"id": number, "text": string} with the same ids. Keep placeholders like {count} or {name},
-product names (SubMIT, Emma-i, OpenRouter), country codes, numbers, punctuation and capitalisation style. Keep translations short enough for buttons and menus.`,
+product names (SubMIT, Emma-i), country codes, numbers, punctuation and capitalisation style. Keep translations short enough for buttons and menus.`,
     override: { temperature: 0, maxTokens: 6000 },
   });
   const json = result.text.slice(result.text.indexOf('['), result.text.lastIndexOf(']') + 1);
@@ -53,7 +56,9 @@ router.post('/translate', async (req, res) => {
   let translations = cached(locale, strings);
   const missing = strings.filter((s) => !translations[s]);
   let error = null;
-  if (missing.length) {
+  if (missing.length && (failedUntil.get(locale) || 0) > Date.now()) {
+    error = 'Translation is paused for a few minutes after an AI provider error.';
+  } else if (missing.length) {
     const key = `${locale}:${hash(missing.join('\u0001'))}`;
     try {
       if (!inFlight.has(key)) {
@@ -64,6 +69,7 @@ router.post('/translate', async (req, res) => {
       await inFlight.get(key);
     } catch (e) {
       error = e.message;
+      failedUntil.set(locale, Date.now() + (e.status === 424 ? 60 : 10) * 60 * 1000);
     }
     translations = cached(locale, strings);
   }

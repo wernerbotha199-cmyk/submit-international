@@ -1,13 +1,15 @@
 import { create } from 'zustand';
 import api from '../services/api';
 
-const message = (err) => err.response?.data?.message || err.response?.data?.error || err.message;
+const asText = (v) => (typeof v === 'string' ? v : v?.message || (v ? JSON.stringify(v) : ''));
+const message = (err) => asText(err.response?.data?.message) || asText(err.response?.data?.error) || err.message;
 
-// Emma-i runs on OpenRouter (default: a named free model, with automatic free-model fallback).
+// Emma-i runs on any OpenAI-compatible provider; the primary answers first, others are fallbacks.
 export const useSettingsStore = create((set) => ({
   ai: null,            // { model, temperature, maxTokens, configured, keySource, keyHint, updatedAt }
-  defaultModel: 'google/gemma-4-31b-it:free',
+  defaultModel: 'gemma-4-31b-it',
   models: [],
+  modelsProvider: null,
   modelsError: null,
   loading: false,
   saving: false,
@@ -19,16 +21,16 @@ export const useSettingsStore = create((set) => ({
     set({ loading: true, error: null });
     try {
       const { data } = await api.get('/ai-settings');
-      set({ ai: data.settings, defaultModel: data.defaultModel || 'google/gemma-4-31b-it:free', loading: false });
+      set({ ai: data.settings, defaultModel: data.defaultModel || 'gemma-4-31b-it', loading: false });
     } catch (err) {
       set({ error: message(err), loading: false });
     }
   },
 
-  fetchModels: async () => {
+  fetchModels: async (provider) => {
     try {
-      const { data } = await api.get('/ai-settings/models');
-      set({ models: data.models || [], modelsError: null });
+      const { data } = await api.get('/ai-settings/models', { params: provider ? { provider } : {} });
+      set({ models: data.models || [], modelsProvider: provider || null, modelsError: null });
     } catch (err) {
       set({ modelsError: message(err) });
     }
