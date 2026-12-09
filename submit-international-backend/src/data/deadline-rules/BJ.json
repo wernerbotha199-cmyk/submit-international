@@ -1,0 +1,129 @@
+{
+  "country": "BJ",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "BJ-ITS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Salary tax (ITS) withholding and employer payroll levy (VPS) - remittance and monthly declaration",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://sgg.gouv.bj/doc/loi-2021-15/download", "citation": "Code Général des Impôts (Loi 2021-15), art. 129: withholdings on a month's salaries must be paid over at the latest on the 10th of the following month with a monthly declaration; art. 195: the versement patronal sur salaires is paid on the same declaration and terms" }
+      ],
+      "openItems": ["Source is the 2021 CGI (scanned official text); confirm the 10th is unchanged by finance laws 2022-2026."]
+    },
+    {
+      "code": "BJ-CNSS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNSS social security declaration and payment (monthly)",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://africarrieres.com/benin/fr/guide/droit-du-travail/social-security", "citation": "AfriCarrières Benin social security guide: monthly declaration of employees and salaries; payment of contributions before the 15th of the following month" }
+      ],
+      "openItems": [
+        "Secondary source only; confirm against the Code de sécurité sociale / CNSS Bénin. Possible quarterly regime for small employers not checked.",
+        "'Before the 15th' may mean by the 14th."
+      ]
+    },
+    {
+      "code": "BJ-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://sgg.gouv.bj/doc/loi-2021-15/download", "citation": "CGI (Loi 2021-15), art. 259: every VAT payer must file with the tax office at the latest on the 10th of each month, for the previous month, a declaration in the prescribed form" }
+      ],
+      "openItems": ["Confirm no change by later finance laws (a commercial guide claims end of following month - unverified conflict)."]
+    },
+    {
+      "code": "BJ-CIT-INSTALMENT-MAR",
+      "module": "tax",
+      "title": "Corporate income tax instalment (1/4 of prior-year tax) - March",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 3, "day": 10 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://sgg.gouv.bj/doc/loi-2021-15/download", "citation": "CGI (Loi 2021-15), art. 51: IS paid in four instalments based on the prior year's tax, at the latest on the 10th of March, June, September and December" }
+      ],
+      "openItems": ["Fixed calendar dates assume a 31 December year-end. Réel simplifié regime may differ (per the eRegulations IS form, two instalments 10 June and 10 December) - not encoded."]
+    },
+    {
+      "code": "BJ-CIT-INSTALMENT-JUN",
+      "module": "tax",
+      "title": "Corporate income tax instalment - June",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 6, "day": 10 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://sgg.gouv.bj/doc/loi-2021-15/download", "citation": "CGI (Loi 2021-15), art. 51: instalment at the latest 10 June" }
+      ],
+      "openItems": ["Assumes a 31 December year-end."]
+    },
+    {
+      "code": "BJ-CIT-INSTALMENT-SEP",
+      "module": "tax",
+      "title": "Corporate income tax instalment - September",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 9, "day": 10 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://sgg.gouv.bj/doc/loi-2021-15/download", "citation": "CGI (Loi 2021-15), art. 51: instalment at the latest 10 September" }
+      ],
+      "openItems": ["Assumes a 31 December year-end."]
+    },
+    {
+      "code": "BJ-CIT-INSTALMENT-DEC",
+      "module": "tax",
+      "title": "Corporate income tax instalment - December",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 12, "day": 10 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://sgg.gouv.bj/doc/loi-2021-15/download", "citation": "CGI (Loi 2021-15), art. 51: instalment at the latest 10 December" }
+      ],
+      "openItems": ["Assumes a 31 December year-end."]
+    },
+    {
+      "code": "BJ-CIT-RETURN-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax annual return",
+      "authority": "Direction Générale des Impôts (DGI)",
+      "portal": null,
+      "rule": { "type": "annual-fixed", "month": 4, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://sgg.gouv.bj/doc/loi-2021-15/download", "citation": "CGI (Loi 2021-15), art. 49: companies subject to IS must file, at the latest on 30 April each year, a declaration of the previous financial year's result" }
+      ],
+      "openItems": ["Balance-of-tax payment timing not separately confirmed; assumed due with the return."]
+    }
+  ]
+}

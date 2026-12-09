@@ -1,0 +1,134 @@
+{
+  "country": "UG",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "UG-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE return and payment (monthly)",
+      "authority": "Uganda Revenue Authority (URA)",
+      "portal": "URA e-Tax",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://ura.go.ug/en/domestic-taxes/returns",
+          "citation": "URA: monthly returns (VAT, WHT, PAYE, LED) are due on the 15th day of the month following the return period"
+        }
+      ],
+      "openItems": [
+        "PwC 2026 tax calendar notes deadlines falling on a non-working day are brought forward to the last working day before the 15th; confirm with URA."
+      ]
+    },
+    {
+      "code": "UG-NSSF-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "NSSF contributions (monthly)",
+      "authority": "National Social Security Fund (NSSF)",
+      "portal": "NSSF employer portal",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://accounts-os.com/ug/deadlines/monthly-nssf-uganda",
+          "citation": "Secondary guide: NSSF contributions (15% of gross: 10% employer, 5% employee) paid by the 15th day of the following month"
+        }
+      ],
+      "openItems": [
+        "Only a secondary source was opened; confirm against the NSSF Act / NSSF employer guidance."
+      ]
+    },
+    {
+      "code": "UG-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Uganda Revenue Authority (URA)",
+      "portal": "URA e-Tax",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://ura.go.ug/en/domestic-taxes/returns",
+          "citation": "URA: monthly returns (VAT, WHT, PAYE, LED) are due on the 15th day of the month following the return period"
+        },
+        {
+          "url": "https://taxsummaries.pwc.com/uganda/corporate/other-taxes",
+          "citation": "PwC: file monthly VAT returns before the 15th day of the month following the reporting month"
+        }
+      ],
+      "openItems": [
+        "PwC wording is 'before the 15th'; URA says 'the 15th day'. Treat the 15th as the last day pending review."
+      ]
+    },
+    {
+      "code": "UG-CIT-PROVISIONAL",
+      "module": "tax",
+      "title": "Corporate income tax provisional returns and payments",
+      "authority": "Uganda Revenue Authority (URA)",
+      "portal": "URA e-Tax",
+      "rule": {
+        "type": "instalments",
+        "months": [
+          6,
+          12
+        ],
+        "dayOfMonth": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/uganda/corporate/tax-administration",
+          "citation": "PwC: first provisional payment of 50% due by the end of the sixth month of the accounting period; second by the end of the 12th month; provisional return filed with payment"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "UG-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax self-assessment return",
+      "authority": "Uganda Revenue Authority (URA)",
+      "portal": "URA e-Tax",
+      "rule": {
+        "type": "annual-after-year-end",
+        "monthsAfterYearEnd": 6
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/uganda/corporate/tax-administration",
+          "citation": "PwC: self-assessment return due by the end of the sixth month after the end of the accounting year; balance paid with the return"
+        },
+        {
+          "url": "https://ura.go.ug/en/domestic-taxes/returns",
+          "citation": "URA: annual income tax returns due within six months from the end of the financial period"
+        }
+      ],
+      "openItems": [
+        "Uganda's standard year end is 30 June; set fiscalYearEndMonth accordingly."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "country": "SC",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "SC-INMBT-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Income and non-monetary benefits tax withheld (monthly, via BAS)",
+      "authority": "Seychelles Revenue Commission (SRC)",
+      "portal": "SRC e-Services",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 21,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://src.gov.sc/income-and-non-monetary-benefits-tax/",
+          "citation": "SRC: pay the tax withheld within 21 days of the following applicable month using the BAS"
+        },
+        {
+          "url": "https://src.gov.sc/faq/",
+          "citation": "SRC FAQ: income and non-monetary benefits tax and Pay As You Go scheme - 21st of every following applicable month"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "SC-SPF-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Seychelles Pension Fund contributions (monthly)",
+      "authority": "Seychelles Pension Fund (SPF)",
+      "portal": "SPF",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 21,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.nation.sc/articles/30214/spf-defers-employer-contribution-due-to-middle-east-conflict",
+          "citation": "Seychelles Nation (2026): March 2026 contributions due on April 21, 2026"
+        }
+      ],
+      "openItems": [
+        "Rule inferred from a dated example; confirm the general due date in s.21 of the Seychelles Pension Fund Act 2005.",
+        "Temporary 2026 deferral (March-May 2026 contributions payable by 30 June 2026 for certain sectors) not modelled."
+      ]
+    },
+    {
+      "code": "SC-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (compulsory registrants, monthly)",
+      "authority": "Seychelles Revenue Commission (SRC)",
+      "portal": "SRC e-Services",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 21,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://src.gov.sc/faq/",
+          "citation": "SRC FAQ: VAT return for compulsory registered businesses - 21st of every following applicable month"
+        }
+      ],
+      "openItems": [
+        "Voluntary registrants file quarterly (21st after each quarter); not modelled."
+      ]
+    },
+    {
+      "code": "SC-BT-RETURN",
+      "module": "tax",
+      "title": "Business tax return",
+      "authority": "Seychelles Revenue Commission (SRC)",
+      "portal": "SRC e-Services",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 3,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://src.gov.sc/seychelles-tax-system/",
+          "citation": "SRC: all business tax returns must be submitted no later than 31 March of every tax year"
+        },
+        {
+          "url": "https://src.gov.sc/faq/",
+          "citation": "SRC FAQ: business and presumptive tax return - 31st March of every following applicable year"
+        }
+      ],
+      "openItems": [
+        "Approved substituted tax years and tax-agent lodgment programmes may differ.",
+        "Business tax provisional instalments not sourced; not modelled."
+      ]
+    }
+  ]
+}

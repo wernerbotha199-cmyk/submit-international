@@ -94,7 +94,8 @@ export const useAuthStore = create((set) => ({
 
   logout: () => {
     if (localStorage.getItem('token')) {
-      const request = api.post('/auth/logout');
+      const token = localStorage.getItem('token');
+      const request = api.post('/auth/logout', null, { headers: { Authorization: `Bearer ${token}` } });
       if (request?.catch) void request.catch(() => {});
     }
     localStorage.removeItem('token');

@@ -79,7 +79,7 @@
     <li aria-current="step"><span class="step-number">1</span><span>Welcome</span></li>
     <li><span class="step-number">2</span><span>Your data</span></li>
         <li><span class="step-number">3</span><span>Database</span></li>
-        <li><span class="step-number">4</span><span>Optional AI</span></li>
+        <li><span class="step-number">4</span><span>AI &amp; admin</span></li>
         <li><span class="step-number">5</span><span>Launch</span></li>
   </ol>
 
@@ -87,11 +87,11 @@
     <div class="step-panel" data-step="0">
       <p class="eyebrow">Your workspace</p>
       <h2>One place to explore your compliance operations</h2>
-      <p>SubMIT brings key workflows into a single desktop experience. You can continue without an AI service; the core application does not require Ollama.</p>
+      <p>SubMIT brings key workflows into a single desktop experience. The core application works offline; only the Emma-i assistant uses the internet.</p>
       <div class="feature-grid">
         <article class="feature"><div class="feature-icon" aria-hidden="true">▦</div><h3>Compliance overview</h3><p>Review dashboard areas, jurisdiction information, and workflow navigation.</p></article>
         <article class="feature"><div class="feature-icon" aria-hidden="true">▤</div><h3>Document workspace</h3><p>Use the document workspace where configured storage and access controls are available.</p></article>
-        <article class="feature"><div class="feature-icon" aria-hidden="true">✦</div><h3>Optional local AI</h3><p>Connect an Ollama model for local assistant features. No cloud AI fallback is enabled.</p></article>
+        <article class="feature"><div class="feature-icon" aria-hidden="true">✦</div><h3>Emma-i assistant</h3><p>Free AI guidance through Google AI Studio (with automatic fallbacks), configured by your administrator in Settings.</p></article>
       </div>
     </div>
 
@@ -105,7 +105,7 @@
             <div class="privacy-grid">
               <article class="privacy-item"><h3>Application service</h3><p>The local backend runs on this computer and serves the desktop interface over a loopback address.</p></article>
               <article class="privacy-item"><h3>Accounts and files</h3><p>Account registration, login and records use the local SQLite database created by SubMIT. Database files stay in your user data folder unless you choose to back them up.</p></article>
-              <article class="privacy-item"><h3>AI processing</h3><p>Local Ollama requests stay on this computer. Do not send sensitive records to an AI model unless your organization has approved that processing.</p></article>
+              <article class="privacy-item"><h3>AI processing</h3><p>Emma-i requests are sent to the AI provider your administrator connects (Google AI Studio by default). Free tiers may use prompts to improve their services, so do not send confidential or personal records to Emma-i.</p></article>
               <article class="privacy-item"><h3>Legal accuracy</h3><p>AI output is assistive, can be incorrect or out of date, and is not legal advice or proof of compliance.</p></article>
             </div>
           </div>
@@ -113,7 +113,7 @@
           <div class="step-panel" data-step="2" hidden>
             <p class="eyebrow">Database</p>
             <h2>Set up the local database</h2>
-            <p>SubMIT creates a local SQLite database, applies the compliance schema and loads the Africa profile catalogue. This runs once; later launches reuse the file.</p>
+            <p>SubMIT creates a local SQLite database, applies the compliance schema and seeds the base settings. The Africa catalogue and deadline rules ship with the app. This runs once; later launches reuse the file.</p>
             <div class="ai-status"><strong id="dbStatus" role="status">Not set up yet.</strong><p class="helper" id="dbHelp">A local SQLite database is created for this install. No port or database name is needed.</p></div>
             <div class="actions" style="margin-top:0">
               <button id="dbButton" class="primary">Set up local database</button>
@@ -122,17 +122,13 @@
           </div>
 
           <div class="step-panel" data-step="3" hidden>
-            <p class="eyebrow">Optional service</p>
-            <h2>Set up local AI, or skip it for now</h2>
-            <p>Emma-i can use Ollama running locally. You choose whether to install Ollama and download the starter model. SubMIT installs Ollama from the official ollama.com download only when you select Install Ollama.</p>
-            <div class="ai-status"><strong id="status" role="status">Checking Ollama…</strong><p class="helper" id="aiHelp">Ollama is optional. SubMIT can open without it.</p></div>
+            <p class="eyebrow">Your administrator account</p>
+            <h2>The first account you create runs this installation</h2>
+            <p>After launch, choose <b>Create account</b>. The first account registered on this computer becomes the platform administrator: it can manage users and companies in the Admin console and connect Emma-i.</p>
+            <div class="ai-status"><strong role="status">Emma-i: free AI, about 14,400 requests a day</strong><p class="helper">In <b>Settings → AI Assistant</b>, paste a free Google AI Studio key (no card needed). You can add Groq, NVIDIA or OpenRouter keys as automatic fallbacks. SubMIT works fully without AI; only Emma-i needs a key.</p></div>
             <div class="actions" style="margin-top:0">
-              <button id="check" class="small">Check again</button>
-              <button id="install" class="small">Install Ollama</button>
-              <button id="pull" class="small" disabled>Download starter model</button>
-              <button id="cancel" class="small quiet">Cancel download</button>
+              <button id="openKeys" class="small">Get a free Google AI Studio key</button>
             </div>
-            <pre id="log" class="log" aria-live="polite">No model download started.</pre>
           </div>
 
           <div class="step-panel" data-step="4" hidden>

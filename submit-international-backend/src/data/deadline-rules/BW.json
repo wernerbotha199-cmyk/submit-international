@@ -1,0 +1,148 @@
+{
+  "country": "BW",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "BW-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE remittance (monthly)",
+      "authority": "Botswana Unified Revenue Service (BURS)",
+      "portal": "BURS e-Services",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.burs.org.bw/index.php/tax/payments",
+          "citation": "BURS Payments page: PAYE payable by the employer within 15 days after end of month during which it was deductible"
+        },
+        {
+          "url": "https://taxsummaries.pwc.com/botswana/corporate/other-taxes",
+          "citation": "PwC: employers remit PAYE to BURS monthly before the 15th day of the succeeding month"
+        }
+      ],
+      "openItems": [
+        "PwC says \"before the 15th\"; BURS says \"within 15 days\" - confirm whether the 15th itself is in time.",
+        "New Tax Administration Act, VAT Act and Income Tax Act 2025 took effect 1 July 2026 (RSM); confirm this deadline is unchanged under the new Acts.",
+        "Botswana has no social security contributions (PwC), so no social security rule is listed."
+      ]
+    },
+    {
+      "code": "BW-PAYEANNUAL-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "Employer annual PAYE return",
+      "authority": "Botswana Unified Revenue Service (BURS)",
+      "portal": "BURS e-Services",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 7,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/botswana/corporate/other-taxes",
+          "citation": "PwC: every employer must submit an annual return within 31 days after the end of the tax year on 30 June"
+        }
+      ],
+      "openItems": [
+        "New Tax Administration Act, VAT Act and Income Tax Act 2025 took effect 1 July 2026 (RSM); confirm this deadline is unchanged under the new Acts."
+      ]
+    },
+    {
+      "code": "BW-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment",
+      "authority": "Botswana Unified Revenue Service (BURS)",
+      "portal": "BURS e-Services",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 28,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.rsm.global/botswana/sites/default/files/media/2026/Botswana%20Tax%20Laws%20Change%20Significantly%20Effective%201%20July%202026.pdf",
+          "citation": "RSM (2026): VAT returns must now be submitted within 28 days after the end of the tax period, replacing the previous 25-day requirement (VAT Act 2025, effective 1 July 2026)"
+        },
+        {
+          "url": "https://www.burs.org.bw/index.php/tax/payments",
+          "citation": "BURS Payments page (older guidance): VAT payable for each tax period within 25 days after the end of the tax period"
+        }
+      ],
+      "openItems": [
+        "Conflict: BURS website still states 25 days; RSM reports 28 days under the VAT Act 2025 effective 1 July 2026. 28 used as the most recent rule - confirm with BURS.",
+        "Converted from \"within 28 days after the end of the tax period\" to day 28 of the following month (slightly late for 31-day months).",
+        "Tax period may be monthly or two-monthly depending on registration category; two-monthly filers not modelled."
+      ]
+    },
+    {
+      "code": "BW-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax return and final payment",
+      "authority": "Botswana Unified Revenue Service (BURS)",
+      "portal": "BURS e-Services",
+      "rule": {
+        "type": "annual-after-year-end",
+        "monthsAfterYearEnd": 4
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/botswana/corporate/tax-administration",
+          "citation": "PwC: return due within four months after the financial year-end; balance of tax payable within four months from the end of the financial year"
+        }
+      ],
+      "openItems": [
+        "New Tax Administration Act, VAT Act and Income Tax Act 2025 took effect 1 July 2026 (RSM); confirm this deadline is unchanged under the new Acts."
+      ]
+    },
+    {
+      "code": "BW-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Self-assessment (provisional) tax quarterly instalments",
+      "authority": "Botswana Unified Revenue Service (BURS)",
+      "portal": "BURS e-Services",
+      "rule": {
+        "type": "instalments",
+        "months": [
+          3,
+          6,
+          9,
+          12
+        ],
+        "dayOfMonth": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/botswana/corporate/tax-administration",
+          "citation": "PwC: estimated tax paid in equal quarterly instalments; first within three months of the beginning of the financial year, then at three-month intervals"
+        },
+        {
+          "url": "https://www.burs.org.bw/index.php/tax/payments",
+          "citation": "BURS: self-assessed tax payable in advance on a quarterly basis in four equal instalments"
+        }
+      ],
+      "openItems": [
+        "PwC applies quarterly instalments where tax payable exceeds BWP 50,000; BURS page wording on the threshold differs - confirm.",
+        "RSM: Income Tax Act 2025 reduces the self-assessment payment requirement from 80% to 75%.",
+        "New Tax Administration Act, VAT Act and Income Tax Act 2025 took effect 1 July 2026 (RSM); confirm this deadline is unchanged under the new Acts."
+      ]
+    }
+  ]
+}

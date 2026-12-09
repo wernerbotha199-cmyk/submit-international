@@ -1,0 +1,90 @@
+{
+  "country": "SS",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "SS-PITW-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Personal income tax withholding (PAYE) statement and remittance (monthly)",
+      "authority": "South Sudan Revenue Authority (SSRA, formerly NRA)",
+      "portal": "SSRA eTax",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.icnl.org/research/library/south-sudan_taxationact2009/", "citation": "Taxation Act 2009, s.95(1): withholders remit within fifteen days after the end of the month in which tax was withheld" },
+        { "url": "https://www.eyeradio.org/taxpayers-told-to-clear-arrears-before-may-15/", "citation": "SSRA notice (2026): due date 15th May 2026 for all monthly tax returns and payments, including personal income tax withholdings on wages" }
+      ],
+      "openItems": ["Taxation Act 2009 s.95: if withholdings exceed SDG 300,000 in a payroll period, remittance is due within five business days; amount threshold predates currency changes - confirm current rule.", "Annual withholding reconciliation due within 60 days after year-end (s.95(4)); not captured.", "No social security deadline sourced (no general private-sector scheme confirmed)."]
+    },
+    {
+      "code": "SS-SALESTAX-MONTHLY",
+      "module": "tax",
+      "title": "Sales tax and excise return and payment (monthly)",
+      "authority": "South Sudan Revenue Authority (SSRA)",
+      "portal": "SSRA eTax",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.eyeradio.org/taxpayers-told-to-clear-arrears-before-may-15/", "citation": "SSRA notice (2026): sales and excise taxes due; 15th May 2026 is the due date for all monthly tax returns, quarterly filings and payments" },
+        { "url": "https://www.icnl.org/research/library/south-sudan_taxationact2009/", "citation": "Taxation Act 2009, s.105: excise due not later than the 15th day of the month following the taxable action" }
+      ],
+      "openItems": ["Sales tax monthly deadline derived from SSRA notices, not statute text; confirm against current Taxation Act (2021 R.E.) and Financial Act.", "Some taxpayers file quarterly per SSRA notice; not captured."]
+    },
+    {
+      "code": "SS-BPT-INSTALMENT1-ANNUAL",
+      "module": "tax",
+      "title": "Business profit tax advance payment 1 (Q1)",
+      "authority": "South Sudan Revenue Authority (SSRA)",
+      "portal": "SSRA eTax",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.icnl.org/research/library/south-sudan_taxationact2009/", "citation": "Taxation Act 2009, s.83: advance payment for 1 January - 31 March due 15 April" }],
+      "openItems": ["Amounts set by regulation.", "Calendar-year assumption."]
+    },
+    {
+      "code": "SS-BPT-INSTALMENT2-ANNUAL",
+      "module": "tax",
+      "title": "Business profit tax advance payment 2 (Q2)",
+      "authority": "South Sudan Revenue Authority (SSRA)",
+      "portal": "SSRA eTax",
+      "rule": { "type": "annual-fixed", "month": 7, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.icnl.org/research/library/south-sudan_taxationact2009/", "citation": "Taxation Act 2009, s.83: advance payment for 1 April - 30 June due 15 July" }],
+      "openItems": []
+    },
+    {
+      "code": "SS-BPT-INSTALMENT3-ANNUAL",
+      "module": "tax",
+      "title": "Business profit tax advance payment 3 (Q3)",
+      "authority": "South Sudan Revenue Authority (SSRA)",
+      "portal": "SSRA eTax",
+      "rule": { "type": "annual-fixed", "month": 10, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.icnl.org/research/library/south-sudan_taxationact2009/", "citation": "Taxation Act 2009, s.83: advance payment for 1 July - 30 September due 15 October" }],
+      "openItems": ["Fourth advance payment (1 October - 31 December) reported as 15 November in the 2009 text, which precedes the quarter end; omitted pending verification."]
+    },
+    {
+      "code": "SS-BPT-RETURN-ANNUAL",
+      "module": "tax",
+      "title": "Business profit tax annual return and final settlement",
+      "authority": "South Sudan Revenue Authority (SSRA)",
+      "portal": "SSRA eTax",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.icnl.org/research/library/south-sudan_taxationact2009/", "citation": "Taxation Act 2009, s.84(1),(3): return and final settlement on or before 1 April of the year following the tax period" }],
+      "openItems": ["Based on the original 2009 Act; the 2021 revised edition and later Financial Acts could not be fetched. One secondary source suggests a July-June fiscal year; confirm the tax period."]
+    }
+  ]
+}

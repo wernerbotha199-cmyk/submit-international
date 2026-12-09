@@ -1,0 +1,84 @@
+{
+  "country": "GH",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "GH-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE remittance (monthly)",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "portal": "GRA Taxpayers Portal",
+      "rule": { "type": "monthly", "dayOfMonth": 15, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/ghana/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Ghana, Other taxes): employers remit withheld taxes to the GRA by the 15th day of the subsequent month" }],
+      "openItems": ["Confirm weekend/public-holiday treatment with GRA."]
+    },
+    {
+      "code": "GH-PAYE-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "Annual employer PAYE return",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "portal": "GRA Taxpayers Portal",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/ghana/corporate/other-taxes", "citation": "PwC Worldwide Tax Summaries (Ghana, Other taxes): annual employee returns due by 30 April of the year following the year to which the returns relate" }],
+      "openItems": []
+    },
+    {
+      "code": "GH-SSNIT-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "SSNIT social security contributions and contribution report (monthly)",
+      "authority": "Social Security and National Insurance Trust (SSNIT)",
+      "portal": "SSNIT employer portal",
+      "rule": { "type": "monthly", "dayOfMonth": 14, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.pulse.com.gh/articles/news/ssnit-contributions-law-2025111916093307832", "citation": "Pulse Ghana (Nov 2025): payment and monthly contribution report must reach SSNIT by the 14th day of the following month (National Pensions Act 2008, Act 766: within fourteen days from the end of each month)" }],
+      "openItems": ["Statutory text (Act 766) not opened directly; confirm against the Act and SSNIT guidance.", "Tier-2 occupational pension remittance (5%) to the private trustee follows the same 14-day rule per secondary sources; not captured as a separate rule."]
+    },
+    {
+      "code": "GH-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT/levies return and payment (monthly)",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "portal": "GRA Taxpayers Portal",
+      "rule": { "type": "monthly", "dayOfMonth": 31, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://gra.gov.gh/?p=8032", "citation": "GRA: VAT returns and any payment are due by the last working day of the month following the return period" }],
+      "openItems": ["Rule is the last WORKING day of the following month; engine uses the last calendar day (31 clamped). Adjust earlier when the month ends on a weekend/holiday.", "VAT on imported services is due within 21 days after the month of import; not captured."]
+    },
+    {
+      "code": "GH-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Corporate income tax provisional instalments (quarterly)",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "portal": "GRA Taxpayers Portal",
+      "rule": { "type": "instalments", "months": [3, 6, 9, 12], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/ghana/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Ghana, Tax administration): tax payable in four equal instalments at the end of each quarter (March, June, September and December)" }],
+      "openItems": ["PwC states calendar quarters (March/June/September/December); confirm whether non-December year-end companies pay at the end of each quarter of their own basis period."]
+    },
+    {
+      "code": "GH-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual return and final payment",
+      "authority": "Ghana Revenue Authority (GRA)",
+      "portal": "GRA Taxpayers Portal",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 4 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://taxsummaries.pwc.com/ghana/corporate/tax-administration", "citation": "PwC Worldwide Tax Summaries (Ghana, Tax administration): return not later than four months after the end of the financial year; CIT payable at the same time" }],
+      "openItems": ["An extension of up to two months may be requested."]
+    }
+  ]
+}

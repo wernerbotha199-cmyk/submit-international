@@ -1,6 +1,6 @@
 {
   "name": "submit-international-backend",
-  "version": "3.1.0",
+  "version": "3.2.1",
   "description": "SubMIT International Express backend",
   "type": "module",
   "main": "src/app.js",
@@ -12,6 +12,7 @@
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watch",
     "lint": "eslint src",
     "migrate": "node scripts/migrate.js",
+    "superadmin": "node scripts/create-superadmin.js",
     "sync:africa-compliance": "node scripts/sync-africa-compliance-profiles.js",
     "report:africa-compliance": "node scripts/build-africa-research-report.js",
     "test:batches": "node --test tests/africaBatchData.test.js"

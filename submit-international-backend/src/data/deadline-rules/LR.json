@@ -1,0 +1,80 @@
+{
+  "country": "LR",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "LR-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "Payroll tax withholding remittance (monthly)",
+      "authority": "Liberia Revenue Authority (LRA)",
+      "portal": "LRA e-services",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-liberia/individual/tax-administration", "citation": "PwC Worldwide Tax Summaries (Liberia, Individual tax administration): remit on or before the 10th day of the month following the month in which the salary was paid" },
+        { "url": "https://www.lra.gov.lr/?p=209", "citation": "LRA Filing and Payment: withholding due on or before the 10th of each month" }
+      ],
+      "openItems": ["Confirm weekend/public-holiday treatment with LRA."]
+    },
+    {
+      "code": "LR-NASSCORP-PAYROLL-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "NASSCORP e-Payroll submission (monthly)",
+      "authority": "National Social Security and Welfare Corporation (NASSCORP)",
+      "portal": "NASSCORP e-Payroll",
+      "rule": { "type": "monthly", "dayOfMonth": 31, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://liblaw.org/wp-content/uploads/2025/06/NASSCORP-General-Regulations-2023.pdf", "citation": "NASSCORP General Regulations 2023, s.18A(1): not later than the end of the month following the relevant month, the employer records earnings and contributions on the e-Payroll form" }],
+      "openItems": ["Regulation s.17 requires monthly payment 'by the due date' without stating the day; secondary sources cite the 15th of the following month. Confirm the contribution payment deadline with NASSCORP."]
+    },
+    {
+      "code": "LR-GST-MONTHLY",
+      "module": "tax",
+      "title": "GST return and payment (monthly)",
+      "authority": "Liberia Revenue Authority (LRA)",
+      "portal": "LRA e-services",
+      "rule": { "type": "monthly", "dayOfMonth": 21, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [{ "url": "https://www.lra.gov.lr/?p=209", "citation": "LRA Filing and Payment table: GST and excise tax due on or before the 21st of each month" }],
+      "openItems": ["LRA page table is garbled; the GST row's date is inferred from layout. Confirm with LRA.", "GST is scheduled to be replaced by VAT from 1 January 2027 (PwC); VAT deadline will need a new rule."]
+    },
+    {
+      "code": "LR-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Advance income tax (quarterly)",
+      "authority": "Liberia Revenue Authority (LRA)",
+      "portal": "LRA e-services",
+      "rule": { "type": "instalments", "months": [4, 7, 10], "dayOfMonth": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.lra.gov.lr/?p=209", "citation": "LRA Filing and Payment: advance income tax due on or before the 15th of the month following the end of a quarter" },
+        { "url": "https://taxsummaries.pwc.com/republic-of-liberia/corporate/tax-administration", "citation": "PwC: quarterly filings no later than 15 days after the quarter has ended" }
+      ],
+      "openItems": ["The fourth-quarter payment (15th of month 1 after year-end) cannot be expressed in this rule type (months limited to 1-12); add separately for the company's year-end.", "PwC wording ('15th day of the preceding month after the end of the quarter') is ambiguous; LRA wording used."]
+    },
+    {
+      "code": "LR-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax annual return and payment",
+      "authority": "Liberia Revenue Authority (LRA)",
+      "portal": "LRA e-services",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 3 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/republic-of-liberia/corporate/tax-administration", "citation": "PwC: filing deadline and tax due by the last day of the third month after the end of the tax year" },
+        { "url": "https://www.lra.gov.lr/?p=209", "citation": "LRA Filing and Payment: annual income tax return on or before March 31 each year" }
+      ],
+      "openItems": []
+    }
+  ]
+}

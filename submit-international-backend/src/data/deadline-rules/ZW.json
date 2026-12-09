@@ -1,0 +1,126 @@
+{
+  "country": "ZW",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "ZW-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE (employees' tax) remittance (monthly)",
+      "authority": "Zimbabwe Revenue Authority (ZIMRA)",
+      "portal": "ZIMRA TaRMS",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://zimra.co.zw/domestic-taxes/tax-payment-dates", "citation": "ZIMRA tax payment dates: Employees' Tax (PAYE) due by the 10th day of the following month" }
+      ],
+      "openItems": ["Confirm weekend/public-holiday treatment of the 10th with ZIMRA."]
+    },
+    {
+      "code": "ZW-NSSA-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "NSSA contributions and P4 return (monthly)",
+      "authority": "National Social Security Authority (NSSA)",
+      "portal": "NSSA self-service portal",
+      "rule": { "type": "monthly", "dayOfMonth": 10, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://mjconsultants-co-zw.pages.dev/insights/paye-nssa-and-zimdef-understanding-zimbabwes-statutory-payroll-deductions", "citation": "Consultancy guide: remit both employer and employee NSSA contributions by the 10th of the following month" }
+      ],
+      "openItems": ["Source is a consultancy guide; confirm against an NSSA circular or the NSSA Act regulations.", "ZIMDEF levy (within 30 days after month end) not captured as a rule."]
+    },
+    {
+      "code": "ZW-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Zimbabwe Revenue Authority (ZIMRA)",
+      "portal": "ZIMRA TaRMS",
+      "rule": { "type": "monthly", "dayOfMonth": 25, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://zimra.co.zw/domestic-taxes/tax-payment-dates", "citation": "ZIMRA tax payment dates: VAT due by the 25th day of the following month" }
+      ],
+      "openItems": ["Smaller registered operators may be on a two-monthly (category) tax period; confirm category with ZIMRA."]
+    },
+    {
+      "code": "ZW-QPD-Q1-ANNUAL",
+      "module": "tax",
+      "title": "Income tax QPD 1 (10% of estimated liability)",
+      "authority": "Zimbabwe Revenue Authority (ZIMRA)",
+      "portal": "ZIMRA TaRMS",
+      "rule": { "type": "annual-fixed", "month": 3, "day": 25 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://zimra.co.zw/domestic-taxes/tax-payment-dates", "citation": "ZIMRA tax payment dates: 1st QPD (10%) 25th March" }
+      ],
+      "openItems": ["Fixed calendar dates apply regardless of financial year end unless the Commissioner approves otherwise; assumes December year-end.", "A 2025 ZIMRA presentation listed 20 March/20 June/20 September/15 December; conflicts with ZIMRA's payment-dates page - confirm current public notice."]
+    },
+    {
+      "code": "ZW-QPD-Q2-ANNUAL",
+      "module": "tax",
+      "title": "Income tax QPD 2 (25% of estimated liability)",
+      "authority": "Zimbabwe Revenue Authority (ZIMRA)",
+      "portal": "ZIMRA TaRMS",
+      "rule": { "type": "annual-fixed", "month": 6, "day": 25 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://zimra.co.zw/domestic-taxes/tax-payment-dates", "citation": "ZIMRA tax payment dates: 2nd QPD (25%) 25th June" }
+      ],
+      "openItems": ["Assumes December year-end; see ZW-QPD-Q1-ANNUAL for date conflict."]
+    },
+    {
+      "code": "ZW-QPD-Q3-ANNUAL",
+      "module": "tax",
+      "title": "Income tax QPD 3 (30% of estimated liability)",
+      "authority": "Zimbabwe Revenue Authority (ZIMRA)",
+      "portal": "ZIMRA TaRMS",
+      "rule": { "type": "annual-fixed", "month": 9, "day": 25 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://zimra.co.zw/domestic-taxes/tax-payment-dates", "citation": "ZIMRA tax payment dates: 3rd QPD (30%) 25th September" }
+      ],
+      "openItems": ["Assumes December year-end; see ZW-QPD-Q1-ANNUAL for date conflict."]
+    },
+    {
+      "code": "ZW-QPD-Q4-ANNUAL",
+      "module": "tax",
+      "title": "Income tax QPD 4 (35% of estimated liability)",
+      "authority": "Zimbabwe Revenue Authority (ZIMRA)",
+      "portal": "ZIMRA TaRMS",
+      "rule": { "type": "annual-fixed", "month": 12, "day": 20 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://zimra.co.zw/domestic-taxes/tax-payment-dates", "citation": "ZIMRA tax payment dates: 4th QPD (35%) 20th December" }
+      ],
+      "openItems": ["Assumes December year-end; see ZW-QPD-Q1-ANNUAL for date conflict."]
+    },
+    {
+      "code": "ZW-CIT-RETURN",
+      "module": "tax",
+      "title": "Income tax self-assessment return (ITF 12C)",
+      "authority": "Zimbabwe Revenue Authority (ZIMRA)",
+      "portal": "ZIMRA self-service portal / TaRMS",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 4 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://fingaz.co.zw/2026/04/18/april-30-deadline-for-2025-income-tax-returns/", "citation": "Financial Gazette (ZIMRA reminder): ITF 12C returns for year ended 31 Dec 2025 due on or before 30 April 2026" }
+      ],
+      "openItems": ["Modelled as end of 4th month after year end (30 April for December year-end); confirm treatment of non-December year ends against ZIMRA ITF 12C notes.", "Transfer pricing return (ITF 12C2) due with the ITF 12C where related-party transactions exist."]
+    }
+  ]
+}

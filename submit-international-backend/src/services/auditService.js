@@ -23,7 +23,8 @@ export async function log({
       userId,
       action,
       entityType,
-      entityId,
+      // audit_events.resource_id is NOT NULL: fall back to the company, then the actor.
+      String(entityId ?? companyId ?? userId ?? 'system'),
       jurisdictionCode(code || req?.jurisdictionCode || req?.user?.preferredCountryCode),
       JSON.stringify(newValue || {}),
       new Date().toISOString(),

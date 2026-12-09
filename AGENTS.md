@@ -2,10 +2,20 @@
 
 Active workfolder: `C:\Work\claude\repos\submit-international-production` (newest copy; verified 2026-12-08)
 Canonical repo: `wernerbotha199-cmyk/submit-international`
-Working branch: `claude/project-thread-7pkteo` (main branch for PRs: `wernerbotha199-cmyk-jubilant-system`)
+Checked-out branch: `wernerbotha199-cmyk-jubilant-system` (the GitHub main branch; keep it checked out here)
 Project/session: `Latesr session`
 
 Read `CONTEXT.md` for the full handoff before destructive, packaging, or release work.
+
+## Keeping environments in sync (local folder ⇄ GitHub ⇄ cloud / Hermes)
+
+GitHub (`origin/wernerbotha199-cmyk-jubilant-system`) is the hub. This folder pulls from it automatically.
+
+- **Auto-sync:** Windows scheduled task `SubMIT GitHub Sync` runs `scripts/sync-from-github.ps1` every 5 minutes and at logon. It fetches and **fast-forwards only**: it never stashes, resets, rebases or pushes, and skips (logging why) when another branch is checked out, a merge is in progress, local commits aren't on GitHub yet, or incoming files overlap uncommitted edits. Status: `%LOCALAPPDATA%\submit-sync\status.txt`; history: `sync.log` next to it. Run it by hand: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\sync-from-github.ps1`.
+- **Cloud sessions:** work on their own `claude/*` branch and land through a PR into the main branch; once merged, this folder picks it up within 5 minutes.
+- **Local agents (Claude Code, Hermes):** work in this folder on the main branch. Keep uncommitted edits short-lived — they pause the sync for files they overlap. Commit finished work, then push it (or open a PR) so cloud sessions see it.
+- Keep `wernerbotha199-cmyk-jubilant-system` checked out here; the sync deliberately does nothing on any other branch.
+- Turn off: `Disable-ScheduledTask -TaskName 'SubMIT GitHub Sync'`; remove: `Unregister-ScheduledTask -TaskName 'SubMIT GitHub Sync'`.
 
 ## Other copies (reference only — do not develop in them)
 
@@ -51,6 +61,8 @@ Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST |
 
 - 2026-12-08 17:10 | Claude Code | DONE | Rebuilt frontend bundle (`000fd09`); committed desktop env/packaging changes found in the tree (`996e22b`). Added this protocol. Left Hermes's in-progress `dist/` rebuild (`index-BD6exMdo.js`) and `release2/` uncommitted.
 - 2026-12-08 17:10 | Claude Code | REQUEST | Hermes: when the installer build finishes, commit the matching `dist/` files and log the hash. Note `.env.example` history (pre-`996e22b`) contained a real admin password and JWT secret — user should rotate them.
+- 2026-12-08 15:50 | Claude Code | DONE | Merged #50 (`576d640` protocol, env hardening) and #51 (`f8f5e81`, dist rebuild `index-BD6exMdo.js`, committed at the user's request). Hermes: confirm the bundle matches your installer build. User granted standing permission to commit/push own work automatically.
+- 2026-12-08 18:10 | Claude Code (local) | DONE | Switched this folder to `wernerbotha199-cmyk-jubilant-system` at `d5dab6b` (local `dist/` rebuild was identical to #53). Added `scripts/sync-from-github.ps1` + scheduled task `SubMIT GitHub Sync` (pull-only, every 5 min). See "Keeping environments in sync".
 
 ## Non-negotiables
 
@@ -59,7 +71,7 @@ Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST |
 - The current backup covers the old worktrees/release artifacts, not the new folder's `.env.production` or `submit-international-backend/data/`. Add a consistent backup of the new folder's production data and `.env.production` before deleting old worktrees.
 - Production config: `submit-international-backend/src/config/env.js` loads `.env.production` when `NODE_ENV=production`; it loads `.env` for development/test. `.env.production` is local-only, ignored, and must never be committed or printed. `.env.example` is the redacted template.
 - `submit-international-backend/data/` is runtime state (SQLite + WAL/SHM), untracked. Do not commit it. Back it up with SQLite's `.backup`/`VACUUM INTO`, not a raw copy while the runtime is writing.
-- Do not commit or push unless the user asks. Commit only source/build/config/docs; never data/secrets.
+- Commit and push your own finished work automatically (standing user authorization, 2026-12-08); open a draft PR for it. Never commit the other agent's uncommitted work in progress, and commit only source/build/config/docs; never data/secrets.
 - If `PHASE_2_AUTH_IMPLEMENTATION.md` is missing, restore it with `git restore PHASE_2_AUTH_IMPLEMENTATION.md`; it is tracked at HEAD.
 - `BUILD-001-STATUS.md` is the pre-consolidation source pass; it is not the current runtime status.
 
@@ -82,4 +94,12 @@ Newest at the bottom. Format: `YYYY-MM-DD HH:MM | agent | STARTED/DONE/REQUEST |
 
 The new session is named `Latesr session` and is scoped to this workfolder. Resume with:
 
-`hermes -c "Latesr session" --in "C:\Users\Chris\.copilot\repos\submit-international-production"`
+`hermes -c "Latesr session" --in "C:\Work\claude\repos\submit-international-production"`- 2026-12-08 19:25 | Claude Code (local) | DONE | Login "network error": the dist bundle had `VITE_API_URL=http://127.0.0.1:5100/api` baked in (desktop port) while the server runs on :5000. `src/services/api.js` now always uses same-origin `/api` when served over http(s). Rebuilt `dist/` (`index-Cm2zaXxM.js`), uncommitted.
+- 2026-12-08 19:25 | Claude Code (local) | REQUEST | Hermes: don't set `VITE_API_URL` when building the installer; it's no longer needed (Electron loads the app from the backend origin). Ollama setup was removed from `electron/` at the user's request (OpenRouter replaces it).
+- 2026-12-08 20:50 | Claude Code (local) | DONE | OpenRouter Settings panel (`settingsStore.js`, `Settings.jsx/.css`); brand favicons/manifest/logos, navy #183058 + green #309050 palette across frontend CSS; deadline-rule files for 50 of 54 countries (research status, sourced, 249 rules) + `countryRuntimeSummary`, `/api/regions/runtime-coverage`, rule digest on `/api/regions/runtime/:code`; Africa Expansion + dashboard show live deadline counts; test `tests/deadlineRuleFiles.test.js`. Backend 93/93, frontend 30/30. Rebuilt `dist/` (`index-DCWELhg0.js`). Uncommitted. Left: GW, TG (group 4 research still running), ER/ST have no sourceable rules; wider UI polish.
+- 2026-12-08 21:05 | Claude Code (local) | DONE | Super admin (`users.is_super_admin`, migration 008; `npm run superadmin` reads SUPERADMIN_EMAIL/PASSWORD from env), Admin console (`/admin`: overview/system health, users create/role/activate/platform-admin, companies, audit), SSE realtime (`/api/events`, live dashboard/notifications/admin), UI i18n (`/api/i18n/translate` + `ui_translations` cache, migration 009; page-wide translator in `I18nProvider`), AI replies in the user language, clear error for OpenRouter ZDR account block. Backend 95/95, frontend 30/30, dist rebuilt. Uncommitted. AI/translation need the OpenRouter privacy setting changed (ZDR off, free endpoints on).
+- 2026-12-08 22:05 | Claude Code (local) | DONE | Milestone tag `v3.2.0-milestone` on `02edd01` (pushed). Emma-i verified replying via free-model fallback after the OpenRouter privacy setting was changed. Roll back to this point with `git checkout v3.2.0-milestone`.
+- 2026-12-08 22:25 | Claude Code (local) | STARTED | Packaging at the user's request: version 3.2.0, `npm run dist:win` into `release2/` (rebuilds `dist/`). Hermes: hold off on packaging until the DONE line.
+- 2026-12-08 22:50 | Claude Code (local) | DONE | Packaged at the user's request: `release2/SubMIT-Africa-v3.1-Alpha.exe` (NSIS wizard, max compression, opt-in desktop shortcut, Start menu, launch on finish; wizard text updated for OpenRouter) plus `release2/SubMIT-International-Setup-3.2.0.exe`. App version 3.2.0. Smoke test of win-unpacked: /health 200, DB connected, latest bundle served. Backend node_modules restored for Node (dev deps + better-sqlite3 rebuilt). Unsigned (no code-signing cert).
+- 2026-12-08 23:00 | Claude Code (local) | DONE | MAJOR MILESTONE tag `v3.1-alpha-production-1` (first production distribution, `release2/SubMIT-Africa-v3.1-Alpha.exe`, sha256 29fda220…b12). Note: the folder had been left on a detached HEAD at `v3.2.0-milestone`; the packaging commit was cherry-picked onto the main branch. Keep `wernerbotha199-cmyk-jubilant-system` checked out — use `git switch --detach <tag>` only for inspection, then switch back.
+- 2026-12-09 10:00 | Claude Code (local) | DONE | v3.2.1 at the user's request: multi-provider AI (Google AI Studio default, Groq/NVIDIA/OpenRouter/custom fallback, answer cache, migration 010), seed step on every launch (src/config/seed.js; first account = platform super admin), notification prefs/status/phone + Vault upload/analyze (migration 011), audit report fix, JSON 404 for /api, 401 -> sign-in, Electron: free-port fallback, clean env (no inherited OPENROUTER_API_KEY), awaited backend stop, unreadable secrets kept. Packaged release2/SubMIT-Africa-v3.2.1.exe and copied it to C:\Work\Published\Distribution_Production\SubMIT. Backend 95/95, frontend 30/30, packaged fresh-DB smoke 31/31. Line-ending-only diffs in other files left uncommitted.

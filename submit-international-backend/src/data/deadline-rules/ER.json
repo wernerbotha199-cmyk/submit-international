@@ -1,0 +1,5 @@
+{
+  "country": "ER",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt). No rules yet: no reliable published source for Eritrean filing/payment deadlines (Inland Revenue Department, Ministry of Finance) was found during research on 2026-12-08; deadlines are deliberately not guessed.",
+  "rules": []
+}

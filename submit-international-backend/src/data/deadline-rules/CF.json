@@ -1,0 +1,106 @@
+{
+  "country": "CF",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "CF-IRPP-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IRPP withheld on salaries (monthly)",
+      "authority": "Direction Generale des Impots et des Domaines (DGID)",
+      "portal": "DGID",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://finances.gouv.cf/sites/default/files/2023-05/CGI%20RCA%202017%20mise%20%C3%A0%20jour%202023.pdf",
+          "citation": "CGI RCA (2023 update) art. 110: tax withheld at source and paid by the employer at the latest on the 15th of each month"
+        }
+      ],
+      "openItems": [
+        "Employers with at most five employees may remit quarterly by the 15th of the month after the quarter (art. 112); not modelled.",
+        "CNSS social security deadline not sourced."
+      ]
+    },
+    {
+      "code": "CF-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (real regime, monthly)",
+      "authority": "Direction Generale des Impots et des Domaines (DGID)",
+      "portal": "DGID",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://finances.gouv.cf/sites/default/files/2023-05/CGI%20RCA%202017%20mise%20%C3%A0%20jour%202023.pdf",
+          "citation": "CGI RCA art. 275 bis: monthly declaration filed with payment at the latest on the 15th of the month following the operations"
+        }
+      ],
+      "openItems": [
+        "Art. 275 bis1 provides a quarterly regime for some taxpayers; not modelled."
+      ]
+    },
+    {
+      "code": "CF-IS-INSTALMENTS",
+      "module": "tax",
+      "title": "IS / minimum tax provisional instalments (real normal regime)",
+      "authority": "Direction Generale des Impots et des Domaines (DGID)",
+      "portal": "DGID",
+      "rule": {
+        "type": "instalments",
+        "months": [
+          2,
+          6,
+          10
+        ],
+        "dayOfMonth": 15
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://finances.gouv.cf/sites/default/files/2023-05/CGI%20RCA%202017%20mise%20%C3%A0%20jour%202023.pdf",
+          "citation": "CGI RCA art. 140: three provisional instalments of 1/3 of prior-year tax at the latest on 15 February, 15 June and 15 October"
+        }
+      ],
+      "openItems": [
+        "Assumes a calendar financial year (fixed calendar dates).",
+        "Simplified regime: two instalments on 15 March and 15 September (art. 141); not modelled."
+      ]
+    },
+    {
+      "code": "CF-IS-RETURN",
+      "module": "tax",
+      "title": "IS annual return (DSF) and balance payment",
+      "authority": "Direction Generale des Impots et des Domaines (DGID)",
+      "portal": "DGID",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 4,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://finances.gouv.cf/sites/default/files/2023-05/CGI%20RCA%202017%20mise%20%C3%A0%20jour%202023.pdf",
+          "citation": "CGI RCA art. 135: return filed before 1 May of the following year; art. 142: balance paid on filing the DSF at the latest on 30 April"
+        }
+      ],
+      "openItems": []
+    }
+  ]
+}

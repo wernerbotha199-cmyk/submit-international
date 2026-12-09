@@ -1,0 +1,21 @@
+{
+  "country": "MW",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "MW-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Malawi Revenue Authority (MRA)",
+      "portal": "MRA Msonkho Online",
+      "rule": { "type": "monthly", "dayOfMonth": 25, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://grantthornton.global/en/insights/indirect-tax-guide/indirect-tax---Malawi", "citation": "Grant Thornton: VAT returns are monthly and must be submitted within 25 days from the end of the accounting period, together with any tax due" }
+      ],
+      "openItems": ["Rule is 'within 25 days after month end', expressed as day 25.", "PAYE not captured: sources conflict (14th, 15th or 20th of following month) and no official MRA source could be opened.", "CIT return (reported as 180 days after year end) and quarterly provisional tax (reported as 25th of month after quarter) not captured: PwC Malawi pages were unavailable and no primary source could be opened.", "Pension contributions reported as within 14 days of pay; not a fixed day, not captured."]
+    }
+  ]
+}

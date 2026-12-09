@@ -1,0 +1,55 @@
+{
+  "country": "SZ",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "SZ-PAYE-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "PAYE remittance (monthly)",
+      "authority": "Eswatini Revenue Service (ERS)",
+      "portal": "ERS TaxEase",
+      "rule": { "type": "monthly", "dayOfMonth": 7, "monthsAfterPeriod": 1 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://www.rivermate.com/guides/eswatini/taxes", "citation": "Rivermate: taxes withheld at source must be paid by the 7th calendar day of the following month" },
+        { "url": "https://www.grantthornton.co.za/insights2/africa-tax-landscape-eswatini/", "citation": "Grant Thornton Africa Tax Landscape: employees' tax not later than 14th day of each month following collection" }
+      ],
+      "openItems": ["CONFLICT: Rivermate (and press reports) give the 7th; Grant Thornton gives the 14th (its wording references the South African EMP201 form, so may be a template error). Using the earlier date (7th) until confirmed against the Income Tax Order / ERS.", "ENPF contribution deadline not found; not captured.", "VAT deadline not captured: a press report of the 27th could not be opened to verify."]
+    },
+    {
+      "code": "SZ-CIT-INSTALMENTS",
+      "module": "tax",
+      "title": "Provisional tax instalments",
+      "authority": "Eswatini Revenue Service (ERS)",
+      "portal": "ERS TaxEase",
+      "rule": { "type": "instalments", "months": [6, 12], "dayOfMonth": 31 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/eswatini/corporate/tax-administration", "citation": "PwC: first provisional instalment within six months of the year (stated as 'of the company's financial year-end'); second no later than the last day of the financial year" },
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC quick chart: two instalments, the first within the first six months of the tax year and the second by the end of the tax year" }
+      ],
+      "openItems": ["dayOfMonth 31 means the last day of the month.", "PwC tax-administration wording is ambiguous; quick chart supports end of month 6 and month 12 of the tax year.", "Optional third top-up payment not captured."]
+    },
+    {
+      "code": "SZ-CIT-RETURN",
+      "module": "tax",
+      "title": "Company income tax return",
+      "authority": "Eswatini Revenue Service (ERS)",
+      "portal": "ERS TaxEase",
+      "rule": { "type": "annual-after-year-end", "monthsAfterYearEnd": 4 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/quick-charts/corporate-income-tax-cit-due-dates", "citation": "PwC quick chart: 31 October for a 30 June year-end; otherwise within 120 days after an approved alternative year-end" },
+        { "url": "https://taxsummaries.pwc.com/eswatini/corporate/tax-administration", "citation": "PwC: return within 120 days of 30 June; extension (usually 60 days) routinely granted" },
+        { "url": "https://www.grantthornton.co.za/insights2/africa-tax-landscape-eswatini/", "citation": "Grant Thornton: CIT return within four months from the end of the financial year" }
+      ],
+      "openItems": ["Statutory period is 120 days; end of 4th month (31 Oct for June year-end) used per PwC quick chart. For other year-ends 120 days may fall a few days before month end.", "Routine 60-day extension not captured.", "Default tax year ends 30 June."]
+    }
+  ]
+}

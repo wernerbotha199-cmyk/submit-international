@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../services/api';
 import './PageStyles.css';
 
@@ -48,6 +49,7 @@ const ACCOUNTING_TOOLS = [
 ];
 
 export default function Integrations() {
+  const navigate = useNavigate();
   const [filter, setFilter] = useState('all');
   const [emailConfigured, setEmailConfigured] = useState(false);
   const [waConfigured, setWaConfigured] = useState(false);
@@ -69,7 +71,7 @@ export default function Integrations() {
       description: 'Receive compliance alerts and deadline reminders via WhatsApp.',
       filings: ['Deadline alerts', 'Overdue warnings', 'Score updates'],
       configured: waConfigured,
-      settingsPath: '/whatsapp',
+      settingsPath: '/whatsapp-alerts',
     },
     {
       id: 'email', name: 'Email Notifications', icon: '📧', category: 'Communication',
@@ -151,13 +153,13 @@ export default function Integrations() {
 
               <div className="int-actions">
                 {isConnected ? (
-                  <button className="btn-connected" onClick={() => window.location.hash = intg.settingsPath || ''}>
+                  <button className="btn-connected" onClick={() => navigate(intg.settingsPath || '/settings')}>
                     ✓ Connected — Settings
                   </button>
                 ) : isComingSoon ? (
                   <button className="btn-disabled" disabled>Coming Soon</button>
                 ) : isComm ? (
-                  <button className="btn-primary" onClick={() => window.location.hash = intg.settingsPath || ''}>
+                  <button className="btn-primary" onClick={() => navigate(intg.settingsPath || '/settings')}>
                     Configure
                   </button>
                 ) : (

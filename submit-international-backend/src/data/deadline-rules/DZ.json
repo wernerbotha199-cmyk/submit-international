@@ -1,0 +1,139 @@
+{
+  "country": "DZ",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "DZ-IRG-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "IRG on salaries withholding via G50 (monthly)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "Jibayatic",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 20,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.upgrowth.dz/en/g50-monthly-tax-return-algeria",
+          "citation": "UpGrowth: the monthly G50 (VAT and IRG withheld on salaries) is filed and paid between the 1st and the 20th of the following month"
+        }
+      ],
+      "openItems": [
+        "Secondary source; confirm against the DGI fiscal calendar (mfdgi.gov.dz was unreachable).",
+        "Deadline falling on a public holiday moves to the next working day.",
+        "DGI frequently extends G50 deadlines by notice."
+      ]
+    },
+    {
+      "code": "DZ-CNAS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNAS social security contributions (monthly, 10+ employees)",
+      "authority": "Caisse Nationale des Assurances Sociales (CNAS)",
+      "portal": "CNAS teledeclaration",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://zoomalgerie.com/cotisations-cnas-employeur-algerie/",
+          "citation": "ZoomAlgerie: under art. 21 of Law 83-14, employers with 10+ workers pay monthly within the first fifteen days after the period; fewer than 10 workers pay quarterly"
+        }
+      ],
+      "openItems": [
+        "Conflict: some guides cite 30 days; source itself recommends confirming with CNAS.",
+        "Employers with fewer than 10 workers pay quarterly; not modelled."
+      ]
+    },
+    {
+      "code": "DZ-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT via G50 (monthly)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "Jibayatic",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 20,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.upgrowth.dz/en/g50-monthly-tax-return-algeria",
+          "citation": "UpGrowth: the monthly G50 (VAT and IRG withheld on salaries) is filed and paid between the 1st and the 20th of the following month"
+        },
+        {
+          "url": "https://www.upgrowth.dz/calendrier-fiscal-octobre-novembre-2026",
+          "citation": "UpGrowth calendar quoting DGI VAT page: payable within the first 20 days of each month to the tax collector"
+        }
+      ],
+      "openItems": [
+        "A quarterly G50 exists for some categories (due the 20th after the quarter); not modelled.",
+        "Flat-rate (IFU) taxpayers do not file the monthly G50."
+      ]
+    },
+    {
+      "code": "DZ-IBS-INSTALMENTS",
+      "module": "tax",
+      "title": "IBS advance instalments (acomptes provisionnels)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "Jibayatic",
+      "rule": {
+        "type": "instalments",
+        "months": [
+          3,
+          6,
+          11
+        ],
+        "dayOfMonth": 20
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.upgrowth.dz/calendrier-fiscal-octobre-novembre-2026",
+          "citation": "UpGrowth quoting DGI IBS page: three instalments payable at the latest on 20 March, 20 June and 20 November"
+        }
+      ],
+      "openItems": [
+        "Assumes a calendar financial year (instalments are fixed calendar dates)."
+      ]
+    },
+    {
+      "code": "DZ-IBS-RETURN",
+      "module": "tax",
+      "title": "IBS annual return (G n.4)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "Jibayatic",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 4,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://globaltaxnews.ey.com/news/2026-0907",
+          "citation": "EY: DGI extended the 2025 annual income tax returns (forms 04 and 11) from 30 April 2026 to 30 June 2026"
+        }
+      ],
+      "openItems": [
+        "30 April is the base deadline; DGI has extended it in recent years (1 June 2025, 30 June 2026).",
+        "IBS balance payment date (reported as 20 July 2026 after extension) not modelled."
+      ]
+    }
+  ]
+}

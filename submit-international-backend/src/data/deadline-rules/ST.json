@@ -1,0 +1,5 @@
+{
+  "country": "ST",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt). No rules yet: no reliable source with day-specific deadlines was found (VAT is monthly per Lei 13/2019 but the day is unconfirmed; IRS/IRC/INSS deadlines not sourced).",
+  "rules": []
+}

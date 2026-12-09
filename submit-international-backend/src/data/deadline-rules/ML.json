@@ -1,0 +1,173 @@
+{
+  "country": "ML",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "ML-ITS-MONTHLY",
+      "module": "payrollAndSocialSecurity",
+      "title": "ITS salary tax return and remittance (monthly)",
+      "authority": "Direction Générale des Impôts (DGI) Mali",
+      "portal": "DGI tax centre",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.dgi.gouv.ml/faire-une-declaration-et-payer-ses-impots/",
+          "citation": "DGI Mali: the employer declares and pays the tax no later than the 15th of the month following the withholding"
+        },
+        {
+          "url": "https://www.eaiinternational.org/wp-content/uploads/2025/10/mali-impotsafrique-fr-v1-8.pdf",
+          "citation": "EAI 2024: withholdings for a month declared and paid by the 15th of the following month, or the next working day"
+        }
+      ],
+      "openItems": [
+        "Next working day applies if the 15th is a non-working day (EAI).",
+        "INPS contribution deadline not sourced officially; not modelled."
+      ]
+    },
+    {
+      "code": "ML-ITSANNUAL-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "Annual employee earnings summary (état récapitulatif)",
+      "authority": "Direction Générale des Impôts (DGI) Mali",
+      "portal": "DGI tax centre",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 1,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.eaiinternational.org/wp-content/uploads/2025/10/mali-impotsafrique-fr-v1-8.pdf",
+          "citation": "EAI 2024 (art. 29 LPF): employers file during January each year a summary of each person employed in the prior year"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "ML-VAT-MONTHLY",
+      "module": "tax",
+      "title": "VAT return and payment (monthly)",
+      "authority": "Direction Générale des Impôts (DGI) Mali",
+      "portal": "DGI tax centre",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 15,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.ibamako.com/en/demarches/tax-number-nif-business-licence-tax-clearance-mali/",
+          "citation": "iBamako procedures guide: VAT-registered businesses declare the previous month's transactions and pay VAT by the 15th of each month"
+        }
+      ],
+      "openItems": [
+        "Secondary (private) source only - confirm against the CGI / DGI agenda fiscal."
+      ]
+    },
+    {
+      "code": "ML-IS-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax return (régime du bénéfice réel)",
+      "authority": "Direction Générale des Impôts (DGI) Mali",
+      "portal": "DGI tax centre",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 4,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.eaiinternational.org/wp-content/uploads/2025/10/mali-impotsafrique-fr-v1-8.pdf",
+          "citation": "EAI 2024: real-regime businesses declare taxable profit no later than 30 April of the year following the accounting year-end"
+        }
+      ],
+      "openItems": [
+        "Assumes a calendar accounting year (EAI: generally coincides with the calendar year). Other secondary sources cite 31 March - confirm with DGI."
+      ]
+    },
+    {
+      "code": "ML-ISACOMPTE1-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 1",
+      "authority": "Direction Générale des Impôts (DGI) Mali",
+      "portal": "DGI tax centre",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 3,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.eaiinternational.org/wp-content/uploads/2025/10/mali-impotsafrique-fr-v1-8.pdf",
+          "citation": "EAI 2024: real-normal regime pays three instalments in the last fifteen days of March, July and November"
+        }
+      ],
+      "openItems": [
+        "Encoded as the last day of the month (payment window is the last 15 days)."
+      ]
+    },
+    {
+      "code": "ML-ISACOMPTE2-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 2",
+      "authority": "Direction Générale des Impôts (DGI) Mali",
+      "portal": "DGI tax centre",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 7,
+        "day": 31
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.eaiinternational.org/wp-content/uploads/2025/10/mali-impotsafrique-fr-v1-8.pdf",
+          "citation": "EAI 2024: three instalments in the last fifteen days of March, July and November"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "ML-ISACOMPTE3-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment 3",
+      "authority": "Direction Générale des Impôts (DGI) Mali",
+      "portal": "DGI tax centre",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 11,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.eaiinternational.org/wp-content/uploads/2025/10/mali-impotsafrique-fr-v1-8.pdf",
+          "citation": "EAI 2024: three instalments in the last fifteen days of March, July and November"
+        }
+      ],
+      "openItems": []
+    }
+  ]
+}

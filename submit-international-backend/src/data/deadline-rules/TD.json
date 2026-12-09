@@ -1,0 +1,66 @@
+{
+  "country": "TD",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "TD-CIT-INST1-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment (May)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-Tax",
+      "rule": { "type": "annual-fixed", "month": 5, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/chad/corporate/tax-administration", "citation": "PwC: quarterly instalment payments must take place before the 15th day of May, August and November" }
+      ],
+      "openItems": ["Assumes December year-end.", "'Before the 15th' may mean the 14th is the last day; confirm with DGI."]
+    },
+    {
+      "code": "TD-CIT-INST2-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment (August)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-Tax",
+      "rule": { "type": "annual-fixed", "month": 8, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/chad/corporate/tax-administration", "citation": "PwC: quarterly instalment payments must take place before the 15th day of May, August and November" }
+      ],
+      "openItems": ["Assumes December year-end."]
+    },
+    {
+      "code": "TD-CIT-INST3-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax instalment (November)",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-Tax",
+      "rule": { "type": "annual-fixed", "month": 11, "day": 15 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/chad/corporate/tax-administration", "citation": "PwC: quarterly instalment payments must take place before the 15th day of May, August and November" }
+      ],
+      "openItems": ["Assumes December year-end."]
+    },
+    {
+      "code": "TD-CIT-RETURN-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax return",
+      "authority": "Direction Generale des Impots (DGI)",
+      "portal": "e-Tax",
+      "rule": { "type": "annual-fixed", "month": 4, "day": 30 },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        { "url": "https://taxsummaries.pwc.com/chad/corporate/tax-administration", "citation": "PwC: corporate tax returns are due on 30 April at the latest (15 May may be requested as an exceptional extension); balance due 15 May" }
+      ],
+      "openItems": ["Balance-of-tax payment due 15 May not modelled separately.", "Minimum tax payment schedule not modelled (PwC wording unclear)."]
+    }
+  ]
+}

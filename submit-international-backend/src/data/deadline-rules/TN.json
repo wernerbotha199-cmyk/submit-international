@@ -1,0 +1,296 @@
+{
+  "country": "TN",
+  "note": "Machine-readable deadline rules. verificationStatus stays 'research' until a named reviewer signs off (reviewer + reviewedAt).",
+  "rules": [
+    {
+      "code": "TN-MDR-MONTHLY",
+      "module": "tax",
+      "title": "Monthly tax return (withholding incl. salaries, VAT, TFP, FOPROLOS) - paper filers",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 28,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/tax-administration",
+          "citation": "PwC: monthly return for withholding taxes, VAT, LAT, social lodging tax and professional training tax filed before the 28th of the following month"
+        },
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes",
+          "citation": "PwC: VAT declared and paid monthly; vocational training tax payable monthly before the 28th of the following month"
+        }
+      ],
+      "openItems": [
+        "\"Before the 28th\" - confirm whether the 28th itself is in time.",
+        "Natural-person taxpayers may have an earlier (15th) deadline - not modelled."
+      ]
+    },
+    {
+      "code": "TN-MDREFILE-MONTHLY",
+      "module": "tax",
+      "title": "Monthly tax return - electronic filers",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "monthly",
+        "dayOfMonth": 20,
+        "monthsAfterPeriod": 1
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/other-taxes",
+          "citation": "PwC: Finance Law 2024 reduced the monthly return deadline for electronic filers from day 28 to day 20"
+        }
+      ],
+      "openItems": [
+        "Companies with turnover above TND 1 million must e-file (PwC). Apply either this rule or TN-MDR-MONTHLY, not both."
+      ]
+    },
+    {
+      "code": "TN-CIT-RETURN",
+      "module": "tax",
+      "title": "Corporate income tax return and payment",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 3,
+        "day": 25
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/tax-administration",
+          "citation": "PwC: CIT return filed (and paid) before 25 March of the following year"
+        }
+      ],
+      "openItems": [
+        "Assumes calendar year-end.",
+        "Audited SA/SARL companies use TN-CITAUDIT-ANNUAL (25 June) instead."
+      ]
+    },
+    {
+      "code": "TN-CITAUDIT-ANNUAL",
+      "module": "tax",
+      "title": "Corporate income tax return - companies subject to statutory audit",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 6,
+        "day": 25
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/tax-administration",
+          "citation": "PwC: deadline moved to 25 June for public liability companies and private liability companies subject to statutory audit"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TN-CITACOMPTE1-ANNUAL",
+      "module": "tax",
+      "title": "CIT provisional instalment 1 (30% of prior-year CIT)",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 6,
+        "day": 28
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/tax-administration",
+          "citation": "PwC: three instalments of 30% of prior-year CIT, due 28 June, 28 September and 28 December"
+        }
+      ],
+      "openItems": [
+        "Applies from the second year of activity."
+      ]
+    },
+    {
+      "code": "TN-CITACOMPTE2-ANNUAL",
+      "module": "tax",
+      "title": "CIT provisional instalment 2",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 9,
+        "day": 28
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/tax-administration",
+          "citation": "PwC: instalments due 28 June, 28 September and 28 December"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TN-CITACOMPTE3-ANNUAL",
+      "module": "tax",
+      "title": "CIT provisional instalment 3",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 12,
+        "day": 28
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/tax-administration",
+          "citation": "PwC: instalments due 28 June, 28 September and 28 December"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TN-EMPLOYERDECL-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "Annual employer declaration (déclaration d'employeur)",
+      "authority": "Direction Générale des Impôts (DGI) Tunisie",
+      "portal": "Tunisie TeleDéclaration",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 4,
+        "day": 30
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://taxsummaries.pwc.com/tunisia/corporate/tax-administration",
+          "citation": "PwC: Employer's Declaration due before 30 April of the following year; no payment due with it"
+        }
+      ],
+      "openItems": []
+    },
+    {
+      "code": "TN-CNSSQ4-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNSS quarterly salary declaration and contributions - Q4",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": "cnss.tn",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 1,
+        "day": 15
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.tuniscope.com/article/415289/actualites/tunisie/cnss-453315",
+          "citation": "Tuniscope (2025): CNSS extended Q3 2025 declarations/payments because the initial deadline coincided with the 15 October holiday"
+        }
+      ],
+      "openItems": [
+        "Normal deadline (15th of the month after each quarter) is inferred from CNSS extension notices that cite the 15 October holiday; confirm the statutory rule with CNSS."
+      ]
+    },
+    {
+      "code": "TN-CNSSQ1-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNSS quarterly salary declaration and contributions - Q1",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": "cnss.tn",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 4,
+        "day": 15
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.tuniscope.com/article/415289/actualites/tunisie/cnss-453315",
+          "citation": "Tuniscope (2025): quarterly declarations/payments; initial deadline fell on 15 October for Q3"
+        }
+      ],
+      "openItems": [
+        "Normal deadline (15th of the month after each quarter) is inferred from CNSS extension notices that cite the 15 October holiday; confirm the statutory rule with CNSS."
+      ]
+    },
+    {
+      "code": "TN-CNSSQ2-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNSS quarterly salary declaration and contributions - Q2",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": "cnss.tn",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 7,
+        "day": 15
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.tuniscope.com/article/415289/actualites/tunisie/cnss-453315",
+          "citation": "Tuniscope (2025): quarterly declarations/payments; initial deadline fell on 15 October for Q3"
+        }
+      ],
+      "openItems": [
+        "Normal deadline (15th of the month after each quarter) is inferred from CNSS extension notices that cite the 15 October holiday; confirm the statutory rule with CNSS."
+      ]
+    },
+    {
+      "code": "TN-CNSSQ3-ANNUAL",
+      "module": "payrollAndSocialSecurity",
+      "title": "CNSS quarterly salary declaration and contributions - Q3",
+      "authority": "Caisse Nationale de Sécurité Sociale (CNSS)",
+      "portal": "cnss.tn",
+      "rule": {
+        "type": "annual-fixed",
+        "month": 10,
+        "day": 15
+      },
+      "verificationStatus": "research",
+      "reviewer": null,
+      "reviewedAt": null,
+      "sources": [
+        {
+          "url": "https://www.leconomistemaghrebin.com/2024/10/11/cnss/",
+          "citation": "L'Economiste Maghrébin (2024): Q3 2024 deadline extended to 16 October because 15 October is a public holiday"
+        },
+        {
+          "url": "https://www.tuniscope.com/article/415289/actualites/tunisie/cnss-453315",
+          "citation": "Tuniscope (2025): Q3 2025 initial deadline coincided with the 15 October holiday"
+        }
+      ],
+      "openItems": [
+        "Normal deadline (15th of the month after each quarter) is inferred from CNSS extension notices that cite the 15 October holiday; confirm the statutory rule with CNSS."
+      ]
+    }
+  ]
+}

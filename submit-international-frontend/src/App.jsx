@@ -26,6 +26,7 @@ import CountryCataloguePreview from './pages/CountryCataloguePreview';
 import Onboarding from './pages/Onboarding';
 import { useAuthStore } from './stores/authStore';
 import { startUpdateCheck } from './services/updateService';
+import { connectRealtime, disconnectRealtime, onRealtime } from './services/realtime';
 import './App.css';
 import './theme.css';
 
@@ -39,6 +40,13 @@ function App() {
   useEffect(() => {
     fetchUser();
   }, [fetchUser]);
+
+  // One realtime channel per signed-in tab; account changes (role, deactivation) re-validate the session.
+  useEffect(() => {
+    if (!isAuthenticated) { disconnectRealtime(); return undefined; }
+    connectRealtime();
+    return onRealtime((event) => { if (event.type === 'account.changed') fetchUser(); });
+  }, [isAuthenticated, fetchUser]);
 
   // Poll for new builds every 60s
   useEffect(() => {

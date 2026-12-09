@@ -39,8 +39,9 @@ export default function LoginPage() {
       </div>
       <section className="login-card" aria-labelledby="login-title">
         <div className="login-header">
-          <h1 id="login-title">SubMIT™ International</h1>
-          <p>SA-iLabs™ Compliance &amp; Regulatory Intelligence</p>
+          <img src="/assets/brand/submit-logo.png" alt="" className="login-logo" width="240" height="110" />
+          <h1 id="login-title" className="visually-hidden">SubMIT™ International</h1>
+          <p>Compliance &amp; Regulatory Intelligence for African businesses</p>
         </div>
         <div className="login-account-notice" role="note">
           <strong>Sign in to your account</strong>
