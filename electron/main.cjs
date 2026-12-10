@@ -1,6 +1,9 @@
 const { app, BrowserWindow, ipcMain, shell } = require('electron');
 const { ensureDatabase } = require('./bootstrapper.cjs');
 const secrets = require('./secrets.cjs');
+const localAi = require('./localAi.cjs');
+const catalog = require('./modelCatalog.cjs');
+const downloader = require('./modelDownloader.cjs');
 const fs = require('node:fs');
 const { spawn, execFile } = require('node:child_process');
 const { promisify } = require('node:util');
@@ -10,11 +13,20 @@ const path = require('node:path');
 const execFileAsync = promisify(execFile);
 const API_HOST = '127.0.0.1';
 const PREFERRED_PORT = 5100;
+const DEFAULT_ZOOM = 0.75;
 let API_PORT = PREFERRED_PORT;
 let API_URL = `http://${API_HOST}:${API_PORT}`;
 let win;
 let backendProcess;
 let backendStarting;
+let quitting = false;
+let backendRestarts = [];
+
+function send(channel, payload) {
+  if (win && !win.isDestroyed()) win.webContents.send(channel, payload);
+}
+localAi.onStatus((status) => send('ai:status', status));
+downloader.onProgress((progress) => send('ai:progress', progress));
 
 function createWindow() {
   win = new BrowserWindow({
@@ -34,6 +46,8 @@ function createWindow() {
     },
   });
   win.once('ready-to-show', () => win.show());
+  // SubMIT looks best at 75% (user preference); Ctrl +/- still changes it for the session.
+  win.webContents.on('did-finish-load', () => win.webContents.setZoomFactor(DEFAULT_ZOOM));
   // Links that open a new window (provider key pages, help) go to the user's browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https:\/\//i.test(url)) void shell.openExternal(url);
@@ -85,7 +99,7 @@ async function choosePort() {
 function cleanEnvironment() {
   const env = { ...process.env };
   for (const key of Object.keys(env)) {
-    if (/^(OPENROUTER|OPENAI|GEMINI|GOOGLE_API|GROQ|NVIDIA|AI_SETTINGS|DATABASE_|JWT_|NODE_OPTIONS$|PORT$|HOST$|FRONTEND_|DOCUMENT_STORAGE|SUPERADMIN_|SMTP_|WHATSAPP_)/i.test(key)) delete env[key];
+    if (/^(OPENROUTER|OPENAI|GEMINI|GOOGLE_API|GROQ|NVIDIA|AI_SETTINGS|LOCAL_AI_|LLAMA_ARG_|DATABASE_|JWT_|NODE_OPTIONS$|PORT$|HOST$|FRONTEND_|DOCUMENT_STORAGE|SUPERADMIN_|SMTP_|WHATSAPP_)/i.test(key)) delete env[key];
   }
   return env;
 }
@@ -163,6 +177,13 @@ async function startBackend() {
         let backendListening = false;
         let backendOutput = '';
         const appendOutput = (chunk) => { backendOutput = (backendOutput + chunk.toString()).slice(-12000); };
+        // Start the built-in AI alongside the backend; the app opens without waiting for the
+        // model to load, and Emma-i answers as soon as it is ready.
+        const ai = await localAi.prepare();
+        if (!['ready', 'starting', 'restarting'].includes(localAi.status().status)) {
+          localAi.start().then((s) => console.log('[SubMIT AI]', s.status, s.model, s.backend || '', s.error || ''));
+        }
+        resumePendingDownload();
         API_PORT = await choosePort();
         API_URL = `http://${API_HOST}:${API_PORT}`;
         const child = spawn(process.execPath, [entry], {
@@ -180,6 +201,8 @@ async function startBackend() {
             FRONTEND_DIST_DIR: frontendDist,
             DATABASE_PATH: runtime.databasePath,
                         JWT_SECRET: runtime.jwtSecret,
+            LOCAL_AI_URL: ai.url,
+            LOCAL_AI_KEY: ai.key,
           },
         });
     backendProcess = child;
@@ -193,7 +216,9 @@ async function startBackend() {
     child.on('error', (error) => { appendOutput(`\\nProcess error: ${error.message}`); console.error('[SubMIT API] Failed to start:', error); });
     child.on('exit', (code) => {
       console.log('[SubMIT API] exited with code', code);
-      if (backendProcess === child) backendProcess = null;
+      if (backendProcess !== child) return;
+      backendProcess = null;
+      if (!quitting && backendListening) restartBackend(code);
     });
 
     await waitForBackend(child, () => backendListening, () => backendOutput);
@@ -235,7 +260,86 @@ ipcMain.handle('setup:provision-database', async () => {
   }
 });
 
+// Watchdog: if the application service stops while SubMIT is open, start it again (migrating
+// and checking the database first) and reload the window, at most 5 times in 10 minutes.
+function restartBackend(code) {
+  const now = Date.now();
+  backendRestarts = backendRestarts.filter((t) => now - t < 10 * 60 * 1000);
+  if (backendRestarts.length >= 5) {
+    console.error('[SubMIT] application service keeps stopping; not restarting again. Last exit code', code);
+    if (win && !win.isDestroyed()) win.loadFile(path.join(__dirname, 'setup.html'));
+    return;
+  }
+  backendRestarts.push(now);
+  setTimeout(() => {
+    startBackend()
+      .then(() => win && !win.isDestroyed() && win.loadURL(`${API_URL}/`))
+      .catch((error) => console.error('[SubMIT] restart failed:', error));
+  }, 1000 * backendRestarts.length);
+}
+
+// Emma-i model management for the setup wizard and Settings. Only catalogue ids are accepted.
+function modelList() {
+  const recommended = catalog.recommended();
+  const active = localAi.activeModel().model;
+  const pref = localAi.readPref();
+  return {
+    ramGb: Math.round(catalog.totalRamGb() * 10) / 10,
+    recommended: recommended.id,
+    active: active.id,
+    pending: pref.pendingModel || null,
+    failedModel: pref.failedModel || null,
+    download: downloader.status(),
+    ai: localAi.status(),
+    models: catalog.MODELS.map((m) => ({
+      id: m.id, name: m.name, summary: m.summary, quality: m.quality, speed: m.speed, size: m.size, license: m.license, minRamGb: m.minRamGb,
+      bundled: Boolean(m.bundled), installed: Boolean(m.bundled) || downloader.isInstalled(m),
+      fits: catalog.totalRamGb() >= m.minRamGb,
+    })),
+  };
+}
+
+// Download a model and switch Emma-i to it when it is verified. Runs in the main process, so
+// it continues while the user moves on through setup or starts working in SubMIT; an
+// interrupted download resumes on the next launch.
+async function installModel(id) {
+  const model = catalog.byId(id);
+  if (!model) throw new Error('Unknown model.');
+  if (model.bundled) {
+    await saveModelPref({ pendingModel: null });
+    return localAi.useModel(id);
+  }
+  await saveModelPref({ pendingModel: id });
+  await downloader.download(id);
+  await saveModelPref({ pendingModel: null });
+  return localAi.useModel(id);
+}
+function saveModelPref(patch) {
+  const file = path.join(app.getPath('userData'), 'local-ai.json');
+  let pref = {};
+  try { pref = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* new */ }
+  fs.writeFileSync(file, JSON.stringify({ ...pref, ...patch }, null, 2));
+}
+function resumePendingDownload() {
+  const pending = localAi.readPref().pendingModel;
+  if (pending && catalog.byId(pending) && !downloader.status().downloading) {
+    installModel(pending).catch((error) => console.error('[SubMIT AI] model download:', error.message));
+  }
+}
+
+ipcMain.handle('ai:models', async () => modelList());
+ipcMain.handle('ai:install', async (_event, id) => {
+  if (!catalog.byId(id)) return { ok: false, error: 'Unknown model.' };
+  installModel(id).catch((error) => console.error('[SubMIT AI] model install:', error.message));
+  return { ok: true };
+});
+ipcMain.handle('ai:cancel', async () => { downloader.cancel(); saveModelPref({ pendingModel: null }); return { ok: true }; });
+ipcMain.handle('ai:status', async () => localAi.status());
+ipcMain.handle('ai:restart', async () => { await localAi.stop(); return localAi.start(); });
+
 async function stopBackend() {
+  downloader.cancel();
+  await localAi.stop();
   if (!backendProcess) return;
   const child = backendProcess;
   backendProcess = null;
@@ -262,9 +366,8 @@ if (!app.requestSingleInstanceLock()) {
   app.setAppUserModelId('com.sailabs.submitinternational');
   app.whenReady().then(createWindow);
 }
-let quitting = false;
 app.on('before-quit', (event) => {
-  if (quitting || !backendProcess) return;
+  if (quitting) return;
   // Wait for the backend to stop so it cannot linger and hold the port or the database.
   event.preventDefault();
   quitting = true;

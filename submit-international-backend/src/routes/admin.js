@@ -74,7 +74,7 @@ router.get('/stats', handle(async (req, res) => {
     system: superView ? {
       database: { connected: true, engine: 'SQLite (WAL)', sizeBytes: dbSizeBytes },
       realtimeClients: clientCount(),
-      ai: { provider: 'openrouter', configured: Boolean(ai.configured), model: ai.model || null },
+      ai: { provider: ai.provider || 'local', configured: Boolean(ai.configured), model: ai.model || null },
       deadlineEngines: { live: coverage.filter((c) => c.deadlineEngine === 'live').length, total: coverage.length, rules: coverage.reduce((s, c) => s + c.ruleCount, 0) },
       uptimeSeconds: Math.round(process.uptime()),
       nodeVersion: process.version,

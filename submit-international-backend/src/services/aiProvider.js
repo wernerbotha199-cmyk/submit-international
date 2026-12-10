@@ -7,7 +7,46 @@
 import crypto from 'node:crypto';
 import db from '../config/database.js';
 
+// The desktop app ships its own llama.cpp server and model (Reasoning-0.5b GGUF) and passes its
+// loopback address in LOCAL_AI_URL. It needs no key, has no daily limit and keeps data on the PC.
+const localUrl = () => String(process.env.LOCAL_AI_URL || '').replace(/\/+$/, '');
+const localKey = () => process.env.LOCAL_AI_KEY || 'local';
+export const LOCAL_MODEL = 'reasoning-0.5b';
+// The desktop app can swap the bundled model for a larger one downloaded during setup; the
+// running llama-server reports its model under /v1/models, cached here for display and requests.
+let localModelName = null;
+let localModelCheckedAt = 0;
+export const currentLocalModel = () => localModelName || LOCAL_MODEL;
+export async function refreshLocalModel(force = false) {
+  const url = localUrl();
+  if (!url) return currentLocalModel();
+  if (!force && Date.now() - localModelCheckedAt < 15000) return currentLocalModel();
+  localModelCheckedAt = Date.now();
+  try {
+    const response = await fetch(`${url}/models`, { headers: { Authorization: `Bearer ${localKey()}` }, signal: AbortSignal.timeout(2500) });
+    if (response.ok) {
+      const body = await response.json();
+      const id = body?.data?.[0]?.id;
+      if (id) localModelName = String(id);
+    }
+  } catch { /* still loading or restarting: keep the last known name */ }
+  return currentLocalModel();
+}
+
 export const PROVIDERS = {
+  local: {
+    id: 'local',
+    name: 'Emma-i Local (built-in)',
+    baseUrl: '',
+    get defaultModel() { return currentLocalModel(); },
+    backupModels: [],
+    keyUrl: null,
+    keyPattern: /^$/,
+    keyExample: 'No key needed',
+    priority: 0,
+    noKey: true,
+    note: 'Built into SubMIT: runs on this computer, free and unlimited, no API key, and your data never leaves the PC. Cloud providers below are optional extras for harder questions.',
+  },
   gemini: {
     id: 'gemini',
     name: 'Google AI Studio (Gemini / Gemma)',
@@ -70,8 +109,9 @@ export const PROVIDERS = {
   },
 };
 export const PROVIDER_IDS = Object.keys(PROVIDERS);
-export const DEFAULT_PROVIDER = 'gemini';
-export const DEFAULT_MODEL = PROVIDERS.gemini.defaultModel;
+export const DEFAULT_PROVIDER = 'local';
+export const DEFAULT_MODEL = LOCAL_MODEL;
+export const localAvailable = () => Boolean(localUrl());
 
 const APP_URL = 'https://github.com/wernerbotha199-cmyk/submit-international';
 const APP_TITLE = 'SubMIT International';
@@ -119,17 +159,19 @@ async function readKeys() {
 }
 
 const primaryOf = (global) => (PROVIDERS[global.provider] ? global.provider : DEFAULT_PROVIDER);
+const baseUrlOf = (id, row = {}) => (id === 'local' ? localUrl() : id === 'custom' ? (row.base_url || '') : PROVIDERS[id].baseUrl);
 
 function providerView(id, row = {}, primary) {
   const def = PROVIDERS[id];
-  const key = decryptSecret(row.api_key_encrypted);
+  const key = def.noKey ? null : decryptSecret(row.api_key_encrypted);
   const cooldown = cooldowns.get(id);
   return {
     id,
     name: def.name,
-    configured: Boolean(key && (id !== 'custom' || row.base_url)),
+    configured: def.noKey ? localAvailable() : Boolean(key && (id !== 'custom' || row.base_url)),
+    noKey: Boolean(def.noKey),
     keyHint: key ? row.api_key_hint : null,
-    model: row.model || def.defaultModel,
+    model: def.noKey ? def.defaultModel : (row.model || def.defaultModel),
     defaultModel: def.defaultModel,
     baseUrl: id === 'custom' ? (row.base_url || '') : def.baseUrl,
     enabled: row.enabled === undefined ? true : Boolean(row.enabled),
@@ -144,6 +186,7 @@ function providerView(id, row = {}, primary) {
 }
 
 export async function getAiSettings() {
+  await refreshLocalModel();
   const [global, keys] = await Promise.all([readGlobal(), readKeys()]);
   const primary = primaryOf(global);
   const providers = PROVIDER_IDS.map((id) => providerView(id, keys[id], primary));
@@ -154,7 +197,7 @@ export async function getAiSettings() {
     temperature: global.temperature ?? 0.2,
     maxTokens: global.max_tokens ?? 1200,
     configured: providers.some((p) => p.configured && p.enabled),
-    keySource: active.configured ? 'settings' : null,
+    keySource: active.configured ? (active.noKey ? 'built-in' : 'settings') : null,
     keyHint: active.keyHint,
     providers,
     updatedAt: global.updated_at || null,
@@ -208,7 +251,9 @@ export async function updateAiSettings(payload = {}, userId) {
       baseUrl: row.base_url || null,
       enabled: row.enabled === undefined ? 1 : row.enabled,
     };
-    if (change.clearApiKey === true) {
+    if (PROVIDERS[id].noKey) {
+      // The built-in model has no key, fixed model and fixed address; only on/off applies.
+    } else if (change.clearApiKey === true) {
       next.encrypted = null;
       next.hint = null;
     } else if (change.apiKey !== undefined && String(change.apiKey).trim()) {
@@ -217,7 +262,7 @@ export async function updateAiSettings(payload = {}, userId) {
       next.encrypted = encryptSecret(key);
       next.hint = `…${key.slice(-4)}`;
     }
-    if (change.model !== undefined) {
+    if (change.model !== undefined && !PROVIDERS[id].noKey) {
       const model = String(change.model || '').trim();
       if (model && !MODEL_ID.test(model)) throw err('That model id is not valid.', 400);
       next.model = model && model !== PROVIDERS[id].defaultModel ? model : null;
@@ -273,12 +318,13 @@ async function resolveChain(override = {}) {
   for (const id of ordered) {
     const row = keys[id] || {};
     const isPrimary = id === primary;
-    const apiKey = (isPrimary && override.apiKey) || decryptSecret(row.api_key_encrypted);
+    const noKey = PROVIDERS[id].noKey;
+    const apiKey = noKey ? localKey() : ((isPrimary && override.apiKey) || decryptSecret(row.api_key_encrypted));
     if (!apiKey) continue;
     if (!isPrimary && row.enabled === 0) continue;
-    const baseUrl = id === 'custom' ? (override.baseUrl || row.base_url) : PROVIDERS[id].baseUrl;
+    const baseUrl = id === 'custom' ? (override.baseUrl || row.base_url) : baseUrlOf(id, row);
     if (!baseUrl) continue;
-    const model = (isPrimary && override.model) || row.model || PROVIDERS[id].defaultModel;
+    const model = noKey ? PROVIDERS[id].defaultModel : ((isPrimary && override.model) || row.model || PROVIDERS[id].defaultModel);
     const models = [model, ...(override.model ? [] : PROVIDERS[id].backupModels.filter((m) => m !== model))];
     chain.push({ ...base, provider: id, apiKey, baseUrl, models });
     if (override.onlyPrimary) break;
@@ -287,7 +333,7 @@ async function resolveChain(override = {}) {
 }
 
 function notConfigured() {
-  return err('Emma-i is not connected yet. An administrator can add a free Google AI Studio key (recommended) in Settings → AI Assistant.', 424, { code: 'AI_NOT_CONFIGURED' });
+  return err('Emma-i is not available: the built-in local AI is not running. Restart SubMIT, or an administrator can add a cloud provider key in Settings → AI Assistant.', 424, { code: 'AI_NOT_CONFIGURED' });
 }
 
 function headersFor(provider, apiKey) {
@@ -296,15 +342,35 @@ function headersFor(provider, apiKey) {
   return headers;
 }
 
+// The built-in AI can be loading (first launch, model upgrade, or an automatic restart after a
+// crash). Wait for its /health instead of failing the request straight away.
+async function waitLocalReady(timeoutMs = 120000) {
+  const health = `${localUrl().replace(/\/v1$/, '')}/health`;
+  const started = Date.now();
+  while (Date.now() - started < timeoutMs) {
+    try {
+      const res = await fetch(health, { signal: AbortSignal.timeout(2000) });
+      if (res.ok) return true;
+    } catch { /* starting */ }
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  return false;
+}
+
 async function callModel(cfg, model, messages, system) {
   const name = PROVIDERS[cfg.provider].name;
   let response;
   countUse(cfg.provider);
+  if (cfg.provider === 'local') {
+    await waitLocalReady();
+    model = await refreshLocalModel();
+  }
   try {
     response = await fetch(`${cfg.baseUrl}/chat/completions`, {
       method: 'POST',
       headers: headersFor(cfg.provider, cfg.apiKey),
-      signal: AbortSignal.timeout(60000),
+      // The built-in model runs on the customer's CPU/GPU; allow long analyses to finish.
+      signal: AbortSignal.timeout(cfg.provider === 'local' ? 300000 : 60000),
       body: JSON.stringify({
         model,
         temperature: cfg.temperature,
@@ -313,7 +379,8 @@ async function callModel(cfg, model, messages, system) {
       }),
     });
   } catch (error) {
-    throw err(`Could not reach ${name}: ${error.message}. Check the internet connection and retry.`, 503, { retryable: true, provider: cfg.provider });
+    const hint = cfg.provider === 'local' ? 'The built-in AI may still be starting; retry in a moment.' : 'Check the internet connection and retry.';
+    throw err(`Could not reach ${name}: ${error.message}. ${hint}`, 503, { retryable: true, provider: cfg.provider });
   }
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -332,7 +399,9 @@ async function callModel(cfg, model, messages, system) {
     const retryable = response.status === 404 || response.status === 408 || response.status >= 500;
     throw err(`${name} error: ${detail}`, 502, { retryable, provider: cfg.provider, modelLevel: response.status === 404 });
   }
-  const text = payload?.choices?.[0]?.message?.content || '';
+  // Reasoning models may emit their working in <think> tags; users see only the answer.
+  const raw = payload?.choices?.[0]?.message?.content || '';
+  const text = raw.replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/^[\s\S]*<\/think>/i, '').trim() || raw;
   if (!text.trim()) throw err(`${name} returned an empty response.`, 502, { retryable: true, provider: cfg.provider });
   return { text: text.trim(), model: payload.model || model, provider: cfg.provider };
 }
@@ -409,6 +478,18 @@ export async function aiStatus() {
 export async function testConnection({ provider, apiKey, model, baseUrl } = {}) {
   const global = await readGlobal();
   const id = PROVIDERS[provider] ? provider : primaryOf(global);
+  if (PROVIDERS[id].noKey) {
+    const url = localUrl();
+    if (!url) throw err('The built-in local AI is not running. Restart SubMIT.', 503);
+    const started = Date.now();
+    try {
+      const response = await fetch(`${url}/models`, { headers: headersFor(id, localKey()), signal: AbortSignal.timeout(15000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    } catch (error) {
+      throw err(`The built-in local AI did not answer: ${error.message}`, 503);
+    }
+    return { ok: true, provider: id, model: await refreshLocalModel(true), modelAvailable: true, latencyMs: Date.now() - started };
+  }
   const keys = await readKeys();
   const row = keys[id] || {};
   const key = (apiKey && String(apiKey).trim()) || decryptSecret(row.api_key_encrypted);
@@ -444,6 +525,7 @@ export async function listFreeModels(provider) {
   if (cached && Date.now() - cached.at < 3600000) return cached.models;
   const def = PROVIDERS[id];
   const fallback = [def.defaultModel, ...def.backupModels].filter(Boolean).map((m) => ({ id: m, name: m, contextLength: null }));
+  if (def.noKey) return fallback;
   const keys = await readKeys();
   const key = decryptSecret(keys[id]?.api_key_encrypted);
   const base = id === 'custom' ? keys[id]?.base_url : def.baseUrl;

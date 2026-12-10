@@ -49,7 +49,7 @@ router.get('/health', async (req, res) => {
   res.status(status.configured ? 200 : 503).json({
     success: status.configured,
     ...status,
-    reason: status.configured ? null : 'No AI provider key is configured. Add a free Google AI Studio key in Settings → AI Assistant.',
+    reason: status.configured ? null : 'The built-in local AI is not running and no cloud provider key is configured. Restart SubMIT or add a key in Settings → AI Assistant.',
   });
 });
 
@@ -64,7 +64,7 @@ router.get('/providers', async (req, res) => {
         status: configured ? (configured.coolingDownUntil ? 'rate-limited' : 'active') : 'unconfigured',
         isDefault: p.id === status.provider,
         model: configured?.model || p.defaultModel,
-        reason: configured ? null : `Add a ${p.name} key in Settings → AI Assistant.`,
+        reason: configured ? null : (p.noKey ? 'The built-in local AI is not running. Restart SubMIT.' : `Add a ${p.name} key in Settings → AI Assistant.`),
       };
     }),
   });

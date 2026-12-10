@@ -6,7 +6,7 @@ import { useAIInsightsStore } from '../stores/aiInsightsStore';
 import api from '../services/api';
 import { useRealtime } from '../hooks/useRealtime';
 import { CORE_MODULE_KEYS, MODULE_CONFIG } from './Compliance/moduleConfig';
-import complianceHero from '../assets/compliance-hero.svg';
+import complianceHero from '../assets/africa-compliance-hero.svg';
 import {
   LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer,
 } from 'recharts';

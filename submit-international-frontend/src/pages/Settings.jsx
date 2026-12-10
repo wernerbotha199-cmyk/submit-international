@@ -3,6 +3,7 @@ import { useSettingsStore } from '../stores/settingsStore';
 import { useAuthStore } from '../stores/authStore';
 import { localeOptions } from '../i18n/africaLocales';
 import Icon from '../components/Icon';
+import LocalModelManager from '../components/LocalModelManager';
 import api from '../services/api';
 import './Settings.css';
 
@@ -141,6 +142,7 @@ function ProviderCard({ provider, isAdmin, saving, onSave, onTest, testResult, t
             placeholder="http://127.0.0.1:11434/v1" onChange={(e) => setBaseUrl(e.target.value)} />
         </Row>
       )}
+      {!provider.noKey && <>
       <Row label={provider.configured ? 'Replace API key' : 'API key'} hint={provider.keyExample} htmlFor={`st-key-${provider.id}`}>
         <div className="st-inline">
           <input id={`st-key-${provider.id}`} className="st-input st-input--mono" type={showKey ? 'text' : 'password'}
@@ -164,11 +166,18 @@ function ProviderCard({ provider, isAdmin, saving, onSave, onTest, testResult, t
           {models.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
         </datalist>
       </Row>
+      </>}
+      {provider.noKey && (
+        <Row label="Model" hint="Runs on this computer">
+          <span className="st-input st-input--mono" style={{ display: 'inline-block' }}>{provider.model}</span>
+        </Row>
+      )}
+      {provider.noKey && <LocalModelManager isAdmin={isAdmin} />}
       {isAdmin && (
         <div className="st-actions">
           <button type="button" className="st-btn st-btn--ghost" disabled={testing || (!provider.configured && !apiKey.trim())}
             onClick={() => onTest({ provider: provider.id, model, ...(apiKey.trim() ? { apiKey: apiKey.trim() } : {}), ...(provider.id === 'custom' ? { baseUrl } : {}) })}>
-            <Icon name="refresh" size={14} /> {testing ? 'Checking…' : 'Check key'}
+            <Icon name="refresh" size={14} /> {testing ? 'Checking…' : (provider.noKey ? 'Check' : 'Check key')}
           </button>
           {provider.configured && !provider.primary && (
             <button type="button" className="st-btn st-btn--ghost" disabled={saving} onClick={() => onSave({ provider: provider.id })}>Make primary</button>
@@ -179,18 +188,20 @@ function ProviderCard({ provider, isAdmin, saving, onSave, onTest, testResult, t
               {provider.enabled ? 'Disable fallback' : 'Enable fallback'}
             </button>
           )}
-          {provider.configured && (
+          {provider.configured && !provider.noKey && (
             <button type="button" className="st-btn st-btn--danger" disabled={saving}
               onClick={() => onSave({ providers: { [provider.id]: { clearApiKey: true } } })}>Remove key</button>
           )}
-          <button type="button" className="st-btn st-btn--primary" disabled={saving || !dirty} onClick={save}>
-            {saving ? 'Saving…' : 'Save'}
-          </button>
+          {!provider.noKey && (
+            <button type="button" className="st-btn st-btn--primary" disabled={saving || !dirty} onClick={save}>
+              {saving ? 'Saving…' : 'Save'}
+            </button>
+          )}
         </div>
       )}
       {testResult && testResult.provider === provider.id && (testResult.ok
         ? <Notice tone={testResult.modelAvailable === false ? 'info' : 'success'}>
-            Key accepted ({(testResult.latencyMs / 1000).toFixed(1)} s).
+            {provider.noKey ? 'Built-in AI is running' : 'Key accepted'} ({(testResult.latencyMs / 1000).toFixed(1)} s).
             {testResult.modelAvailable === false && <> The model {testResult.model} is not in this key&apos;s model list; pick one from the list.</>}
           </Notice>
         : <Notice tone="error">{testResult.message}</Notice>)}
@@ -229,12 +240,12 @@ function AiSection() {
 
   return (
     <Section icon="sparkles" title="Emma-i AI assistant"
-      description="Connect one or more free AI providers. The primary provider answers first; if it is busy or out of its daily allowance, Emma-i automatically uses the next connected provider. Google AI Studio is recommended (free, about 14,400 requests a day)."
+      description="Emma-i runs on a built-in AI model on this computer: free, unlimited, no key needed, and your data stays on the PC. You can optionally add cloud providers; the primary answers first and the others take over if it is busy."
       aside={status}>
       {loading && !ai && <p className="st-muted">Loading AI settings…</p>}
       {!isAdmin && <Notice>Only an administrator can change AI settings.</Notice>}
       {ai && !ai.configured && (
-        <Notice>To connect Emma-i: open Google AI Studio with “Get a free key”, sign in with a Google account, choose “Create API key”, then paste the key (it starts with AIza) below and press Save.</Notice>
+        <Notice>The built-in AI is not running. Restart SubMIT International; if it still does not start, you can connect a cloud provider below.</Notice>
       )}
       {ordered.map((p) => (
         <ProviderCard key={p.id} provider={p} isAdmin={isAdmin} saving={saving} testing={testing}

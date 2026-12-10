@@ -179,8 +179,8 @@ textarea:focus-visible {
 }
 
 .sidebar-header {
-  min-height: 76px;
-  padding: 16px 19px;
+  min-height: 112px; /* fits the full 196 x 90 logo; 76px clipped its top */
+  padding: 14px 19px 12px;
   border-bottom-color: rgba(230, 243, 244, .12);
 }
 

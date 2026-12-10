@@ -40,7 +40,13 @@ function runMigrations(onProgress) {
       resolve({ ok: false, error: 'Database setup timed out.' });
     }, 15 * 60 * 1000);
 
-    child.stdout.on('data', (chunk) => process.stdout.write(chunk));
+    child.stdout.on('data', (chunk) => {
+      process.stdout.write(chunk);
+      for (const line of chunk.toString().split(/\r?\n/)) {
+        const match = /^\[setup\] step:(\w+) (.*)$/.exec(line.trim());
+        if (match && onProgress) onProgress({ step: match[1], message: match[2], mode: 'sqlite' });
+      }
+    });
     child.stderr.on('data', (chunk) => {
       const text = chunk.toString();
       stderr += text;

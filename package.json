@@ -1,6 +1,6 @@
 {
   "name": "submit-international-desktop",
-  "version": "3.2.1",
+  "version": "3.4.0",
   "private": true,
   "description": "SubMIT International - local compliance engine for Windows",
   "repository": {
@@ -12,7 +12,8 @@
     "dev": "node scripts/dev.cjs",
     "dev:desktop": "npm run prepare:electron && electron .",
     "build:frontend": "node scripts/build-frontend-desktop.cjs",
-    "dist:win": "npm run prepare:electron && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
+    "fetch:local-ai": "node scripts/fetch-local-ai.cjs",
+    "dist:win": "npm run fetch:local-ai && npm run prepare:electron && npm run install:frontend && npm run build:frontend && electron-builder --win nsis --publish never",
     "prepare:electron": "npm run install:backend && npx --no-install electron-rebuild --version 33.4.11 --arch x64 --force --module-dir submit-international-backend --which-module better-sqlite3",
     "install:backend": "npm install --omit=dev --prefix submit-international-backend",
     "install:frontend": "npm install --prefix submit-international-frontend"
@@ -67,7 +68,7 @@
       "installerHeader": "build/installerHeader.bmp",
       "shortcutName": "SubMIT International",
       "uninstallDisplayName": "SubMIT International",
-      "artifactName": "SubMIT-Africa-v3.2.1.${ext}"
+      "artifactName": "SubMIT-Africa-v3.4.0.${ext}"
     },
     "asarUnpack": [
       "submit-international-frontend/dist/**/*"
@@ -82,6 +83,13 @@
           "migrations/**/*",
           "package.json",
           "node_modules/**/*"
+        ]
+      },
+      {
+        "from": "vendor/local-ai",
+        "to": "local-ai",
+        "filter": [
+          "**/*"
         ]
       },
       {

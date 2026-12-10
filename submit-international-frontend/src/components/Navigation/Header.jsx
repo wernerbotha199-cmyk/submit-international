@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import './Header.css';
 import { getNavigationText } from '../../i18n/africaLocales';
 import Icon from '../Icon';
+import AiStatusChip from './AiStatusChip';
 
 export default function Header({ onMenuClick, user, onLogout }) {
   const [showUserMenu, setShowUserMenu] = useState(false);
@@ -25,6 +26,7 @@ export default function Header({ onMenuClick, user, onLogout }) {
       </div>
 
       <div className="header-right">
+        <AiStatusChip />
         <div className="notification-bell" role="status" aria-label="Notifications">
           <Icon name="bell" className="bell-icon" />
         </div>

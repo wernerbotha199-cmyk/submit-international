@@ -18,9 +18,9 @@
     ${If} $0 == error
       Abort
     ${EndIf}
-    ${NSD_CreateLabel} 0 0 100% 32u "Welcome to SubMIT Africa v3.1 Alpha - the compliance workspace for 54 African jurisdictions."
+    ${NSD_CreateLabel} 0 0 100% 32u "Welcome to SubMIT Africa v3.4.0 - the compliance workspace for 54 African jurisdictions."
     Pop $1
-    ${NSD_CreateLabel} 0 38u 100% 52u "This wizard installs the application, its local database engine and the compliance runtimes. Nothing else is downloaded. SubMIT launches when setup finishes. The Emma-i AI assistant is optional: an administrator can connect a free OpenRouter key later in Settings."
+    ${NSD_CreateLabel} 0 38u 100% 52u "This wizard installs the application, its local database, the compliance runtimes and the built-in Emma-i AI (free, unlimited, runs on this PC, no key needed). On first launch SubMIT sets up its database and downloads the best AI model for this PC from Hugging Face (verified), while you continue."
     Pop $1
     ${NSD_CreateLabel} 0 98u 100% 52u "SubMIT stores accounts and records in a local SQLite database that it provisions and manages. Review the first-run guide for data handling and backup guidance before using sensitive records."
     Pop $1

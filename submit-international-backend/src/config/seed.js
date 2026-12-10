@@ -6,16 +6,19 @@ export function seedDatabase(db) {
   const sqlite = db.sqlite;
   const summary = { aiSettings: false, promotedSuperAdmin: null };
 
-  // Workspace-wide AI settings row (Google AI Studio is the default primary provider).
-  const ai = sqlite.prepare('INSERT OR IGNORE INTO ai_provider_settings (id, provider, model) VALUES (1, ?, ?)').run('gemini', 'gemma-4-31b-it');
+  // Workspace-wide AI settings row. The built-in local model (bundled with the desktop app)
+  // is the default primary provider: free, unlimited, no key, data stays on the PC.
+  const ai = sqlite.prepare('INSERT OR IGNORE INTO ai_provider_settings (id, provider, model) VALUES (1, ?, ?)').run('local', 'reasoning-0.5b');
   summary.aiSettings = ai.changes > 0;
-  // Older installs default to the OpenRouter-only setup; move to the new default primary
-  // unless the administrator already saved an OpenRouter key.
-  const legacy = sqlite.prepare("SELECT provider FROM ai_provider_settings WHERE id = 1").get();
-  const hasOpenRouterKey = sqlite.prepare("SELECT 1 FROM ai_provider_keys WHERE provider = 'openrouter' AND api_key_encrypted IS NOT NULL").get();
-  if (legacy?.provider === 'openrouter' && !hasOpenRouterKey) {
-    sqlite.prepare("UPDATE ai_provider_settings SET provider = 'gemini', model = 'gemma-4-31b-it' WHERE id = 1").run();
+  // Older installs pointed at a cloud provider by default. Move them to the built-in model
+  // unless the administrator saved a key for their current primary provider.
+  const current = sqlite.prepare('SELECT provider FROM ai_provider_settings WHERE id = 1').get();
+  if (current?.provider && current.provider !== 'local') {
+    const hasKey = sqlite.prepare('SELECT 1 FROM ai_provider_keys WHERE provider = ? AND api_key_encrypted IS NOT NULL').get(current.provider);
+    if (!hasKey) sqlite.prepare("UPDATE ai_provider_settings SET provider = 'local', model = 'reasoning-0.5b' WHERE id = 1").run();
   }
+  // The built-in model is always registered as a provider (it is first in the fallback order).
+  sqlite.prepare("INSERT OR IGNORE INTO ai_provider_keys (provider, enabled, priority) VALUES ('local', 1, 0)").run();
 
   // Every installation needs a platform super admin. On a desktop install the oldest account
   // belongs to the person who installed SubMIT, so promote it when none exists.
